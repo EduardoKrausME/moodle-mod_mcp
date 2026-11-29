@@ -53,7 +53,8 @@ if ($action === "start") {
         throw new moodle_exception("invaliddata");
     }
     // Never accept a client score or correctness declaration.
-    $responses = $_POST["responses"] ?? [];
+    $submitted = data_submitted();
+    $responses = $submitted->responses ?? [];
     if (!is_array($responses)) {
         throw new moodle_exception("invaliddata");
     }
