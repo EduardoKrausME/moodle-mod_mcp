@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Bridge laboratory: discover load paths, tension, compression, shear and bending moment, compare five structures and investigate a simply supported beam using equilibrium calculations.">
+<title>How does a bridge support tonnes without collapsing? | Structural notebook</title>
+<style>
+:root{--blue:#102b46;--blue2:#173a57;--grid:#2d5876;--dark:#0b2034;--cyan:#a3e3eb;--steel:#d3eaf0;--orange:#ffb260;--rust:#bc664a;--cream:#f5f1e6;--paper:#e6e4da;--ink:#203a45;--muted:#4f6370;--line:#a5b5b9;--display:"Trebuchet MS",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-family:var(--display);color:var(--ink);background:var(--cream)}
+*,*:before,*:after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;line-height:1.72;min-width:300px;background:var(--cream)}
+h1,h2,h3,figure,p{margin-top:0}
+h1,h2,h3{line-height:1.15}
+h2{font-size:clamp(1.9rem,3.7vw,3.6rem);letter-spacing:-.046em;font-weight:800}
+h3{font-size:clamp(1.13rem,1.8vw,1.48rem)}
+p{margin-bottom:1.15em}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+a{color:#175e79;text-underline-offset:4px}
+a:hover{color:#a24b2e}
+:focus-visible{outline:3px solid #ffd06a;outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{width:min(1240px,calc(100% - 48px));margin-inline:auto}
+.mono{font-family:var(--mono)}
+.eyebrow{font:800 .72rem/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.skip{position:absolute;top:-100px;left:12px;background:#fff;color:#1e3441;padding:12px 16px;z-index:100}
+.skip:focus{top:12px}
+.blueprint{background-color:var(--blue);background-image:linear-gradient(#87afc40e 1px,transparent 1px),linear-gradient(90deg,#87afc40e 1px,transparent 1px),linear-gradient(#87afc419 1px,transparent 1px),linear-gradient(90deg,#87afc419 1px,transparent 1px);background-size:20px 20px,20px 20px,100px 100px,100px 100px;color:#edf8f7}
+.cover{position:relative;isolation:isolate;overflow:hidden}
+.cover:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 69% 15%,#2a72934e 0,transparent 44%),linear-gradient(135deg,#081f37bb 0%,#17395770 100%)}
+.cover-top{padding:24px 0;display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #7aa2b464}
+.cover-top .serial{padding:8px 12px;border:1px solid #95ceda;font:800 .71rem var(--mono);letter-spacing:.04em;color:#b9eef2}
+.cover-top .eyebrow{color:#c4ebee}
+.cover-grid{display:grid;grid-template-columns:.97fr 1.03fr;gap:20px;align-items:center;padding:63px 0 63px;min-height:620px}
+.cover h1{font-size:clamp(3rem,5.5vw,5.6rem);line-height:1;letter-spacing:-.075em;margin:17px 0 28px;max-width:620px}
+.cover h1 em{font-style:normal;color:#ffbd70}
+.cover .lead{font-size:1.09rem;max-width:600px;color:#d0e8ed;line-height:1.9}
+.cover .meta{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 0}
+.cover .meta span{font:.76rem var(--mono);padding:8px 11px;border:1px solid #76a2b2;color:#c7e4e9;background:#143853}
+.cover-figure{margin:0}
+.cover-figure svg{width:100%;height:auto;display:block}
+.cover-figure figcaption{font:.77rem/1.65 var(--mono);color:#add0da;margin-top:10px}
+.draw-line{height:13px;background:repeating-linear-gradient(90deg,#ffb260 0 28px,#173650 28px 39px,#a1dbe1 39px 52px)}
+.plate-id{font:800 .76rem/1.4 var(--mono);letter-spacing:.11em;color:#2b788e;text-transform:uppercase}
+.section{padding:87px 0;border-bottom:1px solid #c5ccc6}
+.section-head{display:grid;grid-template-columns:205px 1fr;gap:37px;margin-bottom:39px}
+.section-head .plate-id{padding-top:11px}
+.section-head h2{max-width:890px;margin:0 0 19px}
+.section-head p{max-width:850px;color:#53646a;line-height:1.86;font-size:1.06rem}
+.prologue{display:grid;grid-template-columns:210px 1fr;gap:52px;padding:90px 0}
+.prologue .number{font:800 6.9rem/.9 var(--mono);letter-spacing:-.12em;color:#b1c0be}
+.prologue h2{max-width:850px;margin:15px 0 22px}
+.prologue .lead{font-size:1.27rem;color:#284650;line-height:1.78}
+.prologue p{max-width:875px;font-size:1.04rem;line-height:1.91;color:#4c5c60}
+.accent-note{background:#e7e3d5;padding:19px 23px;border-left:5px solid #b86a43;color:#42525a;margin-top:25px}
+.accent-note strong{color:#7b3a29}
+.darklab{background:#102b46;color:#f0f8f8;padding:85px 0;border-bottom:8px solid #be8a5c}
+.darklab .section-head p{color:#c7e0e6}
+.darklab .plate-id{color:#9cdaeb}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(290px,.78fr);gap:19px;align-items:start}
+.monitor{background:#0c233b;border:1px solid #527991;min-width:0}
+.monitor-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:#204761;padding:13px 18px;border-bottom:1px solid #618da2;font:750 .77rem var(--mono)}
+.monitor-head span:last-child{color:#bddde6}
+.beam-view{padding:15px 13px 11px;min-width:0}
+.beam-view svg{width:100%;height:auto;display:block}
+.beam-view .moving-truck{transition:transform .2s ease}
+.monitor:not(.is-paused) .reaction{stroke-dasharray:11 9;animation:reactionFlow 2s linear infinite}
+.monitor.is-paused .reaction{animation-play-state:paused}
+.monitor.is-paused .moving-truck{transition:none}
+@keyframes reactionFlow{to{stroke-dashoffset:-80}}
+.beam-view .draw-stroke{fill:none;stroke:#a4dfea;stroke-width:4}
+.beam-view .static-grid{fill:none;stroke:#345975;stroke-width:1}
+.beam-view .guide{fill:none;stroke:#7799aa;stroke-width:2;stroke-dasharray:7 7}
+.beam-view .load{stroke:#ffbd75;stroke-width:7;stroke-linecap:round}
+.beam-view .reaction{stroke:#9aedd5;stroke-width:6;stroke-linecap:round}
+.beam-view .load-head{fill:#ffbd75}
+.beam-view .react-head{fill:#9aedd5}
+.beam-view text{font-family:var(--mono);font-size:18px;fill:#d3edf0}
+.beam-view .major{font-size:21px;font-weight:800;fill:#ffdc9e}
+.beam-view .beam{fill:#80aec2;stroke:#c2e5ed;stroke-width:3}
+.monitor-legend{padding:0 18px 17px;font:.78rem/1.7 var(--mono);color:#bdd8e1}
+.curves{border-top:1px solid #385a71;padding:20px}
+.curves h3{font:800 .84rem var(--mono);color:#c4e6eb;letter-spacing:.05em;margin:0 0 10px}
+.curves svg{width:100%;height:auto;display:block}
+.curves .axis{stroke:#6b91a6;stroke-width:2;fill:none}
+.curves .grid{stroke:#33526b;stroke-width:1;fill:none;stroke-dasharray:3 7}
+.curves .shear-line{stroke:#ffbe75;stroke-width:4;fill:none;stroke-linejoin:round}
+.curves .moment-line{stroke:#9addd9;stroke-width:4;fill:none;stroke-linejoin:round}
+.curves text{font:17px var(--mono);fill:#d8e8ea}
+.curves .chart-label{font-weight:800;fill:#ffc58c}
+.lab-note{padding:15px 20px;margin:0;background:#294559;color:#d7e9ed;font-size:.83rem;line-height:1.8}
+.control-stack{display:grid;gap:16px}
+.control-card{background:#f0f2eb;color:#234352;padding:25px;border:1px solid #afc3c3}
+.control-card h3{margin:0 0 15px;font-size:1.45rem}
+.control-card p{font-size:.87rem;color:#46616b;line-height:1.82}
+.control-card .tag{font:750 .73rem var(--mono);text-transform:uppercase;color:#2d7283}
+.control-label{display:flex;justify-content:space-between;gap:12px;font-size:.86rem;font-weight:780;align-items:center;margin-top:16px}
+.control-label output{font:.87rem var(--mono);color:#9c5030;white-space:nowrap}
+.control-card input[type=range]{width:100%;accent-color:#266f8b;margin:11px 0 4px;cursor:pointer}
+.control-card .range-note{font:.73rem/1.5 var(--mono);color:#5b747a;margin:0}
+.control-card .check{display:flex;gap:10px;align-items:center;margin:15px 0;color:#345766;font-size:.89rem}
+.control-card .check input{width:18px;height:18px;accent-color:#286b78}
+.control-card button{padding:11px 16px;border:1px solid #467788;background:#266780;color:#fff;font-weight:750}
+.control-card button:hover{background:#1e4d65}
+.formula{padding:25px;background:#223d4e;border:1px solid #688d9c;color:#edf9f1}
+.formula h3{font-size:1.24rem;margin:0 0 14px}
+.formula .calcs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.formula .calc{background:#102b40;padding:13px 14px;border-left:3px solid #e7b274}
+.formula .calc:nth-child(even){border-left-color:#96d7d7}
+.formula .calc small{display:block;font:.76rem var(--mono);color:#c1d8e0}
+.formula .calc strong{display:block;font:750 clamp(1.05rem,2.1vw,1.45rem) var(--mono);color:#f5e6cb;margin-top:8px;overflow-wrap:anywhere}
+.formula p{font-size:.83rem;line-height:1.78;color:#d0e3e8;margin:18px 0 0}
+.formula code{font-family:var(--mono);color:#ffc58d;overflow-wrap:anywhere}
+.blueprint-caption{background:#21425d;color:#d4e9ee;padding:18px 22px;margin-top:20px;font-size:.86rem;line-height:1.8;border-left:4px solid #ffc27b}
+.forces{background:#f1eee6}
+.force-grid{display:grid;grid-template-columns:1fr 1fr;gap:31px;align-items:start}
+.force-figure{margin:0;border:1px solid #b5c9ca;padding:22px;background:#e7f0eb}
+.force-figure svg{width:100%;height:auto;display:block}
+.force-figure figcaption{font-size:.8rem;color:#51696c;margin-top:14px}
+.force-text p{font-size:1rem;line-height:1.88;color:#526368}
+.force-text h3{margin:19px 0 12px}
+.force-chooser{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.force-chooser button{padding:10px 13px;border:1px solid #7ca4aa;background:#fafaf2;color:#265967;font:.79rem var(--mono)}
+.force-chooser button[aria-pressed="true"]{background:#265d73;color:white;border-color:#265d73}
+.force-chooser button:hover{border-color:#ac593b}
+.force-explain{background:#e2ebdf;padding:20px 23px;border-left:5px solid #bf7949;min-height:165px}
+.force-explain strong{display:block;font:800 1.13rem var(--display);margin-bottom:8px;color:#244d5c}
+.force-explain p{margin:0}
+.force-layer{display:none}
+.force-layer.active{display:block}
+.types{background:#e7e5dc;padding:89px 0}
+.types-layout{display:grid;grid-template-columns:.36fr .64fr;gap:26px}
+.type-chooser{display:grid;gap:11px;align-content:start}
+.type-chooser button{padding:18px;background:#f7f3e9;border:1px solid #a4b3b6;color:#284550;text-align:left;display:flex;gap:16px;align-items:center}
+.type-chooser button .code{font:800 .86rem var(--mono);color:#b36344;flex:none}
+.type-chooser button strong{font-size:1.02rem}
+.type-chooser button[aria-pressed="true"]{background:#193b53;color:#f0faf7;border-color:#193b53}
+.type-chooser button[aria-pressed="true"] .code{color:#ffd0a2}
+.type-chooser button:hover{border-color:#b06342}
+.type-board{background-color:#15334f;background-image:linear-gradient(#afd0e30f 1px,transparent 1px),linear-gradient(90deg,#afd0e30f 1px,transparent 1px);background-size:22px 22px;border:1px solid #4c7490;padding:20px;color:#edf6f5}
+.type-board h3{font:800 1.5rem var(--display);margin:8px 0 17px}
+.type-art{min-height:300px}
+.type-art svg{width:100%;height:auto;display:block}
+.type-art svg[hidden]{display:none!important}
+.type-art .arch-line{fill:none;stroke:#99cbe3;stroke-width:12;stroke-linejoin:round}
+.type-art .deck-line{stroke:#b9dae6;stroke-width:13;stroke-linecap:round}
+.type-art .forces{fill:none;stroke:#ffb877;stroke-width:6;stroke-linecap:round}
+.type-art .tension{stroke:#76d6c0;stroke-width:7;fill:none}
+.type-art .compression{stroke:#ffbd76;stroke-width:8;fill:none}
+.type-art .base{fill:#6b8ba3}
+.type-art .support{fill:#c6e0dd}
+.type-art text{font:18px var(--mono);fill:#d3ecf2}
+.type-art .small{font-size:15px;fill:#b4d6e1}
+.type-board p{color:#d2e4e9;font-size:.92rem;line-height:1.82}
+.type-board .route{padding:14px 18px;background:#234860;border-left:4px solid #f4ba7c;color:#e7f1ed}
+.type-board .route strong{color:#ffdda8}
+.type-board .consequence{margin-top:16px;color:#e3eee9;font-size:.87rem}
+.type-key{display:flex;flex-wrap:wrap;gap:17px;font:.76rem var(--mono);color:#e0edf2;margin-top:16px}
+.type-key b{display:inline-block;width:14px;height:6px;vertical-align:middle;margin-right:6px}
+.foundation{padding:89px 0}
+.foundation-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
+.foundation figure{margin:0;padding:22px;background:#e3e7dd;border:1px solid #b4c1be}
+.foundation figure svg{width:100%;height:auto;display:block}
+.foundation figure figcaption{font-size:.82rem;color:#54666a;margin-top:13px}
+.foundation-copy p{font-size:1.03rem;color:#516167;line-height:1.92}
+.foundation-copy h3{margin:15px 0 12px}
+.foundation-copy ul{padding-left:22px;color:#475d66}
+.foundation-copy li{margin:0 0 12px}
+.failure{background:#e4e8df;padding:85px 0}
+.failure-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.failure-card{background:#f5f6ee;border:1px solid #b0bdba;padding:25px}
+.failure-card h3{margin:0 0 14px}
+.failure-card p{color:#52656b;font-size:.95rem;line-height:1.84}
+.failure-card svg{display:block;width:100%;height:auto;background:#e5edf0;margin:10px 0 17px;border:1px solid #b9ced1}
+.materials{padding:84px 0;background:#24384a;color:#f0f7f5}
+.materials .section-head p{color:#d3e4e7}
+.materials .plate-id{color:#b9e0e7}
+.materials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.material{padding:25px 22px;background:#2e5065;border-top:5px solid #9bd8d9}
+.material:nth-child(2){border-color:#ffc38a}
+.material:nth-child(3){border-color:#a7be9c}
+.material h3{color:#f2efdf}
+.material p{color:#d7e5e4;font-size:.92rem;line-height:1.85}
+.material-note{margin-top:25px;color:#cfdfe4;line-height:1.85}
+.safety{padding:87px 0;background:#f3efdf}
+.safety-intro{display:grid;grid-template-columns:1fr 1fr;gap:35px;margin-bottom:35px}
+.safety-intro p{font-size:1.01rem;color:#51656a;line-height:1.91}
+.check-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.check-panel{padding:24px;background:#e6e9dc;border-top:4px solid #ba6f4b}
+.check-panel:nth-child(2){border-color:#357889}
+.check-panel:nth-child(3){border-color:#6b8a70}
+.check-panel h3{margin-bottom:12px}
+.check-panel p{color:#4d6267;font-size:.92rem;line-height:1.79}
+.quiz{padding:86px 0;background:#e6ecea}
+.quiz-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:48px}
+.quiz-side p{color:#526b6d;line-height:1.92;font-size:1.04rem}
+.question{border:0;border-bottom:1px solid #b9c9c9;padding:0 0 24px;margin:0 0 25px;min-width:0}
+.question legend{width:100%;font-weight:800;line-height:1.56;padding:0;margin-bottom:11px}
+.question label{display:flex;gap:12px;align-items:flex-start;padding:11px 13px;margin:8px 0;background:#fcfcf5;border:1px solid #aebfc1;cursor:pointer}
+.question label:has(input:checked){border-color:#367488;background:#e2f1ef}
+.question input{margin-top:6px;flex:none;accent-color:#2b7183}
+.question-feedback{font-size:.9rem;color:#285d65;min-height:1.5em;margin:13px 0 0}
+.quiz-actions{display:flex;gap:10px;flex-wrap:wrap}
+.quiz-actions button{padding:12px 17px;border:1px solid #336a7d;background:#255c72;color:#fff;font-weight:780}
+.quiz-actions button.alt{background:transparent;color:#265c70}
+.quiz-result{font-size:1.3rem;font-weight:770;margin-top:18px}
+.footerband{background:#0f3950;color:#f2fcf4;padding:65px 0}
+.footerband h2{max-width:920px}
+.footerband p{max-width:900px;color:#cfe7e9;font-size:1.08rem;line-height:1.86}
+.references{padding:46px 0 72px}
+.references h2{font-size:1.43rem}
+.references p{font-size:.87rem;line-height:1.84;color:#4e6268}
+.references a{overflow-wrap:anywhere}
+@media(max-width:1000px){.cover-grid,.section-head,.prologue,.lab-grid,.force-grid,.types-layout,.foundation-grid,.safety-intro,.quiz-grid{grid-template-columns:1fr}.cover-grid{padding:46px 0}.section-head{gap:12px}.lab-grid{gap:17px}.prologue{gap:8px}.prologue .number{font-size:4rem}.types-layout{gap:15px}.type-chooser{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.type-chooser button{padding:12px 9px;display:block}.type-chooser button .code{display:block;margin-bottom:4px}}
+@media(max-width:700px){.wrap{width:calc(100% - 30px)}.cover-top{flex-wrap:wrap}.cover h1{font-size:clamp(2.9rem,10.5vw,5.2rem)}.section,.darklab,.types,.foundation,.failure,.materials,.safety,.quiz{padding:60px 0}.prologue{padding:61px 0}.force-grid,.failure-grid,.materials-grid,.check-grid{grid-template-columns:1fr}.type-chooser{grid-template-columns:1fr 1fr}.type-chooser button{padding:11px}.formula .calcs{grid-template-columns:1fr 1fr}.lab-note{padding:14px}.control-card{padding:19px}.curves{padding:12px}.type-board{padding:12px}.type-art{min-height:0}.cover-grid{gap:8px}}
+@media(max-width:425px){.formula .calcs{grid-template-columns:1fr}.monitor-head span:last-child{width:100%}.type-chooser{grid-template-columns:1fr}.type-chooser button{display:flex}.type-chooser button .code{margin:0}.cover .meta span{font-size:.67rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Skip to the activity</a>
+<main id="conteudo">
+<section class="cover blueprint" aria-labelledby="titulo">
+ <div class="wrap">
+  <div class="cover-top"><span class="eyebrow">Structural engineering notebook / 08-10</span><span class="serial">DRAWING: STRUCTURES-01 · EDUCATIONAL MODEL</span></div>
+  <div class="cover-grid">
+   <div>
+    <span class="eyebrow" style="color:#9ed6de">Invisible forces. Real structures.</span>
+    <h1 id="titulo">How does a bridge support <em>tonnes</em> without collapsing?</h1>
+    <p class="lead">A bridge does not defy gravity: it organizes forces and transmits them to bearings, foundations and the ground. Follow this path in engineering drawings, then move a load and see what changes - without confusing a classroom simulation with a safe design.</p>
+    <div class="meta"><span>Five structural types</span><span>Static equilibrium</span><span>Shear and moment laboratory</span></div>
+   </div>
+   <figure class="cover-figure">
+    <svg viewBox="0 0 740 520" role="img" aria-labelledby="heroTitle heroDesc">
+     <title id="heroTitle">Original perspective drawing of a truss bridge over a river</title>
+     <desc id="heroDesc">Vector drawing inspired by engineering design: a steel truss bridge in perspective, piers, ground, dimension lines, load arrows and a river, against a blue grid. It does not represent a real bridge.</desc>
+     <g stroke="#345976" stroke-width="1" opacity=".55"><path d="M0 60H740 M0 120H740 M0 180H740 M0 240H740 M0 300H740 M0 360H740 M0 420H740 M0 480H740 M70 0V520 M140 0V520 M210 0V520 M280 0V520 M350 0V520 M420 0V520 M490 0V520 M560 0V520 M630 0V520 M700 0V520"/></g>
+     <path d="M36 421 Q195 377 363 431 T707 410" fill="none" stroke="#559fbb" stroke-width="12"/>
+     <path d="M36 447 Q196 409 363 460 T707 440" fill="none" stroke="#397b9e" stroke-width="5" stroke-dasharray="13 13"/>
+     <g fill="#7c9cad" stroke="#c8e7ee" stroke-width="3"><path d="M131 361 L155 351 L155 440 L131 451Z"/><path d="M603 310 L629 299 L629 410 L603 421Z"/></g>
+     <path d="M95 323 L596 252 L690 281 L190 352Z" fill="#4e809b" stroke="#e3f4f4" stroke-width="5"/>
+     <path d="M95 307 L596 237 L690 266 L190 337Z" fill="#6e9ab3" stroke="#cbe3e6" stroke-width="4"/>
+     <g fill="none" stroke="#a3dae5" stroke-width="8" stroke-linejoin="round">
+      <path d="M103 304 L104 160 L599 89 L599 239Z"/><path d="M104 160 L171 284 L239 141 L305 265 L374 120 L441 246 L507 101 L599 239"/>
+      <path d="M190 337 L190 205 L683 130 L683 261Z"/><path d="M190 205 L260 327 L328 185 L397 306 L464 166 L530 287 L597 146 L683 261"/>
+     </g>
+     <g stroke="#78bacb" stroke-width="4" opacity=".75"><path d="M103 161 L190 204 M239 141 L328 184 M374 120 L464 165 M507 101 L597 146 M599 89 L683 131"/></g>
+     <g stroke="#ffbd75" stroke-width="7" stroke-linecap="round"><path d="M315 45 V170 M450 32 V144 M556 34 V125"/></g>
+     <g fill="#ffbd75"><path d="M303 162 L327 162 L315 183Z"/><path d="M438 137 L462 137 L450 160Z"/><path d="M544 119 L568 119 L556 144Z"/></g>
+     <g stroke="#8fdec9" stroke-width="6" stroke-linecap="round"><path d="M143 427 V373 M615 404 V343"/></g>
+     <g fill="#8fdec9"><path d="M131 385 L155 385 L143 363Z"/><path d="M603 355 L627 355 L615 333Z"/></g>
+     <g fill="none" stroke="#83b2c8" stroke-width="2" stroke-dasharray="8 8"><path d="M95 380 L690 297 M94 395 L690 312 M94 392 L94 420 M690 303 L690 334"/></g>
+     <g font="17px monospace" fill="#d5e9ee"><text x="53" y="470">SUPPORT A</text><text x="571" y="456">SUPPORT B</text><text x="339" y="496">SPAN / LENGTH</text><text x="25" y="36" fill="#ffca90">LOADS ↓</text></g>
+    </svg>
+    <figcaption>Figure 1. Original conceptual SVG illustration, not to scale. Arrows represent forces and reactions, not the design of a real bridge.</figcaption>
+   </figure>
+  </div>
+ </div>
+ <div class="draw-line" aria-hidden="true"></div>
+</section>
+
+<section class="prologue wrap" aria-labelledby="fundamento">
+ <div><div class="number" aria-hidden="true">01</div><span class="plate-id">The physical problem</span></div>
+ <div>
+  <h2 id="fundamento">Weight needs a path to the ground.</h2>
+  <p class="lead">A truck is not held up because steel is "strong" in the abstract: every part of the bridge participates in a system that transmits load effects among components, supports and foundations.</p>
+  <p>Consider a vehicle on the deck. The applied vertical force causes internal forces in the deck and the beams or systems supporting it. These effects then reach bearings, piers or abutments, pass through the foundations and finally interact with the soil or rock. This is a <strong>load path</strong>, which may include components subjected to tension, compression, bending, shear and torsion.</p>
+  <p>A bridge must also support its <strong>self-weight</strong>, traffic and pedestrian loads, construction conditions, wind, temperature variations and environmental effects. Depending on the site, earthquakes, impact, water currents and erosion around foundations are included in the assessment. Performance is checked under different limit states and load combinations, not merely by asking "how many tonnes can it carry?"</p>
+  <div class="accent-note"><strong>Units before calculations:</strong> a tonne is a unit of mass. To represent vertical action in an equilibrium model, we use force in <strong>kilonewtons (kN)</strong>. As a comparison under standard gravity only, one tonne-force corresponds to approximately 9.81 kN. This equivalence does not replace modeling of axles, dynamics, safety or load distribution.</div>
+ </div>
+</section>
+
+<section class="darklab" aria-labelledby="labTitle">
+ <div class="wrap">
+  <div class="section-head"><span class="plate-id">02 / Equilibrium workbench</span><div><h2 id="labTitle">Move the load. Observe where the force goes.</h2><p>Idealized model of a simply supported beam with two simple supports, a concentrated vertical force P and, optionally, a uniformly distributed load w. Change the values and observe reactions, shear and moment; the numbers are mathematical results under these assumptions alone.</p></div></div>
+  <div class="lab-grid">
+   <div class="monitor">
+    <div class="monitor-head"><span>FREE-BODY DIAGRAM / 2D</span><span>NO STRUCTURAL DESIGN · NO STRENGTH VERIFICATION</span></div>
+    <div style="padding:10px 18px;border-bottom:1px solid #385a71"><button type="button" id="toggleMotion" aria-pressed="false" style="padding:9px 13px;border:1px solid #7ea5b0;background:#24475c;color:#eff9f8;font-weight:750">Pause reaction animation</button></div>
+    <div class="beam-view">
+     <svg viewBox="0 0 960 365" role="img" aria-labelledby="beamTitle beamDesc">
+      <title id="beamTitle">Simply supported beam with a movable concentrated load, distributed load and support reactions</title>
+      <desc id="beamDesc">The horizontal beam rests on a pin at the left and a roller at the right. Amber arrow P moves with the position control and reactions A and B point upward from the supports. When the distributed load is active, small repeated arrows appear along the beam. Values are also presented in text.</desc>
+      <g class="static-grid"><path d="M0 55H960 M0 110H960 M0 165H960 M0 220H960 M0 275H960 M0 330H960 M95 0V365 M190 0V365 M285 0V365 M380 0V365 M475 0V365 M570 0V365 M665 0V365 M760 0V365 M855 0V365"/></g>
+      <path class="guide" d="M112 49 V317 M848 49 V317"/>
+      <path class="beam" d="M110 193 H850 V212 H110Z"/>
+      <g fill="#a5cbd9"><path d="M110 213 L86 252 H134Z"/><circle cx="836" cy="241" r="13"/><circle cx="864" cy="241" r="13"/></g>
+      <path class="draw-stroke" d="M82 255 H138 M825 260 H875"/>
+      <g id="distributedArrows"></g>
+      <g class="moving-truck" id="loadGroup">
+       <path class="load" d="M0 56 V178"/>
+       <path class="load-head" d="M-13 162 H13 L0 187Z"/>
+       <rect x="-42" y="14" width="84" height="34" rx="5" fill="#ffbd75" stroke="#d1e4ec" stroke-width="3"/>
+       <path d="M-24 14 L-15 1 H13 L28 14" fill="#ffbd75" stroke="#d1e4ec" stroke-width="3"/>
+       <circle cx="-21" cy="51" r="10" fill="#34465b" stroke="#f1d9ac" stroke-width="3"/>
+       <circle cx="21" cy="51" r="10" fill="#34465b" stroke="#f1d9ac" stroke-width="3"/>
+      </g>
+      <text x="106" y="285">A</text><text x="832" y="285">B</text>
+      <g>
+       <path class="reaction" d="M110 347 V276"/><path class="react-head" d="M98 287 L122 287 L110 265Z"/>
+       <path class="reaction" d="M850 347 V276"/><path class="react-head" d="M838 287 L862 287 L850 265Z"/>
+      </g>
+      <text id="leftReactionLabel" x="145" y="328">R_A</text><text id="rightReactionLabel" x="650" y="328">R_B</text>
+      <text id="pointLoadLabel" x="480" y="38" class="major">P = 120 kN</text>
+      <path class="guide" d="M110 302 H850"/>
+      <text x="474" y="298" text-anchor="middle">span L</text>
+      <text id="distributedLabel" x="475" y="100" text-anchor="middle">w = 0 kN/m</text>
+     </svg>
+    </div>
+    <div class="monitor-legend">YELLOW ↓ applied load; GREEN ↑ support reactions. The drawing does not include section size, stiffness, multiple axles, lateral effects or actual deformation.</div>
+    <div class="curves">
+      <h3>SHEAR FORCE V(x) / MATHEMATICAL DIAGRAM</h3>
+      <svg viewBox="0 0 960 240" role="img" aria-labelledby="shearTitle shearDesc">
+       <title id="shearTitle">Calculated shear force diagram of the idealized beam</title>
+       <desc id="shearDesc">Shear diagram along the span. The point load causes a jump in the diagram, and the uniform load, when enabled, produces linear variation between its points. Summary values are presented in the results panel.</desc>
+       <g class="grid"><path d="M110 55H850 M110 96H850 M110 137H850 M110 178H850 M110 219H850 M110 0V228 M295 0V228 M480 0V228 M665 0V228 M850 0V228"/></g>
+       <path class="axis" d="M110 137 H850 M110 20 V220"/>
+       <path class="shear-line" id="shearPath" d="M110 90H480V183H850"/>
+       <text class="chart-label" x="23" y="39">V (kN)</text><text x="112" y="231">0</text><text x="831" y="231">L</text><text x="72" y="143">0</text>
+      </svg>
+      <h3 style="margin-top:20px">BENDING MOMENT M(x) / MATHEMATICAL DIAGRAM</h3>
+      <svg viewBox="0 0 960 235" role="img" aria-labelledby="momentTitle momentDesc">
+       <title id="momentTitle">Calculated bending moment diagram of the idealized beam</title>
+       <desc id="momentDesc">Positive bending moment curve along the span, zero at the supports and maximum at a position depending on the loads and the location of the point force. The maximum is reported numerically.</desc>
+       <g class="grid"><path d="M110 44H850 M110 94H850 M110 144H850 M110 194H850 M110 0V224 M295 0V224 M480 0V224 M665 0V224 M850 0V224"/></g>
+       <path class="axis" d="M110 194H850 M110 20V216"/>
+       <path class="moment-line" id="momentPath" d="M110 194 L480 70 L850 194"/>
+       <text class="chart-label" x="17" y="34">M (kN·m)</text><text x="111" y="229">0</text><text x="828" y="229">L</text><text x="70" y="201">0</text>
+      </svg>
+    </div>
+    <p class="lab-note">The moment curve shows <strong>the internal moment demand</strong>, not available strength, displacement, probability of failure or a safety limit. Shear force is an internal resultant, not scissors literally cutting the deck.</p>
+   </div>
+   <div class="control-stack">
+    <div class="control-card">
+      <span class="tag">Beam configuration</span><h3>Equilibrium parameters</h3>
+      <label class="control-label" for="span">Theoretical span L <output for="span" id="spanOut">20 m</output></label>
+      <input id="span" type="range" min="10" max="40" step="2" value="20">
+      <p class="range-note">10 to 40 meters, idealized beam</p>
+      <label class="control-label" for="point">Point load P <output for="point" id="pointOut">120 kN</output></label>
+      <input id="point" type="range" min="20" max="240" step="10" value="120">
+      <p class="range-note">Represents vertical force, not a complete vehicle.</p>
+      <label class="control-label" for="position">Load position (a/L) <output for="position" id="positionOut">50%</output></label>
+      <input id="position" type="range" min="5" max="95" step="5" value="50">
+      <p class="range-note">Measured from support A.</p>
+      <label class="check"><input id="enableUniform" type="checkbox"> Include uniformly distributed load w</label>
+      <label class="control-label" for="uniform">Distributed load w <output for="uniform" id="uniformOut">12 kN/m</output></label>
+      <input id="uniform" type="range" min="0" max="30" step="2" value="12" disabled>
+      <p class="range-note">Optional model of uniform action; it is not self-weight calculated from material properties.</p>
+      <button id="resetLab" type="button">Reset values</button>
+    </div>
+    <div class="formula" role="status" aria-live="polite" aria-atomic="true">
+      <h3>Model results</h3>
+      <div class="calcs">
+       <div class="calc"><small>Reaction at support A</small><strong id="leftReaction">60.0 kN</strong></div>
+       <div class="calc"><small>Reaction at support B</small><strong id="rightReaction">60.0 kN</strong></div>
+       <div class="calc"><small>Total vertical force ↓</small><strong id="totalForce">120.0 kN</strong></div>
+       <div class="calc"><small>Maximum positive moment</small><strong id="maxMoment">600.0 kN·m</strong></div>
+       <div class="calc"><small>Position of maximum M</small><strong id="maxX">10.00 m</strong></div>
+       <div class="calc"><small>Max. |shear|</small><strong id="maxShear">60.0 kN</strong></div>
+      </div>
+      <p id="labExplanation">With the load at the center, each support receives half the point load. Moving P changes the reactions and moment.</p>
+      <p>Vertical equilibrium: <code>R_A + R_B = P + wL</code>.<br>Moment about A: <code>R_B·L = P·a + wL·(L/2)</code>.<br><code>M(x) = R_A·x − w·x²/2 − P·max(0, x−a)</code>.</p>
+      <p>Convention: downward vertical forces are positive for applied loads; sagging bending moment is positive. The model assumes a statically determinate beam, ideal supports and static loads. It does not consider horizontal forces.</p>
+    </div>
+   </div>
+  </div>
+  <div class="blueprint-caption"><strong>Try it:</strong> move P close to one support and observe the reactions; then place the load in the middle and increase the span. In simple equilibrium, R_A depends on the distance from the load to B, and R_B on the distance to A. The M(x) curve responds to geometry and loading, not only total force.</div>
+ </div>
+</section>
+
+<section class="section forces" aria-labelledby="effortsTitle">
+ <div class="wrap">
+  <div class="section-head"><span class="plate-id">03 / Structural mechanics</span><div><h2 id="effortsTitle">Five ways a member resists forces or loses stability.</h2><p>Select the type of loading effect to view a separate drawing. A bridge can exhibit several of these effects at the same time, and stress distribution depends on geometry, materials, supports and actions.</p></div></div>
+  <div class="force-grid">
+   <figure class="force-figure">
+    <svg viewBox="0 0 720 410" role="img" aria-labelledby="forcesSvgTitle forcesSvgDesc">
+     <title id="forcesSvgTitle">Alternative illustrations of tension, compression, bending, shear and torsion</title>
+     <desc id="forcesSvgDesc">A technical diagram changes with the selected effect: a pulled bar, compressed bar, bent beam, displaced shear planes or twisted bar. Arrows show force actions schematically.</desc>
+     <rect width="720" height="410" fill="#e6f0ed"/>
+     <g fill="none" stroke="#86b0b6" stroke-width="2"><path d="M0 82H720 M0 164H720 M0 246H720 M0 328H720 M110 0V410 M220 0V410 M330 0V410 M440 0V410 M550 0V410 M660 0V410"/></g>
+     <g class="force-layer active" data-force-layer="tension">
+      <rect x="220" y="147" width="280" height="108" fill="#8fbab5" stroke="#356f78" stroke-width="7"/>
+      <path d="M221 201 H74 M499 201 H647" stroke="#c16e4d" stroke-width="11" stroke-linecap="round"/>
+      <g fill="#c16e4d"><path d="M88 181 L58 201 L88 221Z"/><path d="M632 181 L661 201 L632 221Z"/></g>
+      <text x="270" y="200" font-family="monospace" font-size="23" fill="#205561">TENSION</text>
+     </g>
+     <g class="force-layer" data-force-layer="compression">
+      <rect x="219" y="146" width="281" height="111" fill="#93b7bf" stroke="#34667d" stroke-width="7"/>
+      <path d="M60 202 H199 M650 202 H518" stroke="#bd6f49" stroke-width="11" stroke-linecap="round"/>
+      <g fill="#bd6f49"><path d="M186 184 L217 202 L186 220Z"/><path d="M532 184 L501 202 L532 220Z"/></g>
+      <text x="257" y="209" font-family="monospace" font-size="22" fill="#244c5c">COMPRESSION</text>
+     </g>
+     <g class="force-layer" data-force-layer="bending">
+      <path d="M120 193 Q353 304 590 193" fill="none" stroke="#33748c" stroke-width="27"/>
+      <path d="M120 181 Q353 292 590 181" fill="none" stroke="#e5ad68" stroke-width="8"/>
+      <path d="M120 206 Q353 319 590 206" fill="none" stroke="#54a3a0" stroke-width="8"/>
+      <path d="M355 72 V185" stroke="#be714e" stroke-width="11" stroke-linecap="round"/>
+      <path d="M336 171 H374 L355 199Z" fill="#be714e"/>
+      <path d="M120 212 L92 260 H148Z M590 212 L562 260 H618Z" fill="#678f9a"/>
+      <text x="239" y="361" font-family="monospace" font-size="22" fill="#295d68">BENDING (EXAGGERATED)</text>
+     </g>
+     <g class="force-layer" data-force-layer="shear">
+      <path d="M207 151 H352 V276 H207Z" fill="#9abcb7" stroke="#356a75" stroke-width="6"/>
+      <path d="M368 127 H513 V253 H368Z" fill="#6da3aa" stroke="#356a75" stroke-width="6"/>
+      <path d="M270 58 V125 M444 344 V271" stroke="#bd6648" stroke-width="11" stroke-linecap="round"/>
+      <g fill="#bd6648"><path d="M251 113 H289 L270 142Z"/><path d="M425 278 H463 L444 254Z"/></g>
+      <text x="236" y="387" font-family="monospace" font-size="22" fill="#295d68">SHEAR</text>
+     </g>
+     <g class="force-layer" data-force-layer="torsion">
+      <path d="M247 111 L485 153 L485 277 L247 236Z" fill="#8dafb8" stroke="#35697c" stroke-width="6"/>
+      <ellipse cx="247" cy="173" rx="51" ry="65" fill="#bed5d8" stroke="#35697c" stroke-width="6"/>
+      <ellipse cx="485" cy="215" rx="49" ry="62" fill="#749eac" stroke="#35697c" stroke-width="6"/>
+      <path d="M156 119 Q176 56 254 62" fill="none" stroke="#b66747" stroke-width="10" stroke-linecap="round"/>
+      <path d="M238 42 L269 67 L233 85Z" fill="#b66747"/>
+      <path d="M567 264 Q547 340 472 342" fill="none" stroke="#b66747" stroke-width="10" stroke-linecap="round"/>
+      <path d="M494 360 L461 343 L493 321Z" fill="#b66747"/>
+      <text x="289" y="386" font-family="monospace" font-size="22" fill="#295d68">TORSION</text>
+     </g>
+    </svg>
+    <figcaption>Figure 3. Original SVG diagram with intentionally exaggerated deformation and movement, solely to identify the five loading effects, not to calculate stresses.</figcaption>
+   </figure>
+   <div class="force-text">
+    <div class="force-chooser" role="group" aria-label="Choose the structural loading effect">
+     <button type="button" data-force="tension" aria-pressed="true">Tension</button>
+     <button type="button" data-force="compression" aria-pressed="false">Compression</button>
+     <button type="button" data-force="bending" aria-pressed="false">Bending</button>
+     <button type="button" data-force="shear" aria-pressed="false">Shear</button>
+     <button type="button" data-force="torsion" aria-pressed="false">Torsion</button>
+    </div>
+    <div class="force-explain" role="status" aria-live="polite" aria-atomic="true">
+     <strong id="forceTitle">Tension · forces that pull</strong>
+     <p id="forceText">A member in tension tends to elongate. Bridge cables and tension rods are typical examples: they carry axial tensile force, which must be transferred appropriately to connections and anchorages.</p>
+    </div>
+    <h3>There is no "strong member" independently of how it works.</h3>
+    <p>A cable effective in tension cannot be used as a slender column under compression without instability problems; a compressed bar may buckle before reaching the ideal material strength. Bending involves stresses of opposite signs in a simple beam section, while shear and torsion produce distinct stress states.</p>
+    <p>These effects are internal. Applied forces and reactions are external to the isolated free body; the V(x) and M(x) diagrams describe the internal resultants required for equilibrium of portions of the beam.</p>
+   </div>
+  </div>
+</section>
+
+<section class="types" aria-labelledby="typesTitle">
+ <div class="wrap">
+  <div class="section-head"><span class="plate-id">04 / Five structural families</span><div><h2 id="typesTitle">Different bridges. Different load paths.</h2><p>Changing the structural type changes which components receive and transmit the predominant internal forces. The diagrams highlight only the general vertical load path: in real bridges, local and secondary effects, wind, dynamics and support conditions may substantially change behavior.</p></div></div>
+  <div class="types-layout">
+   <div class="type-chooser" role="group" aria-label="Choose the bridge type">
+    <button type="button" data-type="beam" aria-pressed="true"><span class="code">01</span><strong>Beam</strong></button>
+    <button type="button" data-type="arch" aria-pressed="false"><span class="code">02</span><strong>Arch</strong></button>
+    <button type="button" data-type="truss" aria-pressed="false"><span class="code">03</span><strong>Truss</strong></button>
+    <button type="button" data-type="suspension" aria-pressed="false"><span class="code">04</span><strong>Suspension</strong></button>
+    <button type="button" data-type="stayed" aria-pressed="false"><span class="code">05</span><strong>Cable-stayed</strong></button>
+   </div>
+   <div class="type-board">
+    <span class="eyebrow" style="color:#a7d9e8">COMPARATIVE DRAWING / VERTICAL LOADS</span>
+    <h3 id="typeTitle">Beam bridge</h3>
+    <div class="type-art">
+      <svg data-type-art="beam" viewBox="0 0 800 355" role="img" aria-labelledby="beamTypeTitle beamTypeDesc">
+       <title id="beamTypeTitle">Simply supported beam bridge</title><desc id="beamTypeDesc">Straight beam with deck, vertical load and two support reactions; the main load path is through beam bending and shear to the supports.</desc>
+       <path class="deck-line" d="M95 160H707"/><path d="M95 174H707" stroke="#7197ab" stroke-width="13"/>
+       <path class="support" d="M128 188 L96 237 H160Z M674 188 L644 237 H707Z"/>
+       <path class="compression" d="M165 146H636"/><path class="tension" d="M163 193H637"/>
+       <path class="forces" d="M403 39V139"/><path d="M388 129H418L403 154Z" fill="#ffb877"/>
+       <path class="tension" d="M125 286V233 M675 286V233"/><path d="M114 248H136L125 229Z M664 248H686L675 229Z" fill="#76d6c0"/>
+       <text x="275" y="100">P ↓ load on beam</text><text x="220" y="327">Bending + shear → supports</text>
+      </svg>
+      <svg data-type-art="arch" viewBox="0 0 800 355" role="img" aria-labelledby="archTypeTitle archTypeDesc" hidden>
+       <title id="archTypeTitle">Arch bridge with compression in the arch and thrusts at the ends</title><desc id="archTypeDesc">A horizontal deck transmits load to the curved arch below, which transfers compression and horizontal thrusts to robust abutments.</desc>
+       <path class="deck-line" d="M94 145H706"/>
+       <path class="arch-line" d="M117 280 Q390 37 682 280"/>
+       <g stroke="#8cbbc9" stroke-width="6"><path d="M167 145V229 M237 145V177 M310 145V142 M477 145V141 M565 145V177 M626 145V231"/></g>
+       <path class="forces" d="M391 33V117"/><path d="M377 109H405L391 132Z" fill="#ffb877"/>
+       <path class="compression" d="M176 246 Q389 97 621 247"/>
+       <g class="support"><rect x="90" y="270" width="69" height="59"/><rect x="648" y="270" width="69" height="59"/></g>
+       <path class="compression" d="M106 267L65 267 M694 267H741"/>
+       <text x="283" y="330">Arch → abutments + thrust</text>
+      </svg>
+      <svg data-type-art="truss" viewBox="0 0 800 355" role="img" aria-labelledby="trussTypeTitle trussTypeDesc" hidden>
+       <title id="trussTypeTitle">Truss bridge with triangulated members</title><desc id="trussTypeDesc">Plane truss with top and bottom chords, diagonals and vertical members. Axial tension and compression are the main internal forces in the ideal pin-jointed model; the deck may still be subjected to bending.</desc>
+       <path class="deck-line" d="M94 224H707"/>
+       <g fill="none" stroke-width="10" stroke-linejoin="round"><path stroke="#ffb877" d="M106 110H694"/><path stroke="#76d6c0" d="M106 223H694"/><path stroke="#b9dae6" d="M106 110V223 M204 110V223 M302 110V223 M400 110V223 M498 110V223 M596 110V223 M694 110V223"/><path stroke="#98cbe1" d="M106 223L204 110L302 223L400 110L498 223L596 110L694 223"/></g>
+       <g class="support"><path d="M126 240L99 275H152Z"/><path d="M673 240L646 275H700Z"/></g>
+       <path class="forces" d="M400 30V91"/><path d="M386 83H414L400 107Z" fill="#ffb877"/>
+       <text x="210" y="328">Members → joints → supports</text>
+      </svg>
+      <svg data-type-art="suspension" viewBox="0 0 800 355" role="img" aria-labelledby="suspTypeTitle suspTypeDesc" hidden>
+       <title id="suspTypeTitle">Suspension bridge with main cable, hangers, towers and anchorages</title><desc id="suspTypeDesc">Horizontal deck suspended by vertical hangers connected to a curved main cable passing over towers and anchored at the ends.</desc>
+       <path class="deck-line" d="M82 243H719"/>
+       <g fill="none" stroke="#9bbbd1" stroke-width="16"><path d="M217 292V52 M580 292V52"/></g>
+       <path class="tension" d="M34 312 Q84 27 217 72 Q395 294 580 72 Q708 26 769 312"/>
+       <g stroke="#74d9be" stroke-width="6"><path d="M279 121V243 M340 172V243 M401 187V243 M462 172V243 M521 121V243"/></g>
+       <g class="support"><rect x="0" y="288" width="78" height="44"/><rect x="722" y="288" width="78" height="44"/></g>
+       <path class="forces" d="M401 36V194"/><path d="M387 187H415L401 211Z" fill="#ffb877"/>
+       <text x="228" y="336">Deck → hangers → cable → anchorages/towers</text>
+      </svg>
+      <svg data-type-art="stayed" viewBox="0 0 800 355" role="img" aria-labelledby="stayedTypeTitle stayedTypeDesc" hidden>
+       <title id="stayedTypeTitle">Cable-stayed bridge with direct cables connected to pylons</title><desc id="stayedTypeDesc">Horizontal deck supported by inclined cables connected directly to a central tower, without a suspended main cable and hangers.</desc>
+       <path class="deck-line" d="M62 240H737"/>
+       <path d="M400 319V25" stroke="#9ec8d9" stroke-width="22"/>
+       <g class="tension"><path d="M400 53L123 239 M400 91L218 239 M400 129L304 239 M400 53L679 239 M400 91L583 239 M400 129L495 239"/></g>
+       <path class="forces" d="M304 37V207 M583 37V207"/><path d="M290 199H318L304 222Z M569 199H597L583 222Z" fill="#ffb877"/>
+       <g class="support"><rect x="370" y="315" width="60" height="28"/></g>
+       <text x="184" y="341">Deck → stays → tower/foundation</text>
+      </svg>
+    </div>
+    <div class="type-key"><span><b style="background:#ffb877"></b>Compression or load (example)</span><span><b style="background:#76d6c0"></b>Tension (example)</span><span><b style="background:#b9dae6"></b>Structural components</span></div>
+    <p class="route" id="typeRoute" role="status" aria-live="polite" aria-atomic="true"><strong>Main load path:</strong> deck load → beams → bearings → piers/abutments → foundations → ground.</p>
+    <p class="consequence" id="typeDetail">A simply supported beam typically resists loads through bending and shear. In positive gravity-induced bending, the upper region tends to be in compression and the lower region in tension; configuration and distribution vary with the actual system.</p>
+   </div>
+  </div>
+  <div class="accent-note"><strong>Reading the drawings:</strong> the internal forces in some truss members may change sign with loading, and the decks of arch, suspension and cable-stayed bridges also experience bending. Colors do not universally determine which members will always be in tension or compression.</div>
+ </div>
+</section>
+
+<section class="foundation" aria-labelledby="foundationTitle">
+ <div class="wrap">
+  <div class="section-head"><span class="plate-id">05 / The final transfer</span><div><h2 id="foundationTitle">The structure does not end at the pier: it interacts with the ground.</h2><p>Abutments, piers, bearings and foundations participate in the load path. Their dimensions and selection depend on geology, hydrology, stability, settlement and horizontal as well as vertical actions.</p></div></div>
+  <div class="foundation-grid">
+   <figure>
+    <svg viewBox="0 0 790 540" role="img" aria-labelledby="foundationSvgTitle foundationSvgDesc">
+     <title id="foundationSvgTitle">Schematic cross-section of the load path to deep foundations</title>
+     <desc id="foundationSvgDesc">The deck transfers forces to a bearing, pier, pile cap and piles embedded in soil. Arrows show the downward path. A nearby river represents the risk of local erosion, without design values.</desc>
+     <rect width="790" height="540" fill="#dce8e5"/>
+     <path d="M0 272H790V540H0Z" fill="#b89f81"/>
+     <path d="M0 376Q230 347 418 384T790 367V540H0Z" fill="#9f8971"/>
+     <path d="M0 465Q279 438 453 468T790 463V540H0Z" fill="#8b7d69"/>
+     <path d="M0 271H790" stroke="#668777" stroke-width="6"/>
+     <path d="M0 280Q125 267 222 281T444 279V346H0Z" fill="#7bb7be" opacity=".8"/>
+     <g fill="#b5d2db" stroke="#4e6c82" stroke-width="6"><rect x="40" y="125" width="718" height="52"/><rect x="477" y="178" width="93" height="28"/><rect x="494" y="206" width="59" height="139"/><rect x="423" y="345" width="202" height="42"/><rect x="447" y="387" width="38" height="135"/><rect x="516" y="387" width="38" height="135"/><rect x="585" y="387" width="38" height="135"/></g>
+     <g fill="none" stroke="#bc6949" stroke-width="9" stroke-linecap="round"><path d="M522 35V110 M522 214V328 M469 391V485 M538 391V485 M604 391V485"/></g>
+     <g fill="#bc6949"><path d="M508 101H536L522 125Z M508 315H536L522 341Z M457 473H481L469 494Z M526 473H550L538 494Z M592 473H616L604 494Z"/></g>
+     <g fill="#375d68" font-family="monospace" font-size="22"><text x="63" y="92">DECK</text><text x="583" y="224">BEARING</text><text x="570" y="286">PIER</text><text x="60" y="351">RIVER / BANK</text><text x="52" y="425">SOIL</text><text x="60" y="508">LAYERS</text><text x="627" y="415">PILE CAP</text><text x="627" y="449">PILES</text></g>
+     <path d="M143 285Q184 312 216 293" fill="none" stroke="#e5f5ee" stroke-width="6"/>
+    </svg>
+    <figcaption>Figure 9. Original schematic SVG foundation cross-section, not to scale. Piles are one possibility, not a mandatory solution. Actual force direction and magnitude depend on design and soil conditions.</figcaption>
+   </figure>
+   <div class="foundation-copy">
+    <h3>Reactions do not disappear at supports.</h3>
+    <p>Forces reaching a support must be transferred in a manner compatible with anticipated deformation and displacement. Bearings may permit rotation or longitudinal movement due to thermal expansion, while others restrain certain displacements and receive horizontal forces.</p>
+    <p>Shallow and deep foundations interact with soil or rock. Choosing between alternatives requires knowledge of strength, compressibility, layer depths, water levels and possible loss of support. Localized erosion around foundations in riverbeds, called <em>scour</em>, may compromise stability even when beams and cables remain intact.</p>
+    <ul>
+     <li><strong>Settlement:</strong> ground or foundation displacement that may impose deformation on the structure.</li>
+     <li><strong>Currents and floods:</strong> hydraulic actions, debris, buoyancy and erosion processes require separate analysis.</li>
+     <li><strong>Load path continuity:</strong> connection, bearing or foundation failures may interrupt the transfer of forces.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="failure" aria-labelledby="failureTitle">
+ <div class="wrap">
+  <div class="section-head"><span class="plate-id">06 / Withstanding a load once is not enough</span><div><h2 id="failureTitle">Buckling, fatigue and vibrations tell different stories.</h2><p>Some risks relate to geometric instability, others to repeated stress cycles, excessive movement or accumulated damage and deterioration. Instantaneous strength alone does not establish bridge safety or durability.</p></div></div>
+  <div class="failure-grid">
+   <article class="failure-card">
+    <h3>Buckling and instability</h3>
+    <svg viewBox="0 0 640 300" role="img" aria-labelledby="buckTitle buckDesc">
+     <title id="buckTitle">Ideal straight column beside a column with lateral displacement due to buckling</title><desc id="buckDesc">On the left, an ideally straight compressed bar between supports. On the right, a slender bar exhibits exaggerated lateral curvature under axial compression.</desc>
+     <rect width="640" height="300" fill="#e5edf0"/>
+     <g fill="none" stroke="#6797a0" stroke-width="4"><path d="M80 75H258 M80 245H258 M382 75H559 M382 245H559"/></g>
+     <path d="M165 80V239" stroke="#4d8498" stroke-width="20" stroke-linecap="round"/>
+     <path d="M470 80Q556 153 470 239" fill="none" stroke="#b76a51" stroke-width="20" stroke-linecap="round"/>
+     <g stroke="#ba7256" stroke-width="8"><path d="M165 23V61 M470 23V61"/></g>
+     <g fill="#ba7256"><path d="M154 50H177L165 71Z M458 50H482L470 71Z"/></g>
+     <g font-family="monospace" font-size="17" fill="#345c6c"><text x="98" y="282">Ideal bar</text><text x="411" y="282">Buckling (diagram)</text></g>
+    </svg>
+    <p>A slender compressed member may lose stability and deform laterally before reaching the theoretical axial strength of the material. Effective length, section, restraints, imperfections and eccentricity alter behavior. The drawing exaggerates curvature solely to visualize the mechanism.</p>
+   </article>
+   <article class="failure-card">
+    <h3>Fatigue and repeated loading</h3>
+    <svg viewBox="0 0 640 300" role="img" aria-labelledby="fatigueTitle fatigueDesc">
+     <title id="fatigueTitle">Illustrative history of load cycles and connection detail</title><desc id="fatigueDesc">Conceptual sinusoidal graph of stress amplitude versus cycles, without scale or numerical limits, and an illustrative connected plate alongside it. It does not establish a fatigue life prediction.</desc>
+     <rect width="640" height="300" fill="#e5edf0"/>
+     <g stroke="#6c8e9c" stroke-width="3" fill="none"><path d="M55 42V242H591 M55 145H591"/></g>
+     <path d="M55 145 C83 35 113 35 145 145 S204 255 237 145 S302 35 335 145 S398 255 431 145 S497 35 529 145 S572 255 590 145" fill="none" stroke="#b96a4a" stroke-width="7"/>
+     <g font-family="monospace" fill="#406677" font-size="18"><text x="62" y="32">Cyclic stress (qualitative)</text><text x="424" y="274">time / cycles →</text></g>
+    </svg>
+    <p>Repeated traffic may cause stress variations in details such as welds, holes and connections. Fatigue assessment involves amplitudes, cycle counts, details, materials, inspections and corrosion effects. A wave graph without test data does not estimate bridge service life.</p>
+   </article>
+   <article class="failure-card">
+    <h3>Vibration and serviceability</h3>
+    <p>A structure may be far from failure yet exhibit displacement, acceleration or vibration unsuitable for use. Moving loads, wind, pedestrian rhythms and dynamic characteristics may require specific analyses. Natural frequencies, damping and excitation are not evaluated in the static beam laboratory.</p>
+   </article>
+   <article class="failure-card">
+    <h3>Corrosion, inspection and maintenance</h3>
+    <p>Environment, moisture, salts, infiltration, drainage details and material protection affect durability. Monitoring and inspections identify deformation, cracks and deterioration. Service life involves interventions and risk management, not just the initial calculation. A visually "normal" bridge cannot be declared safe without technical inspection.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="materials" aria-labelledby="materialsTitle">
+ <div class="wrap">
+  <div class="section-head"><span class="plate-id">07 / Materials and choices</span><div><h2 id="materialsTitle">The right material depends on the loading.</h2><p>There is no universal winner. Section shape, connections, fabrication, maintenance, span, environment and life-cycle costs all inform the decision alongside mechanical properties.</p></div></div>
+  <div class="materials-grid">
+   <article class="material"><h3>Concrete, steel and prestressing</h3><p>Concrete typically performs well in compression; to respond to tensile forces and control cracking, it may work with reinforcement and, in appropriate systems, prestressing. Quality depends on design, detailing, cover, construction and durability.</p></article>
+   <article class="material"><h3>Structural steel</h3><p>It is used in beams, trusses, cables and connections. It has useful properties in tension and compression, but shape and stability must be checked, including local and global buckling, fatigue and corrosion protection.</p></article>
+   <article class="material"><h3>Timber and composite solutions</h3><p>Engineered timber and other solutions may be relevant in certain applications, considering grain direction, moisture, connections, durability and standards. Composite systems combine materials to exploit complementary behavior.</p></article>
+  </div>
+  <p class="material-note">Beam shape matters too: distributing material far from the neutral axis can increase bending stiffness in one direction, but must be accompanied by stability, shear and connection checks. This partly explains the use of I-sections, box sections and trusses in different situations.</p>
+ </div>
+</section>
+
+<section class="safety" aria-labelledby="safetyTitle">
+ <div class="wrap">
+  <div class="section-head"><span class="plate-id">08 / Laboratory limitations</span><div><h2 id="safetyTitle">Equilibrium is necessary. It is not sufficient.</h2><p>Your model calculates external forces and internal force diagrams for an idealized beam, but does not verify whether geometry, materials, foundations and connections can resist the demands safely and durably.</p></div></div>
+  <div class="safety-intro">
+   <p>A real bridge requires applicable standards, load combinations and checks of strength, serviceability, stability, fatigue, fracture, durability and extreme situations, using reliable site data. Highway projects in the United States, for example, use AASHTO specifications and FHWA guides; other countries adopt their own regulatory frameworks.</p>
+   <p>This HTML <strong>does not perform structural design or issue a safety assessment</strong>. Do not use its load or moment values to build, load, assess, reinforce or close structures. An equilibrium calculation may be correct while a structure is inadequate due to buckling, cracking, foundations or another mechanism.</p>
+  </div>
+  <div class="check-grid">
+   <div class="check-panel"><h3>1 · Which actions?</h3><p>Self-weight, traffic and its dynamic effects, braking, wind, temperature variations, earthquakes, water, impact and relevant design combinations.</p></div>
+   <div class="check-panel"><h3>2 · How does it resist?</h3><p>Geometry, stresses, stiffness, deformation, buckling, cracking, joints, fatigue, stability and load paths for each component.</p></div>
+   <div class="check-panel"><h3>3 · What about the ground?</h3><p>Geotechnical capacity and deformability, erosion, floods, foundations, maintenance, inspection, condition and operating circumstances.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="quiz" aria-labelledby="quizTitle">
+ <div class="wrap">
+  <div class="section-head"><span class="plate-id">09 / Review notebook</span><div><h2 id="quizTitle">Before closing the drawing board, test your reasoning.</h2><p>The questions assess understanding of physical relationships and model limitations. Feedback is formative and does not represent an official Moodle grade.</p></div></div>
+  <div class="quiz-grid">
+   <div class="quiz-side"><h3>Do not confuse force with capacity.</h3><p>A load may cause calculable reactions, moments and internal forces without any information about the actual strength of the members. The results help explain equilibrium, not authorize traffic.</p><p>If you make a mistake, return to the workbench and try another span and position. Understanding why a reaction increases is better than memorizing a formula disconnected from the load path.</p></div>
+   <form id="quizForm" novalidate>
+    <fieldset class="question" data-answer="b" data-explain="For an ideal simply supported beam, with a central point load and no distributed load, symmetry and equilibrium give R_A = R_B = P/2.">
+     <legend>1. In an ideal simply supported beam with a single central load P and no other vertical forces, which relationship holds?</legend>
+     <label><input type="radio" name="q1" value="a"> One support receives the entire load and the other receives zero.</label>
+     <label><input type="radio" name="q1" value="b"> Both vertical reactions equal P/2.</label>
+     <label><input type="radio" name="q1" value="c"> The reactions depend only on the color of the material.</label>
+     <p class="question-feedback" aria-live="polite"></p>
+    </fieldset>
+    <fieldset class="question" data-answer="c" data-explain="Moving the point load toward support A increases reaction A and decreases reaction B, keeping R_A + R_B = P in this example without w.">
+     <legend>2. In the same model, if load P moves toward support A, what happens to the reactions?</legend>
+     <label><input type="radio" name="q2" value="a"> Both necessarily increase without any change in P.</label>
+     <label><input type="radio" name="q2" value="b"> Both become negative.</label>
+     <label><input type="radio" name="q2" value="c"> Reaction A increases and reaction B decreases, keeping the sum constant.</label>
+     <p class="question-feedback" aria-live="polite"></p>
+    </fieldset>
+    <fieldset class="question" data-answer="a" data-explain="A suspension bridge transfers load through hangers and the main cable to towers and anchorages; a cable-stayed bridge connects the deck directly to towers through inclined cables.">
+     <legend>3. Which distinction helps differentiate suspension and cable-stayed bridges?</legend>
+     <label><input type="radio" name="q3" value="a"> Suspension bridges use a main cable and hangers; cable-stayed bridges connect the deck directly to towers with stays.</label>
+     <label><input type="radio" name="q3" value="b"> Suspension bridges do not need foundations.</label>
+     <label><input type="radio" name="q3" value="c"> Cable-stayed bridges never experience bending.</label>
+     <p class="question-feedback" aria-live="polite"></p>
+    </fieldset>
+    <fieldset class="question" data-answer="b" data-explain="Equilibrium does not verify strength, stability, serviceability, fatigue, foundations or dynamic effects. A structure may balance forces and still be unsuitable for use.">
+     <legend>4. The laboratory obtained R_A + R_B equal to the total load. Is the hypothetical bridge proven safe?</legend>
+     <label><input type="radio" name="q4" value="a"> Yes; equilibrium alone proves structural capacity.</label>
+     <label><input type="radio" name="q4" value="b"> No; strength, stability, foundations, load combinations and other limit states were not assessed.</label>
+     <label><input type="radio" name="q4" value="c"> Yes, provided all the arrows are drawn in blue.</label>
+     <p class="question-feedback" aria-live="polite"></p>
+    </fieldset>
+    <div class="quiz-actions"><button type="button" id="gradeQuiz">Check and explain</button><button class="alt" type="reset">Repeat review</button></div>
+    <p class="quiz-result" id="quizResult" role="status" aria-live="polite"></p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="footerband">
+ <div class="wrap"><span class="eyebrow" style="color:#a5dfea">Drawing complete / essential concept</span><h2>A bridge maintains equilibrium while its components provide the necessary strength and stability.</h2><p>The secret is not a mysterious force that cancels weight, but load paths, material behavior, structural configuration, ground support and rigorous verification of real conditions. Learning to visualize forces is the beginning of engineering, not its certificate of completion.</p></div>
+</section>
+
+<section class="references wrap" aria-labelledby="refsTitle">
+ <h2 id="refsTitle">Technical sources and activity images</h2>
+ <p>Thirteen original SVG illustrations and diagrams: truss view, beam and reactions, shear and moment diagrams, internal force panel, five structural types, foundation cross-section, and buckling and fatigue drawings. No photograph or image of a real bridge was incorporated. All figures are conceptual, not to scale and identified as educational.</p>
+ <p>References for further reading: <a href="https://www.fhwa.dot.gov/bridge/steel.cfm" target="_blank" rel="noopener noreferrer">Federal Highway Administration (FHWA): Steel Bridges, stability, fatigue and materials</a>; <a href="https://www.fhwa.dot.gov/bridge/lrfd/lrfdtoc.cfm" target="_blank" rel="noopener noreferrer">FHWA: superstructure design guide</a>; <a href="https://www.fhwa.dot.gov/BRIDGE/" target="_blank" rel="noopener noreferrer">FHWA: Bridges &amp; Structures, foundations, inspections and risks</a>; <a href="https://www.teachengineering.org/activities/cub_brid_lesson01_activity1" target="_blank" rel="noopener noreferrer">TeachEngineering: tension and compression in bridges</a>; <a href="https://rosap.ntl.bts.gov/view/dot/43721" target="_blank" rel="noopener noreferrer">FHWA/NHI: LRFD for Highway Bridge Superstructures, technical reference</a>. This material does not replace applicable standards or assessment by a qualified engineer.</p>
+</section>
+</main>
+<script>
+(function(){
+"use strict";
+var d=document;
+var byId=function(id){return d.getElementById(id);};
+var fmt=function(n,places){return Number(n).toLocaleString("en-US",{minimumFractionDigits:places,maximumFractionDigits:places});};
+var controls=["span","point","position","uniform"];
+var monitor=d.querySelector(".monitor"),motionBtn=byId("toggleMotion");
+motionBtn.addEventListener("click",function(){var pause=motionBtn.getAttribute("aria-pressed")!=="true";motionBtn.setAttribute("aria-pressed",String(pause));monitor.classList.toggle("is-paused",pause);motionBtn.textContent=pause?"Resume reaction animation":"Pause reaction animation";});
+function calc(){
+ var L=Number(byId("span").value),P=Number(byId("point").value),pc=Number(byId("position").value),enabled=byId("enableUniform").checked,w=enabled?Number(byId("uniform").value):0;
+ var a=L*pc/100,RA=P*(L-a)/L+w*L/2,RB=P*a/L+w*L/2,total=P+w*L;
+ var moment=function(x){return RA*x-w*x*x/2-P*Math.max(0,x-a);};
+ var shear=function(x){return RA-w*x-(x>=a?P:0);};
+ var candidates=[0,a,L];
+ if(w>0){
+  var x1=RA/w;
+  if(x1>0&&x1<a)candidates.push(x1);
+  var x2=(RA-P)/w;
+  if(x2>a&&x2<L)candidates.push(x2);
+ }
+ var mx=0,maxX=0;
+ candidates.forEach(function(x){var m=moment(x);if(m>mx){mx=m;maxX=x;}});
+ var maxV=Math.max(Math.abs(RA),Math.abs(RA-w*a),Math.abs(RA-w*a-P),Math.abs(-RB));
+ return {L:L,P:P,pc:pc,a:a,w:w,RA:RA,RB:RB,total:total,mx:mx,maxX:maxX,maxV:maxV,moment:moment,shear:shear};
+}
+function redraw(){
+ var v=calc(),xLoad=110+740*v.pc/100;
+ byId("spanOut").textContent=fmt(v.L,0)+" m";
+ byId("pointOut").textContent=fmt(v.P,0)+" kN";
+ byId("positionOut").textContent=fmt(v.pc,0)+"%";
+ byId("uniformOut").textContent=fmt(Number(byId("uniform").value),0)+" kN/m";
+ byId("uniform").disabled=!byId("enableUniform").checked;
+ byId("loadGroup").setAttribute("transform","translate("+xLoad+" 0)");
+ byId("leftReaction").textContent=fmt(v.RA,1)+" kN";
+ byId("rightReaction").textContent=fmt(v.RB,1)+" kN";
+ byId("totalForce").textContent=fmt(v.total,1)+" kN";
+ byId("maxMoment").textContent=fmt(v.mx,1)+" kN·m";
+ byId("maxX").textContent=fmt(v.maxX,2)+" m";
+ byId("maxShear").textContent=fmt(v.maxV,1)+" kN";
+ byId("leftReactionLabel").textContent="R_A = "+fmt(v.RA,1)+" kN";
+ byId("rightReactionLabel").textContent="R_B = "+fmt(v.RB,1)+" kN";
+ byId("pointLoadLabel").textContent="P = "+fmt(v.P,0)+" kN";
+ byId("distributedLabel").textContent=v.w?"w = "+fmt(v.w,0)+" kN/m":"w = 0 kN/m";
+ var arrows=byId("distributedArrows");arrows.replaceChildren();
+ if(v.w>0){
+  for(var i=0;i<13;i++){
+   var x=110+(740*i/12);
+   var line=d.createElementNS("http://www.w3.org/2000/svg","path");
+   line.setAttribute("d","M"+x+" 113V180");
+   line.setAttribute("stroke","#ffc889");line.setAttribute("stroke-width","3");
+   arrows.appendChild(line);
+   var head=d.createElementNS("http://www.w3.org/2000/svg","path");
+   head.setAttribute("d","M"+(x-7)+" 170 L"+(x+7)+" 170 L"+x+" 187Z");
+   head.setAttribute("fill","#ffc889");
+   arrows.appendChild(head);
+  }
+ }
+ var ymax=Math.max(v.maxV,1),yShear=function(s){return 137-80*s/ymax;};
+ var shearPoints=[];
+ function addShear(x,y){shearPoints.push((shearPoints.length?"L":"M")+fmtNum(x)+","+fmtNum(y));}
+ var fmtNum=function(n){return Number(n.toFixed(2));};
+ var count=45;
+ for(var j=0;j<=count;j++){var xLeft=v.a*j/count;addShear(110+740*xLeft/v.L,yShear(v.RA-v.w*xLeft));}
+ addShear(110+740*v.a/v.L,yShear(v.RA-v.w*v.a-v.P));
+ for(var k=1;k<=count;k++){var xRight=v.a+(v.L-v.a)*k/count;addShear(110+740*xRight/v.L,yShear(v.shear(xRight)));}
+ byId("shearPath").setAttribute("d",shearPoints.join(" "));
+ var momentPoints=[];var ymaxM=Math.max(v.mx,1);
+ for(var n=0;n<=100;n++){
+  var xx=v.L*n/100,px=110+740*n/100,py=194-146*v.moment(xx)/ymaxM;
+  momentPoints.push((n?"L":"M")+fmtNum(px)+","+fmtNum(py));
+ }
+ byId("momentPath").setAttribute("d",momentPoints.join(" "));
+ var more=v.w? "Additional uniform load included: "+fmt(v.w,0)+" kN/m.":"Only the point load is considered.";
+ byId("labExplanation").textContent="R_A + R_B = "+fmt(v.total,1)+" kN (equilibrium). "+more+" The reaction closest to the point load receives a larger share of that load's contribution. Moment effects depend on position and span.";
+}
+controls.forEach(function(id){byId(id).addEventListener("input",redraw);});
+byId("enableUniform").addEventListener("change",redraw);
+byId("resetLab").addEventListener("click",function(){
+ byId("span").value="20";byId("point").value="120";byId("position").value="50";byId("uniform").value="12";byId("enableUniform").checked=false;redraw();
+});
+redraw();
+var effects={
+ tension:{title:"Tension · forces that pull",desc:"A member in tension tends to elongate. Bridge cables and tension rods are typical examples: they carry axial tensile force, which must be transferred appropriately to connections and anchorages."},
+ compression:{title:"Compression · forces that push",desc:"Compressed bars, arches and piers may carry axial force. In slender members, instability and buckling may limit behavior before the ideal strength of the material is reached."},
+ bending:{title:"Bending · curvature and opposing stresses",desc:"In a simply supported beam under typical gravity loads, the upper region tends to be in compression and the lower region in tension in positive moment zones. The drawing greatly exaggerates curvature and does not represent calculated displacement."},
+ shear:{title:"Shear · tendency for sections to slide relative to one another",desc:"Transverse forces produce internal shear resultants. Shear stresses vary across the section; the drawing shows displaced blocks to suggest the mechanism, not a calculated failure."},
+ torsion:{title:"Torsion · action that tends to twist the section",desc:"A torsional moment may arise from eccentric actions, wind or special geometries. Box sections and bracing may help resist these effects, depending on the structural analysis."}
+};
+var effectButtons=Array.prototype.slice.call(d.querySelectorAll("[data-force]"));
+var forceLayers=Array.prototype.slice.call(d.querySelectorAll("[data-force-layer]"));
+effectButtons.forEach(function(b){b.addEventListener("click",function(){
+ var key=b.dataset.force,info=effects[key];
+ if(!info)return;
+ effectButtons.forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});
+ forceLayers.forEach(function(x){x.classList.toggle("active",x.dataset.forceLayer===key);});
+ byId("forceTitle").textContent=info.title;byId("forceText").textContent=info.desc;
+});});
+var bridges={
+ beam:{title:"Beam bridge",path:"deck load → beams → bearings → piers/abutments → foundations → ground.",detail:"A simply supported beam typically resists loads through bending and shear. In positive gravity-induced bending, the upper region tends to be in compression and the lower region in tension; configuration and distribution vary with the actual system."},
+ arch:{title:"Arch bridge",path:"deck → connecting elements or vertical members → arch in compression → abutments resisting thrust → foundations → ground.",detail:"The curved geometry favors the transfer of compressive forces along the arch under certain conditions. Abutments must also resist horizontal reaction components; the arch and deck may still experience bending."},
+ truss:{title:"Truss bridge",path:"deck → truss joints → members carrying primarily axial forces → supports → foundations.",detail:"Triangulation provides a load path through members. In the ideal pin-jointed truss model with loads applied at joints, members carry axial forces; in real structures, connection stiffness and loads applied away from joints introduce bending and other effects. The sign of member forces depends on the load case."},
+ suspension:{title:"Suspension bridge",path:"deck → hangers → main cable in tension → towers in compression and anchorages → foundations/ground.",detail:"The main cable requires adequate anchorage; the combined action on towers and deck depends on the actual system. Cables and hangers primarily resist tension; deck stiffness and wind effects matter."},
+ stayed:{title:"Cable-stayed bridge",path:"deck → inclined stays in tension → towers and bracing → foundations/ground.",detail:"Unlike a classical suspension bridge, stays connect the deck directly to the towers. Horizontal and vertical force components must balance within the structural system; the deck also resists bending."}
+};
+var bridgeButtons=Array.prototype.slice.call(d.querySelectorAll("[data-type]"));
+var bridgeArts=Array.prototype.slice.call(d.querySelectorAll("[data-type-art]"));
+bridgeButtons.forEach(function(b){b.addEventListener("click",function(){
+ var key=b.dataset.type,info=bridges[key];if(!info)return;
+ bridgeButtons.forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});
+ bridgeArts.forEach(function(x){x.hidden=x.dataset.typeArt!==key;});
+ byId("typeTitle").textContent=info.title;
+ byId("typeRoute").replaceChildren();
+ var strong=d.createElement("strong");strong.textContent="Main load path: ";
+ byId("typeRoute").appendChild(strong);
+ byId("typeRoute").appendChild(d.createTextNode(info.path));
+ byId("typeDetail").textContent=info.detail;
+});});
+var quiz=byId("quizForm");
+byId("gradeQuiz").addEventListener("click",function(){
+ var qs=Array.prototype.slice.call(quiz.querySelectorAll(".question"));var score=0,answered=0;
+ qs.forEach(function(q){
+  var selected=q.querySelector("input:checked"),feedback=q.querySelector(".question-feedback");
+  if(!selected){feedback.textContent="Select an answer to check.";return;}
+  answered++;var correct=selected.value===q.dataset.answer;if(correct)score++;
+  feedback.textContent=(correct?"Correct. ":"Review the model. ")+q.dataset.explain;
+ });
+ byId("quizResult").textContent=answered<qs.length?"You answered "+answered+" of "+qs.length+" questions. Correct so far: "+score+".":score+" of "+qs.length+" correct answers. "+(score===qs.length?"You distinguished structural equilibrium from safety.":"Reread the explanations and return to the drawings.");
+});
+quiz.addEventListener("reset",function(){quiz.querySelectorAll(".question-feedback").forEach(function(f){f.textContent="";});byId("quizResult").textContent="";});
+}());
+</script>
+</body>
+</html>
