@@ -645,7 +645,11 @@ $('answerMount').addEventListener('click',function(e){
  var temp=current[pos];current[pos]=current[next];current[next]=temp;answer[index]=current;
  invalidate();render(false);
  var selector='button[data-position="'+next+'"][data-delta="'+b.dataset.delta+'"]';
- var focusButton=$('answerMount').querySelector(selector);if(focusButton&&!focusButton.disabled)focusButton.focus();
+ var focusButton=$('answerMount').querySelector(selector);
+ if(!focusButton||focusButton.disabled){
+  focusButton=$('answerMount').querySelector('button[data-position="'+next+'"][data-delta="'+(-Number(b.dataset.delta))+'"]');
+ }
+ if(focusButton&&!focusButton.disabled)focusButton.focus();
 });
 $('checkButton').addEventListener('click',function(){
  if(checked[index]){invalidate();$('questionTitle').focus();return;}
