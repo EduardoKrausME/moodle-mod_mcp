@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Illustrated history quiz with 12 challenges about imperial Rome in 125 CE, housing, society, baths, artifacts and source criticism.">
+<title>A day in Ancient Rome | Interactive history quiz</title>
+<style>
+:root{color-scheme:light;--papyrus:#f6eedb;--paper:#fffaf0;--ink:#3d2c29;--muted:#6b5b4f;--brick:#a54232;--brick2:#7f2d29;--gold:#c39c5b;--navy:#303b50;--olive:#677154;--line:#d3bea0;--mono:Consolas,"Liberation Mono",monospace;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif;background:var(--papyrus);color:var(--ink);font-family:var(--sans)}
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:290px;line-height:1.74;background:radial-gradient(ellipse at 20% 3%,#fae7c5,transparent 39%),var(--papyrus)}
+a{color:#79352a;text-underline-offset:4px}a:hover{color:#4d3627}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}:focus-visible{outline:3px solid #2b6192;outline-offset:4px}[hidden]{display:none!important}
+.wrap{width:min(1170px,calc(100% - 44px));margin:auto}.skip{position:absolute;left:12px;top:-110px;padding:12px 17px;color:var(--ink);background:white;z-index:20}.skip:focus{top:12px}.kicker{font:850 .75rem/1.6 var(--sans);color:#8c392f;letter-spacing:.13em;text-transform:uppercase}
+.masthead{background:linear-gradient(135deg,#a04437,#642826);color:#fff3db;position:relative;overflow:hidden}.masthead:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,#e0a06a55,transparent 51%),repeating-linear-gradient(35deg,transparent 0 14px,#ffe8bf0a 14px 15px);pointer-events:none}
+.folio{position:relative;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;border-bottom:1px solid #e2b67b99;padding:22px 0;color:#f9e2c7;font:800 .72rem/1.5 var(--sans);letter-spacing:.09em;text-transform:uppercase}.folio strong{color:#fff1c6}
+.hero-grid{position:relative;display:grid;grid-template-columns:.94fr 1.06fr;gap:32px;align-items:center;min-height:475px;padding:50px 0 43px}.masthead .kicker{color:#ffe0ab}.hero-title{font:normal clamp(2.65rem,6vw,6rem)/1.02 var(--serif);letter-spacing:-.06em;margin:18px 0 28px}.hero-title em{font-style:italic;font-weight:normal;color:#ffe0a8}.hero-lead{max-width:560px;color:#ffe8d1;line-height:1.86;font-size:1.07rem}.hero-tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:23px}.hero-tags span{background:#fff3d51c;border:1px solid #f7d8aa9c;color:#fff0d7;padding:8px 12px;font:760 .76rem/1.4 var(--sans)}.hero-plate{min-width:0;margin:0}.hero-plate svg{display:block;width:100%;height:auto;filter:drop-shadow(8px 14px 16px #53231f4e)}.hero-plate figcaption{font-size:.8rem;line-height:1.7;color:#fbe0c0;margin-top:12px}
+.color-band{height:16px;background-color:#e5c899;background-image:linear-gradient(45deg,#874a38 25%,transparent 25%),linear-gradient(-45deg,#874a38 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#874a38 75%),linear-gradient(-45deg,transparent 75%,#874a38 75%);background-position:0 0,0 8px,8px -8px,-8px 0;background-size:16px 16px}
+.progress-section{padding:26px 0 19px}.progress-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font:760 .78rem var(--sans);color:#79503f;margin-bottom:10px}.progress-track{height:10px;background:#e6d2b4;border:1px solid #bea480;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#667451,#a54232);transition:width .25s ease}.progress-caption{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:11px;color:#745542;font:.83rem/1.6 var(--sans)}.notice{background:#efe1c9;border-left:4px solid #667451;padding:14px 17px;color:#563e30;font-size:.88rem;line-height:1.8}
+.main-shell{padding:25px 0 67px}.question-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:start}.plate{margin:0;padding:17px;background:#eadcc4;border:1px solid #c3ad8b}.plate-number{display:flex;justify-content:space-between;gap:11px;flex-wrap:wrap;padding-bottom:13px;margin-bottom:12px;border-bottom:1px solid #c9b08b;color:#843d30;font:800 .73rem var(--sans);letter-spacing:.06em}.plate-picture{min-height:340px;background:#f6e8d0;display:grid;place-items:center}.plate-picture svg{display:block;width:100%;height:auto;max-height:450px}.plate figcaption{border-top:1px solid #cbb18e;padding-top:12px;margin-top:12px;color:#65503f;font-size:.82rem;line-height:1.76}.plate-note{margin-top:11px;color:#6c5541;font:.76rem var(--sans)}
+.question-card{min-height:567px;padding:clamp(20px,3vw,33px);background:#fffbf1;border:1px solid #c7ac88;display:flex;flex-direction:column}.question-index{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:#8e3b30;border-bottom:1px solid #d2b99a;padding-bottom:16px;font:800 .75rem var(--sans)}.question-card h2{font:normal clamp(1.62rem,2.95vw,2.5rem)/1.21 var(--serif);letter-spacing:-.025em;margin:20px 0 15px}.question-instruction{color:#614d40;line-height:1.8;font-size:.94rem;margin-bottom:18px}
+.answers{margin:0;padding:0;border:0;min-width:0}.answers legend{font:800 .8rem var(--sans);color:#824332;margin-bottom:10px}.options{display:grid;gap:9px}.option{display:flex;align-items:center;gap:12px;padding:11px 13px;min-height:59px;background:#fff7e6;border:1px solid #d4bea0;cursor:pointer}.option:hover{background:#f5e5d0;border-color:#a54232}.option.selected{border:2px solid #923f33;background:#f5decb;padding:10px 12px}.option input{width:20px;height:20px;flex:none;accent-color:#8c3a2f}.option-copy{min-width:0;overflow-wrap:anywhere;color:#463127;font-size:.9rem;line-height:1.57}.option-art{flex:none;display:grid;place-items:center;width:76px;height:56px;background:#eddfc8;border:1px solid #bea17b}.option-art svg{width:74px;height:54px}
+.sequence{list-style:none;padding:0;margin:0;display:grid;gap:8px}.sequence-item{display:grid;grid-template-columns:27px minmax(0,1fr) auto;gap:9px;align-items:center;background:#fff6e2;border:1px solid #d7bea0;padding:10px}.sequence-item .num{font:.84rem var(--mono);color:#8a3c2e}.sequence-item .label{font-size:.9rem;line-height:1.48}.order-buttons{display:flex;gap:5px}.order-buttons button{border:1px solid #bba184;color:#704032;background:#fff8eb;width:35px;height:35px}.order-buttons button:not(:disabled):hover{background:#ead5b9}.answer-help{font-size:.84rem;color:#76604e;line-height:1.78;margin:13px 0 0}
+.feedback{border-left:5px solid #bd8f55;background:#f1e3cc;color:#5b4030;padding:16px 18px;margin:20px 0 0;line-height:1.78}.feedback.correct{border-color:#677154;background:#e0e9d6;color:#3c563b}.feedback strong{display:block;font:780 1.04rem var(--serif);margin-bottom:7px}.feedback p{margin:0}.feedback .feedback-extra{font-size:.83rem;margin-top:8px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto;padding-top:24px}.btn{background:#8e3b30;color:#fff8ed;border:1px solid #8e3b30;font:800 .9rem var(--sans);min-height:45px;padding:11px 15px}.btn:hover:not(:disabled){background:#6d2e27}.btn.secondary{background:#fff8e8;color:#713a2e;border-color:#ad8966}.btn.secondary:hover:not(:disabled){background:#efdfc8}.btn.teal{background:#4b614d;color:#fff9ed;border-color:#4b614d}.btn.teal:hover:not(:disabled){background:#384d3a}.btn.next{margin-left:auto}
+.tips{margin:20px 0;padding:15px 19px;background:#efe1cb;border-left:4px solid #a54232;color:#574334;font-size:.9rem}.tips b{color:#863a30}
+.summary{max-width:975px;margin:auto;background:#fffbf1;border:1px solid #c6ad89;padding:clamp(23px,4vw,48px)}.summary h2{font:normal clamp(2.1rem,4vw,3.6rem)/1.12 var(--serif);letter-spacing:-.04em;margin:14px 0 19px}.summary>p{color:#645241}.summary-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:22px 0}.stat{background:#f0e2cb;padding:14px;border-top:4px solid #a54232}.stat:nth-child(2){border-color:#677154}.stat:nth-child(3){border-color:#c39c5b}.stat b{display:block;color:#7c392f;font:normal 2.5rem var(--serif)}.stat span{font:800 .75rem var(--sans);color:#6b5241}
+.review-list{list-style:none;display:grid;gap:11px;padding:0}.review-item{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:#fbf1df;border:1px solid #d5bb9b;padding:13px 15px}.review-item strong{font-size:.95rem}.review-item p{font-size:.84rem;color:#66513f;margin:4px 0 0}.review-item button{border:1px solid #b69674;background:#fff8ed;color:#7e3c2e;padding:10px 12px}
+.references{border-top:1px solid #d3bea0;color:#65513f;padding:36px 0 53px;font-size:.85rem;line-height:1.8}.references h2{font:normal 1.65rem var(--serif)}.references p{margin:11px 0}
+.motion-reduce *,.motion-reduce *:before,.motion-reduce *:after{animation:none!important;transition:none!important}
+@media(max-width:950px){.hero-grid{grid-template-columns:1fr .85fr;min-height:0}.question-grid{grid-template-columns:1fr}.plate-picture{min-height:230px}.question-card{min-height:0}}
+@media(max-width:620px){.wrap{width:calc(100% - 28px)}.hero-grid{grid-template-columns:1fr;gap:19px;padding:31px 0;min-height:0}.hero-title{font-size:clamp(2.5rem,10vw,4.4rem)}.hero-plate{max-width:420px}.plate{padding:10px}.plate-picture{min-height:0}.question-card{padding:17px}.btn{flex:1 1 40%}.btn.next{margin-left:0}.option-art{width:61px;height:44px}.option-art svg{width:59px;height:42px}.summary-stats{grid-template-columns:1fr}.review-item{grid-template-columns:1fr}.sequence-item{grid-template-columns:23px minmax(0,1fr) 76px}.order-buttons button{width:33px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#atividade">Go to the question</a>
+<header class="masthead"><div class="wrap"><div class="folio"><strong>CHRONICLES OF ROME · QUADERNUS V</strong><span>Rome · c. 125 CE · History quiz</span></div><div class="hero-grid">
+<div><div class="kicker">An investigation in the imperial city</div><h1 class="hero-title">A day in<br><em>Ancient Rome.</em></h1><p class="hero-lead">Travel through Rome in Hadrian's time and investigate housing, work, politics, objects and historical sources, distinguishing evidence from reconstruction. There are 12 challenges with explanations.</p><div class="hero-tags"><span>12 illustrated challenges</span><span>Sources and hypotheses</span><span>No official grade</span></div></div>
+<figure class="hero-plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 386" role="img" aria-labelledby="romanHeroT romanHeroD"><title id="romanHeroT">Idealized urban scene of imperial Rome</title><desc id="romanHeroD">Original panorama with four columns of an idealized temple, houses, two small human figures and a stone street in a warm landscape. It is not a reconstruction of a specific monument.</desc>
+<defs><linearGradient id="sunsetRome" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#efc18f"/><stop offset="1" stop-color="#fae4bb"/></linearGradient></defs><rect width="550" height="386" fill="url(#sunsetRome)"/><circle cx="439" cy="78" r="38" fill="#fff0c5"/>
+<path d="M0 263L85 213L173 248L252 221L365 256L478 209L550 230V386H0Z" fill="#bc936f" opacity=".48"/>
+<g fill="#dba981" stroke="#a57453" stroke-width="3"><rect x="18" y="162" width="132" height="157"/><rect x="391" y="175" width="143" height="144"/><rect x="174" y="146" width="214" height="173" fill="#f3d2a0"/></g>
+<path d="M168 150L278 89L395 150Z" fill="#a04b38" stroke="#713529" stroke-width="4"/>
+<path d="M183 162H384" stroke="#91513d" stroke-width="10"/>
+<g fill="#f4ddba" stroke="#9f6e4f" stroke-width="3"><rect x="201" y="168" width="27" height="129"/><rect x="244" y="168" width="27" height="129"/><rect x="287" y="168" width="27" height="129"/><rect x="330" y="168" width="27" height="129"/></g><path d="M193 302H365L383 322H177Z" fill="#a97654"/>
+<g fill="#745244"><rect x="45" y="195" width="24" height="33"/><rect x="102" y="195" width="24" height="33"/><rect x="414" y="209" width="24" height="33"/><rect x="468" y="209" width="24" height="33"/></g>
+<path d="M0 327H550V386H0Z" fill="#d2a075"/><g fill="#504944"><circle cx="105" cy="318" r="9"/><path d="M97 327H114L122 368H90Z"/><circle cx="443" cy="318" r="9"/><path d="M435 327H451L462 368H426Z"/></g>
+<text x="25" y="31" font-family="Georgia,serif" font-size="21" fill="#75412d">ROMA · CXXV</text></svg>
+<figcaption>Original artistic panorama, without topographical precision or claims of documentary reconstruction.</figcaption></figure></div></div></header>
+<div class="color-band" aria-hidden="true"></div>
+<div class="wrap">
+ <section class="progress-section" aria-label="Quiz progress">
+  <div class="progress-meta"><span id="progressStep">QUESTION 01 / 12</span><span id="progressDone">0 of 12 checked</span></div>
+  <div class="progress-track" id="progressBar" role="progressbar" aria-label="Questions checked" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-caption"><span id="progressTopic">Rome in 125 CE</span><button class="btn secondary" type="button" id="motionToggle" aria-pressed="false">Reduce motion</button></div>
+  <p class="notice">This quiz uses local formative grading: it does not send answers to Moodle or record official grades. Figures and scenarios are educational, not records of actual historical finds.</p>
+ </section>
+ <main id="atividade" class="main-shell">
+  <section id="questionScreen" class="question-grid" aria-label="Current question">
+   <figure class="plate">
+    <div class="plate-number"><span id="plateNum">PLATE 01</span><span id="plateLabel">STRUCTURE</span></div>
+    <div id="platePicture" class="plate-picture"></div>
+    <figcaption id="plateCaption">Illustrative historical drawing.</figcaption>
+    <div class="plate-note">Original vector illustration · Does not document a specific archaeological find</div>
+   </figure>
+   <div class="question-card">
+    <div class="question-index"><span id="questionSection">01 / STRUCTURE</span><span id="questionType">SINGLE CHOICE</span></div>
+    <h2 id="questionTitle" tabindex="-1">Loading the first question…</h2>
+    <p id="questionInstruction" class="question-instruction"></p>
+    <div id="answerMount"></div>
+    <p class="answer-help" id="answerHelp"></p>
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+    <div class="actions">
+     <button type="button" id="previousButton" class="btn secondary">Previous</button>
+     <button type="button" id="checkButton" class="btn">Check answer</button>
+     <button type="button" id="nextButton" class="btn teal next">Next question →</button>
+    </div>
+   </div>
+  </section>
+  <section id="summaryScreen" class="summary" hidden aria-labelledby="summaryTitle">
+   <div class="kicker">Conclusion / review with explanations</div>
+   <h2 id="summaryTitle" tabindex="-1">Can you distinguish a source from a reconstruction?</h2>
+   <p>The report reflects only this local attempt, without academic records. Return to the plates to consider social inequalities, material evidence and the limitations of reconstructions.</p>
+   <div class="summary-stats">
+    <div class="stat"><b id="totalReviewed">0</b><span>QUESTIONS CHECKED</span></div>
+    <div class="stat"><b id="totalMastered">0</b><span>CORRECT ANSWERS AT THE END</span></div>
+    <div class="stat"><b id="totalFirst">0</b><span>CORRECT ON FIRST ATTEMPT</span></div>
+   </div>
+   <h3 style="font:normal 1.65rem Georgia,serif;margin:22px 0 14px">Revisit plates</h3>
+   <ol id="reviewList" class="review-list"></ol>
+   <div class="actions"><button class="btn secondary" type="button" id="restartButton">Start over</button><button class="btn teal" type="button" id="reviewFirstButton">Review the first question</button></div>
+  </section>
+ </main>
+ <aside class="tips" aria-label="How to participate"><b>Historical investigation:</b> observe the figures, select one or several answers as requested and use ↑ and ↓ to order the final activity. Check, read the explanation, return when necessary and restart. Illustrative characters and scenarios are not transcriptions of sources.</aside>
+ <section class="references" aria-labelledby="sourcesTitle"><h2 id="sourcesTitle">Sources, images and historical transparency</h2><p>Scope: the city of Rome around 125 CE, during Hadrian's reign. The panorama, schematic maps, artifacts, buildings, pictograms and all other SVG figures in this quiz are original and conceptual, not photographs, reproductions or documentation of specific finds. Do not use the images to infer the actual appearance of individuals or exact locations of buildings. Fictional accounts are educational resources, not historical documents.</p><p>Sources: <a href="https://openstax.org/books/world-history-volume-1/pages/7-1-the-daily-life-of-a-roman-family" target="_blank" rel="noopener noreferrer">OpenStax - Everyday life</a>; <a href="https://openstax.org/books/world-history-volume-1/pages/7-2-slavery-in-the-roman-empire" target="_blank" rel="noopener noreferrer">OpenStax - Slavery</a>; <a href="https://openstax.org/books/world-history-volume-1/pages/7-3-the-roman-economy-trade-taxes-and-conquest" target="_blank" rel="noopener noreferrer">OpenStax - Economy and trade</a>; <a href="https://www.metmuseum.org/essays/roman-housing" target="_blank" rel="noopener noreferrer">Metropolitan Museum - Housing</a>; <a href="https://www.english-heritage.org.uk/learn/story-of-england/romans/roman-bathing/" target="_blank" rel="noopener noreferrer">English Heritage - Roman baths</a>; <a href="https://www.open.edu/openlearn/history-the-arts/hadrians-rome/content-section-2.2" target="_blank" rel="noopener noreferrer">Open University - Hadrian's Rome</a>.</p></section>
+</div>
+<script>
+(function(){
+'use strict';
+var root=document, total=12;
+var $=function(id){return root.getElementById(id);};
+var questions=[
+  {
+    "section": "Rome in 125 CE",
+    "type": "single",
+    "figure": "period",
+    "figureTitle": "Rome in 125 CE",
+    "caption": "The date CXXV and urban buildings identify the period without reconstructing actual monuments.",
+    "title": "Around 125 CE, what was the political context of the city of Rome?",
+    "instruction": "Distinguish the imperial era from the Republican period.",
+    "options": [
+      [
+        "a",
+        "The monarchy preceding the Republic"
+      ],
+      [
+        "b",
+        "The Roman Republic under the exclusive rule of the Senate"
+      ],
+      [
+        "c",
+        "The Roman Empire, during Hadrian's reign"
+      ],
+      [
+        "d",
+        "The medieval Byzantine Empire"
+      ]
+    ],
+    "correct": "c",
+    "hint": "Hadrian ruled from 117 to 138 CE.",
+    "explain": "Rome in 125 CE was in the imperial period, under Hadrian. The Senate and other institutions persisted, but imperial authority was central."
+  },
+  {
+    "section": "Life around the Forum",
+    "type": "single",
+    "figure": "forum",
+    "figureTitle": "Life around the Forum",
+    "caption": "Fictional map of the central area, without topographical precision.",
+    "title": "Which space was a major center of Rome's civic, religious, political and commercial activities?",
+    "instruction": "Think of a central public area with monuments and people passing through.",
+    "options": [
+      [
+        "a",
+        "The Roman Forum"
+      ],
+      [
+        "b",
+        "The private interior of a domus"
+      ],
+      [
+        "c",
+        "An isolated heated bathing room"
+      ],
+      [
+        "d",
+        "The underground channel of an aqueduct"
+      ]
+    ],
+    "correct": "a",
+    "hint": "The Forum brought together buildings and activities of Roman public life.",
+    "explain": "The Roman Forum was an important place for ceremonies, civic, political and judicial activities, and economic exchange. It was part of the city, not synonymous with all Roman everyday life."
+  },
+  {
+    "section": "Urban housing",
+    "type": "single",
+    "figure": "housing",
+    "figureTitle": "Urban housing",
+    "caption": "Stylized architectural comparison of an insula, a domus and an aqueduct.",
+    "title": "Which drawing represents an insula, an urban building containing residential units?",
+    "instruction": "Compare the shapes of the buildings.",
+    "options": [
+      [
+        "a",
+        "A - Multi-story building with residential units",
+        "insula"
+      ],
+      [
+        "b",
+        "B - Private house organized around a courtyard",
+        "domus"
+      ],
+      [
+        "c",
+        "C - Aqueduct structure with arches",
+        "aqueduct"
+      ]
+    ],
+    "correct": "a",
+    "hint": "Insula commonly refers to urban buildings containing residential and commercial spaces.",
+    "explain": "Insulae could contain dwellings in multi-story buildings. Domus and other housing arrangements varied with wealth and context; the figures show general types, not the home of a specific Roman."
+  },
+  {
+    "section": "Legal and social status",
+    "type": "multiple",
+    "figure": "status",
+    "figureTitle": "Legal and social status",
+    "caption": "Neutral silhouettes evoke a variety of social conditions without associating appearance with rights.",
+    "title": "Which statements recognize social inequalities in imperial Rome?",
+    "instruction": "Select all historically defensible statements.",
+    "options": [
+      [
+        "a",
+        "Freed people could retain obligations or restrictions after manumission"
+      ],
+      [
+        "b",
+        "Everyone living in Rome had equal political rights"
+      ],
+      [
+        "c",
+        "Enslaved people lived under coercion and without legal freedom"
+      ],
+      [
+        "d",
+        "Women's and men's rights were not identical in all spheres"
+      ],
+      [
+        "e",
+        "Only enslaved people performed productive work"
+      ]
+    ],
+    "correct": [
+      "a",
+      "c",
+      "d"
+    ],
+    "hint": "Distinguish free, freed and enslaved people, as well as the effects of gender-related rules.",
+    "explain": "Freed men and women could have obligations to former owners. Enslaved people experienced legal coercion; women and men did not have equal rights in every sphere, and work also involved free and freed people."
+  },
+  {
+    "section": "A wax tablet",
+    "type": "single",
+    "figure": "tablet",
+    "figureTitle": "A wax tablet",
+    "caption": "Schematic wax tablet with stylus, not corresponding to an individual find.",
+    "title": "What was a wax tablet accompanied by a stylus used for?",
+    "instruction": "Observe the illustrated answer showing a reusable writing surface.",
+    "options": [
+      [
+        "a",
+        "A - Make records, accounts or exercises on wax",
+        "tablet"
+      ],
+      [
+        "b",
+        "B - Store or transport goods in a vessel",
+        "amphora"
+      ],
+      [
+        "c",
+        "C - Illuminate a dwelling using fuel",
+        "lamp"
+      ]
+    ],
+    "correct": "a",
+    "hint": "The wax surface could be marked and smoothed for reuse.",
+    "explain": "Wax tablets and styli served a variety of recording purposes. Their existence does not prove universal literacy or reveal the everyday routines of all Romans."
+  },
+  {
+    "section": "Public baths",
+    "type": "single",
+    "figure": "baths",
+    "figureTitle": "Public baths",
+    "caption": "Conceptual baths with a pool and underfloor heating system.",
+    "title": "What activities might a visit to Roman baths involve?",
+    "instruction": "Do not restrict the baths to a single room or assume equal access.",
+    "options": [
+      [
+        "a",
+        "Exclusively a military ceremony without water"
+      ],
+      [
+        "b",
+        "Bathing, social interaction and, in some complexes, exercise"
+      ],
+      [
+        "c",
+        "A requirement for all children to attend school"
+      ],
+      [
+        "d",
+        "A space reserved exclusively for enslaved people"
+      ]
+    ],
+    "correct": "b",
+    "hint": "Public baths were complex spaces and their uses varied.",
+    "explain": "Roman baths could include cold, warm and hot baths and spaces for socializing or exercise. Access conditions, costs and organization varied by place and period."
+  },
+  {
+    "section": "Amphorae and trade",
+    "type": "single",
+    "figure": "amphora",
+    "figureTitle": "Amphorae and trade",
+    "caption": "Stylized amphora type with no attributed archaeological provenance.",
+    "title": "What can an amphora help a historian investigate?",
+    "instruction": "Consider its use for storage and transport and the limitations of a single source.",
+    "options": [
+      [
+        "a",
+        "The exact daily routine of the entire Roman population"
+      ],
+      [
+        "b",
+        "Networks of production, storage and circulation of goods"
+      ],
+      [
+        "c",
+        "Proof that all families were equally wealthy"
+      ],
+      [
+        "d",
+        "The absence of trade between regions"
+      ]
+    ],
+    "correct": "b",
+    "hint": "Amphorae carried goods and may preserve marks and evidence of their origins.",
+    "explain": "Amphorae were used to store and transport products such as olive oil, wine and sauces. Marks, materials and archaeological context help reconstruct trade networks, without explaining the entire economy on their own."
+  },
+  {
+    "section": "Everyday objects",
+    "type": "single",
+    "figure": "objects",
+    "figureTitle": "Everyday objects",
+    "caption": "Original drawings of object types: an oil lamp, a strigil and a coin.",
+    "title": "Which answer shows a strigil, used for cleaning the body?",
+    "instruction": "A strigil is a curved tool, unlike a lamp or coin.",
+    "options": [
+      [
+        "a",
+        "A - Oil lamp",
+        "lamp"
+      ],
+      [
+        "b",
+        "B - Curved body-scraping tool",
+        "strigil"
+      ],
+      [
+        "c",
+        "C - Coin with a stylized portrait",
+        "coin"
+      ]
+    ],
+    "correct": "b",
+    "hint": "The curved shape of the strigil is a clue to its use on the body.",
+    "explain": "A strigil was used to remove oil and dirt from the skin, especially in exercise and bathing contexts. Lamps provided lighting, while coins served monetary circulation and conveyed public messages."
+  },
+  {
+    "section": "Evidence versus fiction",
+    "type": "multiple",
+    "figure": "sources",
+    "figureTitle": "Evidence versus fiction",
+    "caption": "A tablet, written fragment and coin illustrate different classes of evidence.",
+    "title": "When reconstructing someone's daily life in Rome in 125 CE, what precautions are necessary?",
+    "instruction": "Select the procedures that respect the sources.",
+    "options": [
+      [
+        "a",
+        "State when a character, speech or episode is an educational invention"
+      ],
+      [
+        "b",
+        "Present fictional dialogue as a transcription of a real historical person's words"
+      ],
+      [
+        "c",
+        "Examine the dating, provenance and context of the sources"
+      ],
+      [
+        "d",
+        "Compare sources and acknowledge gaps and inequalities in their preservation"
+      ],
+      [
+        "e",
+        "Claim that one isolated object describes an entire social class"
+      ]
+    ],
+    "correct": [
+      "a",
+      "c",
+      "d"
+    ],
+    "hint": "A reconstruction may be plausible, but that does not make it direct testimony.",
+    "explain": "Historical sources must be contextualized and compared; an imagined scene must be identified as educational fiction. Isolated objects do not justify universal conclusions."
+  },
+  {
+    "section": "Water infrastructure",
+    "type": "single",
+    "figure": "water",
+    "figureTitle": "Water infrastructure",
+    "caption": "Schematic aqueduct and fountain, not corresponding to a specific structure.",
+    "title": "What function did aqueducts perform in Roman cities?",
+    "instruction": "Consider distribution to different spaces without assuming equal access in every home.",
+    "options": [
+      [
+        "a",
+        "Carry water to supply networks, fountains and other uses"
+      ],
+      [
+        "b",
+        "Guarantee taps in every dwelling"
+      ],
+      [
+        "c",
+        "Replace all buildings with public baths"
+      ],
+      [
+        "d",
+        "Completely eliminate all sanitation problems"
+      ]
+    ],
+    "correct": "a",
+    "hint": "Conveying water is not the same as universal individual access.",
+    "explain": "Aqueducts supplied networks and distribution points such as fountains and baths. The reach and quality of the supply depended on infrastructure, maintenance and social inequalities."
+  },
+  {
+    "section": "Learning and work",
+    "type": "multiple",
+    "figure": "education",
+    "figureTitle": "Learning and work",
+    "caption": "Three conceptual scenes: writing, craft and learning.",
+    "title": "Which statements about education and knowledge transmission in imperial Rome are defensible?",
+    "instruction": "Consider formal education and learning trades.",
+    "options": [
+      [
+        "a",
+        "Access to education depended on resources, social status and other opportunities"
+      ],
+      [
+        "b",
+        "Trades could also be learned through practice and work"
+      ],
+      [
+        "c",
+        "All children received compulsory and equivalent public schooling"
+      ],
+      [
+        "d",
+        "A writing surface does not demonstrate universal literacy"
+      ],
+      [
+        "e",
+        "Only free men were capable of learning manual work"
+      ]
+    ],
+    "correct": [
+      "a",
+      "b",
+      "d"
+    ],
+    "hint": "Do not project a modern universal school system onto Ancient Rome.",
+    "explain": "Access to schooling and literacy varied; much knowledge was taught through family and occupational practice. Finding wax tablets does not prove that everyone could read and write."
+  },
+  {
+    "section": "Responsible investigation",
+    "type": "sequence",
+    "figure": "method",
+    "figureTitle": "Responsible investigation",
+    "caption": "Five circles demonstrate stages of investigation without suggesting a universal method.",
+    "title": "Organize a historical investigation before writing an educational scene about Rome.",
+    "instruction": "Move the five steps to construct an evidence-based interpretation.",
+    "items": [
+      [
+        "story",
+        "Write the narrative, identifying what has been reconstructed"
+      ],
+      [
+        "compare",
+        "Compare sources and identify gaps"
+      ],
+      [
+        "collect",
+        "Locate relevant records, objects and texts"
+      ],
+      [
+        "define",
+        "Define the period, place and research question"
+      ],
+      [
+        "qualify",
+        "State uncertainties and limitations of the conclusion"
+      ]
+    ],
+    "correct": [
+      "define",
+      "collect",
+      "compare",
+      "story",
+      "qualify"
+    ],
+    "hint": "Start with the scope and sources; compare before narrating.",
+    "explain": "One educational approach is to define the question, gather and compare evidence, construct an interpretation and state uncertainties and reconstructions. It is not the only possible investigative sequence, but it helps avoid confusing art with documentation."
+  }
+];
+var answer=Object.create(null),checked=Object.create(null),firstTry=Object.create(null),index=0,reduceMotion=false;
+function svgFrame(title,desc,body){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 376" role="img" aria-labelledby="figTitle figDesc"><title id="figTitle">'+title+'</title><desc id="figDesc">'+desc+'</desc><defs><marker id="romeArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a54232"/></marker></defs><rect x="1" y="1" width="548" height="374" fill="#f5e8d2" stroke="#b99a71" stroke-width="2"/><rect x="18" y="17" width="514" height="312" fill="#f9eedc" stroke="#d4b48c"/><path d="M31 55H519M31 315H519" stroke="#ccb18c" stroke-width="2"/><text x="31" y="39" font-family="Georgia,serif" font-size="16" fill="#8e412f">CHRONICLES OF ROME · FIELD PLATE</text>'+body+'<text x="31" y="357" font-family="system-ui" font-size="11" fill="#71513e">ORIGINAL DRAWING · NOT AN ARCHAEOLOGICAL PHOTOGRAPH</text></svg>';}
+function txt(x,y,s,size,col){return '<text x="'+x+'" y="'+y+'" fill="'+(col||'#493128')+'" font-family="system-ui" font-size="'+(size||16)+'">'+s+'</text>';}
+function rect(x,y,w,h,c){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+(c||'#e2c49a')+'" stroke="#a67e59" stroke-width="3"/>';}
+function roof(x,y,w){return '<path d="M'+(x-6)+' '+y+'L'+(x+w/2)+' '+(y-46)+'L'+(x+w+6)+' '+y+'Z" fill="#a24a38" stroke="#774031" stroke-width="3"/>';}
+function column(x,y,h){return rect(x,y,25,h,'#e9d2aa')+'<path d="M'+(x-8)+' '+y+'H'+(x+33)+'M'+(x-7)+' '+(y+h)+'H'+(x+32)+'" stroke="#aa7653" stroke-width="7"/>';}
+function amphora(x,y,scale){return '<g transform="translate('+x+' '+y+') scale('+scale+')"><path d="M-18 -58H18L17 -35Q50 -23 34 24Q16 63 0 82Q-16 63 -34 24Q-50 -23 -17 -35Z" fill="#c18454" stroke="#865139" stroke-width="4"/><path d="M-17 -30Q-65 -33 -49 9L-35 9M17 -30Q65 -33 49 9L35 9" fill="none" stroke="#865139" stroke-width="5"/></g>';}
+function tablet(x,y,scale){return '<g transform="translate('+x+' '+y+') scale('+scale+')"><rect x="-52" y="-63" width="104" height="126" rx="7" fill="#79543b" stroke="#543c2d" stroke-width="4"/><rect x="-38" y="-47" width="76" height="96" fill="#ab845e" stroke="#e0b989"/><path d="M-29 -23H29M-29 0H29M-29 23H29" stroke="#684d3d" stroke-width="4"/><path d="M45 56L88 -43" stroke="#9e876d" stroke-width="6"/></g>';}
+function lamp(x,y,scale){return '<g transform="translate('+x+' '+y+') scale('+scale+')"><ellipse cx="0" cy="15" rx="42" ry="28" fill="#ba8553" stroke="#915b40" stroke-width="4"/><path d="M29 3L71 15L29 26Z" fill="#d1a06c" stroke="#915b40" stroke-width="4"/><path d="M73 11Q56 -4 69 -23Q82 -10 73 11Z" fill="#dda842"/></g>';}
+function strigil(x,y,scale){return '<g transform="translate('+x+' '+y+') scale('+scale+')"><path d="M-13 61Q-2 16 19 -5Q48 -36 12 -64Q43 -51 44 -22Q44 5 15 21Q-2 36 -3 63Z" fill="#b7a889" stroke="#665d4e" stroke-width="5"/></g>';}
+function coin(x,y,scale){return '<g transform="translate('+x+' '+y+') scale('+scale+')"><circle r="53" fill="#c9a568" stroke="#826743" stroke-width="5"/><circle r="40" fill="none" stroke="#806442" stroke-width="3"/><path d="M-10 -24Q15 -34 20 -11Q27 0 11 8L24 30H-12Q3 9 -11 -8Z" fill="#9d7748"/></g>';}
+function insula(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')">'+rect(-65,-75,130,164,'#d5ad88')+roof(-65,-75,130)+'<g fill="#645044"><rect x="-47" y="-50" width="26" height="24"/><rect x="20" y="-50" width="26" height="24"/><rect x="-47" y="-6" width="26" height="24"/><rect x="20" y="-6" width="26" height="24"/><rect x="-16" y="44" width="32" height="45"/></g></g>';}
+function domus(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')">'+rect(-82,-35,164,107,'#e9cfaa')+roof(-82,-35,164)+column(-57,-9,73)+column(36,-9,73)+'<rect x="-19" y="-12" width="39" height="82" fill="#90aaa0"/></g>';}
+function icon(k){var b='';if(k==='insula')b=insula(39,30,.32);if(k==='domus')b=domus(39,32,.34);if(k==='aqueduct')b='<path d="M5 47V20H72V47M13 47V28Q25 20 32 47M40 47V28Q52 20 59 47" fill="none" stroke="#a54232" stroke-width="6"/>';if(k==='tablet')b=tablet(32,28,.34);if(k==='amphora')b=amphora(40,28,.29);if(k==='lamp')b=lamp(38,27,.36);if(k==='strigil')b=strigil(38,27,.34);if(k==='coin')b=coin(39,28,.38);return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 56" aria-hidden="true" focusable="false">'+b+'</svg>';}
+function arrow(d){return '<path d="'+d+'" stroke="#a54232" stroke-width="4" fill="none" marker-end="url(#romeArrow)"/>';}
+function art(k){var b='',rust='#a54232';if(k==='period')b=roof(207,168,145)+column(214,174,120)+column(265,174,120)+column(317,174,120)+txt(54,98,"ROME",25,rust)+txt(54,140,"125 CE",29)+txt(390,267,'IMPERIUM',18);
+else if(k==='forum')b=rect(40,91,468,216,'#e9d5b3')+'<g stroke="#bd9774" stroke-width="8"><path d="M52 160H497M52 244H497M174 94V298M341 94V298"/></g>'+roof(205,189,130)+txt(218,232,"FORUM",22,rust)+txt(62,120,"HOUSING",14)+txt(380,137,"BATHS",14)+txt(66,282,"MARKET",14)+txt(361,286,"CIRCUS",14)+txt(40,313,"Schematic map / not to scale",12);
+else if(k==='housing')b=insula(163,202,1.36)+domus(412,214,1.12)+txt(101,304,'INSULA',21,rust)+txt(380,303,'DOMUS',21,rust);
+else if(k==='status')b=rect(39,92,149,205,'#e5cba9')+rect(201,92,149,205,'#ebd7b5')+rect(363,92,150,205,'#dcc2a2')+'<g fill="#755748"><circle cx="113" cy="153" r="26"/><path d="M90 183H136L149 241H77Z"/><circle cx="275" cy="153" r="26"/><path d="M252 183H298L311 241H239Z"/><circle cx="437" cy="153" r="26"/><path d="M414 183H460L473 241H401Z"/></g>'+txt(72,270,"FREE",16)+txt(237,270,"FREED",16)+txt(383,270,"ENSLAVED",14);
+else if(k==='tablet')b=tablet(268,196,1.65)+txt(58,113,"WAX",18,rust)+arrow('M110 122L192 155')+txt(382,119,"STYLUS",17,rust)+arrow('M424 129L364 175');
+else if(k==='baths')b=rect(42,96,467,209,'#d8b99a')+column(70,113,80)+column(175,113,80)+column(288,113,80)+column(396,113,80)+'<rect x="90" y="207" width="366" height="57" fill="#90b0ad" stroke="#66868d" stroke-width="4"/><g fill="#a06e4f"><rect x="108" y="271" width="18" height="32"/><rect x="199" y="271" width="18" height="32"/><rect x="290" y="271" width="18" height="32"/><rect x="381" y="271" width="18" height="32"/></g>'+txt(56,82,"BATHS AND HEATING",17,rust);
+else if(k==='amphora')b=amphora(275,193,1.5)+txt(54,111,"TRANSPORT",19,rust)+arrow('M164 120L208 155')+txt(382,120,"CERAMIC",17,rust)+arrow('M406 132L347 168');
+else if(k==='objects')b=lamp(119,194,1.09)+strigil(279,195,1.15)+coin(441,190,1.0)+txt(71,284,"LAMP",16)+txt(249,284,"STRIGIL",16)+txt(409,284,"COIN",16);
+else if(k==='sources')b=tablet(116,194,1.04)+rect(227,106,117,185,'#f0dcb9')+coin(447,191,.65)+'<g stroke="#a07e58" stroke-width="4"><path d="M241 139H329M241 164H329M241 189H318M241 215H312"/></g>'+txt(57,304,"OBJECT",14)+txt(259,304,"TEXT",14)+txt(397,304,"CONTEXT",14);
+else if(k==='water')b='<path d="M41 278V160H511V278M75 278V202Q117 165 152 202V278M176 278V202Q217 165 254 202V278M281 278V202Q322 165 359 202V278M383 278V202Q425 165 460 202V278" stroke="#a88260" stroke-width="14" fill="none"/><path d="M47 146H507" stroke="#79a5ac" stroke-width="11"/><path d="M451 161V249Q460 268 481 268" stroke="#6b9eaf" stroke-width="6" fill="none"/>'+txt(57,109,"AQUEDUCT → DISTRIBUTION",20,rust);
+else if(k==='education')b=rect(38,105,145,196,'#e4d0af')+rect(202,105,145,196,'#ebcba8')+rect(365,105,145,196,'#e8d4ae')+tablet(113,194,.57)+amphora(275,192,.53)+'<path d="M406 174Q439 138 471 184M410 215H473" stroke="#946349" stroke-width="10" fill="none"/>'+txt(60,285,"WRITING",15)+txt(231,285,"CRAFT",15)+txt(383,285,"LEARNING",14)+txt(45,88,"Learning was not universal",17,rust);
+else if(k==='method')b=rect(40,120,466,160,'#e8d2b1')+'<g fill="#ae6f53" stroke="#f5e5c8" stroke-width="3"><circle cx="91" cy="197" r="30"/><circle cx="184" cy="197" r="30"/><circle cx="277" cy="197" r="30"/><circle cx="370" cy="197" r="30"/><circle cx="463" cy="197" r="30"/></g>'+'<g font-family="Georgia" text-anchor="middle" font-size="24" fill="#fff4d8"><text x="91" y="205">I</text><text x="184" y="205">II</text><text x="277" y="205">III</text><text x="370" y="205">IV</text><text x="463" y="205">V</text></g>'+arrow('M125 196H146')+arrow('M218 196H239')+arrow('M311 196H332')+arrow('M404 196H425')+txt(55,265,"Scope",13)+txt(149,265,"Sources",13)+txt(240,265,"Analysis",13)+txt(341,265,"Narrate",13)+txt(435,265,"Limits",13);
+return svgFrame(questions[index].figureTitle,questions[index].caption,b);}
+function chosen(q){
+ if(q.type==='sequence'){return (answer[index]||q.items.map(function(x){return x[0];})).slice();}
+ return q.type==='multiple'?(answer[index]||[]).slice():(answer[index]||'');
+}
+function equal(a,b){
+ if(Array.isArray(a)&&Array.isArray(b)){
+  if(a.length!==b.length)return false;
+  return a.slice().sort().join('|')===b.slice().sort().join('|');
+ }
+ return a===b;
+}
+function correctCount(){return questions.filter(function(q,i){return checked[i]&&checked[i].ok;}).length;}
+function reviewedCount(){return Object.keys(checked).length;}
+function updateProgress(){
+ var done=reviewedCount();
+ $('progressStep').textContent="QUESTION "+String(index+1).padStart(2,'0')+' / '+total;
+ $('progressDone').textContent=done+" of "+total+" checked";
+ $('progressFill').style.width=(done*100/total)+'%';
+ $('progressBar').setAttribute('aria-valuenow',String(done));
+ $('progressTopic').textContent=questions[index].section;
+}
+function updateSelections(){
+ Array.prototype.forEach.call($('answerMount').querySelectorAll('.option'),function(el){el.classList.toggle('selected',!!el.querySelector('input').checked);});
+}
+function render(focus){
+ var q=questions[index],isSequence=q.type==='sequence';
+ $('summaryScreen').hidden=true;$('questionScreen').hidden=false;
+ $('plateNum').textContent="PLATE "+String(index+1).padStart(2,'0');
+ $('plateLabel').textContent=q.section.toUpperCase();
+ $('platePicture').innerHTML=art(q.figure);
+ $('plateCaption').textContent=q.caption;
+ $('questionSection').textContent=String(index+1).padStart(2,'0')+' / '+q.section.toUpperCase();
+ $('questionType').textContent=isSequence?"ORDERING":q.type==='multiple'?"MULTIPLE SELECTION":"SINGLE CHOICE";
+ $('questionTitle').textContent=q.title;
+ $('questionInstruction').textContent=q.instruction;
+ $('answerHelp').textContent=isSequence?"Use ↑ and ↓ to move each step.":q.type==='multiple'?"Select one or more answers before checking.":"Choose one answer and check it.";
+ var mount=$('answerMount');mount.replaceChildren();
+ if(isSequence){
+  var ul=document.createElement('ol');ul.className='sequence';ul.setAttribute('aria-label',"Steps in editable order");
+  var current=chosen(q);
+  current.forEach(function(id,j){
+   var li=document.createElement('li');li.className='sequence-item';
+   var n=document.createElement('span');n.className='num';n.textContent=String(j+1).padStart(2,'0');
+   var lab=document.createElement('span');lab.className='label';lab.textContent=q.items.find(function(it){return it[0]===id;})[1];
+   var group=document.createElement('span');group.className='order-buttons';
+   [-1,1].forEach(function(delta){
+    var b=document.createElement('button');b.type='button';b.textContent=delta<0?'↑':'↓';b.disabled=delta<0?j===0:j===current.length-1;
+    b.dataset.position=String(j);b.dataset.delta=String(delta);
+    b.setAttribute('aria-label',(delta<0?"Move up: ":"Move down: ")+lab.textContent);
+    group.appendChild(b);
+   });
+   li.appendChild(n);li.appendChild(lab);li.appendChild(group);ul.appendChild(li);
+  });mount.appendChild(ul);
+ }else{
+  var field=document.createElement('fieldset');field.className='answers';
+  var legend=document.createElement('legend');legend.textContent=q.type==='multiple'?"Select all correct answers":"Choose the answer";field.appendChild(legend);
+  var opts=document.createElement('div');opts.className='options';
+  q.options.forEach(function(opt){
+   var lab=document.createElement('label');lab.className='option';
+   var inp=document.createElement('input');inp.type=q.type==='multiple'?'checkbox':'radio';inp.name='q'+index;inp.value=opt[0];
+   inp.checked=q.type==='multiple'?chosen(q).indexOf(opt[0])!==-1:chosen(q)===opt[0];
+   var label=document.createElement('span');label.className='option-copy';label.textContent=opt[1];
+   lab.appendChild(inp);if(opt[2]){var artwork=document.createElement('span');artwork.className='option-art';artwork.innerHTML=icon(opt[2]);lab.appendChild(artwork);}lab.appendChild(label);opts.appendChild(lab);
+  });field.appendChild(opts);mount.appendChild(field);updateSelections();
+ }
+ var state=checked[index];var fb=$('feedback');
+ fb.hidden=!state;fb.className='feedback'+(state&&state.ok?' correct':'');
+ if(state){
+  fb.replaceChildren();
+  var strong=document.createElement('strong');strong.textContent=state.ok?"Correct: you identified the essential relationship.":"Not yet. Examine the plate again.";
+  var detail=document.createElement('p');detail.textContent=state.ok?q.explain:q.hint+' '+q.explain;
+  fb.appendChild(strong);fb.appendChild(detail);
+  var small=document.createElement('p');small.className='feedback-extra';small.textContent=state.ok?"Answer checked. You can advance or go back to review.":"You can change your answer and check again, or advance and review later.";
+  fb.appendChild(small);
+ }
+ $('previousButton').disabled=index===0;
+ $('checkButton').textContent=state?"Try again":"Check answer";
+ $('nextButton').disabled=!state;
+ $('nextButton').textContent=index===total-1?"View result →":"Next question →";
+ updateProgress();
+ if(focus){$('questionTitle').focus();$('questionScreen').scrollIntoView({block:'start',behavior:reduceMotion?'auto':'smooth'});}
+}
+function invalidate(){if(checked[index])delete checked[index];$('feedback').hidden=true;$('checkButton').textContent="Check answer";$('nextButton').disabled=true;updateProgress();}
+$('answerMount').addEventListener('change',function(e){
+ var input=e.target;
+ if(!input.matches('input'))return;
+ var q=questions[index];
+ if(q.type==='multiple'){answer[index]=Array.prototype.map.call($('answerMount').querySelectorAll('input:checked'),function(it){return it.value;});}
+ else{answer[index]=input.value;}
+ invalidate();updateSelections();
+});
+$('answerMount').addEventListener('click',function(e){
+ var b=e.target.closest('button[data-position]');if(!b)return;
+ var q=questions[index],current=chosen(q);
+ var pos=Number(b.dataset.position),next=pos+Number(b.dataset.delta);
+ if(next<0||next>=current.length)return;
+ var temp=current[pos];current[pos]=current[next];current[next]=temp;answer[index]=current;
+ invalidate();render(false);
+ var selector='button[data-position="'+next+'"][data-delta="'+b.dataset.delta+'"]';
+ var focusButton=$('answerMount').querySelector(selector);if(focusButton&&!focusButton.disabled)focusButton.focus();
+});
+$('checkButton').addEventListener('click',function(){
+ if(checked[index]){invalidate();$('questionTitle').focus();return;}
+ var q=questions[index],value=chosen(q),missing=q.type==='sequence'?false:q.type==='multiple'?value.length===0:!value;
+ if(missing){$('feedback').hidden=false;$('feedback').className='feedback';$('feedback').textContent="Select an answer before checking.";return;}
+ var ok=q.type==='sequence'?value.length===q.correct.length&&value.every(function(id,i){return id===q.correct[i];}):equal(value,q.correct);
+ if(firstTry[index]===undefined)firstTry[index]=ok;
+ checked[index]={ok:ok};
+ render(false);
+});
+$('previousButton').addEventListener('click',function(){if(index>0){index--;render(true);}});
+$('nextButton').addEventListener('click',function(){
+ if(!checked[index])return;
+ if(index===total-1){showSummary();return;}
+ index++;render(true);
+});
+function showSummary(){
+ $('questionScreen').hidden=true;$('summaryScreen').hidden=false;
+ $('progressStep').textContent="REVIEW COMPLETE";
+ $('progressTopic').textContent="Conclusion / Rome's many everyday lives";
+ $('totalReviewed').textContent=String(reviewedCount())+' / '+total;
+ $('totalMastered').textContent=String(correctCount())+' / '+total;
+ $('totalFirst').textContent=String(Object.keys(firstTry).filter(function(k){return firstTry[k]===true;}).length)+' / '+total;
+ var list=$('reviewList');list.replaceChildren();
+ questions.forEach(function(q,i){
+  var li=document.createElement('li');li.className='review-item';
+  var block=document.createElement('div');
+  var strong=document.createElement('strong');strong.textContent=String(i+1).padStart(2,'0')+'. '+q.section;
+  var p=document.createElement('p');p.textContent=checked[i]?(checked[i].ok?"Correct. ":"Needs review. ")+q.explain:"Not yet checked. "+q.explain;
+  block.appendChild(strong);block.appendChild(p);
+  var b=document.createElement('button');b.type='button';b.textContent="Review plate";b.dataset.review=String(i);
+  li.appendChild(block);li.appendChild(b);list.appendChild(li);
+ });
+ $('summaryTitle').focus();$('summaryScreen').scrollIntoView({block:'start',behavior:reduceMotion?'auto':'smooth'});
+}
+$('reviewList').addEventListener('click',function(e){var b=e.target.closest('button[data-review]');if(!b)return;index=Number(b.dataset.review);render(true);});
+$('restartButton').addEventListener('click',function(){answer=Object.create(null);checked=Object.create(null);firstTry=Object.create(null);index=0;render(true);});
+$('reviewFirstButton').addEventListener('click',function(){index=0;render(true);});
+$('motionToggle').addEventListener('click',function(){reduceMotion=!reduceMotion;document.body.classList.toggle('motion-reduce',reduceMotion);this.setAttribute('aria-pressed',String(reduceMotion));this.textContent=reduceMotion?"Restore motion":"Reduce motion";});
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){reduceMotion=true;document.body.classList.add('motion-reduce');$('motionToggle').setAttribute('aria-pressed','true');$('motionToggle').textContent="Restore motion";}
+if(questions.length!==total){throw new Error("Inconsistent question count");}
+render(false);
+})();
+</script>
+</body>
+</html>
