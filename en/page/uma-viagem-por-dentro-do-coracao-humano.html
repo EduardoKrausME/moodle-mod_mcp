@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Interactive anatomical atlas of the human heart: four chambers, valves, pulmonary and systemic circulation, cardiac cycle, electrical conduction, pressure and prevention.">
+<title>A journey inside the human heart | Anatomy atlas</title>
+<style>
+:root{--paper:#f5f0e7;--sheet:#fffbf3;--ink:#332a31;--wine:#84364a;--wine2:#63263a;--rose:#ad6673;--deep:#3e293d;--blue:#3d7884;--teal:#1c6371;--sand:#e6d8c7;--rule:#d4c5b9;--muted:#625860;--gold:#b18555;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,Consolas,"Liberation Mono",monospace;font-family:var(--sans);color:var(--ink);background:var(--paper)}
+*,*:before,*:after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-width:290px;line-height:1.78;background:radial-gradient(ellipse at 10% 3%,#fff5e7 0%,transparent 29%),var(--paper)}
+h1,h2,h3,p,figure{margin-top:0}
+h1,h2,h3{line-height:1.13}
+h1,h2,h3{font-family:var(--serif);font-weight:600}
+h1{font-size:clamp(3.2rem,6.1vw,6.7rem);letter-spacing:-.053em}
+h2{font-size:clamp(2rem,4vw,3.8rem);letter-spacing:-.044em}
+h3{font-size:clamp(1.3rem,2.2vw,1.7rem)}
+p{margin-bottom:1.12em}
+button,input{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.52}
+a{color:#6f395b;text-underline-offset:3px}
+a:hover{color:#1c6371}
+:focus-visible{outline:3px solid #2788a3;outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{width:min(1230px,calc(100% - 48px));margin-inline:auto}
+.mono{font-family:var(--mono)}
+.kicker{font:800 .71rem/1.65 var(--mono);letter-spacing:.135em;text-transform:uppercase;color:#8b4355}
+.skip{position:absolute;top:-100px;left:12px;padding:10px 15px;background:#fff;color:#234454;z-index:10}
+.skip:focus{top:12px}
+.hero{background:#f2e9db;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,#eaccc56e,transparent 52%);pointer-events:none}
+.hero .wrap{position:relative}
+.hero-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:21px 0;border-bottom:2px solid #ad928c;font:800 .75rem/1.5 var(--mono);letter-spacing:.055em;color:#7d4f5a}
+.hero-top span:last-child{font-weight:500;color:#746167}
+.hero-grid{display:grid;grid-template-columns:.91fr 1.09fr;align-items:center;gap:13px;padding:62px 0 60px;min-height:630px}
+.hero h1{max-width:720px;margin:17px 0 27px}
+.hero h1 em{font-weight:400;color:#9b425b}
+.hero .lead{font-size:1.14rem;line-height:1.9;max-width:560px;color:#5c4b50}
+.hero-notes{display:flex;gap:8px;flex-wrap:wrap;margin-top:27px}
+.hero-notes span{padding:8px 11px;border:1px solid #bca9a0;font:.76rem var(--mono);background:#fff9ee9c;color:#7c4f55}
+.hero-figure{margin:0}
+.hero-figure svg{display:block;width:100%;height:auto}
+.hero-figure figcaption{font-size:.8rem;color:#6c5e62;line-height:1.6;margin:10px 0}
+.hero-figure .pulse-heart{animation:gentlebeat 2.8s ease-in-out infinite;transform-origin:355px 300px}
+.hero-figure.is-paused .pulse-heart{animation-play-state:paused}
+@keyframes gentlebeat{0%,80%,100%{transform:scale(1)}9%{transform:scale(1.018)}22%{transform:scale(1)}32%{transform:scale(1.012)}}
+.motion-btn{border:1px solid #8a5b69;background:#fff9ee;color:#733d56;padding:9px 14px;font:.8rem var(--mono)}
+.motion-btn:hover{background:#f5e0e0}
+.hero-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:11px;border-top:1px solid #b9a299;padding:18px 0;font:.74rem var(--mono);color:#7a5b60}
+.band{height:11px;background:linear-gradient(90deg,#3e8493 0 24%,#b4c9bb 24% 40%,#faf4e7 40% 53%,#d8999b 53% 74%,#9b435a 74% 100%)}
+.section{padding:86px 0;border-bottom:1px solid var(--rule)}
+.section-header{display:grid;grid-template-columns:190px 1fr;gap:39px;margin-bottom:38px}
+.section-header .kicker{padding-top:10px}
+.section-header h2{max-width:900px;margin:0 0 18px}
+.section-header p{font-size:1.05rem;color:#60575e;max-width:875px;line-height:1.87;margin:0}
+.opening{display:grid;grid-template-columns:180px 1fr;gap:48px;padding:90px 0}
+.opening .folio{font:7.3rem/.8 var(--serif);letter-spacing:-.09em;color:#dacac4}
+.opening h2{max-width:840px}
+.opening .lead{font:1.43rem/1.55 var(--serif);color:#6b3e50;max-width:900px}
+.opening p{max-width:920px;color:#605860;line-height:1.95}
+.note{background:#eee2d6;border-left:5px solid #99526b;padding:20px 23px;margin:24px 0;color:#5d4e55}
+.note strong{color:#70364b}
+.anatomy{background:#eae2dd;padding:88px 0}
+.anatomy-grid{display:grid;grid-template-columns:1.03fr .97fr;gap:20px;align-items:start}
+.figure-sheet{background:#fbf4e9;border:1px solid #d0bdb3;padding:16px;margin:0}
+.figure-sheet svg{display:block;width:100%;height:auto}
+.figure-sheet figcaption{font-size:.79rem;color:#73646a;line-height:1.67;margin:12px 0 0}
+.anatomy-plate{position:relative}
+.anatomy-plate .marker{position:absolute;transform:translate(-50%,-50%);height:31px;min-width:31px;border-radius:50%;border:2px solid #fffaec;background:#6c4c61;color:#fff;font:800 .72rem var(--mono);box-shadow:0 0 0 3px #70485c5e}
+.anatomy-plate .marker[aria-pressed="true"]{background:#278092;color:#fff;box-shadow:0 0 0 5px #b6dae1}
+.anatomy-plate .marker:hover{background:#a85067}
+.anatomy-plate .marker[data-structure="ra"]{left:33%;top:35%}
+.anatomy-plate .marker[data-structure="rv"]{left:40%;top:65%}
+.anatomy-plate .marker[data-structure="la"]{left:69%;top:35%}
+.anatomy-plate .marker[data-structure="lv"]{left:65%;top:68%}
+.anatomy-plate .marker[data-structure="tricuspid"]{left:36%;top:48%}
+.anatomy-plate .marker[data-structure="mitral"]{left:64%;top:48%}
+.anatomy-plate .marker[data-structure="pulmonary"]{left:47%;top:24%}
+.anatomy-plate .marker[data-structure="aortic"]{left:57%;top:25%}
+.anatomy-plate .marker[data-structure="vena"]{left:20%;top:24%}
+.anatomy-plate .marker[data-structure="pulmartery"]{left:43%;top:12%}
+.anatomy-plate .marker[data-structure="pulmvein"]{left:81%;top:26%}
+.anatomy-plate .marker[data-structure="aorta"]{left:66%;top:10%}
+.anatomy-plate .marker[data-structure="septum"]{left:53%;top:65%}
+.anatomy-plate .marker[data-structure="coronary"]{left:78%;top:80%}
+.anatomy-sheet{background:#fffdf7;padding:24px;border:1px solid #cdbcb8}
+.anatomy-sheet .code{font:760 .73rem var(--mono);color:#94556b}
+.anatomy-sheet h3{font-size:clamp(1.7rem,3vw,2.65rem);margin:10px 0 14px}
+.anatomy-sheet p{color:#5e5961;font-size:.95rem;line-height:1.85}
+.anatomy-sheet .type-tag{display:inline-block;background:#e0ece8;color:#2c6067;padding:6px 10px;font:.76rem var(--mono)}
+.anatomy-sheet .why{padding:15px 18px;background:#f0e6ed;border-left:4px solid #8b6b9a;margin:17px 0;font-size:.94rem}
+.anatomy-sheet .why strong{display:block;margin-bottom:6px}
+.anatomy-list{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:20px}
+.anatomy-list button{border:1px solid #cfbcc0;background:#f8f1ec;color:#633e50;padding:9px;text-align:left;font-size:.82rem}
+.anatomy-list button[aria-pressed="true"]{background:#694354;color:#fff}
+.anatomy-list button:hover{border-color:#458291}
+.histology{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:31px}
+.histology article{background:#fffdf5;border-top:5px solid #a76071;padding:23px}
+.histology article:nth-child(2){border-color:#3c8291}
+.histology article:nth-child(3){border-color:#aa916e}
+.histology h3{margin-bottom:11px;font-size:1.3rem}
+.histology p{color:#665962;font-size:.9rem;line-height:1.78}
+.circulation{background:#213d49;color:#f4f2ec;padding:90px 0}
+.circulation h2{color:#fff6e5}
+.circulation .kicker{color:#b9d9dd}
+.circulation .section-header p{color:#d2e2e1}
+.circulation-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+.circulation-map{background:#132c36;padding:19px;border:1px solid #587a7e;margin:0}
+.circulation-map svg{width:100%;height:auto;display:block}
+.circulation-map figcaption{font-size:.78rem;line-height:1.7;color:#b9d4d7;margin-top:11px}
+.circulation-map .blooddot{animation:flowdrop 4s linear infinite;transform-origin:300px 245px}
+.circulation-map.is-paused .blooddot{animation-play-state:paused}
+@keyframes flowdrop{0%{opacity:.1}40%{opacity:1}100%{opacity:.1}}
+.circulation-map .flow-section{transition:opacity .2s}
+.circulation-map .flow-section.dim{opacity:.22}
+.circulation-panel{background:#35505b;border:1px solid #73919a;padding:25px}
+.circulation-panel h3{font-size:1.8rem;color:#fcf4e7;margin:12px 0}
+.circulation-panel p{color:#d4e5e4;font-size:.94rem;line-height:1.84}
+.circuit-choices{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.circuit-choices button{border:1px solid #a5c0c2;background:#3d626b;color:#f4f6ed;padding:10px 13px;font-size:.86rem}
+.circuit-choices button[aria-pressed="true"]{background:#e8c6c0;color:#533441;border-color:#e8c6c0}
+.circuit-choices button:hover{border-color:#f0d3b3}
+.circulation-panel .phase-meta{font:.78rem var(--mono);color:#cde4e1}
+.circulation-panel .step{padding:17px 19px;background:#223e4a;border-left:4px solid #b1dce1;min-height:178px}
+.circulation-panel .step strong{display:block;color:#fff1d6;margin-bottom:8px;font-size:1.04rem}
+.circulation-panel .step p{margin:0}
+.circ-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.circ-controls button{padding:11px 14px;border:1px solid #93adb0;background:#d4dfe0;color:#284750;font-weight:740}
+.circ-controls button.secondary{background:#3f6168;color:#fff}
+.circ-status{font:.82rem var(--mono);padding:12px 0;color:#dce7e2}
+.circ-key{display:flex;gap:14px;flex-wrap:wrap;font:.76rem var(--mono);margin:14px 0;color:#d1dfe3}
+.circ-key b{display:inline-block;width:14px;height:8px;vertical-align:middle;margin-right:5px}
+.circulation-note{margin-top:25px;padding:21px 23px;border-left:5px solid #e0af9e;background:#39515a;color:#e1e8e2;font-size:.9rem;line-height:1.82}
+.valves{background:#f5eee8}
+.valve-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:29px;align-items:center}
+.valve-figure{margin:0;background:#fffaf3;border:1px solid #d0bfbb;padding:18px}
+.valve-figure svg{width:100%;height:auto;display:block}
+.valve-figure figcaption{font-size:.8rem;color:#6b5c65;margin-top:12px}
+.valve-copy p{line-height:1.9;color:#655b64}
+.valve-copy h3{margin-bottom:14px}
+.valve-note{padding:16px;background:#e9dfda;border-left:4px solid #ae6b7c}
+.cycle{background:#e9e8df;padding:88px 0}
+.cycle-layout{display:grid;grid-template-columns:1.08fr .92fr;gap:24px}
+.cycle-figure{margin:0;background:#fffdf7;border:1px solid #c7c9c0;padding:19px}
+.cycle-figure svg{width:100%;height:auto;display:block}
+.cycle-figure figcaption{font-size:.8rem;line-height:1.75;color:#5f6663;margin-top:12px}
+.cycle-figure .cycle-lamp{transition:opacity .2s}
+.cycle-figure .cycle-lamp.off{opacity:.25}
+.cycle-panel{background:#fffdf7;border:1px solid #c6bfb6;padding:26px}
+.cycle-panel .kicker{color:#985268}
+.cycle-panel h3{font-size:1.85rem;margin:11px 0}
+.cycle-panel p{color:#605b60;font-size:.95rem;line-height:1.84}
+.cycle-phase{display:grid;gap:8px;margin:19px 0}
+.cycle-phase button{padding:11px 14px;border:1px solid #c6b8ba;background:#f8f2eb;color:#634a57;text-align:left;font-size:.86rem}
+.cycle-phase button[aria-pressed="true"]{background:#7f4258;color:#fff;border-color:#7f4258}
+.cycle-phase button:hover{border-color:#43818f}
+.cycle-badges{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:19px 0}
+.cycle-badges .badge{padding:13px 11px;background:#e4edea;border-left:4px solid #3a7c87;font:.8rem/1.65 var(--mono);color:#3b5963}
+.cycle-badges .badge b{display:block;color:#224d59;font-size:.94rem}
+.cycle-badges .badge.closed{background:#f3e6e4;border-color:#bc6a77}
+.cycle-badges .badge.closed b{color:#873d54}
+.cycle-actions{display:flex;gap:9px;flex-wrap:wrap}
+.cycle-actions button{padding:11px 14px;background:#6e4c62;border:1px solid #795d6b;color:#fff;font-weight:720}
+.cycle-actions button.alt{background:#fffaf3;color:#633c53}
+.pressure{padding:85px 0}
+.pressure-grid{display:grid;grid-template-columns:1fr 1fr;gap:33px}
+.pressure-figure{margin:0;background:#f8f5eb;border:1px solid #d0c4b8;padding:18px}
+.pressure-figure svg{width:100%;height:auto;display:block}
+.pressure-figure figcaption{font-size:.79rem;line-height:1.75;color:#655e63;margin-top:11px}
+.pressure-grid p{color:#5f5e61;line-height:1.92}
+.pressure-grid h3{margin:16px 0 12px}
+.pressure-formula{padding:17px 19px;background:#e4eeee;border-left:4px solid #327586;font:.9rem/1.78 var(--mono);color:#395c67}
+.pressure-formula small{display:block;font:.83rem/1.75 var(--sans);margin-top:8px;color:#51636c}
+.conduction{background:#e9e3e9}
+.conduction-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:30px}
+.conduction-figure{background:#3b3443;padding:18px;margin:0}
+.conduction-figure svg{width:100%;height:auto;display:block}
+.conduction-figure figcaption{font-size:.79rem;line-height:1.7;color:#e9d9e4;margin-top:12px}
+.conduction-figure .pulse-path{stroke-dasharray:9 12;animation:conduction 4s linear infinite}
+.conduction-figure.is-paused .pulse-path{animation-play-state:paused}
+@keyframes conduction{to{stroke-dashoffset:-84}}
+.conduction-panel{background:#fffdf7;border:1px solid #cbbbc7;padding:25px}
+.conduction-panel h3{font-size:1.8rem}
+.conduction-panel p{color:#605a63;line-height:1.84}
+.elec-choices{display:grid;gap:9px;margin:18px 0}
+.elec-choices button{padding:11px 13px;text-align:left;background:#f2e9ef;border:1px solid #cebcca;color:#64475d;font-size:.88rem}
+.elec-choices button[aria-pressed="true"]{background:#695270;color:#fff}
+.elec-feedback{padding:16px 18px;background:#e8e0ec;border-left:4px solid #80689c;min-height:135px;color:#514759;line-height:1.85}
+.elec-actions{margin-top:16px}
+.elec-actions button{padding:9px 13px;border:1px solid #805d80;background:#765779;color:#fff;font-weight:740}
+.co-lab{background:#f2f0e6}
+.co-grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:27px}
+.co-controls{background:#fffdf7;border:1px solid #c7c9be;padding:25px}
+.co-controls h3{font-size:1.7rem}
+.co-controls p{font-size:.91rem;line-height:1.84;color:#5b6160}
+.co-controls label{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:.89rem;font-weight:730}
+.co-controls label output{font:.84rem var(--mono);color:#8c485d;white-space:nowrap}
+.co-controls input{width:100%;accent-color:#8f4863;margin:10px 0 23px}
+.co-actions{display:flex;gap:9px;flex-wrap:wrap}
+.co-actions button{padding:10px 13px;border:1px solid #805062;background:#8b4a60;color:#fff;font-weight:740}
+.co-readout{background:#314f5b;padding:27px;color:#edf4ed}
+.co-readout h3{color:#fbf5e4}
+.co-readout .result{border-left:5px solid #b8dbe3;padding:18px;background:#233f4b;margin-bottom:18px}
+.co-readout .result strong{display:block;font:600 2.85rem var(--serif);color:#f7ded1}
+.co-readout .result small{display:block;color:#d2e5e6;margin-top:8px;line-height:1.65}
+.co-readout p{color:#d3e4e5;font-size:.9rem;line-height:1.84}
+.co-readout .formula{font:1.05rem/1.8 var(--mono);color:#d6efe8}
+.prevention{background:#f0e8e2}
+.prevent-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.prevent-figure{margin:0;background:#fffbef;border:1px solid #d3c1ba;padding:17px}
+.prevent-figure svg{width:100%;height:auto;display:block}
+.prevent-figure figcaption{font-size:.8rem;color:#6c5d63;margin-top:12px}
+.prevent-grid p{color:#5c5b60;line-height:1.89}
+.prevent-grid h3{margin:14px 0}
+.prevent-items{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:28px}
+.prevent-items article{padding:22px;background:#fffaf2;border-top:4px solid #9f6175}
+.prevent-items article:nth-child(2){border-color:#42808b}
+.prevent-items article:nth-child(3){border-color:#aaa077}
+.prevent-items article:nth-child(4){border-color:#b18369}
+.prevent-items article:nth-child(5){border-color:#6e9a9a}
+.prevent-items article:nth-child(6){border-color:#b78a9e}
+.prevent-items h3{font-size:1.24rem}
+.prevent-items p{font-size:.89rem;color:#645a61;line-height:1.79}
+.quiz{background:#ebece7;padding:88px 0}
+.quiz-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:43px}
+.quiz-side p{color:#5e6261;line-height:1.9}
+.question{border:0;border-bottom:1px solid #c7cbc5;margin:0 0 24px;padding:0 0 24px;min-width:0}
+.question legend{font-weight:790;line-height:1.6;margin:0 0 12px;padding:0;width:100%}
+.question label{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;margin:8px 0;background:#fffdf7;border:1px solid #c7c8c4;cursor:pointer}
+.question label:has(input:checked){background:#f3e7ec;border-color:#a76c83}
+.question input{flex:none;accent-color:#9f5871;margin-top:6px}
+.question-feedback{font-size:.9rem;color:#84516b;margin:12px 0 0;min-height:1.5em}
+.quiz-actions{display:flex;gap:10px;flex-wrap:wrap}
+.quiz-actions button{padding:12px 16px;border:1px solid #77475d;background:#7c4861;color:#fff;font-weight:750}
+.quiz-actions button.alt{background:transparent;color:#75475e}
+.quiz-result{font-size:1.3rem;font-weight:750;margin-top:19px}
+.epilogue{background:#5b3548;color:#fffaf1;padding:70px 0}
+.epilogue h2{max-width:1060px}
+.epilogue p{color:#f0e0e5;font-size:1.06rem;line-height:1.91;max-width:930px}
+.references{padding:45px 0 72px}
+.references h2{font-size:1.55rem}
+.references p{color:#635b60;font-size:.9rem;line-height:1.85}
+.references a{overflow-wrap:anywhere}
+body.motion-paused *,body.motion-paused *:before,body.motion-paused *:after{animation-play-state:paused!important;transition-duration:0s!important}
+@media(max-width:1020px){.hero-grid,.opening,.section-header,.anatomy-grid,.circulation-grid,.valve-layout,.cycle-layout,.pressure-grid,.conduction-grid,.co-grid,.prevent-grid,.quiz-grid{grid-template-columns:1fr}.hero-grid{min-height:0;padding:49px 0}.hero-figure{max-width:790px}.opening{gap:13px}.opening .folio{font-size:4rem}.section-header{gap:12px}.anatomy-grid{gap:14px}.histology,.prevent-items{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.wrap{width:calc(100% - 28px)}.hero-grid{gap:0}.hero h1{font-size:clamp(3.05rem,11vw,5.4rem)}.opening,.section,.anatomy,.circulation,.cycle,.quiz{padding:57px 0}.anatomy-sheet,.circulation-panel,.cycle-panel,.conduction-panel{padding:18px}.anatomy-plate .marker{height:25px;min-width:25px;font-size:.62rem;border-width:1px}.anatomy-list{grid-template-columns:1fr 1fr}.histology,.prevent-items{grid-template-columns:1fr}.cycle-badges{grid-template-columns:1fr}.hero-top{font-size:.68rem}.circulation-map{padding:9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Skip to the heart atlas</a>
+<main id="conteudo">
+<section class="hero" aria-labelledby="titulo">
+ <div class="wrap">
+  <div class="hero-top"><span>HUMAN ANATOMY ATLAS / ISSUE 01</span><span>SCIENCE · EDUCATIONAL REPRESENTATION · NOT A DIAGNOSIS</span></div>
+  <div class="hero-grid">
+   <div>
+    <span class="kicker">An investigation of the cardiovascular system</span>
+    <h1 id="titulo">A journey inside the <em>human heart.</em></h1>
+    <p class="lead">Four chambers, four valves and two circulatory circuits working in coordination. Open the atlas, follow the blood, explore each heartbeat and discover how structure, pressure and electricity come together.</p>
+    <div class="hero-notes"><span>Explorable anatomy</span><span>Double circulation</span><span>Cardiac cycle</span><span>Electrical conduction</span></div>
+   </div>
+   <figure class="hero-figure" id="heroFigure">
+    <svg viewBox="0 0 720 600" role="img" aria-labelledby="heroSvgTitle heroSvgDesc">
+     <title id="heroSvgTitle">Original anatomical illustration of the human heart in an educational frontal section</title>
+     <desc id="heroSvgDesc">Artistic schematic showing four chambers, blue-tinted vessels on the anatomical right, red-tinted vessels on the anatomical left, the aorta, pulmonary artery, venae cavae and pulmonary veins. The anatomical right appears on the left of the image. Shape and scale are simplified.</desc>
+     <rect width="720" height="600" fill="#f3e7d8"/>
+     <g stroke="#cbb5a5" stroke-width="1.5" fill="none" opacity=".6"><path d="M60 0V600 M130 0V600 M200 0V600 M270 0V600 M340 0V600 M410 0V600 M480 0V600 M550 0V600 M620 0V600 M690 0V600 M0 70H720 M0 140H720 M0 210H720 M0 280H720 M0 350H720 M0 420H720 M0 490H720 M0 560H720"/></g>
+     <g class="pulse-heart">
+      <path d="M290 162 C239 120 167 148 148 229 C126 337 242 508 357 552 C456 518 569 347 551 232 C542 158 452 121 405 169 C354 130 321 134 290 162Z" fill="#9a4658" stroke="#71394c" stroke-width="13"/>
+      <path d="M283 178 C226 157 185 203 190 265 C193 341 261 417 341 487" fill="none" stroke="#cc8793" stroke-width="22" stroke-linecap="round"/>
+      <path d="M409 189 C468 157 518 212 504 285 C485 371 422 454 369 500" fill="none" stroke="#dba3a0" stroke-width="24" stroke-linecap="round"/>
+      <path d="M346 200 C325 312 346 437 365 498" fill="none" stroke="#f6d5bd" stroke-width="19" opacity=".85"/>
+      <path d="M212 227Q279 181 322 231L324 293Q263 334 208 284Z" fill="#4a8796" stroke="#cde0d8" stroke-width="5"/>
+      <path d="M222 314Q289 283 330 315L351 447Q292 437 241 370Z" fill="#437587" stroke="#a0cdd1" stroke-width="5"/>
+      <path d="M374 228Q432 184 486 231L473 286Q413 313 378 286Z" fill="#cf777c" stroke="#f6ddd0" stroke-width="5"/>
+      <path d="M369 317Q435 283 481 327L465 402Q410 467 375 467Z" fill="#b75465" stroke="#f1d2b7" stroke-width="5"/>
+      <path d="M324 300L364 312M375 301L407 290" stroke="#e2b6aa" stroke-width="13"/>
+      <path d="M265 194L262 76" stroke="#488a9c" stroke-width="57" fill="none"/>
+      <path d="M289 185Q312 120 401 117L491 123" fill="none" stroke="#508d9e" stroke-width="42" stroke-linecap="round"/>
+      <path d="M398 191Q396 77 456 76Q524 76 518 138L521 220" fill="none" stroke="#ae5266" stroke-width="53" stroke-linecap="round"/>
+      <path d="M263 77V31" stroke="#cee2db" stroke-width="4"/><path d="M450 77V29 M490 78V31 M525 82V31" stroke="#e7aca5" stroke-width="14" fill="none"/>
+      <path d="M206 286L136 272" stroke="#518ca2" stroke-width="32" stroke-linecap="round"/>
+      <path d="M487 254L568 227" stroke="#ca747d" stroke-width="26" stroke-linecap="round"/>
+      <g fill="none" stroke="#f9e5c7" stroke-width="5"><path d="M286 237L303 260L320 238 M393 232L410 252L429 235"/></g>
+     </g>
+     <g font-family="Georgia,serif" font-size="20" fill="#643f4b"><text x="24" y="89">Vena cava</text><text x="24" y="114">superior</text><text x="502" y="67">Aorta</text><text x="510" y="173">Pulmonary</text><text x="509" y="195">artery</text><text x="35" y="551" font-size="17">ANATOMICAL RIGHT ←</text><text x="471" y="548" font-size="17">→ LEFT</text></g>
+    </svg>
+    <figcaption>Figure 1. Original SVG anatomical illustration, not in clinical proportions. In a frontal view, the anatomical right side of the heart appears on the viewer's left. Blue and red indicate lower/higher oxygenation, not the actual color of blood.</figcaption>
+    <button type="button" id="pauseHero" class="motion-btn" aria-pressed="false">Pause illustrative heartbeat</button>
+    <button type="button" id="pauseAll" class="motion-btn" aria-pressed="false">Pause all animations</button>
+   </figure>
+  </div>
+  <div class="hero-meta"><span>NOTEBOOK 01 / 10</span><span>EDUCATIONAL EXPLORATION · 30–40 MINUTES</span></div>
+ </div>
+ <div class="band" aria-hidden="true"></div>
+</section>
+
+<section class="opening wrap" aria-labelledby="openingTitle">
+ <div><span class="folio" aria-hidden="true">I.</span><span class="kicker">The double pump</span></div>
+ <div>
+  <h2 id="openingTitle">The heart is a muscular pump, but it does not work like a simple pump.</h2>
+  <p class="lead">The right side pumps blood to the lungs; the left side distributes it to the rest of the body. Both sides pump simultaneously and depend on one another.</p>
+  <p>The heart has two atria, which receive blood, and two ventricles, which eject it. The right side generally operates against lower pressures in the pulmonary circuit, while the left ventricle must generate enough pressure to supply the systemic circulation. The septum separates the right and left chambers. Valves direct flow by opening and closing in response to pressure differences, not because they are consciously controlled doors.</p>
+  <p>The myocardium converts electrical activity into coordinated contraction, and coronary arteries deliver blood to the heart muscle itself. Because the lungs and tissues continuously receive blood in a closed system, the narrative you will follow is simply the route of a portion of blood, not a sequence in which one side waits for the other to work.</p>
+  <div class="note"><strong>How to read the illustrations:</strong> A blue/red diagram indicates relative differences in oxygenation, not the existence of "blue blood". Human blood is red, with a shade that varies with oxygenation. The dimensions, times and volumes in the drawings are educational approximations, not examinations or individual measurements.</div>
+ </div>
+</section>
+
+<section class="anatomy" aria-labelledby="anatomyTitle">
+ <div class="wrap">
+  <div class="section-header"><span class="kicker">Plate 01 / Explorable anatomy</span><div><h2 id="anatomyTitle">Find the four chambers, valves and great vessels.</h2><p>Use the numbered markers in the illustration or the adjacent list to investigate 14 structures. Each selection explains its function and relationship to circulation while preserving anatomical orientation.</p></div></div>
+  <div class="anatomy-grid">
+   <figure class="figure-sheet">
+    <div class="anatomy-plate">
+     <svg viewBox="0 0 780 770" role="img" aria-labelledby="anatomySvgTitle anatomySvgDesc">
+      <title id="anatomySvgTitle">Educational frontal section of the heart with its chambers and great vessels</title>
+      <desc id="anatomySvgDesc">Four chambers in schematic section: the right atrium and ventricle on the left of the image in blue-green, and the left atrium and ventricle on the right in reddish tones. Valves, septum, aorta, pulmonary vessels and venae cavae are represented. Numbered markers allow anatomical exploration. This is not a medical scan or a drawing with real measurements.</desc>
+      <rect width="780" height="770" fill="#fff8ed"/>
+      <g stroke="#dfd1c7" stroke-width="1" fill="none" opacity=".7"><path d="M0 80H780 M0 160H780 M0 240H780 M0 320H780 M0 400H780 M0 480H780 M0 560H780 M0 640H780 M0 720H780 M80 0V770 M160 0V770 M240 0V770 M320 0V770 M400 0V770 M480 0V770 M560 0V770 M640 0V770 M720 0V770"/></g>
+      <path d="M302 199 C212 145 127 209 126 321 C125 472 255 653 385 710 C518 676 653 462 627 318 C615 194 523 155 451 198 C389 164 342 170 302 199Z" fill="#bc6d77" stroke="#8e485d" stroke-width="14"/>
+      <path d="M303 211Q229 189 194 275Q159 418 320 590" fill="none" stroke="#dc9a9d" stroke-width="21"/>
+      <path d="M452 211Q558 172 588 287Q616 423 457 597" fill="none" stroke="#e6b9ad" stroke-width="30"/>
+      <path d="M394 228Q371 343 388 481L405 643" fill="none" stroke="#f7ddc9" stroke-width="17"/>
+      <path d="M228 269 Q314 208 378 286 L370 374 Q278 411 227 354Z" fill="#4b899b" stroke="#e5ece2" stroke-width="7"/>
+      <path d="M224 413 Q322 379 367 425 L385 617 Q273 589 240 515Z" fill="#3c7891" stroke="#a9d5d1" stroke-width="7"/>
+      <path d="M424 286 Q508 216 563 282 L546 358 Q458 398 421 369Z" fill="#c56f7a" stroke="#ffe1cd" stroke-width="7"/>
+      <path d="M424 422 Q528 376 568 441 Q572 526 414 626Z" fill="#ac465c" stroke="#f8d8c0" stroke-width="8"/>
+      <g fill="none" stroke-width="44" stroke-linecap="round"><path stroke="#518c9a" d="M278 266 L272 104"/><path stroke="#458c9b" d="M275 360L247 653"/><path stroke="#528f9c" d="M366 240Q366 125 474 145L587 151"/><path stroke="#ad5068" d="M469 235Q468 115 503 102Q566 60 585 152L586 237"/><path stroke="#bd6977" d="M553 302L684 273"/></g>
+      <g stroke="#f8e6d1" stroke-width="6" fill="none"><path d="M334 395L359 414L378 398 M422 405L438 386L458 403 M347 239L363 254L383 239 M440 239L457 256L474 239"/></g>
+      <g fill="none" stroke="#ad6275" stroke-width="6"><path d="M548 464 Q605 500 566 579 M549 520Q605 569 548 635 M520 557L478 618"/></g>
+      <g font-family="Georgia,serif" fill="#66515b" font-size="22"><text x="27" y="49">EDUCATIONAL ANTERIOR SECTION</text><text x="44" y="744">ANATOMICAL RIGHT</text><text x="506" y="744">ANATOMICAL LEFT</text></g>
+     </svg>
+     <button class="marker" type="button" data-structure="ra" aria-label="01: right atrium" aria-pressed="true">1</button>
+     <button class="marker" type="button" data-structure="rv" aria-label="02: right ventricle" aria-pressed="false">2</button>
+     <button class="marker" type="button" data-structure="la" aria-label="03: left atrium" aria-pressed="false">3</button>
+     <button class="marker" type="button" data-structure="lv" aria-label="04: left ventricle" aria-pressed="false">4</button>
+     <button class="marker" type="button" data-structure="tricuspid" aria-label="05: tricuspid valve" aria-pressed="false">5</button>
+     <button class="marker" type="button" data-structure="mitral" aria-label="06: mitral valve" aria-pressed="false">6</button>
+     <button class="marker" type="button" data-structure="pulmonary" aria-label="07: pulmonary valve" aria-pressed="false">7</button>
+     <button class="marker" type="button" data-structure="aortic" aria-label="08: aortic valve" aria-pressed="false">8</button>
+     <button class="marker" type="button" data-structure="vena" aria-label="09: venae cavae" aria-pressed="false">9</button>
+     <button class="marker" type="button" data-structure="pulmartery" aria-label="10: pulmonary arteries" aria-pressed="false">10</button>
+     <button class="marker" type="button" data-structure="pulmvein" aria-label="11: pulmonary veins" aria-pressed="false">11</button>
+     <button class="marker" type="button" data-structure="aorta" aria-label="12: aorta" aria-pressed="false">12</button>
+     <button class="marker" type="button" data-structure="septum" aria-label="13: septum" aria-pressed="false">13</button>
+     <button class="marker" type="button" data-structure="coronary" aria-label="14: coronary circulation" aria-pressed="false">14</button>
+    </div>
+    <figcaption>Figure 2. Original SVG illustration with interactive markers. Angles, dimensions and valve positions are simplified. The numbered points are not measurements or individualized structures from medical imaging.</figcaption>
+   </figure>
+   <div class="anatomy-sheet">
+    <span class="code" id="structureIndex">STRUCTURE 01 / 14</span><h3 id="structureName">Right atrium</h3><span class="type-tag" id="structureType">Receiving chamber</span>
+    <p id="structureDescription" role="status" aria-live="polite" aria-atomic="true">Receives blood returning from the systemic circulation through the venae cavae and coronary sinus. When the pressure difference permits, blood passes through the tricuspid valve into the right ventricle.</p>
+    <div class="why"><strong>Relationship to the rest of the system</strong><span id="structureLink">Systemic venous return → right atrium → tricuspid valve → right ventricle.</span></div>
+    <p id="structureNuance" style="font-size:.83rem">Right and left are defined according to the patient's anatomy, not the position of the drawing on the screen.</p>
+    <div class="anatomy-list" role="group" aria-label="Select an anatomical structure by name">
+     <button type="button" data-structure="ra" aria-pressed="true">01 · Right atrium</button>
+     <button type="button" data-structure="rv" aria-pressed="false">02 · Right ventricle</button>
+     <button type="button" data-structure="la" aria-pressed="false">03 · Left atrium</button>
+     <button type="button" data-structure="lv" aria-pressed="false">04 · Left ventricle</button>
+     <button type="button" data-structure="tricuspid" aria-pressed="false">05 · Tricuspid</button>
+     <button type="button" data-structure="mitral" aria-pressed="false">06 · Mitral</button>
+     <button type="button" data-structure="pulmonary" aria-pressed="false">07 · Pulmonary</button>
+     <button type="button" data-structure="aortic" aria-pressed="false">08 · Aortic</button>
+     <button type="button" data-structure="vena" aria-pressed="false">09 · Venae cavae</button>
+     <button type="button" data-structure="pulmartery" aria-pressed="false">10 · Pulmonary arteries</button>
+     <button type="button" data-structure="pulmvein" aria-pressed="false">11 · Pulmonary veins</button>
+     <button type="button" data-structure="aorta" aria-pressed="false">12 · Aorta</button>
+     <button type="button" data-structure="septum" aria-pressed="false">13 · Septum</button>
+     <button type="button" data-structure="coronary" aria-pressed="false">14 · Coronary vessels</button>
+    </div>
+   </div>
+  </div>
+  <div class="histology">
+   <article><h3>Endocardium</h3><p>Inner lining of the chambers and valve structures, essential to the interface between blood and tissue. It is not the muscular layer that generates the main force of ejection.</p></article>
+   <article><h3>Myocardium</h3><p>Layer of cardiac muscle responsible for contraction. Its thickness and organization vary between chambers: the left ventricle typically has a thicker wall than the right.</p></article>
+   <article><h3>Epicardium and pericardium</h3><p>The epicardium covers the surface of the heart; the pericardium is the sac surrounding it, with layers and fluid that facilitate its movement. These structures are distinct from the myocardium.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="circulation" aria-labelledby="circulationTitle">
+ <div class="wrap">
+  <div class="section-header"><span class="kicker">Plate 02 / Double circulation</span><div><h2 id="circulationTitle">Follow a portion of blood through the two circuits.</h2><p>Choose pulmonary circulation, systemic circulation or a complete narrative circuit. Move through the vessels and chambers to discover where gas exchange occurs and why arteries and veins are defined by the direction of flow, not oxygen content.</p></div></div>
+  <div class="circuit-choices" role="group" aria-label="Choose the blood journey circuit">
+   <button type="button" data-route="pulmonary" aria-pressed="true">Pulmonary circuit</button>
+   <button type="button" data-route="systemic" aria-pressed="false">Systemic circuit</button>
+   <button type="button" data-route="full" aria-pressed="false">Complete circuit</button>
+  </div>
+  <div class="circulation-grid">
+   <figure class="circulation-map is-paused" id="flowMap">
+    <svg viewBox="0 0 760 550" role="img" aria-labelledby="bloodSvgTitle bloodSvgDesc">
+     <title id="bloodSvgTitle">Two circulatory circuits passing through the heart, lungs and tissues</title>
+     <desc id="bloodSvgDesc">Original diagram: lungs above, tissues below and the heart in the center with its anatomical right and left sides. Blue arrows represent relatively less oxygenated blood going to the lungs or returning from tissues; red arrows represent more oxygenated blood returning from the lungs or going to tissues. Components of the selected circuit are highlighted.</desc>
+     <rect width="760" height="550" fill="#1b3740"/>
+     <g class="flow-section" data-map-loop="pulmonary">
+      <path d="M310 195Q196 98 156 149Q105 207 224 245" fill="none" stroke="#77b3c0" stroke-width="20" stroke-linecap="round"/>
+      <path d="M254 151Q339 90 365 165" fill="none" stroke="#77b3c0" stroke-width="12"/>
+      <path d="M178 145Q216 72 272 119" fill="none" stroke="#d0a2a5" stroke-width="21" stroke-linecap="round"/>
+      <path d="M375 154Q446 93 543 145Q613 195 500 245" fill="none" stroke="#df989d" stroke-width="20" stroke-linecap="round"/>
+      <g fill="#99b4aa" stroke="#dbe4d7" stroke-width="5"><path d="M143 68Q71 98 114 177Q167 226 278 190Q278 128 216 79Z"/><path d="M472 78Q548 51 614 129Q647 213 531 237L465 184Z"/></g>
+      <g fill="none" stroke="#557f8d" stroke-width="6"><path d="M196 102L229 170 M162 122L204 189 M531 115L498 187 M573 140L519 207"/></g>
+      <g fill="#d8efec" font-family="monospace" font-size="18"><text x="232" y="47">LUNGS / GAS EXCHANGE</text></g>
+     </g>
+     <g class="flow-section" data-map-loop="systemic">
+      <path d="M486 319Q680 323 674 416Q659 492 494 478" fill="none" stroke="#dc969b" stroke-width="21" stroke-linecap="round"/>
+      <path d="M241 479Q76 487 90 394Q103 333 301 320" fill="none" stroke="#7fb6c1" stroke-width="21" stroke-linecap="round"/>
+      <rect x="236" y="445" width="288" height="66" rx="30" fill="#829d8d" stroke="#cbdccb" stroke-width="5"/>
+      <g fill="#d9ece0" font-family="monospace" font-size="18"><text x="275" y="485">BODY TISSUES</text></g>
+     </g>
+     <g fill="#743d52" stroke="#e0b9ba" stroke-width="7"><path d="M306 240Q237 200 213 283Q190 373 379 426Q566 379 551 276Q532 205 454 237Q388 207 306 240Z"/></g>
+     <g fill="#568b9d"><ellipse cx="294" cy="288" rx="57" ry="39"/><path d="M237 324Q285 309 346 337L378 398Q273 381 237 324Z"/></g>
+     <g fill="#ce858c"><ellipse cx="448" cy="290" rx="57" ry="38"/><path d="M403 334Q455 312 519 326Q500 383 390 400Z"/></g>
+     <path d="M376 267L389 408" stroke="#eed8c3" stroke-width="14"/>
+     <g font-family="monospace" fill="#f3eadf" font-size="17"><text x="244" y="287">RA</text><text x="270" y="356">RV</text><text x="444" y="288">LA</text><text x="454" y="359">LV</text></g>
+     <g class="blooddot" fill="#ffedd4"><circle cx="196" cy="164" r="7"/><circle cx="597" cy="166" r="7"/><circle cx="627" cy="413" r="7"/><circle cx="130" cy="416" r="7"/></g>
+     <g fill="#e7f3ed" font-family="monospace" font-size="15"><text x="29" y="536">COLORS: RELATIVE OXYGENATION, NOT ACTUAL BLOOD COLOR</text></g>
+    </svg>
+    <figcaption>Figure 3. Original SVG circulation map. Arrows indicate general routes, and highlighting does not correspond to measured cell movement; the sides of the heart and capillaries are simplified. Pulmonary and systemic circulation operate simultaneously.</figcaption>
+    <div class="circ-key"><span><b style="background:#7fb6c1"></b>Lower oxygenation</span><span><b style="background:#df989d"></b>Higher oxygenation</span></div>
+   </figure>
+   <div class="circulation-panel">
+    <span class="phase-meta" id="routeIndex">PULMONARY CIRCUIT / STEP 1 OF 6</span>
+    <h3 id="routeName">Right ventricle</h3>
+    <p id="routeSummary">Blood travels from the right heart to the lungs and returns to the left atrium.</p>
+    <div class="step" role="status" aria-live="polite" aria-atomic="true"><strong id="routeStepTitle">Departure: right ventricle</strong><p id="routeStepDetail">During ventricular systole, the right ventricle ejects blood through the pulmonary valve when its pressure exceeds the pressure at the pulmonary outlet.</p></div>
+    <p class="circ-status" id="routeOxygen">Relative oxygenation: lower (before gas exchange in the lungs).</p>
+    <div class="circ-controls">
+     <button type="button" id="routePrev" class="secondary" disabled>Previous</button>
+     <button type="button" id="routeNext">Next step</button>
+     <button type="button" id="routeAuto" class="secondary" aria-pressed="false">Play steps</button>
+     <button type="button" id="routeReset" class="secondary">Reset</button>
+    </div>
+    <p style="font-size:.82rem;margin-top:20px">The duration of each step in this animation is not a measured physiological time. We do not use a patient's oxygen saturation, blood velocity or pressure values.</p>
+   </div>
+  </div>
+  <div class="circulation-note"><strong>Three fundamental distinctions:</strong> an artery is a vessel that carries blood <em>away</em> from the heart, and a vein carries it <em>back</em>. Thus, pulmonary arteries normally carry less oxygenated blood, and pulmonary veins return more oxygenated blood. Gas exchange occurs predominantly in the lung capillaries; systemic tissues receive O₂ and release CO₂, but transport and exchange do not all occur in a single drop of blood moving in sequence.</div>
+ </div>
+</section>
+
+<section class="section valves" aria-labelledby="valvesTitle">
+ <div class="wrap">
+  <div class="section-header"><span class="kicker">Plate 03 / Four valves</span><div><h2 id="valvesTitle">Valves respond to differences in pressure.</h2><p>Valve leaflets open when the pressure difference favors flow in the anatomical direction and close when that difference reverses. Papillary muscles and chordae tendineae help stabilize atrioventricular valves during contraction.</p></div></div>
+  <div class="valve-layout">
+   <figure class="valve-figure">
+    <svg viewBox="0 0 730 415" role="img" aria-labelledby="valveSvgTitle valveSvgDesc">
+     <title id="valveSvgTitle">Two types of heart valves: atrioventricular and semilunar</title>
+     <desc id="valveSvgDesc">Two simplified anatomical diagrams: on the left, atrioventricular valve leaflets supported by chordae tendineae; on the right, a semilunar valve with three cusps. Colors do not represent opening states or disease.</desc>
+     <rect width="730" height="415" fill="#fff9ef"/>
+     <g fill="none" stroke="#b4a39c" stroke-width="5"><ellipse cx="184" cy="140" rx="112" ry="59"/><ellipse cx="536" cy="140" rx="110" ry="60"/></g>
+     <g fill="#d6a4a9" stroke="#9a5b6b" stroke-width="6"><path d="M99 121Q152 175 183 145Q218 182 269 123Q247 222 183 212Q119 221 99 121Z"/><path d="M536 82Q595 96 597 144Q554 150 537 194Q519 146 475 145Q474 96 536 82Z"/></g>
+     <g stroke="#b08b8d" stroke-width="5" fill="none"><path d="M150 198L126 315 M186 199L186 336 M220 203L253 320"/></g>
+     <g fill="#8e5967"><ellipse cx="128" cy="319" rx="17" ry="33"/><ellipse cx="251" cy="319" rx="17" ry="33"/></g>
+     <g fill="#6b4f55" font-family="Georgia,serif" font-size="23"><text x="55" y="389">Atrioventricular</text><text x="463" y="389">Semilunar</text></g>
+    </svg>
+    <figcaption>Figure 4. Valve types in original SVG illustrations. The illustration does not represent exact valve anatomy, disease stage or dynamic state; the next plate shows the logic of opening by phase.</figcaption>
+   </figure>
+   <div class="valve-copy">
+    <h3>Tricuspid and mitral</h3><p>These are atrioventricular valves: the tricuspid between the right atrium and ventricle, and the mitral between the left atrium and ventricle. Their leaflets are supported by chordae tendineae and papillary muscles, which help prevent excessive prolapse during systole.</p>
+    <h3>Pulmonary and aortic</h3><p>These are semilunar valves at the ventricular outlets. The pulmonary valve regulates passage to the pulmonary trunk, and the aortic valve to the aorta. They normally open during ventricular ejection and close during relaxation when arterial pressure exceeds ventricular pressure.</p>
+    <div class="valve-note"><strong>They do not need to "decide":</strong> under physiological conditions, opening and closing result mainly from instantaneous pressure differences and their mechanical properties. Valve regurgitation or stenosis alters this behavior and requires clinical assessment; neither is simulated here.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="cycle" aria-labelledby="cycleTitle">
+ <div class="wrap">
+  <div class="section-header"><span class="kicker">Plate 04 / Five mechanical states</span><div><h2 id="cycleTitle">A heartbeat is a sequence of states, not a single squeeze.</h2><p>Choose a phase of the idealized cardiac cycle. The panel indicates which group of valves is open and how pressure differences affect flow. In reality, the cycle is continuous and durations change with heart rate.</p></div></div>
+  <div class="cycle-layout">
+   <figure class="cycle-figure" id="cycleFigure">
+    <svg viewBox="0 0 770 520" role="img" aria-labelledby="cycleSvgTitle cycleSvgDesc">
+     <title id="cycleSvgTitle">Educational diagram of the heart with four valves and a phase indicator</title>
+     <desc id="cycleSvgDesc">Simplified geometric section with two atria and two ventricles. Four status circles for the tricuspid, mitral, pulmonary and aortic valves are highlighted when the corresponding valve is open in the selected phase. Adjacent text provides the states for screen readers.</desc>
+     <rect width="770" height="520" fill="#fff9ef"/>
+     <path d="M379 77V444" stroke="#e2cdc7" stroke-width="17"/>
+     <g fill="#78a3ac" stroke="#37768a" stroke-width="6"><rect x="101" y="75" width="251" height="155" rx="55"/><rect x="101" y="280" width="251" height="155" rx="66"/></g>
+     <g fill="#dca4a7" stroke="#aa6474" stroke-width="6"><rect x="413" y="75" width="246" height="155" rx="55"/><rect x="413" y="280" width="246" height="155" rx="66"/></g>
+     <g font-family="Georgia,serif" font-size="25" text-anchor="middle" fill="#fdf7ec"><text x="228" y="157">Right atrium</text><text x="228" y="365">Right ventricle</text><text x="539" y="157">Left atrium</text><text x="539" y="365">Left ventricle</text></g>
+     <g fill="#fef6d8" stroke="#6a5964" stroke-width="5"><circle cx="227" cy="255" r="29"/><circle cx="540" cy="255" r="29"/><circle cx="232" cy="51" r="24"/><circle cx="544" cy="51" r="24"/></g>
+     <g fill="#6a495c" font-family="monospace" text-anchor="middle" font-size="17" font-weight="800"><text x="227" y="261">T</text><text x="540" y="261">M</text><text x="232" y="57">P</text><text x="544" y="57">A</text></g>
+     <g fill="none" stroke="#c8afa7" stroke-width="5" stroke-linecap="round"><path d="M227 285V312 M540 285V312 M232 27V5 M544 27V5"/></g>
+     <g class="cycle-lamp" data-valve-lamp="tricuspid" fill="#38877b"><circle cx="280" cy="251" r="12"/></g>
+     <g class="cycle-lamp" data-valve-lamp="mitral" fill="#38877b"><circle cx="596" cy="251" r="12"/></g>
+     <g class="cycle-lamp off" data-valve-lamp="pulmonary" fill="#38877b"><circle cx="275" cy="45" r="11"/></g>
+     <g class="cycle-lamp off" data-valve-lamp="aortic" fill="#38877b"><circle cx="585" cy="45" r="11"/></g>
+     <g font-family="monospace" font-size="16" fill="#756068"><text x="27" y="479">T TRICUSPID · M MITRAL · P PULMONARY · A AORTIC</text><text x="29" y="502">VISIBLE GREEN DOT = OPEN IN THE IDEALIZED PHASE</text></g>
+    </svg>
+    <figcaption>Figure 5. Valve states in an original SVG. A visible green marker indicates "open" in the selected educational phase; its absence indicates "closed". The graphical position of the valves is not a surgical reconstruction.</figcaption>
+   </figure>
+   <div class="cycle-panel">
+    <span class="kicker" id="cycleCount">PHASE 1 OF 5</span><h3 id="cycleName">Ventricular filling</h3>
+    <p id="cycleExplanation" role="status" aria-live="polite" aria-atomic="true">During much of ventricular diastole, atrial pressure favors flow through the open atrioventricular valves, while the semilunar valves remain closed.</p>
+    <div class="cycle-phase" role="group" aria-label="Choose a phase of the cardiac cycle">
+     <button type="button" data-cycle="filling" aria-pressed="true">01 · Ventricular filling</button>
+     <button type="button" data-cycle="atrial" aria-pressed="false">02 · Atrial systole</button>
+     <button type="button" data-cycle="isocontract" aria-pressed="false">03 · Isovolumetric contraction</button>
+     <button type="button" data-cycle="ejection" aria-pressed="false">04 · Ventricular ejection</button>
+     <button type="button" data-cycle="isorelax" aria-pressed="false">05 · Isovolumetric relaxation</button>
+    </div>
+    <div class="cycle-badges">
+     <div class="badge" id="avState"><span>Tricuspid and mitral</span><b>OPEN</b></div>
+     <div class="badge closed" id="semState"><span>Pulmonary and aortic</span><b>CLOSED</b></div>
+    </div>
+    <div class="cycle-actions">
+     <button type="button" id="cyclePrevious" class="alt">Previous</button>
+     <button type="button" id="cycleNext">Next phase</button>
+     <button type="button" id="cycleAuto" class="alt" aria-pressed="false">Play cycle</button>
+     <button type="button" id="cycleReset" class="alt">Restart</button>
+    </div>
+    <p style="font-size:.81rem;color:#776a71;margin-top:18px">Playback can be paused and each phase lasts the same amount of time solely for visual convenience. This equality does not represent physiological duration.</p>
+  </div>
+  </div>
+ </div>
+</section>
+
+<section class="section pressure wrap" aria-labelledby="pressureTitle">
+ <div class="section-header"><span class="kicker">Plate 05 / Pressure and pulse</span><div><h2 id="pressureTitle">Blood flows along pressure gradients.</h2><p>Contraction and relaxation generate pressure changes throughout the cycle. The measurement called "blood pressure" refers to a specific variable, not an identical pressure in every chamber and vessel.</p></div></div>
+ <div class="pressure-grid">
+  <figure class="pressure-figure">
+   <svg viewBox="0 0 790 490" role="img" aria-labelledby="pressureSvgTitle pressureSvgDesc">
+    <title id="pressureSvgTitle">Conceptual tracings of arterial and ventricular pressure during a cycle</title>
+    <desc id="pressureSvgDesc">Graph without values in millimeters of mercury: a high red curve symbolizes systemic arterial pressure, a lower blue curve represents pulmonary pressure, and a pink curve illustrates ventricular pressure elevation. The scales are separate and not proportional; the graph does not reproduce a clinical tracing and should not be used to interpret examinations.</desc>
+    <rect width="790" height="490" fill="#fffcf3"/>
+    <g stroke="#e1d9d0" stroke-width="2"><path d="M88 70H747 M88 145H747 M88 220H747 M88 295H747 M88 370H747 M88 445H747 M88 70V447 M253 70V447 M418 70V447 M583 70V447 M747 70V447"/></g>
+    <path d="M88 45V448H749" fill="none" stroke="#8c827d" stroke-width="4"/>
+    <path d="M95 243Q154 243 182 135Q220 76 283 112Q328 150 386 176Q456 207 527 215Q589 228 630 123Q667 80 744 159" fill="none" stroke="#a95062" stroke-width="9"/>
+    <path d="M95 337Q161 338 194 286Q230 254 278 302Q350 329 463 338Q576 345 628 289Q660 263 744 314" fill="none" stroke="#3e7f8f" stroke-width="9"/>
+    <path d="M95 423Q166 425 188 348Q215 226 266 214Q315 237 340 370Q374 419 513 422Q599 429 620 355Q642 235 681 228Q722 245 744 388" fill="none" stroke="#d397a0" stroke-width="7" stroke-dasharray="11 9"/>
+    <g font-family="Georgia,serif" font-size="22" fill="#654f5b"><text x="110" y="38">Pressure (qualitative)</text><text x="476" y="479">Time in cycle →</text></g>
+    <g font-family="monospace" font-size="17"><text x="430" y="104" fill="#9c4760">Systemic arterial</text><text x="424" y="295" fill="#31788a">Pulmonary (schematic)</text><text x="351" y="395" fill="#ab6c7e">Ventricular (schematic)</text></g>
+   </svg>
+   <figcaption>Figure 6. Purely conceptual SVG tracings; they do not display mmHg, measured times, proportional relationships between curves or synchronization for clinical use.</figcaption>
+  </figure>
+  <div>
+   <h3>Systole and diastole</h3><p>Ventricular systole refers to contraction associated with ejection when the outlet valves are open. Ventricular diastole involves relaxation and filling, including phases without volume change and phases with flow. Atrial contraction occurs at the end of ventricular diastole in an organized cycle.</p>
+   <h3>Systolic and diastolic blood pressure</h3><p>The systolic value typically reflects maximum arterial pressure in the cycle, and the diastolic value the minimum. Clinical measurement uses specific techniques and should not be inferred from the strength of an arrow, colors or an arbitrary heartbeat value in our laboratory.</p>
+   <div class="pressure-formula">Flow depends on pressure differences and resistance to flow.
+    <small>The pulmonary circuit normally operates at lower pressures than systemic circulation, but physiological variations and diseases exist. The diagram does not simulate hemodynamics, valve disease, blood pressure or individual vital signs.</small>
+   </div>
+   <h3>What about the pulse?</h3><p>Blood ejected by the left ventricle generates a pressure wave that propagates through the arteries. A palpable pulse is a manifestation of this wave, not the movement of the same portion of blood through an artery at the speed of the wave.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section conduction" aria-labelledby="electricTitle">
+ <div class="wrap">
+  <div class="section-header"><span class="kicker">Plate 06 / Electrical conduction</span><div><h2 id="electricTitle">The heart has its own synchronization system.</h2><p>The sinoatrial node generates impulses that propagate through atrial tissue, reach the atrioventricular node and travel along specialized pathways to the ventricles. This coordination enables sequential activation of the atria and ventricles, producing organized contractions.</p></div></div>
+  <div class="conduction-grid">
+   <figure class="conduction-figure is-paused" id="electricFigure">
+    <svg viewBox="0 0 760 600" role="img" aria-labelledby="electricSvgTitle electricSvgDesc">
+     <title id="electricSvgTitle">Schematic tracing of the heart's electrical conduction system</title>
+     <desc id="electricSvgDesc">Stylized purple heart with five yellow regions: the sinoatrial node in the right atrium, atrial conduction, atrioventricular node, bundle of His with branches, and Purkinje network in the ventricles. Numbered points correspond to explanatory buttons. The lines are not an ECG or an exact anatomical pathway.</desc>
+     <rect width="760" height="600" fill="#423546"/>
+     <path d="M323 138Q231 95 194 173Q163 282 366 509Q577 334 540 192Q511 114 421 155Q382 121 323 138Z" fill="#71485e" stroke="#d2a6b6" stroke-width="9"/>
+     <path d="M369 173V476" stroke="#e2c2bf" stroke-width="10"/>
+     <path class="pulse-path" d="M293 181Q285 231 350 255L370 291V378L312 442 M370 378L453 443 M370 295L460 231" fill="none" stroke="#e6d38d" stroke-width="7"/>
+     <g fill="#f4d69b" stroke="#f8efc5" stroke-width="5"><circle cx="293" cy="182" r="17"/><circle cx="371" cy="291" r="16"/><circle cx="372" cy="379" r="16"/><circle cx="310" cy="444" r="15"/><circle cx="454" cy="444" r="15"/></g>
+     <g font-family="monospace" font-size="21" fill="#f7e8dc"><text x="52" y="79">CONDUCTION SYSTEM</text><text x="34" y="198">SA ①</text><text x="35" y="296">AV ③</text><text x="482" y="326">HIS ④</text><text x="455" y="520">PURKINJE ⑤</text><text x="31" y="558" font-size="16">TRACING NOT TO SCALE / NOT AN ECG</text></g>
+    </svg>
+    <figcaption>Figure 7. Original SVG electrical network. Locations, branches and pathways are simplified; the animated pulses do not measure heart rate or represent a real electrocardiogram.</figcaption>
+   </figure>
+   <div class="conduction-panel">
+    <span class="kicker" id="electricIndex">STEP 1 / 5</span><h3 id="electricName">Sinoatrial (SA) node</h3>
+    <p id="electricDesc" role="status" aria-live="polite" aria-atomic="true">Group of specialized cells in the right atrium that normally initiates the electrical impulse of sinus rhythm.</p>
+    <div class="elec-choices" role="group" aria-label="Choose a stage of the conduction system">
+     <button type="button" data-electric="sa" aria-pressed="true">01 · SA node</button>
+     <button type="button" data-electric="atria" aria-pressed="false">02 · Propagation through the atria</button>
+     <button type="button" data-electric="av" aria-pressed="false">03 · AV node and delay</button>
+     <button type="button" data-electric="his" aria-pressed="false">04 · Bundle of His and branches</button>
+     <button type="button" data-electric="purkinje" aria-pressed="false">05 · Purkinje fibers</button>
+    </div>
+    <div class="elec-feedback" id="electricWhy">The SA node is the usual physiological pacemaker. Its firing rate is modulated by the autonomic nervous system and other factors; the signal travels through the atrial muscle.</div>
+    <div class="elec-actions"><button type="button" id="pauseElectric" class="motion-btn" aria-pressed="true">Resume electrical animation</button></div>
+    <p style="font-size:.84rem;margin-top:18px">An ECG records potential differences on the body surface related to the heart's electrical activity, but is not a literal drawing of fibers. Rhythms and conduction blocks require specific clinical analysis.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section co-lab" aria-labelledby="coTitle">
+ <div class="wrap">
+  <div class="section-header"><span class="kicker">Plate 07 / Conceptual experiment</span><div><h2 id="coTitle">Heart rate and ejected volume change flow per minute.</h2><p>In the introductory cardiac output formula, we multiply heart rate by stroke volume. Change two hypothetical parameters and observe the arithmetic without interpreting the result as a clinical measurement.</p></div></div>
+  <div class="co-grid">
+   <div class="co-controls">
+    <span class="kicker">LABORATORY / BASIC HEMODYNAMICS</span>
+    <h3>Two different parameters</h3>
+    <p>These controls do not measure the learner or describe a patient. Values were chosen solely to create possible combinations of units in a calculation.</p>
+    <label for="heartRate">Hypothetical heart rate <output id="heartRateOut" for="heartRate">70 bpm</output></label>
+    <input type="range" id="heartRate" min="40" max="140" step="5" value="70"/>
+    <label for="strokeVolume">Hypothetical volume per beat <output id="strokeVolumeOut" for="strokeVolume">70 mL</output></label>
+    <input type="range" id="strokeVolume" min="30" max="120" step="5" value="70"/>
+    <div class="co-actions"><button type="button" id="resetCO">Reset example</button></div>
+    <p style="font-size:.82rem">In physiology, heart rate and stroke volume are not independent in every situation. Values vary with health conditions, activity, filling, contractility, venous return and vascular resistance.</p>
+   </div>
+   <div class="co-readout">
+    <h3>Calculated cardiac output</h3>
+    <div class="result" role="status" aria-live="polite" aria-atomic="true">
+     <strong id="coResult">4.90 L/min</strong>
+     <small id="coSentence">70 beats/min × 70 mL/beat = 4,900 mL/min = 4.90 L/min.</small>
+    </div>
+    <div class="formula">CO = HR × SV</div>
+    <p>HR: heart rate in beats/min. SV: stroke volume in mL/beat. The unit "beat" cancels out, leaving mL/min; divide by 1,000 to convert to L/min.</p>
+    <p><strong>What this calculation does not tell us:</strong> it does not estimate blood pressure, oxygen saturation, ejection fraction, actual measured cardiac output, disease severity or exercise safety. A change in heart rate does not imply a proportional increase in cardiac output in a real organism, because stroke volume may also change.</p>
+  </div>
+  </div>
+ </div>
+</section>
+
+<section class="section prevention" aria-labelledby="preventionTitle">
+ <div class="wrap">
+  <div class="section-header"><span class="kicker">Plate 08 / Caring for circulation</span><div><h2 id="preventionTitle">Cardiovascular health is about more than counting heartbeats.</h2><p>Prevention involves habits, social and environmental conditions, access to primary care, assessment of risk factors and treatment when indicated. Individual risk cannot be predicted from this activity's diagrams.</p></div></div>
+  <div class="prevent-grid">
+   <figure class="prevent-figure">
+    <svg viewBox="0 0 790 490" role="img" aria-labelledby="preventionSvgTitle preventionSvgDesc">
+     <title id="preventionSvgTitle">Illustration of cardiovascular prevention with a heart, walking, nutrition and health monitoring</title>
+     <desc id="preventionSvgDesc">Original schematic scientific illustration divided into four areas: a stylized heart, a person walking, varied foods and a health monitoring record. It is not associated with a real person or quantitative clinical results.</desc>
+     <rect width="790" height="490" fill="#fff7ed"/>
+     <path d="M395 0V490 M0 245H790" stroke="#ddc7ba" stroke-width="4"/>
+     <path d="M184 76C102 15 62 121 96 179Q135 225 194 229Q300 184 296 126Q282 36 184 76Z" fill="#a95266" stroke="#80384f" stroke-width="8"/>
+     <path d="M184 100Q142 70 121 127 M195 116Q252 72 270 129" fill="none" stroke="#dba7a5" stroke-width="9"/>
+     <g fill="none" stroke="#547f82" stroke-width="13" stroke-linecap="round"><circle cx="592" cy="67" r="25" fill="#b2d7ca"/><path d="M592 96L566 158L632 172 M566 159L529 218 M570 158L601 220 M594 109L665 135"/></g>
+     <g fill="#d9a76f" stroke="#b78353" stroke-width="6"><ellipse cx="126" cy="378" rx="52" ry="61"/><ellipse cx="270" cy="375" rx="54" ry="49"/></g>
+     <g fill="#75a782" stroke="#53875b" stroke-width="4"><path d="M126 318Q84 296 99 280Q129 279 145 323Z"/><path d="M271 333Q255 296 290 288Q300 308 280 337Z"/></g>
+     <rect x="507" y="289" width="186" height="143" rx="6" fill="#eee3d7" stroke="#a29d9b" stroke-width="6"/>
+     <path d="M544 327H652 M543 354H660 M543 381H629" stroke="#648f91" stroke-width="6"/>
+     <g font-family="Georgia,serif" font-size="21" fill="#624c53"><text x="28" y="46">HEART</text><text x="466" y="45">MOVEMENT</text><text x="24" y="468">NUTRITION</text><text x="466" y="468">MONITORING</text></g>
+    </svg>
+    <figcaption>Figure 8. Prevention panel in an original SVG, without individual data or a promise of absolute prevention. Measures must take age, personal circumstances, environment and health guidance into account.</figcaption>
+   </figure>
+   <div>
+    <h3>Anatomical knowledge and prevention complement one another.</h3>
+    <p>Cardiovascular diseases have multiple determinants. The World Health Organization emphasizes reducing tobacco use, regular physical activity, an appropriate diet and reducing harmful alcohol use, along with managing blood pressure, diabetes, lipids and environmental factors such as air pollution.</p>
+    <p>Collective interventions matter: access to healthy food, safe active transport, spaces for activity, health services and opportunities for care affect population outcomes. Specific treatments and individual goals depend on professionals and clinical context.</p>
+    <p><strong>Seek urgent medical care</strong> for potentially serious symptoms, such as persistent chest pain or pressure, severe shortness of breath, fainting or sudden neurological signs, through local services. This atlas does not identify causes, offer triage or replace assessment by healthcare professionals.</p>
+   </div>
+  </div>
+  <div class="prevent-items">
+   <article><h3>Tobacco and smoke</h3><p>Avoiding tobacco and secondhand smoke reduces important risks, with professional cessation support when necessary.</p></article>
+   <article><h3>Physical activity</h3><p>Regular movement appropriate to individual ability and circumstances offers benefits; the plan depends on age and health.</p></article>
+   <article><h3>Diet and salt</h3><p>Dietary patterns with varied foods and attention to salt and fats help with prevention; individual needs vary.</p></article>
+   <article><h3>Blood pressure awareness</h3><p>Appropriate blood pressure monitoring and treatment of hypertension when indicated play an important role.</p></article>
+   <article><h3>Metabolic conditions</h3><p>Diabetes and lipid abnormalities warrant assessment and specific therapeutic strategies.</p></article>
+   <article><h3>Access and environment</h3><p>Pollution, income, living conditions and access to care influence cardiovascular health and require collective responses.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="quiz" aria-labelledby="quizTitle">
+ <div class="wrap">
+  <div class="section-header"><span class="kicker">Plate 09 / Field review</span><div><h2 id="quizTitle">Test what you learned without memorizing the route backwards.</h2><p>Six questions on anatomical and physiological interpretation. Feedback explains relationships between structures; no answer or grade is sent to external services or stored in the browser.</p></div></div>
+  <div class="quiz-grid">
+   <div class="quiz-side"><h3>A coherent flow explains each step.</h3><p>As you review, remember the differences between pulmonary and systemic circulation, atrioventricular and semilunar valves, muscle contraction and electrical activation, and educational calculations and clinical assessment.</p><p>Return to the atlas as often as necessary. The aim is not to make a correct diagnosis, but to recognize structures and mechanisms.</p></div>
+   <form id="quizForm" novalidate>
+    <fieldset class="question" data-answer="b" data-explain="The right ventricle pumps blood through the pulmonary valve into the pulmonary arteries and lungs, where gas exchange occurs.">
+     <legend>1. Where does the blood that will travel through the pulmonary arteries leave from?</legend>
+     <label><input type="radio" name="q1" value="a"> Directly from the left atrium to the aorta.</label>
+     <label><input type="radio" name="q1" value="b"> From the right ventricle through the pulmonary valve.</label>
+     <label><input type="radio" name="q1" value="c"> From the left ventricle through the mitral valve.</label>
+     <p class="question-feedback" aria-live="polite"></p>
+    </fieldset>
+    <fieldset class="question" data-answer="c" data-explain="Arteries are defined by flow away from the heart. Pulmonary arteries normally carry less oxygenated blood to the lungs; pulmonary veins return more oxygenated blood.">
+     <legend>2. Why do pulmonary arteries normally carry less oxygenated blood?</legend>
+     <label><input type="radio" name="q2" value="a"> Because artery always means blood with a high oxygen content.</label>
+     <label><input type="radio" name="q2" value="b"> Because the lungs do not receive blood.</label>
+     <label><input type="radio" name="q2" value="c"> Because an artery is a vessel carrying blood away from the heart, not a fixed oxygen level.</label>
+     <p class="question-feedback" aria-live="polite"></p>
+    </fieldset>
+    <fieldset class="question" data-answer="a" data-explain="During ventricular ejection, ventricular pressure exceeds downstream pressure in the great arteries and opens the semilunar valves; the atrioventricular valves are closed.">
+     <legend>3. During normal ventricular ejection, which combination is expected?</legend>
+     <label><input type="radio" name="q3" value="a"> Pulmonary and aortic valves open; tricuspid and mitral valves closed.</label>
+     <label><input type="radio" name="q3" value="b"> All four open.</label>
+     <label><input type="radio" name="q3" value="c"> Only the tricuspid and mitral valves open.</label>
+     <p class="question-feedback" aria-live="polite"></p>
+    </fieldset>
+    <fieldset class="question" data-answer="b" data-explain="The SA node normally initiates the impulse, which propagates through the atria; the AV node introduces a delay, and the His-Purkinje pathways distribute activation to the ventricles.">
+     <legend>4. Which description corresponds to physiological electrical conduction?</legend>
+     <label><input type="radio" name="q4" value="a"> Electricity starts in the lungs and goes directly to the aorta.</label>
+     <label><input type="radio" name="q4" value="b"> SA node, atria, AV node, bundle and branches, Purkinje fibers.</label>
+     <label><input type="radio" name="q4" value="c"> All electrical activity comes from the skeletal muscles of the hand.</label>
+     <p class="question-feedback" aria-live="polite"></p>
+    </fieldset>
+    <fieldset class="question" data-answer="a" data-explain="70 beats/min × 70 mL/beat = 4,900 mL/min = 4.90 L/min. This result is an application of the formula, not a measurement of the learner.">
+     <legend>5. In a hypothetical example, HR = 70 bpm and SV = 70 mL/beat. What is HR × SV?</legend>
+     <label><input type="radio" name="q5" value="a"> 4.90 L/min, solely as the model's result.</label>
+     <label><input type="radio" name="q5" value="b"> 70 mmHg, as a blood pressure measurement.</label>
+     <label><input type="radio" name="q5" value="c"> 140% oxygen saturation.</label>
+     <p class="question-feedback" aria-live="polite"></p>
+    </fieldset>
+    <fieldset class="question" data-answer="c" data-explain="Cardiovascular prevention integrates habits, risk factor monitoring, care and social and environmental conditions, while the atlas provides neither diagnosis nor individual risk stratification.">
+     <legend>6. Which statement about prevention and this activity is correct?</legend>
+     <label><input type="radio" name="q6" value="a"> The laboratory calculates individual heart attack risk.</label>
+     <label><input type="radio" name="q6" value="b"> Counting heartbeats alone replaces monitoring blood pressure and other factors.</label>
+     <label><input type="radio" name="q6" value="c"> Prevention involves individual and collective factors and appropriate care; the atlas does not replace a medical consultation.</label>
+     <p class="question-feedback" aria-live="polite"></p>
+    </fieldset>
+    <div class="quiz-actions"><button type="button" id="gradeQuiz">Check with explanations</button><button type="reset" class="alt">Repeat review</button></div>
+    <p id="quizResult" class="quiz-result" role="status" aria-live="polite"></p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="epilogue">
+ <div class="wrap"><span class="kicker" style="color:#f0c7c1">End of the journey / essential concept</span><h2>The heart is not merely an organ that beats. It is a double, electrical and muscular pump integrated into two circuits that work together.</h2><p>When you recognize the anatomy, you understand why valves open, where oxygenation occurs, how impulses organize contraction and why clinical measurements require instruments and context. This understanding is a starting point for studying the cardiovascular system, not a diagnostic method.</p></div>
+</section>
+
+<section class="references wrap" aria-labelledby="refTitle">
+ <h2 id="refTitle">References and illustration statement</h2>
+ <p>Eight original SVG illustrations were drawn for this page: the opening heart illustration, explorable anatomical section, double circulation diagram, two valve types, five valve states, conceptual pressure curves, electrical network and prevention panel. No photographs, examinations, patient images or clinical measurements were incorporated. The figures are educational and do not replace anatomical images, echocardiography, ECG or professional assessment.</p>
+ <p>Medical sources: <a href="https://www.nhlbi.nih.gov/health/heart/anatomy" target="_blank" rel="noopener noreferrer">NIH/NHLBI - What the Heart Looks Like</a>; <a href="https://www.nhlbi.nih.gov/health/heart/blood-flow" target="_blank" rel="noopener noreferrer">NIH/NHLBI - How Blood Flows through the Heart</a>; <a href="https://www.nhlbi.nih.gov/health/heart/heart-beats" target="_blank" rel="noopener noreferrer">NIH/NHLBI - How the Heart Beats</a>; <a href="https://www.cdc.gov/heart-defects/how-the-heart-works/index.html" target="_blank" rel="noopener noreferrer">CDC - How the Heart Works</a>; <a href="https://www.heart.org/en/health-topics/heart-valve-problems-and-disease/about-heart-valves" target="_blank" rel="noopener noreferrer">American Heart Association - Heart Valves and Circulation</a>; <a href="https://my.clevelandclinic.org/health/body/21648-heart-conduction-system" target="_blank" rel="noopener noreferrer">Cleveland Clinic - Heart Conduction System</a>; <a href="https://www.ncbi.nlm.nih.gov/books/NBK470455/" target="_blank" rel="noopener noreferrer">NCBI Bookshelf - Physiology, Cardiac Output</a>; <a href="https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)" target="_blank" rel="noopener noreferrer">WHO - Cardiovascular Diseases</a>.</p>
+</section>
+</main>
+<script>
+(function(){
+"use strict";
+var d=document,byId=function(id){return d.getElementById(id);};
+var fmt=function(v,p){return Number(v).toLocaleString("en-US",{minimumFractionDigits:p,maximumFractionDigits:p});};
+function activate(buttons,key,val){buttons.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset[key]===val));});}
+var heroPaused=false,allPaused=false;
+byId("pauseHero").addEventListener("click",function(){
+ heroPaused=!heroPaused;
+ byId("heroFigure").classList.toggle("is-paused",heroPaused);
+ byId("pauseHero").setAttribute("aria-pressed",String(heroPaused));
+ byId("pauseHero").textContent=heroPaused?"Resume illustrative heartbeat":"Pause illustrative heartbeat";
+});
+byId("pauseAll").addEventListener("click",function(){
+ allPaused=!allPaused;
+ d.body.classList.toggle("motion-paused",allPaused);
+ byId("pauseAll").setAttribute("aria-pressed",String(allPaused));
+ byId("pauseAll").textContent=allPaused?"Resume all animations":"Pause all animations";
+ if(allPaused){stopRoute();stopCycle();}
+});
+var anatomy={
+ ra:{name:"Right atrium",type:"Receiving chamber",description:"Receives systemic venous blood through the venae cavae and blood from the coronary circulation itself through the coronary sinus. The atrium communicates with the right ventricle through the tricuspid valve.",link:"Venae cavae and coronary sinus → right atrium → tricuspid valve → right ventricle.",nuance:"Anatomical right is the patient's right side, on the left in a frontal view."},
+ rv:{name:"Right ventricle",type:"Pulmonary ejection chamber",description:"Pumps relatively less oxygenated blood into the pulmonary trunk and arteries when its pressure exceeds the pulmonary outlet pressure and the valve opens.",link:"Right atrium → tricuspid valve → right ventricle → pulmonary valve → pulmonary trunk.",nuance:"Its working pressure is typically lower than that of the left ventricle in normal circulation."},
+ la:{name:"Left atrium",type:"Pulmonary receiving chamber",description:"Receives more oxygenated blood carried by the pulmonary veins after gas exchange in the lungs. Passes blood to the left ventricle through the mitral valve.",link:"Pulmonary veins → left atrium → mitral valve → left ventricle.",nuance:"Blood in the pulmonary veins is normally more oxygenated: they are not an exception to the definition of a vein."},
+ lv:{name:"Left ventricle",type:"Systemic ejection chamber",description:"Pumps blood into the aorta and the rest of the body. Its muscular wall is typically thicker, reflecting the greater work against the systemic circulation.",link:"Left atrium → mitral valve → left ventricle → aortic valve → aorta.",nuance:"A thicker wall does not justify inferring individual strength or function without examination."},
+ tricuspid:{name:"Tricuspid valve",type:"Right atrioventricular valve",description:"Between the right atrium and right ventricle. Opens during filling when the gradient favors flow; closes during ventricular contraction. Chordae tendineae and papillary muscles limit leaflet displacement.",link:"Right atrium → tricuspid valve → right ventricle.",nuance:"Opening results from pressure gradients and mechanical properties."},
+ mitral:{name:"Mitral (bicuspid) valve",type:"Left atrioventricular valve",description:"Allows blood to pass from the left atrium to the left ventricle during filling. Leaflets, chordae and papillary muscles help prevent significant backflow during systole.",link:"Left atrium → mitral valve → left ventricle.",nuance:"This is not the valve that controls outflow from the ventricle to the aorta."},
+ pulmonary:{name:"Pulmonary valve",type:"Right semilunar valve",description:"Located at the right ventricular outlet to the pulmonary trunk. Opens when ventricular pressure exceeds pulmonary arterial pressure, allowing ejection.",link:"Right ventricle → pulmonary valve → pulmonary arteries.",nuance:"Closes after ejection, when the gradient favoring opening reverses."},
+ aortic:{name:"Aortic valve",type:"Left semilunar valve",description:"Controls passage from the left ventricle to the aorta. Opens during ejection when ventricular pressure exceeds aortic pressure.",link:"Left ventricle → aortic valve → aorta.",nuance:"The closed valve prevents significant backflow into the ventricle during relaxation."},
+ vena:{name:"Superior and inferior venae cavae",type:"Great return veins",description:"The superior vena cava carries blood from the upper body and the inferior vena cava, broadly speaking, from the lower body. Both carry blood to the right atrium.",link:"Systemic tissues → systemic veins → venae cavae → right atrium.",nuance:"Venous return from the heart muscle itself includes the coronary sinus."},
+ pulmartery:{name:"Pulmonary trunk and arteries",type:"Outflow to the lungs",description:"Carry blood from the right ventricle to the lungs. They are arteries because they leave the heart, even though they carry relatively less oxygenated blood.",link:"Right ventricle → pulmonary valve → pulmonary trunk/arteries → lung capillaries.",nuance:"The educational blue color does NOT correspond to the actual color of blood in these vessels."},
+ pulmvein:{name:"Pulmonary veins",type:"Return from the lungs",description:"In typical anatomy, four pulmonary veins carry more oxygenated blood from the lungs to the left atrium.",link:"Pulmonary capillaries → pulmonary veins → left atrium.",nuance:"Anatomical variations exist; the atlas presents the general arrangement."},
+ aorta:{name:"Aorta",type:"Largest systemic artery",description:"Receives blood ejected by the left ventricle and distributes it to the systemic circulation through its branches. Coronary arteries originate at the aortic root.",link:"Left ventricle → aortic valve → aorta → systemic arteries → tissues.",nuance:"Arterial pressures are not uniform in all the body's vessels."},
+ septum:{name:"Cardiac septum",type:"Dividing wall",description:"Septal structures separate the right and left chambers. The interventricular septum contributes to ventricular structure and contraction.",link:"Separates the right and left pathways, keeping the circuits appropriately distinct in typical anatomy.",nuance:"The drawing simplifies the atrial and ventricular septa and the three-dimensional geometry."},
+ coronary:{name:"Coronary circulation",type:"Myocardial blood supply",description:"Coronary arteries, originating near the aortic root, supply the heart muscle; cardiac veins return blood to the venous circulation, largely through the coronary sinus.",link:"Aorta → coronary arteries → myocardial capillaries → cardiac veins → right atrium.",nuance:"The heart itself needs oxygen; blood inside the chambers alone cannot supply the entire myocardium."}
+};
+var structures=Object.keys(anatomy),structureButtons=Array.prototype.slice.call(d.querySelectorAll("[data-structure]"));
+function showStructure(key){
+ var item=anatomy[key];if(!item)return;
+ activate(structureButtons,"structure",key);
+ byId("structureIndex").textContent="STRUCTURE "+String(structures.indexOf(key)+1).padStart(2,"0")+" / "+structures.length;
+ byId("structureName").textContent=item.name;
+ byId("structureType").textContent=item.type;
+ byId("structureDescription").textContent=item.description;
+ byId("structureLink").textContent=item.link;
+ byId("structureNuance").textContent=item.nuance;
+}
+structureButtons.forEach(function(btn){btn.addEventListener("click",function(){showStructure(btn.dataset.structure);});});
+showStructure("ra");
+var bloodRoutes={
+ pulmonary:{title:"Blood leaves the right ventricle, passes through the lungs and returns to the left atrium.",steps:[
+ ["Departure: right ventricle","During ventricular contraction, blood is ejected toward the pulmonary outlet when pressure is sufficient to open the valve.","lower"],
+ ["Pulmonary valve","The right semilunar valve opens under the appropriate gradient and allows passage from the ventricle into the pulmonary trunk.","lower"],
+ ["Pulmonary arteries","Branches of the pulmonary trunk carry less oxygenated blood to the lungs. Artery means a vessel carrying blood away from the heart.","lower"],
+ ["Pulmonary capillaries","At the pulmonary alveoli, O₂ diffuses into the blood and CO₂ diffuses into the alveolar air according to gradients, membranes and physiological conditions.","exchange"],
+ ["Pulmonary veins","The now relatively more oxygenated blood returns from the lungs through the pulmonary veins.","higher"],
+ ["Arrival: left atrium","Blood reaches the left atrium and can pass through the mitral valve into the left ventricle.","higher"]
+ ]},
+ systemic:{title:"Blood leaves the left ventricle, supplies tissues and returns to the right atrium.",steps:[
+ ["Departure: left ventricle","Under a favorable pressure difference, blood is ejected into the aorta through the aortic valve.","higher"],
+ ["Aortic valve","The left semilunar valve opens during ejection and closes when the pressure gradient reverses.","higher"],
+ ["Aorta and arteries","More oxygenated blood travels through the aorta and branching arteries to supply tissues.","higher"],
+ ["Systemic capillaries","Tissues receive O₂ and nutrients, and exchange CO₂ and other products according to local needs and conditions.","exchange"],
+ ["Systemic veins and venae cavae","Blood returns to the heart through veins with relatively lower oxygenation. Veins are defined by return to the heart.","lower"],
+ ["Arrival: right atrium","The venae cavae return blood to the right atrium, completing the systemic circuit.","lower"]
+ ]},
+ full:{title:"Complete narrative: a portion of blood travels through the two connected circuits.",steps:[
+ ["Venae cavae","Relatively less oxygenated blood returns from the tissues to the heart.","lower"],
+ ["Right atrium","Blood reaches the right atrium through the venae cavae, ready to pass through the tricuspid valve when the pressure gradient permits.","lower"],
+ ["Tricuspid valve and right ventricle","Blood passes through the tricuspid valve and is ejected by the right ventricle during the appropriate phase.","lower"],
+ ["Pulmonary valve and arteries","Right ventricular ejection carries blood through the pulmonary valve and pulmonary arteries to the lungs.","lower"],
+ ["Pulmonary capillaries","Gas exchange occurs in the lungs: O₂ enters the blood and CO₂ leaves it.","exchange"],
+ ["Pulmonary veins","More oxygenated blood returns to the left atrium.","higher"],
+ ["Left atrium","Blood reaches the chamber receiving pulmonary venous return.","higher"],
+ ["Mitral valve and left ventricle","Blood passes through the mitral valve and is ejected by the left ventricle.","higher"],
+ ["Aortic valve and aorta","Blood exits through the aorta and proceeds to the systemic circuit.","higher"],
+ ["Arteries of the body","Arterial branches distribute blood flow to the tissues.","higher"],
+ ["Tissue capillaries","O₂ is made available to the tissues and CO₂ enters the blood through exchange processes.","exchange"],
+ ["Venous return","Systemic veins carry blood back to the venae cavae; the narrative circuit begins again while both sides continue working together.","lower"]
+ ]}
+};
+var bloodKey="pulmonary",bloodIndex=0,routeTimer=null,routeButtons=Array.prototype.slice.call(d.querySelectorAll("[data-route]")),mapLoops=Array.prototype.slice.call(d.querySelectorAll("[data-map-loop]"));
+function stopRoute(){if(routeTimer!==null){clearInterval(routeTimer);routeTimer=null;}byId("routeAuto").setAttribute("aria-pressed","false");byId("routeAuto").textContent="Play steps";byId("flowMap").classList.add("is-paused");}
+function renderRoute(){
+ var r=bloodRoutes[bloodKey],step=r.steps[bloodIndex];
+ activate(routeButtons,"route",bloodKey);
+ byId("routeIndex").textContent=(bloodKey==="full"?"COMPLETE CIRCUIT":bloodKey==="pulmonary"?"PULMONARY CIRCUIT":"SYSTEMIC CIRCUIT")+" / STEP "+(bloodIndex+1)+" OF "+r.steps.length;
+ byId("routeName").textContent=step[0];
+ byId("routeSummary").textContent=r.title;
+ byId("routeStepTitle").textContent=step[0];
+ byId("routeStepDetail").textContent=step[1];
+ byId("routeOxygen").textContent=step[2]==="lower"?"Relative oxygenation: lower.":step[2]==="higher"?"Relative oxygenation: higher.":"Gas exchange: the gradient and location determine whether gases enter or leave.";
+ byId("routePrev").disabled=bloodIndex===0;
+ byId("routeNext").disabled=bloodIndex===r.steps.length-1;
+ mapLoops.forEach(function(el){el.classList.toggle("dim",bloodKey!=="full"&&el.dataset.mapLoop!==bloodKey);});
+}
+routeButtons.forEach(function(b){b.addEventListener("click",function(){stopRoute();bloodKey=b.dataset.route;bloodIndex=0;renderRoute();});});
+byId("routePrev").addEventListener("click",function(){stopRoute();bloodIndex=Math.max(0,bloodIndex-1);renderRoute();});
+byId("routeNext").addEventListener("click",function(){stopRoute();bloodIndex=Math.min(bloodRoutes[bloodKey].steps.length-1,bloodIndex+1);renderRoute();});
+byId("routeReset").addEventListener("click",function(){stopRoute();bloodIndex=0;renderRoute();});
+byId("routeAuto").addEventListener("click",function(){
+ if(routeTimer!==null){stopRoute();return;}
+ if(allPaused || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {byId("routeAuto").textContent="Use Next step (reduced motion)";return;}
+ if(bloodIndex===bloodRoutes[bloodKey].steps.length-1)bloodIndex=0;
+ byId("flowMap").classList.remove("is-paused");
+ byId("routeAuto").setAttribute("aria-pressed","true");byId("routeAuto").textContent="Pause playback";
+ renderRoute();
+ routeTimer=setInterval(function(){if(bloodIndex>=bloodRoutes[bloodKey].steps.length-1){stopRoute();return;}bloodIndex++;renderRoute();if(bloodIndex===bloodRoutes[bloodKey].steps.length-1)stopRoute();},1900);
+});
+stopRoute();renderRoute();
+var phases={
+ filling:{name:"Ventricular filling",openAV:true,openSemi:false,description:"During much of ventricular diastole, atrial pressure favors flow through the open atrioventricular valves, while the semilunar valves remain closed."},
+ atrial:{name:"Atrial systole",openAV:true,openSemi:false,description:"The atria contract and contribute to final ventricular filling. The atrioventricular valves remain open and the outlet valves remain closed in this diagram."},
+ isocontract:{name:"Isovolumetric contraction",openAV:false,openSemi:false,description:"After ventricular contraction begins, the atrioventricular valves close and ventricular pressure rises; before the semilunar valves open, all four valves are closed and ventricular volume ideally remains unchanged."},
+ ejection:{name:"Ventricular ejection",openAV:false,openSemi:true,description:"When ventricular pressure exceeds pressure in the corresponding outlet artery, the pulmonary and aortic valves open while the mitral and tricuspid valves remain closed."},
+ isorelax:{name:"Isovolumetric relaxation",openAV:false,openSemi:false,description:"After ejection, ventricular pressure falls; the semilunar valves close and, before the atrioventricular valves open, all valves remain closed, ideally maintaining constant volume."}
+};
+var phaseKeys=Object.keys(phases),phaseIndex=0,cycleTimer=null,cycleButtons=Array.prototype.slice.call(d.querySelectorAll("[data-cycle]")),lamps=Array.prototype.slice.call(d.querySelectorAll("[data-valve-lamp]"));
+function stopCycle(){if(cycleTimer!==null){clearInterval(cycleTimer);cycleTimer=null;}byId("cycleAuto").setAttribute("aria-pressed","false");byId("cycleAuto").textContent="Play cycle";}
+function renderCycle(){
+ var key=phaseKeys[phaseIndex],p=phases[key];
+ activate(cycleButtons,"cycle",key);
+ byId("cycleCount").textContent="PHASE "+(phaseIndex+1)+" OF "+phaseKeys.length;
+ byId("cycleName").textContent=p.name;byId("cycleExplanation").textContent=p.description;
+ byId("avState").classList.toggle("closed",!p.openAV);byId("semState").classList.toggle("closed",!p.openSemi);
+ byId("avState").querySelector("b").textContent=p.openAV?"OPEN":"CLOSED";
+ byId("semState").querySelector("b").textContent=p.openSemi?"OPEN":"CLOSED";
+ lamps.forEach(function(lamp){var v=lamp.dataset.valveLamp;lamp.classList.toggle("off",v==="tricuspid"||v==="mitral"?!p.openAV:!p.openSemi);});
+}
+cycleButtons.forEach(function(b){b.addEventListener("click",function(){stopCycle();phaseIndex=phaseKeys.indexOf(b.dataset.cycle);renderCycle();});});
+byId("cyclePrevious").addEventListener("click",function(){stopCycle();phaseIndex=(phaseIndex+4)%5;renderCycle();});
+byId("cycleNext").addEventListener("click",function(){stopCycle();phaseIndex=(phaseIndex+1)%5;renderCycle();});
+byId("cycleReset").addEventListener("click",function(){stopCycle();phaseIndex=0;renderCycle();});
+byId("cycleAuto").addEventListener("click",function(){
+ if(cycleTimer!==null){stopCycle();return;}
+ if(allPaused || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)){byId("cycleAuto").textContent="Use Next phase (reduced motion)";return;}
+ byId("cycleAuto").setAttribute("aria-pressed","true");byId("cycleAuto").textContent="Pause cycle";
+ cycleTimer=setInterval(function(){phaseIndex=(phaseIndex+1)%5;renderCycle();},1700);
+});
+stopCycle();renderCycle();
+var electric={
+ sa:{name:"Sinoatrial (SA) node",desc:"Group of specialized cells in the right atrium that normally initiates the electrical impulse of sinus rhythm.",why:"The SA node is the usual physiological pacemaker. Its firing rate is modulated by autonomic activity and other factors; the signal travels through the atrial muscle."},
+ atria:{name:"Conduction through the atria",desc:"Electrical activation propagates through atrial tissue, coordinating atrial contraction, with conduction pathways toward the AV node region.",why:"Atrial activation precedes ventricular activation in a normal sinus sequence; this does not mean blood travels through the entire body before the next contraction."},
+ av:{name:"Atrioventricular (AV) node",desc:"The atrioventricular region introduces a physiological conduction delay and electrically connects atrial activation to ventricular activation through specialized pathways.",why:"The delay allows atrial contraction to contribute before ventricular activation. Conduction blocks and pathological variations require clinical assessment."},
+ his:{name:"Bundle of His and branches",desc:"The impulse passes through the atrioventricular bundle (His) and is distributed through right and left branches along the interventricular septum.",why:"These structures are part of the rapid distribution of impulses to the ventricles. The drawing is not a three-dimensional electrophysiological map."},
+ purkinje:{name:"Purkinje fibers",desc:"The network of specialized fibers distributes electrical activation to the ventricular myocardium, helping coordinate its contraction.",why:"Coordination facilitates efficient ejection. Rate, conduction and contraction are related but not identical phenomena."}
+};
+var electricKeys=Object.keys(electric),electricButtons=Array.prototype.slice.call(d.querySelectorAll("[data-electric]")),electricPaused=true;
+byId("electricFigure").classList.toggle("is-paused",electricPaused);
+byId("pauseElectric").setAttribute("aria-pressed",String(electricPaused));
+function selectElectric(key){
+ var idx=electricKeys.indexOf(key),p=electric[key];if(!p)return;
+ activate(electricButtons,"electric",key);
+ byId("electricIndex").textContent="STEP "+(idx+1)+" / "+electricKeys.length;
+ byId("electricName").textContent=p.name;
+ byId("electricDesc").textContent=p.desc;
+ byId("electricWhy").textContent=p.why;
+}
+electricButtons.forEach(function(b){b.addEventListener("click",function(){selectElectric(b.dataset.electric);});});
+byId("pauseElectric").addEventListener("click",function(){
+ electricPaused=!electricPaused;byId("electricFigure").classList.toggle("is-paused",electricPaused);
+ byId("pauseElectric").setAttribute("aria-pressed",String(electricPaused));
+ byId("pauseElectric").textContent=electricPaused?"Resume electrical animation":"Pause electrical animation";
+});
+selectElectric("sa");
+var outputInputs=["heartRate","strokeVolume"];
+function updateCO(){
+ var hr=Number(byId("heartRate").value),sv=Number(byId("strokeVolume").value),dc=hr*sv/1000;
+ byId("heartRateOut").textContent=fmt(hr,0)+" bpm";
+ byId("strokeVolumeOut").textContent=fmt(sv,0)+" mL";
+ byId("coResult").textContent=fmt(dc,2)+" L/min";
+ byId("coSentence").textContent=fmt(hr,0)+" beats/min × "+fmt(sv,0)+" mL/beat = "+fmt(hr*sv,0)+" mL/min = "+fmt(dc,2)+" L/min. Result of the hypothetical formula only.";
+}
+outputInputs.forEach(function(id){byId(id).addEventListener("input",updateCO);});
+byId("resetCO").addEventListener("click",function(){byId("heartRate").value="70";byId("strokeVolume").value="70";updateCO();});
+updateCO();
+var quiz=byId("quizForm");
+byId("gradeQuiz").addEventListener("click",function(){
+ var qs=Array.prototype.slice.call(quiz.querySelectorAll(".question")),score=0,answered=0;
+ qs.forEach(function(q){
+  var answer=q.querySelector("input:checked"),feedback=q.querySelector(".question-feedback");
+  if(!answer){feedback.textContent="Choose an answer before checking.";return;}
+  answered++;var correct=answer.value===q.dataset.answer;if(correct)score++;
+  feedback.textContent=(correct?"Correct. ":"Review the explanation. ")+q.dataset.explain;
+ });
+ byId("quizResult").textContent=answered<qs.length?"You answered "+answered+" of "+qs.length+" questions. Correct so far: "+score+".":score+" of "+qs.length+" answers correct. "+(score===qs.length?"You connected anatomy, circulation and physiology.":"Return to the plates to understand the answers.");
+});
+quiz.addEventListener("reset",function(){quiz.querySelectorAll(".question-feedback").forEach(function(el){el.textContent="";});byId("quizResult").textContent="";});
+}());
+</script>
+</body>
+</html>
