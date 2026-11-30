@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="An interactive scientific expedition into thunderstorm formation: convection, cumulonimbus clouds, lightning, thunder and safety.">
+<title>How does a thunderstorm form? | Sky atlas</title>
+<style>
+:root{--ink:#1b2940;--body:#435166;--paper:#f6f5ee;--stroke:#d6dcd7;--teal:#006e79;--blue:#3b79ac;--gold:#ffc36e;--deep:#081626;--deep2:#152b43;--white:#fff;--reading:760px;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-width:280px;line-height:1.65}
+button,input{font:inherit}button{cursor:pointer}
+a{color:#075f77;text-underline-offset:3px}
+a:hover{color:#a45217}
+:focus-visible{outline:3px solid #ef8f2d;outline-offset:4px}
+button:disabled{opacity:.55;cursor:default}
+h1,h2,h3,p{margin-top:0}
+h1,h2,.big-quote,.big-number{font-family:Georgia,"Times New Roman",serif}
+h2{font-size:clamp(1.9rem,3.5vw,3.2rem);line-height:1.13;letter-spacing:-.028em}
+h3{font-size:1.15rem;line-height:1.4}
+p{margin-bottom:1.15em}
+.wrap{width:min(1180px,calc(100% - 44px));margin-inline:auto}
+.reading{max-width:var(--reading)}
+.eyebrow{font-size:.76rem;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
+.hero{color:#f6f7f4;background:#0e2033;overflow:hidden;position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 7% 8%,#31526b55,transparent 54%),linear-gradient(110deg,#0b1a2b,#152c44);z-index:-1}
+.hero-inner{display:grid;grid-template-columns:minmax(280px,.84fr) minmax(0,1.16fr);min-height:590px;align-items:center;gap:18px;padding:70px 0 38px}
+.hero-copy{position:relative;z-index:2}
+.serial{display:flex;align-items:center;gap:18px;color:#cbd9e4;margin-bottom:36px}
+.serial-line{height:1px;width:45px;background:#87a5b6}
+.hero h1{font-size:clamp(3.2rem,6.8vw,6rem);line-height:.99;letter-spacing:-.055em;margin:0 0 30px;text-wrap:balance}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero .lead{max-width:550px;font-size:clamp(1rem,1.8vw,1.17rem);color:#d5e0e7;line-height:1.76}
+.hero .hero-note{display:inline-flex;gap:12px;align-items:center;margin-top:26px;padding:13px 18px;border:1px solid #63819a75;background:#19334a9c;border-radius:0 30px 30px 30px;color:#ebf0ee;font-size:.91rem}
+.hero .hero-note::before{content:"";display:block;flex:none;width:10px;height:10px;border-radius:50%;background:#ffc36e;box-shadow:0 0 0 5px #ffc36e25}
+.sky-figure{margin:0;position:relative;min-width:0}
+.sky-stage{position:relative;overflow:hidden;isolation:isolate;border:1px solid #91a6b850;aspect-ratio:1.5;background:linear-gradient(#1e3857 0%,#406b89 49%,#d79878 82%,#242f39 100%);border-radius:44% 44% 16px 16px / 19% 19% 16px 16px;box-shadow:inset 0 0 90px #05162455,0 35px 80px #01091555}
+.sky-stage::after{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(90deg,#10283e22,transparent 55%),radial-gradient(ellipse at 50% 120%,#d6ad7a25,transparent 65%)}
+.sky-stage svg{width:100%;height:100%;display:block;overflow:hidden}
+.sky-stage g[data-phase]{opacity:0;transition:opacity .55s ease}
+.sky-stage[data-stage="growth"] g[data-phase="growth"],.sky-stage[data-stage="mature"] g[data-phase="mature"],.sky-stage[data-stage="decay"] g[data-phase="decay"]{opacity:1}
+.sky-stage .cloud-sway{transform-origin:55% 65%;animation:sway 9s ease-in-out infinite alternate}
+.sky-stage .rain-streak{animation:rainfall .9s linear infinite}
+.sky-stage .rain-streak:nth-child(3n){animation-delay:-.4s}
+.sky-stage .rain-streak:nth-child(3n+1){animation-delay:-.7s}
+.sky-stage .bolt{animation:flash 5s linear infinite;opacity:0}
+.sky-stage .sky-glow{animation:glow 5s linear infinite;opacity:0}
+.sky-stage.is-paused *, .sky-stage.is-paused *::before, .sky-stage.is-paused *::after{animation-play-state:paused!important}
+@keyframes sway{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
+@keyframes rainfall{from{transform:translateY(-12px);opacity:.2}to{transform:translateY(35px);opacity:.86}}
+@keyframes flash{0%,82%,86%,89%,100%{opacity:0}83%,87%{opacity:1}}
+@keyframes glow{0%,82%,86%,89%,100%{opacity:0}83%,87%{opacity:.5}}
+.art-caption{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;color:#d1dce7;font-size:.8rem}
+.art-caption button,.stage-btn,.utility-btn{border:1px solid #8395a780;background:transparent;color:inherit;padding:9px 13px;border-radius:999px;font-size:.83rem;font-weight:700}
+.art-caption button:hover{background:#ffffff18}
+.art-caption button[aria-pressed="false"]{background:#ffffff12}
+.hero-end{height:14px;background:linear-gradient(90deg,#c9856b 0 24%,#e0b77c 24% 50%,#8cabb1 50% 74%,#28475b 74%)}
+.intro{padding:76px 0 68px;display:grid;grid-template-columns:215px 1fr;gap:65px;border-bottom:1px solid var(--stroke)}
+.chapter-no{font-size:5.3rem;line-height:.85;color:#acbdc0;font-family:Georgia,serif;letter-spacing:-.09em}
+.intro .reading p:first-of-type::first-letter{font-family:Georgia,serif;font-size:3.8em;float:left;line-height:.8;margin:.08em .12em 0 0;color:#197283}
+.intro p{font-size:1.11rem;line-height:1.9;color:#39495a}
+.intro .eyebrow{color:var(--teal)}
+.section{padding:83px 0;border-bottom:1px solid var(--stroke)}
+.section-head{display:flex;gap:30px;justify-content:space-between;align-items:end;margin-bottom:42px}
+.section-head h2{max-width:760px;margin:10px 0 0}
+.section-head .eyebrow{color:var(--teal)}
+.section-head .section-hint{max-width:240px;color:var(--body);font-size:.86rem}
+.conditions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.condition{border-top:4px solid var(--teal);padding:25px 24px 27px;background:#fff;border-bottom:1px solid var(--stroke);min-height:300px}
+.condition:nth-child(2){border-color:#cc8951}.condition:nth-child(3){border-color:#6f94b7}
+.condition .condition-icon{width:72px;height:72px;border-radius:50%;background:#e8f3f0;display:grid;place-items:center;margin-bottom:24px}
+.condition:nth-child(2) .condition-icon{background:#fae9d7}.condition:nth-child(3) .condition-icon{background:#e8eff7}
+.condition svg{width:48px;height:48px}
+.condition h3{font-family:Georgia,serif;font-size:1.65rem;margin-bottom:12px}
+.condition p{color:var(--body);margin:0;font-size:.95rem}
+.after-conditions{max-width:var(--reading);margin:32px 0 0;font-size:1.07rem;color:var(--body)}
+.stage-experience{background:#10263a;color:#f2f4f1}
+.stage-experience .section-head .eyebrow{color:#f0c278}
+.stage-experience .section-head .section-hint{color:#c3d0da}
+.stage-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center}
+.stage-select{display:grid;gap:10px}
+.stage-btn{text-align:left;border:1px solid #6f829478;border-radius:0;background:#ffffff0a;color:#e7edf0;display:flex;align-items:center;gap:17px;padding:17px 20px;transition:background .2s,border .2s}
+.stage-btn .stage-number{font:2rem Georgia,serif;color:#e1b26d;min-width:43px}
+.stage-btn span strong{display:block;font-size:1.05rem}
+.stage-btn span small{display:block;color:#c4d1dd;font-size:.85rem;line-height:1.5}
+.stage-btn[aria-pressed="true"]{border-color:#efbd76;background:#f1c07a17;box-shadow:inset 4px 0 #e1b26d}
+.stage-btn:hover{background:#ffffff17}
+.stage-mini{margin:22px 0 0;padding:13px 16px 11px;border:1px solid #6f829478;background:linear-gradient(160deg,#1e4358,#11283c)}
+.stage-mini svg{width:100%;height:auto;display:block}
+.stage-mini [data-mini-phase]{opacity:0}
+.stage-mini[data-stage="growth"] [data-mini-phase="growth"],.stage-mini[data-stage="mature"] [data-mini-phase="mature"],.stage-mini[data-stage="decay"] [data-mini-phase="decay"]{opacity:1}
+.stage-mini figcaption{font-size:.79rem;color:#c9d6db;margin:8px 0 0}
+.stage-detail{padding:28px 0 0;max-width:570px}
+.stage-detail h3{font:2rem Georgia,serif;color:#f4cf96;margin-bottom:15px}
+.stage-detail p{color:#d4dfe6;line-height:1.86;margin-bottom:0}
+.stage-fact{margin-top:19px;padding:17px 20px;border-left:2px solid #f4c47d;color:#ebeff0;background:#ffffff0c}
+.stage-fact strong{color:#f5c783}
+.stage-small-note{margin:14px 0 0;color:#aebfcd;font-size:.84rem}
+.stage-experience .sky-stage{border-radius:20px;aspect-ratio:1.55}
+.stage-experience .sky-stage .bolt{animation-delay:-1s}
+.atlas-note{display:flex;align-items:start;gap:16px;margin:35px 0 0;border-left:4px solid #d69b5d;background:#fcf1df;padding:20px 25px;color:#4f4a3f}
+.atlas-note strong{color:#7c4417}
+.figure-panel{background:#e5eef1;border:1px solid #c8d9e0;padding:22px}
+.figure-panel svg{display:block;width:100%;height:auto}
+.figure-panel figcaption{font-size:.83rem;color:#526471;margin-top:15px}
+.schematic{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);gap:34px;align-items:center}
+.schematic .reading{line-height:1.86}
+.figure-legend{padding-left:20px;display:grid;gap:22px}
+.legend-dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:11px;vertical-align:middle}
+.figure-legend h3{margin:0 0 7px}
+.figure-legend p{color:var(--body);font-size:.92rem;margin:0}
+.visual-break{background:#dfe6e4;padding:76px 0 72px}
+.break-grid{display:grid;grid-template-columns:.83fr 1.17fr;gap:42px;align-items:center}
+.big-quote{font-size:clamp(2.2rem,4.1vw,4.1rem);line-height:1.16;letter-spacing:-.04em}
+.big-quote em{font-style:normal;color:#0b7485}
+.break-grid p{max-width:390px;color:var(--body)}
+.charge-art{background:#142d43;border-radius:3px;overflow:hidden;border:7px solid #fff;box-shadow:0 20px 45px #1e3b4a25}
+.charge-art svg{width:100%;height:auto;display:block}
+.lab{background:#fffdf7}
+.lab-layout{display:grid;grid-template-columns:1fr .9fr;gap:40px;align-items:start}
+.lab-controls{display:grid;gap:25px}
+.lab-control{padding:0 0 17px;border-bottom:1px solid var(--stroke)}
+.lab-control label{display:flex;justify-content:space-between;gap:12px;font-weight:800}
+.lab-control output{font-variant-numeric:tabular-nums;color:#086b7d}
+.lab-control input{width:100%;margin:18px 0 7px;accent-color:#087f89;cursor:pointer}
+.lab-control small{display:block;color:#626f7b;font-size:.83rem}
+.lab-result{padding:32px;background:#11364a;color:#f2f5ef;position:sticky;top:22px;min-height:320px}
+.lab-result .eyebrow{color:#f9d194}
+.lab-result strong{display:block;font:2.1rem Georgia,serif;line-height:1.24;margin:20px 0}
+.lab-result p{color:#dbe7e7}
+.lab-result .utility-btn{border-color:#87a6ad}
+.lab-result .utility-btn:hover{background:#ffffff18}
+.lab-disclaimer{color:#60707e;margin:22px 0 0;font-size:.86rem}
+.timing{background:#edf3f1}
+.timing-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.timing input{width:100%;accent-color:#137d84;cursor:pointer}
+.timing-value{font:clamp(4rem,10vw,8rem) Georgia,serif;color:#006e79;line-height:1;letter-spacing:-.08em;margin:18px 0}
+.timing-value span{font:1rem "Segoe UI",system-ui,sans-serif;letter-spacing:0}
+.timing .warning{color:#6e401b;background:#fff3d9;border-left:4px solid #de9b36;padding:18px 21px;margin-top:20px}
+.safety{background:#242e34;color:#f4f4ec}
+.safety .section-head .eyebrow{color:#ffc982}
+.safety h2{color:#fff9eb}
+.safety-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.safety-item{border-top:2px solid #b8a084;padding:21px 0}
+.safety-item strong{display:block;font:1.5rem Georgia,serif;color:#ffd39b;margin-bottom:10px}
+.safety-item p{color:#d8e0dd;margin:0}
+.safety .safety-note{margin:36px 0 0;color:#f9dca7;font-weight:700;max-width:700px}
+.quiz-area{background:#f9f8f1}
+.quiz-grid{display:grid;grid-template-columns:1fr .75fr;gap:55px}
+.quiz-grid>div>p{color:var(--body)}
+.question{border:0;margin:0;padding:0 0 26px 0;border-bottom:1px solid var(--stroke);min-width:0}
+.question+.question{padding-top:25px}
+.question legend{font-weight:800;line-height:1.55;padding:0;margin-bottom:13px;width:100%;font-size:1.02rem}
+.question label{display:flex;gap:10px;align-items:start;margin:9px 0;padding:11px 13px;border:1px solid #d5dfdb;background:#fff;cursor:pointer}
+.question label:has(input:checked){border-color:#18818e;background:#ebf6f6}
+.question input{flex:none;margin-top:6px;accent-color:#027886}
+.question-feedback{font-size:.9rem;font-weight:650;color:#2d6270;min-height:1.6em;margin-top:8px}
+.quiz-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.primary-btn,.secondary-btn{padding:13px 20px;font-weight:800;border:1px solid transparent;border-radius:3px}
+.primary-btn{color:white;background:#086b79}.primary-btn:hover{background:#064f5c}
+.secondary-btn{background:transparent;color:#065b68;border-color:#7ca8ab}.secondary-btn:hover{background:#e5f2f0}
+.quiz-result{padding:25px 0;font:1.4rem Georgia,serif}
+.takeaway{padding:25px;border-left:4px solid #dcb06d;background:#ebece6}
+.takeaway h3{font:1.8rem Georgia,serif}
+.takeaway p{color:var(--body)}
+.sources{padding:45px 0 70px;color:#4c5b66}
+.sources h2{font:1.4rem Georgia,serif}
+.sources p{font-size:.91rem}
+.sources a{overflow-wrap:anywhere}
+.skip{position:absolute;left:12px;top:-100px;background:white;color:#102638;padding:10px 15px;z-index:99}
+.skip:focus{top:12px}
+@media(max-width:950px){
+.hero-inner{grid-template-columns:1fr;padding:55px 0 43px}.hero h1{max-width:850px}
+.sky-figure{max-width:850px;width:100%}
+.intro{grid-template-columns:1fr;gap:22px}
+.section-head{display:block}.section-head .section-hint{max-width:600px;margin-top:16px}
+.stage-grid,.schematic,.break-grid,.lab-layout,.timing-grid,.quiz-grid{grid-template-columns:1fr}
+.stage-grid .sky-stage{max-width:850px}.lab-result{position:static}
+}
+@media(max-width:650px){
+.wrap{width:min(100% - 30px,1180px)}.hero-inner{padding:44px 0 35px;min-height:0}
+.hero h1{font-size:clamp(3.1rem,13vw,4.6rem)}
+.sky-stage{border-radius:20px;aspect-ratio:1.35}
+.section{padding:56px 0}.intro{padding:53px 0}
+.conditions,.safety-grid{grid-template-columns:1fr}
+.condition{min-height:0}.stage-select{gap:7px}
+.stage-btn{padding:12px}.stage-btn .stage-number{min-width:31px;font-size:1.6rem}
+.art-caption{align-items:start;flex-direction:column}
+.figure-panel{padding:9px}
+.charge-art{border-width:3px}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation:none!important;transition:none!important}
+.sky-stage .bolt{opacity:1!important}.sky-stage .sky-glow{opacity:.11!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#comeco">Skip to content</a>
+<main id="comeco">
+<section class="hero" aria-labelledby="page-title">
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <div class="serial eyebrow"><span>Sky atlas</span><span class="serial-line" aria-hidden="true"></span><span>Expedition 02 / 10</span></div>
+      <h1 id="page-title">How does a <em>thunderstorm form?</em></h1>
+      <p class="lead">A flash of lightning illuminates the horizon, and moments later thunder arrives. But the story began much earlier: in warm air near the ground, in invisible moisture, and in the gradual growth of a cloud that can reach the upper levels of the atmosphere.</p>
+      <div class="hero-note">A visual investigation of the energy hidden inside clouds</div>
+    </div>
+    <figure class="sky-figure">
+      <div class="sky-stage" id="skyScene" data-stage="mature">
+        <svg viewBox="0 0 850 560" role="img" aria-labelledby="sky-title sky-desc">
+          <title id="sky-title">Illustrated landscape showing the evolution of a thunderstorm cloud</title>
+          <desc id="sky-desc">Three alternative illustrations show a growing cloud, a cumulonimbus with rain and lightning, and a dissipating cloud. The lesson buttons let you switch between stages.</desc>
+          <defs>
+            <linearGradient id="horizon" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b2bed0" stop-opacity=".15"/><stop offset="1" stop-color="#ee9d74" stop-opacity=".7"/></linearGradient>
+            <linearGradient id="storm-cloud" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dae3e4"/><stop offset=".45" stop-color="#8095a6"/><stop offset="1" stop-color="#293e56"/></linearGradient>
+            <linearGradient id="young-cloud" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7f7ed"/><stop offset="1" stop-color="#9cb7cb"/></linearGradient>
+            <linearGradient id="old-cloud" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8b9db0"/><stop offset="1" stop-color="#526d7e"/></linearGradient>
+          </defs>
+          <ellipse cx="460" cy="525" rx="520" ry="138" fill="url(#horizon)"/>
+          <path d="M0 464 Q100 438 205 456 T424 468 T635 448 T850 470 V560 H0Z" fill="#4a5965"/>
+          <path d="M0 493 Q110 479 260 496 T570 491 T850 487 V560 H0Z" fill="#2a424a"/>
+          <path d="M0 531 Q166 510 333 533 T665 519 T850 529 V560 H0Z" fill="#21343a"/>
+          <g data-phase="growth">
+            <g class="cloud-sway" fill="url(#young-cloud)">
+              <ellipse cx="430" cy="365" rx="210" ry="63"/>
+              <ellipse cx="355" cy="322" rx="99" ry="88"/>
+              <ellipse cx="454" cy="277" rx="102" ry="130"/>
+              <ellipse cx="532" cy="336" rx="101" ry="69"/>
+              <ellipse cx="456" cy="199" rx="66" ry="73"/>
+            </g>
+            <path d="M395 452 V357 l-17 22 m17-22 17 22 M501 447 V345 l-15 24 m15-24 15 24" fill="none" stroke="#f6c986" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+          </g>
+          <g data-phase="mature">
+            <ellipse class="sky-glow" cx="410" cy="370" rx="290" ry="240" fill="#fffcfa"/>
+            <g class="cloud-sway" fill="url(#storm-cloud)">
+              <path d="M130 245 Q210 196 314 213 Q356 140 411 157 Q463 84 537 147 Q650 159 712 210 Q785 198 808 230 Q726 255 632 256 L240 264Z" fill="#b2c4c8"/>
+              <ellipse cx="441" cy="331" rx="281" ry="102"/>
+              <ellipse cx="310" cy="257" rx="132" ry="136"/>
+              <ellipse cx="428" cy="225" rx="131" ry="156"/>
+              <ellipse cx="529" cy="266" rx="136" ry="131"/>
+              <ellipse cx="620" cy="337" rx="137" ry="86"/>
+              <ellipse cx="414" cy="146" rx="74" ry="80"/>
+              <ellipse cx="513" cy="135" rx="74" ry="88"/>
+              <ellipse cx="315" cy="345" rx="158" ry="68" fill="#52677b" opacity=".72"/>
+              <ellipse cx="566" cy="359" rx="155" ry="55" fill="#2c435b" opacity=".8"/>
+            </g>
+            <g fill="none" stroke="#a9d9ee" stroke-width="4.5" stroke-linecap="round" opacity=".8">
+              <path class="rain-streak" d="M300 389 l-22 62"/><path class="rain-streak" d="M326 399 l-20 59"/><path class="rain-streak" d="M347 398 l-23 66"/><path class="rain-streak" d="M371 405 l-18 62"/><path class="rain-streak" d="M397 399 l-23 65"/>
+              <path class="rain-streak" d="M445 395 l-21 65"/><path class="rain-streak" d="M474 397 l-18 57"/><path class="rain-streak" d="M496 402 l-23 65"/><path class="rain-streak" d="M519 399 l-22 59"/><path class="rain-streak" d="M555 391 l-19 67"/>
+            </g>
+            <path class="bolt" d="M576 340 L533 402 L552 400 L504 495 L515 433 L487 436 L537 352 Z" fill="#fff3b0" stroke="#fffdea" stroke-width="5" stroke-linejoin="round"/>
+          </g>
+          <g data-phase="decay">
+            <g class="cloud-sway" fill="url(#old-cloud)" opacity=".94">
+              <path d="M105 290 Q177 233 282 252 Q369 199 456 238 Q572 180 673 241 Q766 240 821 283 Q688 327 523 316 L231 332Z"/>
+              <ellipse cx="290" cy="334" rx="125" ry="53"/>
+              <ellipse cx="480" cy="325" rx="183" ry="69"/>
+              <ellipse cx="653" cy="335" rx="134" ry="52"/>
+            </g>
+            <g fill="none" stroke="#b9d9ee" stroke-width="4" stroke-linecap="round" opacity=".7">
+              <path class="rain-streak" d="M450 373 l-20 66"/><path class="rain-streak" d="M483 379 l-23 68"/><path class="rain-streak" d="M515 375 l-19 63"/><path class="rain-streak" d="M548 374 l-20 64"/>
+            </g>
+            <path d="M325 391 v79 l-15-18 m15 18 15-18" fill="none" stroke="#bad5df" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>
+          </g>
+          <g fill="#0b2533"><path d="M55 501 l12-33 9 33Zm87 13 15-50 15 50Zm563 13 15-43 12 43Z"/></g>
+        </svg>
+      </div>
+      <figcaption class="art-caption"><span>Original vector illustration • three stages of the same convective cell</span><button type="button" id="motionToggle" aria-pressed="true" aria-controls="skyScene">Pause animations</button></figcaption>
+    </figure>
+  </div>
+  <div class="hero-end" aria-hidden="true"></div>
+</section>
+
+<div class="wrap">
+<section class="intro" aria-labelledby="introducao">
+  <div><div class="chapter-no" aria-hidden="true">01</div><span class="eyebrow">The essential question</span></div>
+  <div class="reading"><h2 id="introducao">A thunderstorm does not form simply because a cloud turns dark.</h2>
+    <p>Darkening is a visual clue, not the cause. A thunderstorm develops when moist air can rise in an unstable atmosphere, forming vigorous updrafts and deep clouds. If conditions persist, vertical motion produces large droplets, ice crystals, precipitation and, frequently, electrical discharges.</p>
+    <p>The term <strong>cumulonimbus</strong> refers to the vertically developed cloud associated with thunderstorms. Its base may look heavy and gray, while the top spreads horizontally into an anvil shape when it encounters atmospheric layers that hinder further ascent. Not every dark cloud produces lightning, and not every thunderstorm is severe.</p>
+    <p>To follow the process, start with the three ingredients that enable convection; then explore the stages, look inside the cloud and test scenarios in an educational laboratory.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="ingredientes">
+  <div class="section-head"><div><span class="eyebrow">02 / The ingredients</span><h2 id="ingredientes">Three conditions, one atmosphere in motion.</h2></div><p class="section-hint">The absence of one ingredient can prevent a thunderstorm from forming, even when the sky looks threatening.</p></div>
+  <div class="conditions">
+    <article class="condition">
+      <div class="condition-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><g fill="none" stroke="#087788" stroke-width="3"><path d="M9 48 Q17 36 25 48 T41 48 T57 48"/><path d="M13 34 Q21 22 29 34 T45 34 T56 34"/><path d="M32 7 V24 M25 14 32 7 39 14"/></g></svg></div>
+      <h3>Moisture</h3><p>Water vapor is the raw material for condensation. As air rises and cools, it may reach saturation, forming cloud droplets. Ice particles are also present at colder levels.</p>
+    </article>
+    <article class="condition">
+      <div class="condition-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M9 49 H55" stroke="#b36b3d" stroke-width="4"/><path d="M18 42 28 31 38 35 49 14 M36 14 H49 V27" fill="none" stroke="#b36b3d" stroke-width="4" stroke-linejoin="round"/><path d="M17 15 V36" stroke="#e69b56" stroke-width="3" stroke-dasharray="4 4"/></svg></div>
+      <h3>Instability</h3><p>A lifted parcel of air can continue rising when it becomes less dense than the surrounding air. Differences in temperature and density sustain ascending currents called <em>updrafts</em>.</p>
+    </article>
+    <article class="condition">
+      <div class="condition-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M5 51 23 27 37 42 52 17 60 51Z" fill="#9ab6cf"/><path d="M16 31 C23 20 32 21 39 11 M32 11 H39 V19" fill="none" stroke="#386d97" stroke-width="4" stroke-linecap="round"/></svg></div>
+      <h3>Lifting mechanism</h3><p>This is the initial push: uneven heating of the ground, a passing front, a sea breeze, converging winds or terrain that forces air upward. Instability alone does not guarantee that convection will begin.</p>
+    </article>
+  </div>
+  <p class="after-conditions">Once vertical motion begins, water vapor condenses and releases latent heat, which can increase the buoyancy of the air parcel and intensify its ascent. Actual development also depends on factors such as wind shear, moisture distribution, temperature and the organization of air currents.</p>
+</section>
+</div>
+
+<section class="section stage-experience" aria-labelledby="ciclo">
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">03 / The life cycle</span><h2 id="ciclo">One cloud. Three acts.</h2></div><p class="section-hint">Select a stage. The illustrated landscape above changes as well, allowing you to compare the cloud shape and precipitation.</p></div>
+    <div class="stage-grid">
+      <div>
+        <div class="stage-select" role="group" aria-label="Thunderstorm stage">
+          <button class="stage-btn" type="button" data-stage-choice="growth" aria-pressed="false" aria-controls="skyScene stageTitle stageText stageFact"><span class="stage-number">I</span><span><strong>Development</strong><small>Cumulus clouds grow, fed by rising air</small></span></button>
+          <button class="stage-btn" type="button" data-stage-choice="mature" aria-pressed="true" aria-controls="skyScene stageTitle stageText stageFact"><span class="stage-number">II</span><span><strong>Maturity</strong><small>Rain, updrafts and downdrafts coexist</small></span></button>
+          <button class="stage-btn" type="button" data-stage-choice="decay" aria-pressed="false" aria-controls="skyScene stageTitle stageText stageFact"><span class="stage-number">III</span><span><strong>Dissipation</strong><small>Descending air weakens the cell's supply of moist air</small></span></button>
+        </div>
+        <figure class="stage-mini" id="stageMini" data-stage="mature">
+          <svg viewBox="0 0 580 225" role="img" aria-labelledby="stage-mini-title stage-mini-desc">
+            <title id="stage-mini-title">Illustrated profile of the selected stage</title>
+            <desc id="stage-mini-desc">The cloud profile changes between development, maturity and dissipation; arrows indicate rising and descending air.</desc>
+            <path d="M0 204 Q145 194 290 203 T580 202" fill="none" stroke="#90a8ad" stroke-width="2"/>
+            <g data-mini-phase="growth">
+              <path d="M148 186 Q113 151 164 123 Q165 88 210 88 Q242 37 286 70 Q333 62 345 111 Q408 107 411 161 Q379 195 148 186Z" fill="#c9dbe3"/>
+              <path d="M256 202 V127 m-15 15 15-15 15 15" fill="none" stroke="#ffc37d" stroke-width="7" stroke-linecap="round"/>
+            </g>
+            <g data-mini-phase="mature">
+              <path d="M64 97 Q114 59 193 70 Q219 31 276 39 Q349 8 384 46 Q456 42 523 86 L480 99 Q504 123 474 153 Q443 175 130 167 Q86 166 80 143 Q71 120 110 107Z" fill="#b4c4cd"/>
+              <path d="M172 199 V124 m-16 16 16-16 16 16" fill="none" stroke="#ffc37d" stroke-width="7" stroke-linecap="round"/>
+              <path d="M400 123 V198 m-16-18 16 18 16-18" fill="none" stroke="#7bbfe4" stroke-width="7" stroke-linecap="round"/>
+              <path d="M315 139 l-16 40 m48-38-16 40 m48-39-16 40" stroke="#7bbfe4" stroke-width="4"/>
+              <path d="M433 117 l-23 38 13-2-27 48 7-38-14 3 27-47Z" fill="#ffe0a0"/>
+            </g>
+            <g data-mini-phase="decay">
+              <path d="M74 118 Q128 84 206 102 Q260 73 335 91 Q409 62 486 107 Q529 110 531 142 Q486 163 387 150 L167 162 Q105 160 74 118Z" fill="#8ba3b2"/>
+              <path d="M318 157 V198 m-14-15 14 15 14-15 M388 157 V199 m-14-15 14 15 14-15" fill="none" stroke="#84b4d2" stroke-width="6" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <figcaption>Simplified profile of the selected stage. Yellow: rising air; blue: descending air and rain.</figcaption>
+        </figure>
+        <div class="stage-detail" aria-live="polite" aria-atomic="true">
+          <h3 id="stageTitle">The period of greatest activity</h3>
+          <p id="stageText">In the mature stage, the updraft still carries moist air upward, while some precipitation falls and drags air downward. The interaction of these currents produces heavy rain, gusts and, in many cases, lightning and hail.</p>
+          <div class="stage-fact" id="stageFact"><strong>What to look for:</strong> a dark base, a curtain of precipitation, a spreading top and cold air flowing out near the ground.</div>
+        </div>
+      </div>
+      <div>
+        <div class="reading"><h3 style="color:#f6d29e;font:1.6rem Georgia,serif">How to read the scene</h3>
+          <p>In the first stage, upward arrows represent the air feeding the cumulus clouds. In the second, a thicker cloud appears with rain and lightning; in the third, the downdraft dominates and the structure weakens.</p>
+          <p>An <strong>ordinary isolated cell</strong> may complete its life cycle in a few tens of minutes, but multicell systems and supercells may persist much longer because their air supply is organized differently.</p>
+        </div>
+        <div class="stage-small-note">Qualitative diagram: the size, shape and time intervals shown are not to scale.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+<section class="section" aria-labelledby="interior">
+  <div class="section-head"><div><span class="eyebrow">04 / Cross-section</span><h2 id="interior">What happens inside the cloud?</h2></div></div>
+  <div class="schematic">
+    <figure class="figure-panel">
+      <svg viewBox="0 0 800 510" role="img" aria-labelledby="cut-title cut-desc">
+        <title id="cut-title">Schematic cross-section of a cumulonimbus</title>
+        <desc id="cut-desc">The cloud has a warm updraft on the left, a downdraft with precipitation on the right, ice at the top and cold air flowing out at ground level.</desc>
+        <defs><linearGradient id="cut-bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6586aa"/><stop offset="1" stop-color="#e0e6e5"/></linearGradient><linearGradient id="cut-cloud" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f5faf9"/><stop offset="1" stop-color="#687e95"/></linearGradient><marker id="up-arrow" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 6 3 0 6" fill="none" stroke="#cf753e" stroke-width="1.5"/></marker><marker id="down-arrow" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 6 3 0 6" fill="none" stroke="#3179a6" stroke-width="1.5"/></marker></defs>
+        <rect width="800" height="510" fill="url(#cut-bg)"/>
+        <g fill="url(#cut-cloud)"><path d="M120 300 C95 249 138 221 174 219 C168 161 217 132 257 142 C290 79 367 58 418 112 C484 53 555 95 566 146 C653 132 702 168 678 222 C730 243 696 299 641 310Z"/><ellipse cx="364" cy="280" rx="235" ry="83"/></g>
+        <g fill="#fff" opacity=".9"><circle cx="340" cy="102" r="8"/><circle cx="390" cy="75" r="6"/><circle cx="452" cy="97" r="8"/><circle cx="492" cy="115" r="5"/><circle cx="533" cy="144" r="6"/></g>
+        <path d="M0 433 Q160 410 295 433 T590 427 T800 428 V510 H0Z" fill="#6b8b79"/>
+        <g fill="none" stroke="#d9753a" stroke-width="12" stroke-linecap="round" marker-end="url(#up-arrow)"><path d="M212 427 Q213 304 290 221"/><path d="M328 392 Q302 276 343 169"/></g>
+        <g fill="none" stroke="#3077a0" stroke-width="12" stroke-linecap="round" marker-end="url(#down-arrow)"><path d="M528 225 Q572 315 547 421"/><path d="M602 265 Q640 352 614 429"/></g>
+        <g stroke="#366f9a" stroke-width="5" opacity=".8"><path d="M493 306 l-16 48 M513 317 l-16 48 M560 327 l-16 48 M588 303 l-16 48 M630 324 l-16 48"/></g>
+        <path d="M520 456 H386" fill="none" stroke="#3077a0" stroke-width="9" stroke-linecap="round" marker-end="url(#down-arrow)"/>
+        <g font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="21">
+          <rect x="34" y="35" width="176" height="37" rx="4" fill="#ffffffec"/><text x="46" y="61" fill="#194d67">Cold air aloft</text>
+          <rect x="15" y="353" width="169" height="44" rx="4" fill="#fff0dfe9"/><text x="29" y="382" fill="#905020">Warm air rises</text>
+          <rect x="566" y="368" width="208" height="37" rx="4" fill="#e9f5fbed"/><text x="581" y="394" fill="#266a94">Rain + air descend</text>
+          <rect x="377" y="31" width="211" height="35" rx="4" fill="#ffffffd9"/><text x="389" y="56" fill="#2b5068">Ice aloft</text>
+        </g>
+      </svg>
+      <figcaption>Original, simplified diagram, not to scale. The arrows indicate the predominant direction of air movement; a real thunderstorm has turbulence and more complex structures.</figcaption>
+    </figure>
+    <div class="figure-legend">
+      <div><h3><span class="legend-dot" style="background:#cf753e"></span>Updraft</h3><p>Carries relatively warm, moist air to higher levels. As it rises, the air expands, cools and may reach condensation.</p></div>
+      <div><h3><span class="legend-dot" style="background:#3179a6"></span>Downdraft</h3><p>Air cooled by rain evaporation and dragged downward by precipitation descends; when it reaches the ground, it can spread out in gusts.</p></div>
+      <div><h3><span class="legend-dot" style="background:#e9c278"></span>Water and ice</h3><p>Droplets, crystals and ice particles interact in the colder regions of the cloud. The microphysics of these collisions is crucial to the development of electrification.</p></div>
+    </div>
+  </div>
+  <aside class="atlas-note"><div><strong>A note on scale:</strong> the freezing level varies with the local atmosphere, and the diagram should not be used to infer a cloud's actual height. Not every cumulonimbus produces a tornado; large hail, destructive winds and tornadoes require additional conditions.</div></aside>
+</section>
+</div>
+
+<section class="visual-break" aria-labelledby="eletricidade">
+  <div class="wrap break-grid">
+    <div><span class="eyebrow" style="color:#086776">05 / Atmospheric electricity</span><h2 class="big-quote" id="eletricidade">Lightning is a response to an <em>electrical imbalance.</em></h2>
+      <p>In the colder parts of a thunderstorm, collisions between ice crystals and larger particles, such as graupel, help separate electrical charges. The resulting distribution creates intense electric fields; when the air can no longer adequately insulate these regions, an electrical discharge may occur.</p>
+      <p>Lightning can occur within a cloud, between clouds or between a cloud and the ground. The electrical channel heats the air very rapidly, producing a pressure wave that we hear as thunder.</p>
+    </div>
+    <figure style="margin:0">
+      <div class="charge-art">
+        <svg viewBox="0 0 680 490" role="img" aria-labelledby="charge-title charge-desc">
+          <title id="charge-title">Illustration of charge regions and a lightning flash</title>
+          <desc id="charge-desc">Ice crystals and positive charges appear in the upper region, a negative charge region appears in the middle, and a branching electrical discharge extends toward the ground.</desc>
+          <defs><linearGradient id="charge-night" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0b1e34"/><stop offset="1" stop-color="#36536c"/></linearGradient></defs>
+          <rect width="680" height="490" fill="url(#charge-night)"/>
+          <g fill="#637e97"><ellipse cx="320" cy="215" rx="255" ry="90"/><ellipse cx="220" cy="165" rx="125" ry="88"/><ellipse cx="367" cy="123" rx="135" ry="111"/><ellipse cx="488" cy="182" rx="127" ry="89"/></g>
+          <g fill="#b7cfe0" font="bold 32px Segoe UI, sans-serif"><text x="200" y="129">+</text><text x="297" y="106">+</text><text x="385" y="121">+</text><text x="452" y="151">+</text></g>
+          <g fill="#cce3ef" font="bold 37px Segoe UI, sans-serif"><text x="188" y="234">−</text><text x="286" y="248">−</text><text x="389" y="244">−</text><text x="490" y="223">−</text></g>
+          <path d="M374 263 340 317 363 319 306 413 327 342 303 343 346 259" fill="#ffe8a1" stroke="#fff7d6" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M0 422 Q90 413 155 427 T333 421 T521 418 T680 426 V490 H0Z" fill="#1c333a"/>
+          <g font-family="Segoe UI,Arial,sans-serif" font-size="19" fill="#f4f7f9"><text x="32" y="41">Smaller crystals • simplified positive region</text><text x="28" y="387">Charge separation and discharge</text></g>
+        </svg>
+      </div>
+      <figcaption style="font-size:.83rem;margin-top:11px;color:#526675">Original conceptual illustration: the distribution of charges in a real thunderstorm may be more complex.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="wrap">
+<section class="section lab" aria-labelledby="lab">
+  <div class="section-head"><div><span class="eyebrow">06 / Conceptual laboratory</span><h2 id="lab">Can you bring the conditions together?</h2></div><p class="section-hint">Adjust the variables and explore the scientific reasoning. This is not a weather forecasting tool.</p></div>
+  <div class="lab-layout">
+    <div class="lab-controls">
+      <div class="lab-control"><label for="humidity">Moisture near the ground <output id="humidityOut" for="humidity">70%</output></label><input type="range" id="humidity" min="20" max="100" step="10" value="70"><small>Educational representation: greater availability of water vapor makes it easier for droplets to form as the air cools.</small></div>
+      <div class="lab-control"><label for="instability">Atmospheric instability <output id="instabilityOut" for="instability">4 / 5</output></label><input type="range" id="instability" min="1" max="5" step="1" value="4"><small>Conceptual index from 1 to 5; it does not correspond to CAPE or any observed measurement.</small></div>
+      <div class="lab-control"><label for="lifting">Strength of the lifting mechanism <output id="liftingOut" for="lifting">3 / 3</output></label><input type="range" id="lifting" min="0" max="3" step="1" value="3"><small>Conceptual index: 0 means no initial lift; 3 represents vigorous lifting.</small></div>
+      <div><button type="button" class="secondary-btn" id="resetLab">Reset variables</button></div>
+    </div>
+    <div class="lab-result" role="status" aria-live="polite" aria-atomic="true">
+      <span class="eyebrow">Scenario interpretation</span><strong id="labHeadline">Ingredients in place</strong><p id="labExplanation">Moisture, instability and a lifting mechanism are represented at favorable levels. In a real atmosphere, the vertical profile and evolution of the wind would still need to be analyzed.</p>
+      <p style="font-size:.86rem;color:#b8d1da">This model uses symbolic rules to teach cause-and-effect relationships; no threshold here predicts thunderstorms, severity or safety.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section timing" aria-labelledby="trovao">
+  <div class="section-head"><div><span class="eyebrow">07 / Light, sound and distance</span><h2 id="trovao">Why does lightning arrive before thunder?</h2></div></div>
+  <div class="timing-grid">
+    <div class="reading"><p>On the scale of a thunderstorm, light from a discharge reaches our eyes almost instantly, while sound travels through air at about 340 meters per second, at a speed that varies with temperature.</p>
+      <p>If several seconds pass between the flash and the sound, we can estimate the approximate distance of the discharge by dividing the interval in seconds by three to obtain kilometers. The geometry of lightning and sound propagation make the result approximate, not exact.</p>
+      <div class="warning"><strong>Safety is not a distance calculation.</strong> If you hear thunder, you may already be within striking distance of lightning. Seek shelter immediately instead of continuing to watch the storm.</div>
+    </div>
+    <div><label for="thunderSeconds" style="font-weight:800">Time between the flash and thunder: <output for="thunderSeconds" id="secondsLabel">9 seconds</output></label><input type="range" id="thunderSeconds" min="0" max="30" value="9" step="1"><div class="timing-value" aria-live="polite"><output id="distanceLabel" for="thunderSeconds">≈ 3.0</output> <span>km</span></div><p style="font-size:.89rem;color:#556773">Illustrative physical estimate. Changing the interval does not represent a real meteorological observation or establish a safe distance.</p></div>
+  </div>
+</section>
+</div>
+
+<section class="section safety" aria-labelledby="seguranca">
+  <div class="wrap"><div class="section-head"><div><span class="eyebrow">08 / Safety</span><h2 id="seguranca">What should you do when thunder begins?</h2></div></div>
+    <div class="safety-grid">
+      <div class="safety-item"><strong>Enter suitable shelter.</strong><p>Choose a substantial enclosed building or a fully enclosed hard-topped vehicle, keeping the windows closed. Open shelters, kiosks and bus stops do not offer the same protection.</p></div>
+      <div class="safety-item"><strong>Leave exposed areas.</strong><p>Stay away from isolated trees, open fields, elevated locations and water. During a thunderstorm, no place outdoors is completely safe.</p></div>
+      <div class="safety-item"><strong>Wait long enough.</strong><p>Stay in shelter for at least 30 minutes after the last thunder. Indoors, avoid contact with plumbing and corded electrical devices.</p></div>
+    </div>
+    <p class="safety-note">The most important rule is simple: when you hear thunder, seek shelter. Exposure is not justified by the desire to continue an educational observation.</p>
+  </div>
+</section>
+
+<div class="wrap">
+<section class="section quiz-area" aria-labelledby="revisao">
+  <div class="section-head"><div><span class="eyebrow">09 / Check your understanding</span><h2 id="revisao">Can you explain the phenomenon?</h2></div></div>
+  <div class="quiz-grid">
+    <div><form id="quiz" novalidate>
+      <fieldset class="question" data-correct="b" data-explain="A thunderstorm needs moisture, instability and a mechanism that initiates rising air.">
+        <legend>1. Moist, unstable air is present, but no mechanism can initiate lifting. What might happen?</legend>
+        <label><input type="radio" name="q1" value="a"> A thunderstorm will certainly form because moisture is sufficient.</label>
+        <label><input type="radio" name="q1" value="b"> Development may not begin, even with moist, unstable air.</label>
+        <label><input type="radio" name="q1" value="c"> The absence of lifting directly produces lightning.</label>
+        <p class="question-feedback" role="status"></p>
+      </fieldset>
+      <fieldset class="question" data-correct="a" data-explain="In the mature stage, updrafts and downdrafts coexist; precipitation can intensify descending air.">
+        <legend>2. Which characteristic describes the mature stage of an ordinary thunderstorm cell?</legend>
+        <label><input type="radio" name="q2" value="a"> Updrafts, downdrafts and precipitation coexist.</label>
+        <label><input type="radio" name="q2" value="b"> No vertical air movement occurs.</label>
+        <label><input type="radio" name="q2" value="c"> Only warm descending air is present.</label>
+        <p class="question-feedback" role="status"></p>
+      </fieldset>
+      <fieldset class="question" data-correct="c" data-explain="If thunder is audible, lightning may strike close enough to pose a risk; seek shelter immediately.">
+        <legend>3. You hear thunder while walking. What is the safest course of action?</legend>
+        <label><input type="radio" name="q3" value="a"> Stay beneath an isolated tree and calculate the distance.</label>
+        <label><input type="radio" name="q3" value="b"> Keep walking until you see a nearby lightning strike.</label>
+        <label><input type="radio" name="q3" value="c"> Go to an enclosed building or suitable vehicle without delay.</label>
+        <p class="question-feedback" role="status"></p>
+      </fieldset>
+      <div class="quiz-actions"><button class="primary-btn" type="button" id="gradeQuiz">Check explanations</button><button class="secondary-btn" type="reset" id="resetQuiz">Try again</button></div>
+      <p id="quizResult" class="quiz-result" role="status" aria-live="polite"></p>
+    </form></div>
+    <aside class="takeaway"><h3>Remember this sequence.</h3><p><strong>Moisture → initial lifting → convection → cloud growth → precipitation and electrification → dissipation or reorganization of the system.</strong></p><p>This is an educational sequence, not an automatic recipe. A real thunderstorm depends on thermodynamic, dynamic and microphysical processes acting simultaneously.</p><p>Review the cumulonimbus cross-section and the evolution of the three stages if any answer is still unclear.</p></aside>
+  </div>
+</section>
+
+<section class="sources" aria-labelledby="fontes">
+  <h2 id="fontes">Sources and further reading</h2>
+  <p>Scientific content synthesized from educational materials by NOAA, the National Weather Service and the UCAR Center for Science Education. The SVG illustrations are original, conceptual and do not represent actual photographs or meteorological observations.</p>
+  <p><a href="https://www.nssl.noaa.gov/education/svrwx101/thunderstorms/" target="_blank" rel="noopener noreferrer">NOAA/NSSL: Thunderstorm Basics</a> · <a href="https://www.noaa.gov/jetstream/thunderstorms/life-cycle-of-thunderstorm" target="_blank" rel="noopener noreferrer">NOAA JetStream: Life Cycle of a Thunderstorm</a> · <a href="https://scied.ucar.edu/learning-zone/storms/how-thunderstorms-form" target="_blank" rel="noopener noreferrer">UCAR: How Thunderstorms Form</a> · <a href="https://www.weather.gov/safety/lightning-tips" target="_blank" rel="noopener noreferrer">NWS: Lightning Safety</a>.</p>
+</section>
+</div>
+</main>
+<script>
+(function(){
+  "use strict";
+  var scene = document.getElementById("skyScene");
+  var motion = document.getElementById("motionToggle");
+  var stages = {
+    growth: {
+      title:"The cloud begins to grow",
+      text:"Warm, moist air rises and expands as it encounters lower pressure. Cooling promotes condensation and cumulus growth. The updraft usually dominates this stage; significant precipitation has not yet reached the ground.",
+      fact:"What to look for: towering cloud outlines, with predominantly upward vertical movement."
+    },
+    mature: {
+      title:"The period of greatest activity",
+      text:"In the mature stage, the updraft still carries moist air upward, while some precipitation falls and drags air downward. The interaction of these currents produces heavy rain, gusts and, in many cases, lightning and hail.",
+      fact:"What to look for: a dark base, a curtain of precipitation, a spreading top and cold air flowing out near the ground."
+    },
+    decay: {
+      title:"The weakening of the cell",
+      text:"Descending air and cold air flowing out near the ground can cut off the supply of moist air that fed the updraft. Rain decreases and the cloud weakens, although the risk of lightning does not disappear immediately.",
+      fact:"What to look for: a less vertically developed cloud, residual precipitation and predominantly descending air."
+    }
+  };
+  document.querySelectorAll("[data-stage-choice]").forEach(function(button){
+    button.addEventListener("click",function(){
+      var selected=button.getAttribute("data-stage-choice");
+      var item=stages[selected];
+      scene.dataset.stage=selected;
+      document.getElementById("stageMini").dataset.stage=selected;
+      document.getElementById("stageTitle").textContent=item.title;
+      document.getElementById("stageText").textContent=item.text;
+      document.getElementById("stageFact").textContent=item.fact;
+      document.querySelectorAll("[data-stage-choice]").forEach(function(other){
+        other.setAttribute("aria-pressed",String(other===button));
+      });
+    });
+  });
+  motion.addEventListener("click",function(){
+    var playing=motion.getAttribute("aria-pressed")==="true";
+    scene.classList.toggle("is-paused",playing);
+    motion.setAttribute("aria-pressed",String(!playing));
+    motion.textContent=playing?"Resume animations":"Pause animations";
+  });
+  var humidity=document.getElementById("humidity");
+  var instability=document.getElementById("instability");
+  var lifting=document.getElementById("lifting");
+  var lastLab="";
+  function updateLab(){
+    var h=Number(humidity.value),i=Number(instability.value),l=Number(lifting.value);
+    document.getElementById("humidityOut").textContent=h+"%";
+    document.getElementById("instabilityOut").textContent=i+" / 5";
+    document.getElementById("liftingOut").textContent=l+" / 3";
+    var missing=[];
+    if(h<60)missing.push("moisture");
+    if(i<3)missing.push("instability");
+    if(l<2)missing.push("initial lifting");
+    var headline=missing.length===0?"Ingredients in place":"Scenario with limitations";
+    var explanation=missing.length===0
+      ?"The scenario brings the three ingredients together schematically. This does not guarantee that a thunderstorm will form: the real atmosphere still requires analysis of the vertical profiles of temperature, moisture and wind."
+      :"In this model, "+missing.join(", ")+(missing.length===1?" is":" are")+" insufficient. Without the full set of ingredients, convective development is limited. Adjust the variables and compare.";
+    document.getElementById("labHeadline").textContent=headline;
+    document.getElementById("labExplanation").textContent=explanation;
+    lastLab=headline;
+  }
+  [humidity,instability,lifting].forEach(function(input){input.addEventListener("input",updateLab);});
+  document.getElementById("resetLab").addEventListener("click",function(){
+    humidity.value=70;instability.value=4;lifting.value=3;updateLab();
+  });
+  updateLab();
+  var thunder=document.getElementById("thunderSeconds");
+  function updateDistance(){
+    var sec=Number(thunder.value);
+    document.getElementById("secondsLabel").textContent=sec+" "+(sec===1?"second":"seconds");
+    document.getElementById("distanceLabel").textContent="≈ "+(sec/3).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1});
+  }
+  thunder.addEventListener("input",updateDistance);
+  updateDistance();
+  var quiz=document.getElementById("quiz");
+  var result=document.getElementById("quizResult");
+  document.getElementById("gradeQuiz").addEventListener("click",function(){
+    var correct=0,unanswered=0;
+    quiz.querySelectorAll(".question").forEach(function(fieldset,index){
+      var selected=fieldset.querySelector("input:checked");
+      var feedback=fieldset.querySelector(".question-feedback");
+      if(!selected){unanswered++;feedback.textContent="Choose an answer to check it.";return;}
+      var ok=selected.value===fieldset.dataset.correct;
+      if(ok)correct++;
+      feedback.textContent=(ok?"Correct. ":"Review this idea. ")+fieldset.dataset.explain;
+    });
+    result.textContent=unanswered
+      ?"You answered "+(3-unanswered)+" of 3 questions. Correct so far: "+correct+". Complete the remaining questions."
+      :correct+" of 3 answers correct. "+(correct===3?"You correctly connected the processes and safety precautions.":"Read the explanations to clarify the concepts.");
+  });
+  quiz.addEventListener("reset",function(){
+    quiz.querySelectorAll(".question-feedback").forEach(function(el){el.textContent="";});
+    result.textContent="";
+  });
+}());
+</script>
+</body>
+</html>
