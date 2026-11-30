@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>The City Blackout - Estudo de caso interativo</title>
+<style>
+:root{color-scheme:light;--bg:#ecf1ed;--card:#fffdf9;--ink:#20323a;--muted:#56646a;--line:#cbdad3;--teal:#195e56;--navy:#14333f;--accent:#e5ae6b;--red:#9f483e;--focus:#144bbc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+button{cursor:pointer;font:inherit}button:disabled{opacity:.57;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+[hidden]{display:none!important}
+main{max-width:1260px;margin:auto;padding:clamp(12px,2.8vw,30px)}
+.hero{background:var(--navy);color:#fff;border-radius:23px;overflow:hidden;display:grid;grid-template-columns:1fr .8fr}
+.hero-copy{padding:clamp(24px,4vw,44px)}
+.eyebrow{font-size:.75rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:#ecc591;margin:0 0 17px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.12;letter-spacing:-.03em}
+h1{font-size:clamp(2.45rem,5.3vw,4.6rem);margin:0 0 20px}
+h2{font-size:clamp(1.8rem,3.2vw,2.5rem);margin:0 0 13px}
+h3{font-size:1.07rem;margin:0 0 10px}
+.hero p:not(.eyebrow){color:#d6e6e5;max-width:53ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{border:1px solid #7fa1a2;border-radius:20px;padding:5px 11px;font-size:.8rem;font-weight:750;color:#f5dfba}
+.skyline{display:grid;place-items:center;background:#24434f}
+.skyline svg{width:100%;height:100%;max-height:370px}
+.note,.small{font-size:.84rem;color:var(--muted)}
+.note{margin:16px 2px 24px}
+.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(310px,.8fr);align-items:start;gap:18px}
+.panel{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.7vw,30px)}
+.topline{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}
+.kicker{font-size:.76rem;font-weight:850;letter-spacing:.1em;color:var(--teal);text-transform:uppercase;margin:0 0 8px}
+.clock{font-variant-numeric:tabular-nums;background:#e2efe8;color:#226152;padding:8px 12px;border-radius:11px}
+.lead{color:var(--muted);margin:0 0 20px;max-width:75ch}
+.map{background:#dcebe3;border:1px solid #b5cbc3;border-radius:17px;overflow:hidden}
+.map svg{width:100%;display:block;height:auto;touch-action:manipulation}
+.map .district{fill:#bed0c4;stroke:#94aea3;stroke-width:3}
+.map .river{fill:#88c4d4}
+.map .road{fill:none;stroke:#f9fcf8;stroke-width:24;stroke-linecap:round}
+.map .dash{fill:none;stroke:#9cb6ae;stroke-width:2;stroke-dasharray:9 12}
+.map .pin{cursor:pointer}
+.map .target{fill:#f5d4ca;stroke:#a84c40;stroke-width:4}
+.map .pin[data-band="partial"] .target{fill:#f6dfa5;stroke:#a97733}
+.map .pin[data-band="stable"] .target{fill:#b9e6cc;stroke:#23806a}
+.map .pin.selected .target,.map .pin:focus .target{stroke:#1854bf;stroke-width:8}
+.map .label-bg{fill:#f7faf5;stroke:#819b94}
+.map .label-map{font:800 17px system-ui,sans-serif;fill:#1b3b44;text-anchor:middle;pointer-events:none}
+.map .icon{font:900 26px system-ui,sans-serif;fill:#203b44;text-anchor:middle;pointer-events:none}
+.legend{display:flex;gap:9px 17px;flex-wrap:wrap;margin:13px 0;font-size:.79rem;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:7px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid #667}
+.dot.red{background:#f5d4ca}.dot.yellow{background:#f6dfa5}.dot.green{background:#b9e6cc}
+.sites{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.site-button{min-height:53px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:left;padding:10px 12px}
+.site-button[aria-pressed="true"]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);background:#e8f4ed}
+.site-button strong,.site-button small{display:block}
+.site-button strong{font-size:.85rem}.site-button small{font-size:.77rem;color:var(--muted)}
+.selection{border-top:1px solid var(--line);padding-top:20px;margin-top:25px}
+.tasks{display:grid;gap:11px}
+.task{border:1px solid var(--line);border-radius:14px;background:#f5f8f4;padding:16px;color:var(--ink);text-align:left;display:grid;gap:6px}
+.task:not(:disabled):hover{background:#e9f3ed;border-color:var(--teal)}
+.task strong{font-size:.96rem}.task span{font-size:.84rem;color:var(--muted)}
+.task em{font-style:normal;font-weight:800;font-size:.81rem;color:var(--teal)}
+.console{position:sticky;top:14px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}
+.metric{border-radius:12px;background:#edf3ed;border:1px solid var(--line);padding:13px}
+.metric small{display:block;font-size:.76rem;color:var(--muted)}
+.metric strong{font-size:1.55rem;font-variant-numeric:tabular-nums}
+.team{border:1px solid var(--line);border-radius:11px;padding:11px;margin:8px 0}
+.team strong,.team span{display:block}.team strong{font-size:.9rem}.team span{font-size:.81rem;color:var(--muted)}
+.team.busy{background:#fff3dc;border-color:#caad76}
+.timeline{display:flex;gap:5px;margin:10px 0 20px}
+.timeline i{height:8px;flex:1;border-radius:5px;background:#d9e1dd}
+.timeline i.past{background:#458b74}.timeline i.current{background:#c28c4b}
+.event{border-left:4px solid var(--teal);padding:13px 15px;background:#eaf3ec;border-radius:0 10px 10px 0;font-size:.85rem}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+.primary,.secondary{min-height:45px;border-radius:10px;padding:10px 14px;font-weight:850}
+.primary{border:1px solid var(--teal);background:var(--teal);color:#fff}
+.secondary{border:1px solid var(--teal);background:transparent;color:var(--teal)}
+.primary:not(:disabled):hover{filter:brightness(1.12)}
+.confirm{background:#fff0dc;border:1px solid #c7a46f;border-radius:11px;padding:14px;margin-top:13px}
+.confirm p{margin:0;font-weight:750}
+.log{padding-left:20px;max-height:280px;overflow:auto;font-size:.82rem}
+.log li{margin-bottom:7px}
+.report{margin-top:18px}
+.ending{border:1px solid #74ac8a;background:#e5f2e9;padding:19px;border-radius:14px}
+.ending.partial{background:#fff0d9;border-color:#cdad73}
+.ending.critical{background:#fae4e0;border-color:#bb7970}
+.ending h3{font-family:Georgia,serif;font-size:1.6rem;font-weight:500}
+.ending p{margin:8px 0}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:17px 0}
+.summary div{border:1px solid var(--line);border-radius:11px;padding:12px}
+.summary small,.summary strong{display:block}.summary small{color:var(--muted)}.summary strong{font-size:1.35rem;font-variant-numeric:tabular-nums}
+@media(max-width:960px){.layout,.hero{grid-template-columns:1fr}.console{position:static}.skyline svg{max-height:220px}}
+@media(max-width:570px){main{padding:11px}.panel,.hero{border-radius:14px}.sites,.summary{grid-template-columns:1fr}.actions>button{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101e23;--card:#1e3036;--ink:#f0f4ed;--muted:#bfd0d0;--line:#476169;--teal:#91deca;--focus:#ffd284}.hero{background:#142d39}.clock{background:#225044;color:#bbecd9}.site-button[aria-pressed="true"]{background:#23473d}.task{background:#263d42}.task:not(:disabled):hover{background:#315348}.metric{background:#293f3e}.team.busy{background:#463b27;border-color:#a99160}.event{background:#2b443c}.primary{color:#122e28}.confirm{background:#443827}.ending{background:#1e4934}.ending.partial{background:#4a3823}.ending.critical{background:#4c2b2b}}
+.panel a{color:var(--teal);text-decoration:underline;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<section class="hero" aria-labelledby="title">
+ <div class="hero-copy"><p class="eyebrow">Crisis centre · Case 03 · Fictional city</p><h1 id="title">The City Blackout</h1>
+ <p>A storm has disrupted services in Santa Lume. Hospitals, water supply, traffic signals and neighbourhoods depend on three crews as time passes. Which priority best protects the population?</p>
+ <div class="chips"><span>7 locations on the map</span><span>3 crews</span><span>6 thirty-minute turns</span></div></div>
+ <div class="skyline"><svg viewBox="0 0 640 350" role="img" aria-labelledby="sky-title sky-desc" xmlns="http://www.w3.org/2000/svg">
+ <title id="sky-title">City without lighting</title><desc id="sky-desc">Original SVG illustration of dark buildings, lightning and a few illuminated windows during a storm.</desc>
+ <rect width="640" height="350" fill="#163445"/><path d="M0 273 45 273V181H112V265H155V135H205V266H259V174H312V265H350V127H406V244H457V170H511V261H560V157H612V261H640V350H0Z" fill="#294854"/>
+ <path d="M199 30 164 115H208L168 216 290 103H237L264 30Z" fill="#f4c383"/>
+ <path d="M0 323Q185 293 320 327T640 314" fill="none" stroke="#668888" stroke-width="9"/>
+ <g fill="#cfddbb"><rect x="67" y="195" width="12" height="12"/><rect x="166" y="153" width="11" height="11"/><rect x="277" y="199" width="10" height="12"/><rect x="366" y="150" width="10" height="10"/><rect x="473" y="192" width="12" height="11"/></g>
+ </svg></div>
+</section>
+<p class="note">All locations, times, impacts and indices from 0 to 100 are fictional. Cumulative exposure is an educational score, not an estimate of people, risk or actual losses. This activity does not save answers or record official Moodle grades.</p>
+<div class="layout">
+ <section class="panel" aria-labelledby="map-title">
+ <div class="topline"><div><p class="kicker">Crisis centre · Santa Lume</p><h2 id="map-title">Where should you act first?</h2></div><strong class="clock" id="clock" aria-live="polite">18:00 · 0/6</strong></div>
+ <p class="lead">Select a location on the map or using the text buttons. Busy crews become available only when their task finishes, and benefits apply only after advancing the clock.</p>
+ <div class="map"><svg id="map" viewBox="0 0 960 600" role="group" aria-labelledby="map-svg-title map-svg-desc" xmlns="http://www.w3.org/2000/svg">
+ <title id="map-svg-title">Interactive map of Santa Lume</title><desc id="map-svg-desc">Conceptual plan of a fictional city with two residential districts, a central district, a hospital, a water station, a substation and intersections. Each location is selectable, and the same locations are listed in buttons below.</desc>
+ <rect width="960" height="600" fill="#dce9e0"/>
+ <path class="district" d="M30 55 441 55 440 280 28 280Z"/><path class="district" d="M468 55 936 55 936 280 468 280Z"/>
+ <path class="district" d="M469 315 939 316 937 569 466 566Z"/><path class="district" d="M28 315 437 315 440 565 28 567Z"/>
+ <path class="river" d="M0 532Q200 487 307 544T677 540T960 512V600H0Z"/>
+ <path class="road" d="M48 302H928M453 60V562M70 142H912M82 441H916"/><path class="dash" d="M48 302H928M453 60V562M70 142H912M82 441H916"/>
+ <g fill="#a3bdb0"><rect x="86" y="83" width="59" height="39" rx="4"/><rect x="276" y="81" width="61" height="40" rx="4"/><rect x="530" y="84" width="60" height="38" rx="4"/><rect x="681" y="82" width="61" height="41" rx="4"/><rect x="817" y="83" width="60" height="40" rx="4"/><rect x="562" y="485" width="56" height="30" rx="4"/><rect x="830" y="483" width="60" height="34" rx="4"/></g>
+ <text x="25" y="30" font-family="system-ui" font-size="17" font-weight="800" fill="#547267">SCHEMATIC MAP · SANTA LUME</text>
+ <g class="pin" data-site="aurora" role="button" tabindex="0" aria-label="Select Aurora District" aria-pressed="false" data-band="critical">
+ <circle class="target" cx="175" cy="194" r="34"/><text class="icon" x="175" y="202">A</text>
+ <rect class="label-bg" x="93" y="230" width="164" height="34" rx="8"/><text class="label-map" x="175" y="253">Aurora District</text></g>
+<g class="pin" data-site="rede" role="button" tabindex="0" aria-label="Select North Substation" aria-pressed="false" data-band="critical">
+ <circle class="target" cx="397" cy="192" r="34"/><text class="icon" x="397" y="200">⚡</text>
+ <rect class="label-bg" x="315" y="228" width="164" height="34" rx="8"/><text class="label-map" x="397" y="251" style="font-size:15px">North Substation</text></g>
+<g class="pin" data-site="colina" role="button" tabindex="0" aria-label="Select Colina District" aria-pressed="false" data-band="critical">
+ <circle class="target" cx="769" cy="172" r="34"/><text class="icon" x="769" y="180">C</text>
+ <rect class="label-bg" x="687" y="208" width="164" height="34" rx="8"/><text class="label-map" x="769" y="231">Colina District</text></g>
+<g class="pin" data-site="hospital" role="button" tabindex="0" aria-label="Select Municipal Hospital" aria-pressed="false" data-band="critical">
+ <circle class="target" cx="598" cy="292" r="34"/><text class="icon" x="598" y="300">+</text>
+ <rect class="label-bg" x="516" y="328" width="164" height="34" rx="8"/><text class="label-map" x="598" y="351" style="font-size:15px">Municipal Hospital</text></g>
+<g class="pin" data-site="agua" role="button" tabindex="0" aria-label="Select Water Station" aria-pressed="false" data-band="critical">
+ <circle class="target" cx="176" cy="426" r="34"/><text class="icon" x="176" y="434">◆</text>
+ <rect class="label-bg" x="94" y="462" width="164" height="34" rx="8"/><text class="label-map" x="176" y="485">Water Station</text></g>
+<g class="pin" data-site="transito" role="button" tabindex="0" aria-label="Select Traffic Corridor" aria-pressed="false" data-band="critical">
+ <circle class="target" cx="445" cy="376" r="34"/><text class="icon" x="445" y="384">●</text>
+ <rect class="label-bg" x="363" y="412" width="164" height="34" rx="8"/><text class="label-map" x="445" y="435">Traffic Corridor</text></g>
+<g class="pin" data-site="mercado" role="button" tabindex="0" aria-label="Select Market Centre" aria-pressed="false" data-band="critical">
+ <circle class="target" cx="748" cy="459" r="34"/><text class="icon" x="748" y="467">M</text>
+ <rect class="label-bg" x="666" y="495" width="164" height="34" rx="8"/><text class="label-map" x="748" y="518">Market Centre</text></g>
+ </svg></div>
+ <div class="legend" aria-label="Condition legend"><span><b class="dot red"></b> 0–39 critical</span><span><b class="dot yellow"></b> 40–74 partial</span><span><b class="dot green"></b> 75–100 recovered</span></div>
+ <div id="sites" class="sites" aria-label="Select locations using text"></div>
+ <section class="selection" aria-labelledby="selected-title"><p class="kicker" id="site-type">Infrastructure</p><h2 id="selected-title" tabindex="-1">North Substation</h2><p class="lead" id="selected-status"></p><h3>Available interventions</h3><div class="tasks" id="tasks"></div></section>
+ </section>
+ <aside class="panel console" aria-labelledby="console-title">
+ <p class="kicker">Resource coordination</p><h2 id="console-title">Crews and time</h2><p class="small">Thirty-minute windows from 18:00 to 21:00. A sixty-minute task occupies two intervals.</p>
+ <div class="metrics"><div class="metric"><small>Turns remaining</small><strong id="remaining">6</strong></div><div class="metric"><small>Cumulative exposure</small><strong id="burden">0</strong></div></div>
+ <h3>Crews</h3><div id="crews"></div><h3 style="margin-top:22px">Operational clock</h3><div class="timeline" id="timeline" aria-label="Six intervals"></div>
+ <div class="event" id="event" role="status" aria-live="polite">Select a location and dispatch a crew.</div>
+ <div class="actions"><button type="button" class="primary" id="advance">Advance 30 minutes</button><button type="button" class="secondary" id="undo" disabled>Undo last action</button><button type="button" class="secondary" id="restart">Restart</button></div>
+ <div class="confirm" id="confirm" hidden role="group" aria-label="Confirm restart"><p>Discard all decisions and restart the crisis?</p><div class="actions"><button type="button" class="secondary" id="cancel">Cancel</button><button type="button" class="primary" id="approve">Yes, restart</button></div></div>
+ <h3 style="margin-top:23px">Decision log</h3><ol id="log" class="log"><li>No decisions recorded.</li></ol>
+ <p class="small">Fictional targets: hospital ≥70; water ≥65; traffic ≥55; district average ≥50; exposure ≤205. Critical outcome: hospital below 28, water below 26 or exposure above 245. These are not real engineering or medical thresholds.</p>
+ </aside>
+</div>
+<section class="panel report" id="report" hidden aria-labelledby="report-title">
+ <p class="kicker">Final report · 21:00</p><h2 id="report-title" tabindex="-1">The cost of priorities</h2>
+ <div id="ending" class="ending" aria-live="polite"></div><div id="summary" class="summary"></div>
+ <h3>Decisions, events and consequences</h3><ol id="report-events" class="log" style="max-height:none"></ol>
+ <div class="actions"><button type="button" class="secondary" id="report-undo">Review last operation</button><button type="button" class="primary" id="report-reset">Try another strategy</button></div>
+</section>
+<p class="note">Original SVG illustration and map. Santa Lume, its crews, incidents and indices were created exclusively for this activity. There are no remote dependencies, Moodle access or personal data storage.</p>
+<section class="panel" aria-label="Technical context"><h2>Technical context and limits</h2><p>Electricity, healthcare, water and transport services are interdependent. Restoration priorities depend on damage assessments, safety, local emergency plans and utility coordination. Temporary power and community support can maintain some services without restoring the grid. The map is conceptual: no actual electrical topology, power flow, service capacity, population exposure or repair duration is modelled. The indices, weights, thresholds, losses and interventions are fictional teaching rules, not operational instructions. All real electrical restoration and emergency response require authorised professionals and local procedures.</p><p>Further reading: <a href="https://www.epa.gov/waterresilience/power-resilience-guide-water-and-wastewater-utilities" target="_blank" rel="noopener noreferrer">EPA: Power resilience for water utilities</a> · <a href="https://www.epa.gov/waterresilience/water-sector-interdependencies" target="_blank" rel="noopener noreferrer">EPA: Water sector interdependencies</a> · <a href="https://www.fema.gov/emergency-managers/practitioners/lifelines" target="_blank" rel="noopener noreferrer">FEMA: Community lifelines</a> · <a href="https://www.nationalacademies.org/read/24836/chapter/8" target="_blank" rel="noopener noreferrer">National Academies: Electricity system resilience</a>.</p></section>
+</main>
+<script type="application/json" id="case-data">{"name":"Santa Lume","turns":6,"startHour":18,"stepMinutes":30,"start":{"rede":0,"hospital":18,"agua":23,"transito":15,"aurora":16,"colina":18,"mercado":20},"sites":[{"id":"aurora","name":"Aurora District","type":"Residential","x":175,"y":194,"icon":"A"},{"id":"rede","name":"North Substation","type":"Electrical infrastructure","x":397,"y":192,"icon":"⚡"},{"id":"colina","name":"Colina District","type":"Residential","x":769,"y":172,"icon":"C"},{"id":"hospital","name":"Municipal Hospital","type":"Healthcare","x":598,"y":292,"icon":"+"},{"id":"agua","name":"Water Station","type":"Water supply","x":176,"y":426,"icon":"◆"},{"id":"transito","name":"Traffic Corridor","type":"Mobility","x":445,"y":376,"icon":"●"},{"id":"mercado","name":"Market Centre","type":"Services and housing","x":748,"y":459,"icon":"M"}],"teams":[{"id":"eletrica","name":"Electrical crew"},{"id":"hidraulica","name":"Water systems crew"},{"id":"apoio","name":"Support crew"}],"tasks":[{"id":"rede","site":"rede","team":"eletrica","duration":2,"title":"Restore the substation","detail":"One hour of work to restore part of the supply to several sectors.","set":{"rede":100},"add":{"hospital":9,"agua":11,"transito":16,"aurora":28,"colina":28,"mercado":23},"effect":"The substation partially restores supply to healthcare, districts, water and transport services without replacing local repairs.","lesson":"Restoring a central network component has system-wide effects but may delay immediate interventions."},{"id":"gerador","site":"hospital","team":"eletrica","duration":1,"title":"Activate the hospital generator","detail":"Rapid recovery of essential circuits, occupying the electrical crew for 30 minutes.","set":{"hospital":87},"effect":"The hospital's internal essential circuits regain temporary operational capacity.","lesson":"Prioritising a critical facility can be more important than maximising overall coverage."},{"id":"triagem","site":"hospital","team":"apoio","duration":1,"title":"Organise contingency triage","detail":"Reduces pressure on the hospital without restoring its power supply.","set":{"hospital":56},"effect":"Emergency reception and triage improve continuity of care in the fictional scenario.","lesson":"An operational response can mitigate harm without resolving the underlying failure."},{"id":"bombas","site":"agua","team":"hidraulica","duration":2,"title":"Restore priority pumps","detail":"Structural water supply repair requiring one hour of the water systems crew.","set":{"agua":95},"effect":"The station resumes supplying priority circuits in the scenario.","lesson":"Water supply affects healthcare and living conditions in the districts."},{"id":"reservas","site":"agua","team":"hidraulica","duration":1,"title":"Distribute stored water","detail":"A faster response with more limited reach than repairing pumps.","set":{"agua":64},"effect":"Stored water and temporary distribution points reduce disruption.","lesson":"Temporary measures buy time and are not equivalent to structural recovery."},{"id":"agua-movel","site":"agua","team":"apoio","duration":1,"title":"Open mobile water distribution points","detail":"Partial emergency coverage without using the water systems crew.","set":{"agua":48},"effect":"Community distribution points are established.","lesson":"Support crews can reduce disruption without replacing technical specialists."},{"id":"manual","site":"transito","team":"apoio","duration":1,"title":"Manage intersections manually","detail":"Maintains emergency access routes without restoring the traffic signal network.","set":{"transito":68},"effect":"Critical intersections receive on-site traffic guidance in the scenario.","lesson":"Traffic management can reduce exclusive dependence on electricity."},{"id":"semaforos","site":"transito","team":"eletrica","duration":2,"title":"Restore traffic signal controllers","detail":"Restores much of the signalling system with one hour of work.","set":{"transito":94},"effect":"Electronic control of major intersections is restored.","lesson":"A longer-term solution competes for crew time with other services."},{"id":"aurora-apoio","site":"aurora","team":"apoio","duration":1,"title":"Open a community shelter in Aurora","detail":"Shelter, temporary charging and emergency lighting.","set":{"aurora":63},"effect":"Aurora households gain access to a support point.","lesson":"Protecting residents involves more than restoring household electricity."},{"id":"aurora-rede","site":"aurora","team":"eletrica","duration":2,"title":"Restore the Aurora feeder","detail":"Broad residential repair after one hour.","set":{"aurora":96},"effect":"Electricity supply returns to a substantial part of the district.","lesson":"Residential areas compete for priority with critical infrastructure."},{"id":"colina-agua","site":"colina","team":"hidraulica","duration":1,"title":"Replenish Colina water tanks","detail":"Temporary assistance without occupying the electrical crew.","set":{"colina":58},"effect":"Local water tanks reduce residents' vulnerability.","lesson":"Water and electricity may require complementary solutions in the same district."},{"id":"colina-rede","site":"colina","team":"eletrica","duration":2,"title":"Restore the Colina feeder","detail":"Restores service to much of the residential area after one hour.","set":{"colina":94},"effect":"Electricity supply to the district is partially restored.","lesson":"A resilient city must avoid repeatedly leaving the same areas until last."},{"id":"mercado-apoio","site":"mercado","team":"apoio","duration":1,"title":"Light the essential services corridor","detail":"Maintains essential commerce and community guidance.","set":{"mercado":64},"effect":"A central supply and services corridor becomes accessible.","lesson":"Emergency response can preserve services even when grid power is unavailable."},{"id":"mercado-rede","site":"mercado","team":"eletrica","duration":2,"title":"Restore the central district circuit","detail":"Broad electrical repair occupying the crew for one hour.","set":{"mercado":92},"effect":"The centre regains priority housing and service circuits.","lesson":"Electricity restoration decisions also involve geographical priorities."}]}</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("case-data").textContent);
+
+function clamp(n){return Math.min(100,Math.max(0,n));}
+function timeLabel(t){const m=data.startHour*60+t*data.stepMinutes;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");}
+function replay(actions){
+ const s={turn:0,values:{...data.start},busy:[],completed:[],burden:0,events:[],last:[]};
+ for(const a of actions){
+  if(a.kind==="dispatch"){
+   const task=data.tasks.find(t=>t.id===a.id);
+   if(!task||s.turn>=data.turns)throw Error("Invalid task");
+   if(s.completed.includes(task.id)||s.busy.some(b=>b.id===task.id))throw Error("Duplicate task");
+   if(s.busy.some(b=>b.team===task.team))throw Error("Crew busy");
+   if(s.turn+task.duration>data.turns)throw Error("Insufficient time");
+   s.busy.push({id:task.id,team:task.team,due:s.turn+task.duration});
+   s.events.push(timeLabel(s.turn)+": "+task.title+" — crew dispatched");
+  }else if(a.kind==="advance"){
+   if(s.turn>=data.turns)throw Error("Deadline reached");
+   s.turn++;
+   const notices=[],finished=s.busy.filter(b=>b.due<=s.turn);
+   s.busy=s.busy.filter(b=>b.due>s.turn);
+   for(const job of finished){
+    const t=data.tasks.find(task=>task.id===job.id);
+    for(const [key,val] of Object.entries(t.set||{}))s.values[key]=clamp(Math.max(s.values[key],val));
+    for(const [key,val] of Object.entries(t.add||{}))s.values[key]=clamp(s.values[key]+val);
+    s.completed.push(job.id);notices.push("Completed: "+t.title+". "+t.effect);
+   }
+   if(s.turn===3&&s.values.rede<100){
+    s.values.transito=clamp(s.values.transito-11);s.values.mercado=clamp(s.values.mercado-7);
+    notices.push("Another fictional grid fluctuation: additional losses in traffic and the central district.");
+   }
+   const v=s.values,bonus=v.rede===100?2:0;
+   for(const [key,limit,loss] of [["hospital",75,5],["agua",75,4],["transito",65,4],["aurora",60,3],["colina",60,3],["mercado",60,3]]){
+    if(v[key]<limit)v[key]=clamp(v[key]-Math.max(1,loss-bonus));
+   }
+   if(v.agua<40){
+    v.hospital=clamp(v.hospital-3);v.aurora=clamp(v.aurora-2);v.colina=clamp(v.colina-2);
+    notices.push("Water shortages compound difficulties at the hospital and in residential districts.");
+   }
+   const delta=Math.round(((100-v.hospital)*4+(100-v.agua)*4+(100-v.transito)*2+(100-v.aurora)+(100-v.colina)+(100-v.mercado))/25);
+   s.burden+=delta;notices.push("Educational exposure: +"+delta+" this interval.");
+   s.last=notices;
+   notices.forEach(n=>s.events.push(timeLabel(s.turn)+": "+n));
+  }else throw Error("Unknown action");
+ }
+ return s;
+}
+function unavailable(task,s){
+ if(s.completed.includes(task.id))return "Completed";
+ if(s.busy.some(b=>b.id===task.id))return "In progress";
+ if(s.busy.some(b=>b.team===task.team))return "Crew busy";
+ if(s.turn+task.duration>data.turns)return "Insufficient time";
+ return "";
+}
+function outcome(s){
+ const v=s.values;
+ if(v.hospital<28||v.agua<26||s.burden>245)return {kind:"critical",title:"Crisis worsened",detail:"The city ends the time window with at least one essential service in a fictional critical condition, or excessive cumulative educational exposure.",reflect:"Which crew could have been dispatched earlier? Which districts received too little attention?"};
+ if(v.hospital>=70&&v.agua>=65&&v.transito>=55&&((v.aurora+v.colina+v.mercado)/3)>=50&&s.burden<=205)
+  return {kind:"stable",title:"Essential services stabilised",detail:"The city met the fictional targets for healthcare, water, mobility and average district coverage, with cumulative exposure within the exercise target.",reflect:"Which repair had the broadest impact? Where was a temporary measure sufficient?"};
+ return {kind:"partial",title:"Uneven recovery",detail:"The city restored some services, but some areas remain vulnerable or an educational target was missed.",reflect:"How would you redistribute crews and time without neglecting residential districts?"};
+}
+
+(function(){
+ const $=id=>document.getElementById(id);
+ const el=(tag,content,cls)=>{const n=document.createElement(tag);n.textContent=content||"";if(cls)n.className=cls;return n;};
+ let actions=[],selected="rede",confirm=false,resetOrigin="restart",message="Select a location and dispatch a crew.";
+ let state=replay(actions);
+ const taskById=Object.fromEntries(data.tasks.map(t=>[t.id,t]));
+ const siteById=Object.fromEntries(data.sites.map(s=>[s.id,s]));
+ function band(n){return n<40?"critical":n<75?"partial":"stable";}
+ function focus(id){const node=$(id);node.focus({preventScroll:true});node.scrollIntoView({block:"nearest",behavior:"auto"});}
+ function selectSite(id,origin){
+  if(confirm||!siteById[id])return;
+  selected=id;render();
+  focus("selected-title");
+ }
+ function renderSites(){
+  const list=$("sites");list.replaceChildren();
+  for(const site of data.sites){
+   const n=state.values[site.id],g=document.querySelector('[data-site="'+site.id+'"]');
+   g.dataset.band=band(n);g.classList.toggle("selected",site.id===selected);g.setAttribute("aria-pressed",String(site.id===selected));
+   g.setAttribute("aria-label",site.name+", educational index "+n+" of 100, "+(n<40?"critical":n<75?"partial":"recovered")+". Select location.");
+   const btn=el("button","","site-button");btn.type="button";btn.setAttribute("aria-pressed",String(site.id===selected));
+   btn.append(el("strong",site.name),el("small",n+" / 100 · "+(n<40?"critical":n<75?"partial":"recovered")));
+   btn.addEventListener("click",()=>selectSite(site.id,"list"));list.append(btn);
+  }
+ }
+ function renderTasks(){
+  const site=siteById[selected];
+  $("site-type").textContent=site.type;
+  $("selected-title").textContent=site.name;
+  $("selected-status").textContent="Current condition: "+state.values[site.id]+" of 100 educational points. Select an intervention suited to the available crew and remaining time.";
+  const list=$("tasks");list.replaceChildren();
+  if(state.turn===data.turns){list.append(el("p","The deadline has passed. Consult the report below."));return;}
+  for(const task of data.tasks.filter(t=>t.site===selected)){
+   const reason=unavailable(task,state),crew=data.teams.find(c=>c.id===task.team);
+   const btn=el("button","","task");btn.type="button";btn.disabled=!!reason;
+   btn.append(el("strong",task.title),el("span",task.detail),el("em",crew.name+" · "+(task.duration*30)+" min · "+(reason||"available")));
+   btn.addEventListener("click",()=>dispatch(task.id));list.append(btn);
+  }
+ }
+ function renderCrews(){
+  const root=$("crews");root.replaceChildren();
+  for(const crew of data.teams){
+   const job=state.busy.find(j=>j.team===crew.id);
+   const block=el("div","","team"+(job?" busy":""));
+   const status=job?"Busy until "+timeLabel(job.due)+" · "+taskById[job.id].title:"Available for dispatch";
+   block.append(el("strong",crew.name),el("span",status));root.append(block);
+  }
+ }
+ function renderTimeline(){
+  const root=$("timeline");root.replaceChildren();
+  for(let i=0;i<data.turns;i++){
+   const tick=el("i");tick.className=i<state.turn?"past":i===state.turn?"current":"";
+   tick.setAttribute("aria-label","Interval "+(i+1)+(i<state.turn?" completed":i===state.turn?" current":" future"));if(i===state.turn)tick.setAttribute("aria-current","step");root.append(tick);
+  }
+ }
+ function renderReport(){
+  $("report").hidden=state.turn!==data.turns;
+  if(state.turn!==data.turns)return;
+  const final=outcome(state),end=$("ending");end.className="ending"+(final.kind==="stable"?"":final.kind==="partial"?" partial":" critical");
+  end.replaceChildren(el("h3",final.title),el("p",final.detail),el("p","Reflection: "+final.reflect));
+  const metrics=$("summary");metrics.replaceChildren();
+  const rows=[["Hospital",state.values.hospital+"/100"],["Water",state.values.agua+"/100"],["Traffic signals",state.values.transito+"/100"],["Districts",Math.round((state.values.aurora+state.values.colina+state.values.mercado)/3)+"/100"],["Exposure",state.burden+" points"],["Completed tasks",String(state.completed.length)]];
+  for(const [label,val] of rows){const n=el("div");n.append(el("small",label),el("strong",val));metrics.append(n);}
+  const events=$("report-events");events.replaceChildren();state.events.forEach(event=>events.append(el("li",event)));
+ }
+ function render(){
+  state=replay(actions);
+  $("clock").textContent=timeLabel(state.turn)+" · "+state.turn+"/"+data.turns;
+  $("remaining").textContent=String(data.turns-state.turn);$("burden").textContent=String(state.burden);
+  $("event").textContent=message;
+  $("advance").disabled=state.turn>=data.turns;
+  $("undo").disabled=!actions.length;
+  $("confirm").hidden=!confirm;
+  renderSites();renderTasks();renderCrews();renderTimeline();
+  const list=$("log");list.replaceChildren();
+  (state.events.length?state.events.slice(-12):["No decisions recorded."]).forEach(e=>list.append(el("li",e)));
+  renderReport();
+ }
+ function dispatch(id){
+  if(confirm||state.turn>=data.turns)return;
+  const task=taskById[id];
+  if(!task||unavailable(task,state))return;
+  const next=[...actions,{kind:"dispatch",id}];
+  try{state=replay(next);actions=next;message=data.teams.find(c=>c.id===task.team).name+" dispatched: "+task.title+". Expected completion at "+timeLabel(state.turn+task.duration)+".";render();$("advance").focus();}
+  catch(e){message="Unable to dispatch: "+e.message;render();}
+ }
+ function advance(){
+  if(confirm||state.turn>=data.turns)return;
+  actions.push({kind:"advance"});state=replay(actions);
+  message=state.last.join(" ");render();
+  if(state.turn===data.turns)focus("report-title");else $("advance").focus();
+ }
+ function undo(){
+  if(confirm||!actions.length)return;
+  const removed=actions.pop();state=replay(actions);
+  message=(removed.kind==="advance"?"Turn undone. ":"Dispatch cancelled. ")+"Crews, indices and exposure have been recalculated from the remaining decisions.";
+  render();$(actions.length?"undo":"advance").focus();
+ }
+ function requestReset(origin){if(confirm)return;resetOrigin=origin;confirm=true;render();$("cancel").focus();}
+ function cancelReset(){confirm=false;render();$(resetOrigin).focus();}
+ function reset(){actions=[];selected="rede";confirm=false;message="Simulation restarted. Choose the first intervention.";render();focus("selected-title");}
+ document.querySelectorAll("[data-site]").forEach(g=>{
+  g.addEventListener("click",()=>selectSite(g.dataset.site,"svg"));
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectSite(g.dataset.site,"svg");}});
+ });
+ $("advance").addEventListener("click",advance);$("undo").addEventListener("click",undo);$("report-undo").addEventListener("click",undo);
+ $("restart").addEventListener("click",()=>requestReset("restart"));
+ $("report-reset").addEventListener("click",()=>requestReset("report-reset"));
+ $("cancel").addEventListener("click",cancelReset);$("approve").addEventListener("click",reset);
+ render();
+})();
+</script>
+</body></html>
