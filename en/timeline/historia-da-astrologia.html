@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>History of Astrology | Atlas of Celestial Ideas</title>
+<style>
+:root{color-scheme:dark;--night:#101829;--deep:#172239;--panel:#223149;--pale:#e6dfc9;--muted:#b6bfd0;--copper:#e5ba78;--border:#4a5872;--sky:#83cada;--success:#9de1be;--warning:#f2c6a6;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#101829;color:var(--pale)}
+*{box-sizing:border-box}body{margin:0;min-width:320px;background:radial-gradient(ellipse at 72% 7%,#345075 0,transparent 45%),radial-gradient(circle at 19% 25%,#22344a 0,transparent 45%),#101829}
+button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #f4c876;outline-offset:3px}button:disabled{opacity:.38;cursor:not-allowed}
+a{color:#9ce3ec;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.skip{position:absolute;top:-90px;left:10px;z-index:5;padding:11px;background:#fff6db;color:#1e2834;border-radius:6px}.skip:focus{top:10px}
+.wrap{max-width:1430px;margin:0 auto;padding:clamp(12px,2.5vw,38px)}
+.banner{position:relative;background:linear-gradient(115deg,#131d30 0%,#26354e 67%,#30344d);border:1px solid #677391;border-radius:22px;min-height:230px;padding:clamp(22px,4vw,46px);overflow:hidden;isolation:isolate}
+.banner:before{content:"";position:absolute;right:-125px;top:-155px;width:450px;height:450px;border:1px solid #c5ad7666;border-radius:50%;box-shadow:0 0 0 35px #c5ad761a,0 0 0 78px #c5ad760e;pointer-events:none;z-index:-1}
+.banner:after{content:"✦   ·    ✧          ·    ✦       ·    ✧";position:absolute;right:1%;bottom:12%;width:260px;line-height:3;color:#bfcdeb50;letter-spacing:13px;pointer-events:none}
+.kicker{text-transform:uppercase;letter-spacing:.23em;color:#e8c68e;font:800 .72rem ui-monospace,Consolas,monospace;margin:0 0 15px}
+.banner h1{font:normal clamp(2.1rem,4.8vw,4.6rem)/1.07 Georgia,serif;letter-spacing:-.046em;margin:0;max-width:890px;color:#f6e9ce}
+.banner p:last-child{max-width:830px;line-height:1.7;font-size:.94rem;color:#d3d4da;margin:15px 0 0}
+.scope{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0;padding:13px 17px;background:#24354d;border:1px solid #526780;border-radius:11px;font-size:.82rem;line-height:1.55;color:#d5e3e7}
+.scope strong{color:#e6c486}.scope span{flex:1;min-width:260px}
+.layout{display:grid;grid-template-columns:285px minmax(0,1fr);gap:17px;align-items:start}
+.sidebar{background:#1a283c;border:1px solid #4f607a;border-radius:15px;padding:17px 12px}
+.sidebar h2,.research h2,.glossary h2{font-size:1.07rem;margin:0 5px 8px;color:#e9d7b7}
+.sidebar>p,.research>p,.glossary>p{font-size:.85rem;color:#bfc7d5;line-height:1.6;margin:0 5px 13px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.filter{border:1px solid #66748e;background:#2a3a50;color:#e5e7ee;border-radius:999px;padding:9px 10px;min-height:40px;font-size:.72rem;font-weight:820}
+.filter[aria-pressed="true"]{background:#dbc091;border-color:#dbc091;color:#263248}
+.timeline{display:grid;gap:6px;max-height:630px;overflow-y:auto;padding:3px 2px 10px;scrollbar-color:#718399 transparent}
+.stop{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid #465a70;border-left:5px solid #788fa7;background:#24344b;color:#e2e2df;border-radius:9px;padding:9px 8px;min-height:62px}
+.stop[aria-current="true"]{background:#45536d;border-left-color:#e9be77;border-color:#d0ad77;color:white}
+.stop.seen:not([aria-current="true"]){background:#2b4556}
+.stop .year{font:850 .72rem ui-monospace,Consolas,monospace;min-width:66px;color:#e7c58c}
+.stop .short{font-size:.81rem;font-weight:800;line-height:1.34}
+.visit{border-top:1px solid #51627a;padding:12px 3px 0;margin-top:9px}
+.visit strong{font-size:.79rem;color:#d6dddf}
+.meter{height:8px;background:#354960;border-radius:50px;overflow:hidden;margin:11px 0}
+.meter span{display:block;background:#e0bb83;height:100%;width:6.25%;transition:width .18s}
+.reset{background:transparent;border:0;color:#aaddeb;font-size:.82rem;text-decoration:underline;padding:10px 0;font-weight:770}
+.archive{border:1px solid #566780;border-radius:15px;background:linear-gradient(145deg,#25344a,#1b293d);overflow:hidden;box-shadow:8px 8px 0 #0a152340}
+.archive-head{padding:clamp(18px,2.8vw,33px) clamp(18px,3vw,36px) 0}
+.archive-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:#e6c992;letter-spacing:.08em;font:800 .73rem ui-monospace,monospace}
+.geo{font-family:system-ui,sans-serif;color:#eddfc6;background:#554963;border:1px solid #8c7393;border-radius:100px;letter-spacing:0;padding:7px 12px;font-size:.76rem}
+.archive h2{font:normal clamp(1.7rem,3.8vw,3.25rem)/1.13 Georgia,serif;letter-spacing:-.031em;color:#f2e0be;margin:19px 0 8px}
+.archive-date{font:800 .85rem ui-monospace,monospace;color:#e8be79;margin:0 0 17px}
+.plate{min-height:290px;position:relative;display:grid;place-items:center;background:radial-gradient(circle at center,#43526b 0,#1a2a41 65%),repeating-radial-gradient(circle at center,transparent 0 20px,#94aec022 21px 22px);border-block:1px solid #56677e}
+.plate:before{content:"";position:absolute;inset:16px;border:1px dashed #8295aa77;border-radius:50%;pointer-events:none}
+.plate svg{width:min(95%,505px);height:270px;color:#d3b384;position:relative;z-index:1}
+.plate-label{position:absolute;left:17px;top:14px;font:800 .7rem ui-monospace,monospace;color:#d7c5a7;letter-spacing:.12em}
+.plate-label.end{top:auto;left:auto;right:17px;bottom:13px}
+.archive-body{padding:clamp(18px,2.8vw,32px)}
+.archive-body .summary{font-size:1rem;line-height:1.7;color:#e1dfdf;margin:0 0 18px}
+.fact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fact{background:#283d4d;border:1px solid #4b6971;border-radius:10px;padding:15px}
+.fact.caveat{background:#3c3545;border-color:#776079}
+.fact b{display:block;margin-bottom:7px;color:#b6e5db;font-size:.73rem;letter-spacing:.08em;text-transform:uppercase}
+.fact.caveat b{color:#f0c394}
+.fact p{font-size:.88rem;line-height:1.58;color:#d2d6d9;margin:0}
+.source{font-size:.83rem;line-height:1.6;color:#c8d1d5;margin:16px 0}
+.source a{overflow-wrap:anywhere}
+.actions{display:flex;justify-content:space-between;gap:10px}
+.actions button{min-height:44px;padding:11px 14px;border:1px solid #b7a183;background:transparent;color:#f2d69a;border-radius:9px;font-weight:810}
+.actions button:last-child{background:#debf8c;color:#1b293a}
+.extensions{display:grid;grid-template-columns:1.2fr .8fr;gap:17px;margin-top:18px}
+.research,.glossary,.quiz{background:#1a293e;border:1px solid #50627b;border-radius:15px;padding:clamp(18px,2.4vw,28px)}
+.research h2,.glossary h2,.quiz h2{font-size:1.2rem;margin:0 0 9px;color:#f2dec0}
+.wheel{display:grid;grid-template-columns:minmax(250px,.95fr) minmax(0,1fr);align-items:center;gap:14px}
+.wheel svg{display:block;width:100%;height:auto;max-height:300px;background:radial-gradient(circle,#2f3e56,#151f32);border:1px solid #506783;border-radius:12px}
+.wheel-controls{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 15px}
+.wheel-controls button{border:1px solid #9c8e95;background:#29374e;color:#e9decb;border-radius:8px;padding:10px;font-size:.8rem;min-height:44px}
+.wheel-controls button[aria-pressed="true"]{background:#d9bf92;color:#283043;border-color:#d9bf92;font-weight:850}
+.description-panel,.gloss-info{background:#253a4b;border-left:4px solid #d6b077;border-radius:0 9px 9px 0;padding:14px;color:#d7e2e4;line-height:1.62;font-size:.87rem;min-height:105px;margin:0}
+.description-panel b,.gloss-info b{display:block;color:#f3d19b;margin-bottom:5px}
+.gloss-buttons{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:15px}
+.gloss-buttons button{min-height:44px;background:#273b4d;color:#dce6e4;border:1px solid #73909d;border-radius:8px;padding:10px;font-size:.8rem;font-weight:790}
+.gloss-buttons button[aria-pressed="true"]{background:#bdcea6;color:#182b3a;border-color:#bdcea6}
+.quiz{margin-top:18px}
+.quiz>p{font-size:.85rem;color:#c8d0dc;line-height:1.62;margin:0 0 14px}
+.score{border:1px solid #58747a;background:#283c4f;border-radius:10px;padding:12px 15px;font-size:.84rem;font-weight:850;color:#c6e9e0;display:inline-block;margin:0 0 14px}
+.claims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.claim{border:1px solid #52637a;border-radius:11px;padding:16px;margin:0;min-width:0}
+.claim legend{font-size:.92rem;line-height:1.53;font-weight:820;color:#f3e2c8;padding:0 5px}
+.claim-buttons{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.claim-buttons button{border:1px solid #70829c;background:#30435c;color:#ebebea;border-radius:7px;min-height:44px;padding:10px 11px;font-size:.78rem;font-weight:790}
+.claim-buttons button[aria-pressed="true"]{background:#d9bd88;color:#1a2736;border-color:#d9bd88}
+.feedback{font-size:.83rem;line-height:1.55;color:#efc5a3;min-height:50px;margin:0}
+.feedback.good{color:#a7e5c4}
+.note{font-size:.79rem;color:#b2bfca;line-height:1.73;margin:20px 3px 6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:1080px){.layout{grid-template-columns:1fr}.timeline{display:flex;overflow-x:auto;overflow-y:hidden;max-height:none;padding:7px 2px 16px;scroll-snap-type:x proximity}.stop{flex:0 0 174px;flex-direction:column;align-items:flex-start;scroll-snap-align:center}.sidebar{padding:15px}}
+@media(max-width:900px){.extensions{grid-template-columns:1fr}}
+@media(max-width:650px){.wrap{padding:11px}.banner{border-radius:14px}.banner h1{font-size:2.45rem}.archive-head,.archive-body{padding:18px}.archive h2{font-size:2rem}.plate{min-height:210px}.plate svg{height:200px}.fact-grid,.claims,.wheel{grid-template-columns:1fr}.wheel svg{max-height:250px}.scope{padding:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.timeline{scroll-snap-type:none}}
+</style></head>
+<body>
+<a class="skip" href="#archive">Skip to historical record</a>
+<main class="wrap">
+<header class="banner"><p class="kicker">Atlas of celestial ideas · Cultural history of the sky</p><h1>History of Astrology</h1><p>From Mesopotamian tablets to today's apps, discover how societies observed the sky and developed interpretations of life. The history of these beliefs is real; their predictions about personality and destiny are not supported by reliable scientific evidence.</p></header>
+<div class="scope"><strong>Three layers of knowledge</strong><span>Cultural history: documents and practices of the past. Astronomy: observations, calculations and testable physical models. Astrology: traditions that interpret celestial positions without scientific validation for predicting individual destinies.</span></div>
+<div class="layout">
+<aside class="sidebar" aria-label="Chronological navigation">
+<h2>Archive of eras</h2><p>Filter traditions, select a milestone or use the arrow keys, Home and End. On mobile, swipe through the sequence.</p>
+<div class="filters" id="filters" role="group" aria-label="Filter periods and traditions"></div>
+<nav id="timeline" class="timeline" aria-label="Timeline of astrology history"></nav>
+<div class="visit"><strong id="visited-label">1 of 16 records explored</strong><div class="meter" id="visited-meter" role="progressbar" aria-valuemin="0" aria-valuemax="16" aria-valuenow="1" aria-label="Records explored"><span id="visited-fill"></span></div><button class="reset" type="button" id="reset-history">Restart timeline</button></div>
+</aside>
+<article id="archive" class="archive" aria-labelledby="archive-title" tabindex="-1">
+<div class="archive-head"><div class="archive-top"><span id="archive-index">CODEX 01 / 16</span><span class="geo" id="archive-place">Mesopotamia</span></div><h2 id="archive-title">Observation and divination</h2><p id="archive-date" class="archive-date">c. 2nd millennium BCE</p></div>
+<div class="plate"><span class="plate-label">ORIGINAL ILLUSTRATION</span><svg viewBox="0 0 440 300" role="img" aria-labelledby="art-title art-desc"><title id="art-title">Historical illustration</title><desc id="art-desc">Schematic illustration, not a reproduction of an actual archaeological source.</desc><defs>
+<symbol id="astro-tablet" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><rect x="110" y="27" width="222" height="238" rx="25"/><path d="M149 90l24-24 20 22m31-22 23 25m34-19 26 22M150 132l34-12 16 18m36-20 20 27m32-30 16 20M149 185l18-22 27 24m30-16 26 22m25-26 25 18M159 220l34-11m49 0 34 11"/></g></symbol>
+<symbol id="astro-crescent" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M259 37q-75 35-68 110 10 74 94 96-84 31-149-40-57-72-10-138Q175 6 259 37z"/><path d="M291 48l10 24 25 7-25 10-10 25-9-25-25-10 25-7zM338 162l8 22 21 8-21 9-8 22-8-22-21-9 21-8z"/><circle cx="137" cy="67" r="5"/><circle cx="104" cy="241" r="5"/></g></symbol>
+<symbol id="astro-zodiac" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="4"><circle cx="220" cy="150" r="117"/><circle cx="220" cy="150" r="88"/><circle cx="220" cy="150" r="39"/><path d="M220 33v78m0 78v78M103 150h78m78 0h78M137 67l55 55m56 56 55 55M303 67l-55 55m-56 56-55 55M161 49l40 68m38 66 40 68M279 49l-40 68m-38 66-40 68"/><path d="M220 132l7 13 15 2-11 10 2 15-13-8-13 8 2-15-11-10 15-2z"/></g></symbol>
+<symbol id="astro-birth" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="220" cy="154" r="112"/><circle cx="220" cy="154" r="69"/><path d="M220 42v224M108 154h224M141 75l158 158m0-158L141 233M220 120l12 24 26 4-18 18 4 27-24-12-24 12 4-27-18-18 26-4z"/><circle cx="171" cy="101" r="11"/><circle cx="283" cy="178" r="9"/><circle cx="200" cy="223" r="6"/></g></symbol>
+<symbol id="astro-column" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M95 259h251M109 231h224v28H109zM127 89h36v142h-36zm67 0h36v142h-36zm68 0h36v142h-36zM113 67h211v22H113zM99 67l119-47 121 47z"/><path d="M134 112h20m50 0h16m50 0h18"/></g></symbol>
+<symbol id="astro-scroll" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M114 75h213v153H113q-30 0-30-30 0-25 29-25t30 25q0 17-16 25m201-148q21 0 21 25-1 22-21 23M114 75q-30 0-30 25 0 24 30 23"/><path d="M154 119h135m-135 34h116m-116 34h131m-125 35h69"/><circle cx="302" cy="225" r="13"/></g></symbol>
+<symbol id="astro-lotus" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M220 224q-60-58-40-123 46 24 40 123zm0 0q54-65 43-122-46 25-43 122zM220 224Q142 194 133 131q66 10 87 93zm0 0q79-30 89-93-67 10-89 93zM220 223q-93 0-119-57 67-9 119 57zm0 0q90 0 117-57-67-9-117 57zM113 247q106 19 215 0M220 243v29"/></g></symbol>
+<symbol id="astro-manuscript" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M220 55q-66-43-141-10v196q78-37 141 9 64-46 141-9V45q-75-33-141 10zM220 55v195M112 95q40-17 77 1m-77 32q40-15 77 1m-77 31q40-15 77 1m-77 30q40-13 77 1m65-96q39-17 76 0m-76 31q38-13 76 1m-76 30q38-12 76 2m-76 30q38-12 76 2"/></g></symbol>
+<symbol id="astro-astrolabe" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M220 26v22m-20-23q20-22 40 0m-20 23a104 104 0 1 0 0 208 104 104 0 1 0 0-208"/><circle cx="220" cy="152" r="74"/><path d="M220 48v208M116 152h208M152 79l136 147m0-147L152 226M220 152l61-57m-61 57-48 60"/><circle cx="220" cy="152" r="11"/></g></symbol>
+<symbol id="astro-arabic" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M93 236V87l125-56 129 56v149zM110 237h222M142 109q75-56 152 0M142 154q73-50 152 0M156 193q68-42 133 0M220 31v208"/><path d="M197 86l13 19 18-17m-26 59 21 16 19-22m-39 51 18 16 20-18"/></g></symbol>
+<symbol id="astro-translation" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M70 65h128v160H70zM242 84h130v161H242zM100 101h70m-70 32h70m-70 32h61m109-46h67m-67 35h67m-67 36h60M182 254q34-42 76 0M210 134h40m-11-12 12 12-12 12"/></g></symbol>
+<symbol id="astro-print" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M90 93h258v134H90zM111 68h217v25H111zM149 41h145v27H149zM104 227h230v28H104zM136 128h170m-170 28h170m-170 29h170m-164 42v29m154-29v29"/></g></symbol>
+<symbol id="astro-telescope" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M117 123 283 64l30 79-167 60zM283 64l35-12 33 89-38 2M166 195l15 28M219 183l8 31M214 211v61m0-61-72 61m72-61 72 61M90 274h250"/><circle cx="93" cy="57" r="9"/><path d="M92 30v13m0 27v13m-27-26h15m27 0h15"/></g></symbol>
+<symbol id="astro-newspaper" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M85 56h273v183q-27 16-52-1-26 16-52 1-24 16-48 0-25 16-49 0-37 13-72-1zM120 91h195m-195 30h195M120 149h85v68h-85zM227 149h91m-91 22h91m-91 22h91m-91 22h61"/><circle cx="163" cy="183" r="18"/></g></symbol>
+<symbol id="astro-screen" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><rect x="78" y="34" width="285" height="206" rx="17"/><path d="M188 240v28m-36 0h110M112 72h217m-188 44h65m-65 35h65m-65 35h65"/><circle cx="278" cy="165" r="48"/><path d="M278 117v96m-48-48h96m-14-34-68 68m0-68 68 68"/></g></symbol>
+<symbol id="astro-compass" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><circle cx="220" cy="149" r="108"/><circle cx="220" cy="149" r="75"/><path d="m220 70 23 56 53 23-53 23-23 55-23-55-54-23 54-23zM220 17v24m0 216v24M89 149H65m286 0h24"/><circle cx="220" cy="149" r="13"/></g></symbol>
+</defs><use id="art-use" href="#astro-tablet"></use></svg><span class="plate-label end">VISUAL STUDY · NOT AN ACTUAL ARTEFACT</span></div>
+<div class="archive-body"><p class="summary" id="archive-description"></p><div class="fact-grid"><div class="fact"><b>Historical significance</b><p id="archive-impact"></p></div><div class="fact caveat"><b>Limits of evidence</b><p id="archive-caution"></p></div></div>
+<p class="source">Verifiable reference: <a id="archive-source" href="https://iep.utm.edu/hellenistic-astrology/" target="_blank" rel="noopener noreferrer">Historical source</a></p><div class="actions"><button type="button" id="prev">← Previous milestone</button><button type="button" id="next">Next milestone →</button></div>
+</div></article></div>
+<div class="extensions">
+<section class="research" aria-labelledby="research-title"><h2 id="research-title">Laboratory: zodiac and observable sky</h2><p>Three ways to examine the same diagram. It is not an astronomical map, and the drawings do not show actual star positions.</p>
+<div class="wheel">
+<svg id="zodiac-diagram" viewBox="0 0 440 310" role="img" aria-labelledby="wheel-title wheel-desc"><title id="wheel-title">Educational comparison of signs, constellations and precession</title><desc id="wheel-desc">Twelve equal divisions of a zodiacal circle compared with irregularly placed symbolic stars and a slowly shifting reference frame. Conceptual diagram, not an actual sky map.</desc>
+<g fill="none" stroke="#b6a57f" stroke-width="2"><circle cx="220" cy="155" r="132"/><circle cx="220" cy="155" r="86"/><line x1="220.0" y1="69.0" x2="220.0" y2="23.0"/><line x1="263.0" y1="80.5" x2="286.0" y2="40.7"/><line x1="294.5" y1="112.0" x2="334.3" y2="89.0"/><line x1="306.0" y1="155.0" x2="352.0" y2="155.0"/><line x1="294.5" y1="198.0" x2="334.3" y2="221.0"/><line x1="263.0" y1="229.5" x2="286.0" y2="269.3"/><line x1="220.0" y1="241.0" x2="220.0" y2="287.0"/><line x1="177.0" y1="229.5" x2="154.0" y2="269.3"/><line x1="145.5" y1="198.0" x2="105.7" y2="221.0"/><line x1="134.0" y1="155.0" x2="88.0" y2="155.0"/><line x1="145.5" y1="112.0" x2="105.7" y2="89.0"/><line x1="177.0" y1="80.5" x2="154.0" y2="40.7"/></g>
+<g id="wheel-signs" fill="none" stroke="#e7c77d" stroke-width="4"><circle cx="220" cy="155" r="109"/><path d="M220 110v90m-45-45h90"/></g>
+<g id="wheel-stars" fill="#d8e9f0" stroke="#d8e9f0" stroke-width="2" opacity=".12"><circle cx="102" cy="103" r="5"/><circle cx="131" cy="87" r="3"/><circle cx="172" cy="55" r="3"/><circle cx="218" cy="25" r="5"/><circle cx="255" cy="60" r="3"/><circle cx="294" cy="75" r="3"/><circle cx="332" cy="102" r="5"/><circle cx="366" cy="158" r="3"/><circle cx="328" cy="198" r="3"/><circle cx="298" cy="238" r="5"/><circle cx="261" cy="262" r="3"/><circle cx="221" cy="279" r="3"/><circle cx="187" cy="246" r="5"/><circle cx="142" cy="229" r="3"/><circle cx="101" cy="197" r="3"/><circle cx="75" cy="148" r="5"/><circle cx="96" cy="130" r="3"/><path d="M102 103 131 87 172 55 218 25 255 60 294 75 332 102 366 158 328 198 298 238 261 262 221 279 187 246 142 229 101 197 75 148 96 130" fill="none" stroke-dasharray="5 9"/></g>
+<g id="wheel-drift" stroke="#e7b36f" stroke-width="5" fill="none" opacity=".12"><path d="M220 35a120 120 0 0 1 118 99"/><path d="M321 121l17 13 12-16"/></g>
+<circle cx="220" cy="155" r="14" fill="#ddbb80"/><text x="220" y="297" text-anchor="middle" fill="#dccfb8" font-size="14" font-family="system-ui,sans-serif">Illustrative diagram · not actual sky positions</text></svg>
+<div><div id="wheel-buttons" class="wheel-controls" role="group" aria-label="Choose celestial representation"></div><p id="wheel-explain" class="description-panel" aria-live="polite"><b>Choose a representation.</b>Conventional sectors, constellations and precession are not interchangeable concepts.</p><p>Further reading: <a href="https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx" target="_blank" rel="noopener noreferrer">IAU · Constellations</a> · <a href="https://pwg.gsfc.nasa.gov/stargaze/Sprecess.htm" target="_blank" rel="noopener noreferrer">NASA · Precession</a> · <a href="https://openstax.org/books/astronomy-2e/pages/2-3-astrology-and-astronomy" target="_blank" rel="noopener noreferrer">OpenStax · Astrology and Astronomy</a>.</p></div>
+</div></section>
+<section class="glossary" aria-labelledby="glossary-title"><h2 id="glossary-title">Observer's glossary</h2><p>Choose a concept to compare historical and scientific language.</p><div id="gloss-buttons" class="gloss-buttons" role="group" aria-label="Select a concept"></div>
+<div id="gloss-info" class="gloss-info" role="status" aria-live="polite"><b>Select a concept</b>Understand the meaning before evaluating a claim.</div></section>
+</div>
+<section class="quiz" aria-labelledby="quiz-title"><h2 id="quiz-title">Critical reading workshop</h2><p>Classify each statement as scientific observation, documented historical claim or unvalidated astrological belief. The classification concerns the type of claim, not the cultural worth of those who made it.</p>
+<div class="score" id="score" role="status" aria-live="polite">0 of 6 claims classified · 0 correct</div>
+<div class="claims" id="claims"></div>
+<button class="reset" type="button" id="reset-claims">Restart classifications</button>
+</section>
+<p class="note">Educational material with approximate dates (BCE: Before Common Era; CE: Common Era) and further reading. Using astronomical calculations does not establish the scientific validity of astrological predictions; the historical value of a belief does not demonstrate its causal efficacy. No personal data, actual birth chart, classification or progress is stored in Moodle. SVG illustrations are original, with no remote resources.</p>
+<p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+</main>
+<script>
+"use strict";
+const model={"milestones":[{"id":"omen","year":-1800,"date":"c. 2nd millennium BCE","short":"Reading the sky as omens","era":"mesopotamia","place":"Mesopotamia","title":"Observation and divination","description":"Mesopotamian scholars recorded eclipses, lunar phenomena and planetary appearances and interpreted celestial signs in relation to rulers and communities.","impact":"Records of celestial phenomena contributed to traditions of systematic observation and astronomical calculation.","caution":"These practices were not modern popular sun-sign horoscopes. The interpretation of omens is a documented belief, not demonstrated causation.","motif":"tablet","source":"Cambridge University Press · The Babylonian Science of Celestial Signs","url":"https://www.cambridge.org/core/elements/babylonian-science-of-celestial-signs/C42DD52A47ED4C5D276A5BF0574D1F51","artDescription":"A rounded rectangular tablet carries abstract wedge-like markings, not an actual inscription."},{"id":"omen-corpus","year":-700,"date":"c. 1st millennium BCE","short":"Compilations of celestial omens","era":"mesopotamia","place":"Babylonia and Assyria","title":"Written traditions","description":"Scholarly omen collections such as Enuma Anu Enlil organised associations between events in the sky and interpretations of earthly affairs.","impact":"The tablets preserve historical practices and evidence of interest in astronomical cycles.","caution":"Compilation and transmission took place over extended periods, rather than in one year or under a single known author.","motif":"crescent","source":"Cambridge University Press · The Babylonian Science of Celestial Signs","url":"https://www.cambridge.org/core/elements/babylonian-science-of-celestial-signs/C42DD52A47ED4C5D276A5BF0574D1F51","artDescription":"A crescent Moon and stylised stars represent celestial signs."},{"id":"zodiac","year":-500,"date":"c. late 5th century BCE","short":"The twelve-part zodiac","era":"mesopotamia","place":"Babylonia","title":"A conventional model of the sky","description":"Babylonian scholars developed a zodiac of twelve equal sectors along the ecliptic, with the coordinate convention established around 400 BCE.","impact":"A standardised coordinate convention helped communicate and calculate celestial positions.","caution":"The twelve 30-degree sectors are conventional divisions, distinct from modern astronomical constellation boundaries and sizes. The precise dating of this development is approximate.","motif":"zodiac","source":"Cambridge University Press · The Babylonian Science of Celestial Signs","url":"https://www.cambridge.org/core/elements/babylonian-science-of-celestial-signs/C42DD52A47ED4C5D276A5BF0574D1F51","artDescription":"Concentric rings and radial lines surround a central star; this is a decorative symbol, not a calibrated twelve-sector chart."},{"id":"natal","year":-400,"date":"c. 5th–4th centuries BCE","short":"Individual horoscopes in Babylonia","era":"mesopotamia","place":"Babylonia","title":"From the state to the individual","description":"Late Babylonian texts record celestial positions around individual births. Among surviving cuneiform horoscopes, the earliest date to 410 BCE.","impact":"Astrological interpretation expanded to questions concerning individual lives.","caution":"The existence of such texts establishes a cultural practice, not the truth of their predictions.","motif":"birth","source":"Bryn Mawr Classical Review · The Heavenly Writing","url":"https://bmcr.brynmawr.edu/2005/2005.06.29/","artDescription":"A circular chart contains radial lines, a central star and small circles; it is not a real birth chart."},{"id":"hellenistic","year":-200,"date":"c. 3rd–1st centuries BCE","short":"Syntheses in Hellenistic Egypt","era":"helenistica","place":"Hellenistic Egypt","title":"Traditions in contact","description":"Mesopotamian astral traditions encountered Greek mathematics and philosophy and Egyptian practices, contributing to the development of horoscopic astrology.","impact":"Intellectual exchanges fostered methods for representing and interpreting birth charts.","caution":"The whole system cannot be attributed to a single person or city, nor treated as a scientifically validated predictive method.","motif":"column","source":"Internet Encyclopedia of Philosophy · Hellenistic Astrology","url":"https://iep.utm.edu/hellenistic-astrology/","artDescription":"A stylised classical building with three columns and a triangular pediment."},{"id":"ptolemy","year":150,"date":"c. 2nd century CE","short":"Ptolemy and the Tetrabiblos","era":"helenistica","place":"Alexandria, Roman Egypt","title":"An influential treatise","description":"Claudius Ptolemy organised astrological arguments in the Tetrabiblos, distinct from the Almagest, his work on mathematical astronomy.","impact":"The works illustrate historical connections between celestial calculation and cultural interpretation.","caution":"The author's historical standing does not validate personal predictions; astronomy and astrology are evaluated differently today.","motif":"scroll","source":"Internet Encyclopedia of Philosophy · Hellenistic Astrology","url":"https://iep.utm.edu/hellenistic-astrology/","artDescription":"A rolled scroll with lines suggesting writing and a circular seal."},{"id":"india-transfer","year":250,"date":"Early centuries CE","short":"Translations and adaptations in India","era":"india","place":"South Asia","title":"Jyotisha in transformation","description":"Indian calendrical and observational traditions received and adapted Greco-Babylonian horoscopic components, contributing to diverse schools of jyotisha.","impact":"The history shows intellectual exchange and local reinterpretation.","caution":"Jyotisha is not simply a copy of Greek astrology, nor are its branches identical. Exact dating of early Sanskrit horoscopic texts, including the Yavanajataka, remains debated.","motif":"lotus","source":"Brill · Tajika and the History of Indian Astrology","url":"https://brill.com/display/book/9789004433717/BP000001.pdf","artDescription":"A stylised lotus flower represents the cultural setting, not a historical astrological artefact."},{"id":"varahamihira","year":550,"date":"6th century CE","short":"Sanskrit texts and scholarly synthesis","era":"india","place":"India","title":"Astral knowledge in Sanskrit","description":"Works associated with Varahamihira illustrate Indian traditions of mathematical astronomy, calendars, astrology and omen interpretation.","impact":"These texts were read and commented upon for centuries, contributing to the history of mathematics and culture.","caution":"Accurate calendars or astronomical calculations do not establish the validity of interpretations of individual destinies.","motif":"manuscript","source":"Pustakalaya · Horā and Saṃhitā: Astrology and Omens in Historical Perspective","url":"https://pustakalaya-org.github.io/vol12_jyotisa/chapter15_astrology_omens.html","artDescription":"An open book with abstract lines representing writing, not a facsimile."},{"id":"baghdad","year":800,"date":"8th–9th centuries","short":"Arabic-language textual exchange","era":"islamica","place":"Baghdad and other centres","title":"Knowledge in translation","description":"Scholarly networks in Islamic-ruled regions translated and developed Greek, Persian and Indian works on astronomy and astrology.","impact":"Translations supported the circulation of tables, mathematical methods and interpretive traditions.","caution":"The Islamic world was not intellectually uniform, and astronomical mathematics is not evidence of astrological efficacy.","motif":"astrolabe","source":"Encyclopaedia Iranica · Abu Ma'shar","url":"https://www.iranicaonline.org/articles/abu-masar-jafar-b/","artDescription":"A circular instrument with a suspension loop and intersecting lines symbolises an astrolabe."},{"id":"abumashar","year":875,"date":"9th century","short":"Abu Ma'shar and medieval astrology","era":"islamica","place":"Abbasid world","title":"Treatises and intellectual circulation","description":"Works by Abu Ma'shar (Albumasar) contributed to the transmission of Arabic-language astrological systems, which later circulated in Latin translations.","impact":"Their reception forms part of medieval intellectual history across regions.","caution":"Historical influence and textual transmission do not confer demonstrated predictive power on these models.","motif":"arabic","source":"Library of Congress · Introduction to Astronomy of Abu Ma'shar","url":"https://www.loc.gov/item/2021666125/","artDescription":"A pointed architectural outline with decorative curved lines suggests a scholarly tradition; it is not actual Arabic writing."},{"id":"toledo","year":1150,"date":"12th century","short":"Latin translations in Europe","era":"europa","place":"Iberian Peninsula and Latin Europe","title":"Routes of books and concepts","description":"Translations of Arabic and Greek works expanded the circulation of astronomical and astrological knowledge in Latin European schools and courts. Abu Ma'shar's works were translated into Latin in the twelfth century.","impact":"The process broadened mathematical and cosmological repertoires.","caution":"Transmission was gradual and involved numerous translators and centres, rather than one transaction.","motif":"translation","source":"Wellcome Collection · Texts relating to astrology by Albumasar and others","url":"https://wellcomecollection.org/works/tf8zdh6u","artDescription":"Two documents with abstract writing are linked by an arrow."},{"id":"renaissance","year":1500,"date":"15th–16th centuries","short":"Astrology in Renaissance courts","era":"europa","place":"Renaissance Europe","title":"Prestige, patronage and debate","description":"Ephemerides, calendars and astrological interpretations circulated in courts, print workshops and academic contexts alongside astronomical studies.","impact":"Some of these demands encouraged the production of astronomical tables and precise observations.","caution":"Criticism and disagreements already existed; celestial influence was not universally accepted.","motif":"print","source":"Library of Congress · Printed Latin translation of Abu Ma'shar","url":"https://www.loc.gov/item/2021666125/","artDescription":"A stylised printing press or printed sheet carries parallel horizontal lines."},{"id":"separation","year":1650,"date":"17th–18th centuries","short":"Methods and fields diverge","era":"europa","place":"Europe","title":"Scientific changes","description":"Astronomy increasingly explained and predicted celestial motions using observations, mathematics and testable physical models, gradually distinguishing itself from astrology.","impact":"The methodological distinction grew stronger, although cultural astrological practices continued.","caution":"The separation was gradual and differed across regions and institutions.","motif":"telescope","source":"OpenStax Astronomy 2e · Astrology and Astronomy","url":"https://openstax.org/books/astronomy-2e/pages/2-3-astrology-and-astronomy","artDescription":"A telescope on a tripod points towards a stylised star."},{"id":"newspapers","year":1930,"date":"1930 and subsequent decades","short":"Horoscopes reach the popular press","era":"moderna","place":"United Kingdom and other countries","title":"A column for mass audiences","description":"R. H. Naylor's 1930 Sunday Express feature about the birth of Princess Margaret became a milestone in the development of popular horoscope columns, which later adopted sun-sign forecasts.","impact":"The format distributed similar texts to wide audiences through newspapers and magazines.","caution":"This was not the invention of the zodiac or of all horoscopes; the newspaper format evolved over years.","motif":"newspaper","source":"Columbia Journalism Review · Why horoscopes and media are a match","url":"https://www.cjr.org/analysis/horoscopes_astrology.php","artDescription":"A newspaper outline contains headline lines, columns and a circular picture."},{"id":"digital","year":2000,"date":"Late 20th and early 21st centuries","short":"From paper to websites and apps","era":"moderna","place":"Digital circulation","title":"Interpretations in new media","description":"The internet and later mobile devices enabled digital distribution and personalisation of astrological texts and tools.","impact":"The subject remains relevant to studies of media, religion, culture and behaviour.","caution":"Availability, popularity and personalisation do not demonstrate scientific accuracy of predictions.","motif":"screen","source":"Columbia Journalism Review · Why horoscopes and media are a match","url":"https://www.cjr.org/analysis/horoscopes_astrology.php","artDescription":"A computer display shows abstract text and a circular diagram."},{"id":"critical","year":2020,"date":"21st century","short":"Astronomy, culture and evidence testing","era":"moderna","place":"Scientific and cultural debate","title":"How to read a claim about the sky","description":"Historians investigate astrology as a cultural practice, while astronomy studies physical phenomena using testable methods. Controlled tests have not established reliable astrological predictions of personality or destiny.","impact":"Separating historical study from scientific evaluation helps us understand traditions without presenting beliefs as research findings.","caution":"Actual celestial motions are observable, but they do not establish that zodiac signs determine people or events.","motif":"compass","source":"OpenStax Astronomy 2e · Astrology and Astronomy","url":"https://openstax.org/books/astronomy-2e/pages/2-3-astrology-and-astronomy","artDescription":"A compass-like circular dial with a central four-pointed star symbolises critical orientation."}],"claims":[{"id":"orbit","text":"Earth completes an orbit around the Sun in approximately one year.","answer":"observacao","why":"Orbital motion is described by physical models and supported by astronomical measurements."},{"id":"traits","text":"The Sun's zodiac sign at birth determines a person's personality.","answer":"crenca","why":"This astrological interpretation lacks reliable scientific evidence of predictive power."},{"id":"tablets","text":"Mesopotamian tablets containing interpretations of celestial omens exist.","answer":"historia","why":"This is a historical claim about documents and practices that can be investigated."},{"id":"eclipse","text":"Astronomical calculations can predict when eclipses occur.","answer":"observacao","why":"Eclipses depend on physical alignments and calculable orbits, not interpretations of destiny."},{"id":"triumph","text":"A person's success in a particular profession depends on their birth chart.","answer":"crenca","why":"This association lacks robust statistical validation and should not be presented as fact."},{"id":"translation","text":"Astrological treatises circulated between the Arabic-speaking world and medieval Latin Europe.","answer":"historia","why":"Translations and textual transmission are documented; this does not establish the truth of their predictive claims."}],"glossary":[{"id":"ecliptica","name":"Ecliptic","description":"The Sun's apparent annual path against the background stars as seen from Earth. The plane of Earth's orbit provides the geometric reference."},{"id":"signo","name":"Zodiac sign","description":"A conventional 30-degree sector in many twelve-sign astrological systems; it does not necessarily correspond to an astronomical constellation."},{"id":"constelacao","name":"Constellation","description":"An officially defined region of the celestial sphere. Zodiacal constellations span unequal lengths along the ecliptic."},{"id":"precessao","name":"Precession","description":"A slow change in the orientation of Earth's rotation axis, with a cycle of roughly 26,000 years, shifting the equinoctial reference relative to the stars."},{"id":"mapa","name":"Birth chart","description":"A representation used in astrological traditions to interpret celestial positions at birth; it is not a scientifically validated tool for predicting personality or destiny."}]};
+const milestones=model.milestones,claims=model.claims,glossary=model.glossary;
+const eras=[{"id":"all","label":"All","name":"All eras"},{"id":"mesopotamia","label":"Mesopotamia","name":"Mesopotamia"},{"id":"helenistica","label":"Hellenistic","name":"Hellenistic world"},{"id":"india","label":"India","name":"Indian traditions"},{"id":"islamica","label":"Islamic world","name":"Islamic traditions"},{"id":"europa","label":"Europe","name":"Europe"},{"id":"moderna","label":"Modern","name":"Contemporary world"}];
+const wheelViews=[
+  {
+    "id": "signs",
+    "label": "Signs: 12 sectors",
+    "heading": "A conventional division",
+    "description": "Many astrological systems divide the zodiac into twelve 30-degree signs. Tropical systems reference the equinox; sidereal systems use stellar reference conventions. Neither set of equal sectors is identical to modern astronomical constellation boundaries."
+  },
+  {
+    "id": "stars",
+    "label": "Constellations",
+    "heading": "The sky does not have twelve equal regions",
+    "description": "Astronomical constellations are defined regions with unequal spans along the ecliptic. Under modern IAU boundaries the Sun's apparent annual path crosses thirteen constellations, including Ophiuchus. The dots in this diagram are symbolic, not real star positions or boundaries."
+  },
+  {
+    "id": "drift",
+    "label": "Precession",
+    "heading": "Reference frames shift slowly",
+    "description": "Earth's axial precession slowly changes the relationship between the equinox and background stars over approximately 26,000 years. Astronomy measures this effect; it does not validate personality predictions."
+  }
+];
+const categories=[{"id":"observacao","label":"Scientific observation"},{"id":"historia","label":"Documented history"},{"id":"crenca","label":"Astrological belief"}];
+const byId=id=>document.getElementById(id);
+const state={filter:"all",active:milestones[0].id,visited:new Set([milestones[0].id]),wheel:"signs",gloss:null,answers:new Map()};
+const visible=()=>milestones.filter(e=>state.filter==="all"||e.era===state.filter);
+function filterRender(){
+ const host=byId("filters");host.replaceChildren();
+ eras.forEach(e=>{
+  const b=document.createElement("button");b.type="button";b.className="filter";b.textContent=e.label;
+  b.setAttribute("aria-pressed",String(state.filter===e.id));
+  b.addEventListener("click",()=>setFilter(e.id));host.append(b);
+ });
+}
+function listRender(){
+ const list=visible(),host=byId("timeline");host.replaceChildren();
+ list.forEach((entry,index)=>{
+  const b=document.createElement("button");b.type="button";b.className="stop";b.dataset.entryId=entry.id;
+  b.setAttribute("aria-current",String(entry.id===state.active));
+  b.classList.toggle("seen",state.visited.has(entry.id));
+  b.setAttribute("aria-label",entry.date+": "+entry.short);
+  const year=document.createElement("span");year.className="year";year.textContent=entry.date;
+  const name=document.createElement("span");name.className="short";name.textContent=entry.short;b.append(year,name);
+  b.addEventListener("click",()=>choose(entry.id));
+  b.addEventListener("keydown",event=>{
+   let target=null;
+   if(event.key==="ArrowDown"||event.key==="ArrowRight")target=Math.min(index+1,list.length-1);
+   if(event.key==="ArrowUp"||event.key==="ArrowLeft")target=Math.max(index-1,0);
+   if(event.key==="Home")target=0;if(event.key==="End")target=list.length-1;
+   if(target!==null){event.preventDefault();choose(list[target].id);const next=host.querySelectorAll(".stop")[target];if(next)next.focus();}
+  });
+  host.append(b);
+ });
+}
+function choose(id){
+ const list=visible(),index=list.findIndex(x=>x.id===id);if(index<0)return;
+ const item=list[index];state.active=id;state.visited.add(id);
+ const values={
+  "archive-index":"CODEX "+String(milestones.indexOf(item)+1).padStart(2,"0")+" / "+milestones.length,
+  "archive-place":item.place,"archive-title":item.title,"archive-date":item.date,
+  "archive-description":item.description,"archive-impact":item.impact,"archive-caution":item.caution,
+  "archive-source":item.source,"art-title":"Original illustration: "+item.short,
+  "art-desc":item.artDescription+" Original educational illustration, not a faithful reproduction of a historical object.",
+  "visited-label":state.visited.size+" of "+milestones.length+" records explored"
+ };
+ for(const [key,value] of Object.entries(values))byId(key).textContent=value;
+ byId("archive-source").href=item.url;byId("art-use").setAttribute("href","#astro-"+item.motif);
+ byId("prev").disabled=index===0;byId("next").disabled=index===list.length-1;
+ byId("visited-meter").setAttribute("aria-valuenow",String(state.visited.size));
+ byId("visited-fill").style.width=state.visited.size/milestones.length*100+"%";
+ const existing=byId("timeline").querySelectorAll(".stop");
+ if(existing.length!==list.length||Array.from(existing).some((b,i)=>b.dataset.entryId!==list[i].id))listRender();
+ else existing.forEach((b,i)=>{b.setAttribute("aria-current",String(list[i].id===id));b.classList.toggle("seen",state.visited.has(list[i].id));});
+ const host=byId("timeline"),button=host.querySelectorAll(".stop")[index];
+ if(button){
+  const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+  if(window.matchMedia("(max-width:1080px)").matches)host.scrollTo({left:Math.max(0,button.offsetLeft-host.offsetLeft-host.clientWidth/2+button.clientWidth/2),behavior});
+  else host.scrollTo({top:Math.max(0,button.offsetTop-host.offsetTop-host.clientHeight/2+button.clientHeight/2),behavior});
+ }
+ byId("announcement").textContent="Record "+(milestones.indexOf(item)+1)+": "+item.short+", "+item.date;
+}
+function setFilter(id){
+ if(!eras.some(x=>x.id===id))return;
+ state.filter=id;byId("filters").querySelectorAll(".filter").forEach((b,i)=>b.setAttribute("aria-pressed",String(eras[i].id===id)));
+ const entries=visible();if(!entries.some(x=>x.id===state.active))state.active=entries[0].id;
+ choose(state.active);
+ byId("announcement").textContent="Filter "+eras.find(x=>x.id===id).name+": "+entries.length+" records.";
+}
+byId("prev").addEventListener("click",()=>{const list=visible(),i=list.findIndex(x=>x.id===state.active);if(i>0){choose(list[i-1].id);if(byId("prev").disabled)byId("timeline").querySelectorAll(".stop")[i-1].focus();}});
+byId("next").addEventListener("click",()=>{const list=visible(),i=list.findIndex(x=>x.id===state.active);if(i>=0&&i<list.length-1){choose(list[i+1].id);if(byId("next").disabled)byId("timeline").querySelectorAll(".stop")[i+1].focus();}});
+function wheelRender(){
+ const host=byId("wheel-buttons");host.replaceChildren();
+ wheelViews.forEach(view=>{
+  const button=document.createElement("button");button.type="button";button.textContent=view.label;
+  button.setAttribute("aria-pressed",String(state.wheel===view.id));
+  button.addEventListener("click",()=>showWheel(view.id));host.append(button);
+ });
+}
+function showWheel(id){
+ const view=wheelViews.find(x=>x.id===id);if(!view)return;
+ state.wheel=id;const buttons=byId("wheel-buttons").querySelectorAll("button");
+ if(buttons.length!==wheelViews.length)wheelRender();
+ else buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(wheelViews[i].id===id)));
+ const box=byId("wheel-explain");box.replaceChildren();
+ const strong=document.createElement("b");strong.textContent=view.heading;
+ const description=document.createElement("span");description.textContent=view.description;
+ box.append(strong,description);
+ byId("wheel-signs").style.opacity=id==="signs"?"1":".14";
+ byId("wheel-stars").style.opacity=id==="stars"?"1":".20";
+ byId("wheel-drift").style.opacity=id==="drift"?"1":".12";
+ byId("wheel-desc").textContent=view.heading+". "+view.description+" Illustrative diagram without actual sky positions.";
+}
+function glossRender(){
+ const host=byId("gloss-buttons");host.replaceChildren();
+ glossary.forEach(term=>{
+  const b=document.createElement("button");b.type="button";b.textContent=term.name;
+  b.setAttribute("aria-pressed",String(state.gloss===term.id));
+  b.addEventListener("click",()=>chooseGloss(term.id));host.append(b);
+ });
+}
+function chooseGloss(id){
+ const term=glossary.find(x=>x.id===id);if(!term)return;
+ state.gloss=id;byId("gloss-buttons").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",String(glossary[i].id===id)));
+ const host=byId("gloss-info");host.replaceChildren();
+ const head=document.createElement("b");head.textContent=term.name;
+ const p=document.createElement("span");p.textContent=term.description;
+ host.append(head,p);
+}
+function scoreRender(){
+ const evaluated=[...state.answers.entries()];
+ const correct=evaluated.filter(([i,answer])=>claims[i].answer===answer).length;
+ byId("score").textContent=evaluated.length+" of "+claims.length+" claims classified · "+correct+" correct";
+}
+function claimsRender(){
+ const host=byId("claims");host.replaceChildren();
+ claims.forEach((claim,index)=>{
+  const block=document.createElement("fieldset");block.className="claim";
+  const legend=document.createElement("legend");legend.textContent=(index+1)+". "+claim.text;
+  const controls=document.createElement("div");controls.className="claim-buttons";
+  const feedback=document.createElement("p");feedback.className="feedback";feedback.setAttribute("aria-live","polite");
+  feedback.textContent="Choose a category.";
+  const buttons=categories.map(cat=>{
+   const b=document.createElement("button");b.type="button";b.textContent=cat.label;
+   b.setAttribute("aria-pressed",String(state.answers.get(index)===cat.id));
+   b.addEventListener("click",()=>{
+     state.answers.set(index,cat.id);
+     buttons.forEach((other,i)=>other.setAttribute("aria-pressed",String(categories[i].id===cat.id)));
+     const right=cat.id===claim.answer;
+     feedback.textContent=(right?"Correct. ":"Review this. ")+claim.why;
+     feedback.classList.toggle("good",right);
+     scoreRender();
+   });
+   controls.append(b);return b;
+  });
+  block.append(legend,controls,feedback);host.append(block);
+ });
+ scoreRender();
+}
+byId("reset-history").addEventListener("click",()=>{
+ state.filter="all";state.active=milestones[0].id;state.visited.clear();state.visited.add(state.active);
+ filterRender();choose(state.active);byId("announcement").textContent="History restarted at the first era.";
+});
+byId("reset-claims").addEventListener("click",()=>{
+ state.answers.clear();claimsRender();byId("announcement").textContent="Classifications restarted.";
+});
+filterRender();choose(state.active);showWheel(state.wheel);glossRender();claimsRender();
+</script></body></html>
