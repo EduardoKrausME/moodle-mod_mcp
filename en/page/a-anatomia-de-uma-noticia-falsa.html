@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="An educational journalistic investigation of disinformation: fictional dossier, sources, headlines, out-of-context images, evidence, circulation and responsible sharing.">
+<title>The anatomy of a fake news story | Dossier 06</title>
+<style>
+:root{--ink:#242a29;--muted:#5c6260;--paper:#f6f3ea;--white:#fffcf4;--cream:#e9dfcc;--rust:#aa4531;--rust2:#783326;--yellow:#efd68c;--line:#c9c6bb;--green:#315e52;--navy:#29373a;--code:"SFMono-Regular",Consolas,monospace;--display:Georgia,"Times New Roman",serif;--body:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);font-family:var(--body)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-width:290px;line-height:1.73;background:radial-gradient(ellipse at 83% 4%,#f3e0be 0,transparent 37%),var(--paper)}
+h1,h2,h3,blockquote,figure,p{margin-top:0}
+h1,h2,h3{line-height:1.15}
+h2{font:700 clamp(2rem,4vw,4.05rem)/1.09 var(--display);letter-spacing:-.042em}
+h3{font:700 1.55rem/1.25 var(--display)}
+p{margin-bottom:1.15em}
+button,input{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.51;cursor:default}
+:focus-visible{outline:3px solid #1b6697;outline-offset:3px}
+a{color:#863f2d;text-underline-offset:3px}
+a:hover{color:#303c3b}
+[hidden]{display:none!important}
+.container{width:min(1220px,calc(100% - 46px));margin-inline:auto}
+.skip{position:absolute;top:-100px;left:14px;background:white;padding:11px 17px;color:#152b31;z-index:80}
+.skip:focus{top:12px}
+.kicker{font:800 .77rem/1.4 var(--code);letter-spacing:.11em;text-transform:uppercase}
+.stamp{display:inline-block;border:2px solid currentColor;padding:7px 11px;transform:rotate(-3deg);font:850 .76rem/1.1 var(--code);letter-spacing:.05em;text-transform:uppercase}
+.fiction{background:#f5e1cc;color:#693024;display:inline-flex;gap:8px;align-items:center;border:1px solid #9d5948;padding:8px 11px;font:800 .73rem var(--code);text-transform:uppercase}
+.fiction:before{content:"";height:8px;width:8px;background:#9d4331;border-radius:50%;flex:none}
+.cover{background:#262b29;color:#fff9e9;position:relative;isolation:isolate;overflow:hidden}
+.cover:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,#232b2a 4%,#47514b 72%,#26302d),radial-gradient(circle at 78% 50%,#c79e57,transparent 50%)}
+.cover:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.08;background:repeating-linear-gradient(90deg,transparent 0 31px,#fff 31px 32px)}
+.cover-meta{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid #d3c7ac77;padding:22px 0}
+.cover-meta .micro{font:700 .76rem var(--code);letter-spacing:.19em}
+.cover-body{display:grid;grid-template-columns:1.02fr .98fr;gap:19px;align-items:center;padding:63px 0 75px;min-height:550px}
+.cover h1{font:700 clamp(3.3rem,6.65vw,6.45rem)/.99 var(--display);letter-spacing:-.071em;max-width:700px;margin:22px 0 29px}
+.cover h1 em{color:#e7d39a;font-weight:400}
+.cover .lead{max-width:550px;font-size:1.12rem;color:#e2e3d6;line-height:1.86}
+.cover .banner{display:flex;flex-wrap:wrap;gap:11px;margin:30px 0 0}
+.cover .banner span{border:1px solid #9ca89b;padding:8px 10px;color:#d9e4d8;font:.74rem var(--code)}
+.cover-figure{margin:0;transform:rotate(2deg);max-width:670px}
+.cover-figure svg{width:100%;height:auto;display:block;filter:drop-shadow(11px 17px 17px #0008)}
+.cover-figure figcaption{font-size:.8rem;color:#d3d5cd;margin-top:9px}
+.cutline{height:12px;background:repeating-linear-gradient(90deg,#a34933 0 22px,#e3c787 22px 33px,#3b5550 33px 51px)}
+.intro{display:grid;grid-template-columns:235px 1fr;gap:46px;padding:90px 0 82px}
+.intro>.side{border-right:1px solid var(--line);padding-right:25px}
+.intro>.side strong{display:block;font:5rem/.88 var(--display);color:#baad94;letter-spacing:-.1em;margin-bottom:19px}
+.intro h2{margin:12px 0 23px}
+.intro p{max-width:810px;color:#514b43;font-size:1.06rem;line-height:1.93}
+.intro .lede{font:1.55rem/1.54 var(--display);color:#2e3731}
+.accent-line{border-left:5px solid var(--rust);padding:16px 21px;background:#eadbc8;color:#493c32;margin-top:25px}
+.section{padding:87px 0;border-top:1px solid var(--line)}
+.section-head{display:grid;grid-template-columns:205px 1fr;gap:40px;margin-bottom:39px}
+.section-head h2{max-width:880px;margin:0 0 18px}
+.section-head p{max-width:770px;color:#574d45;font-size:1.08rem;line-height:1.8;margin:0}
+.section-head .kicker{color:#924532;padding-top:10px}
+.definitions{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.definition{padding:25px;background:#fffaf0;border:1px solid #cec2ae;min-height:305px}
+.definition:before{content:"";display:block;height:5px;background:#a54d37;margin:-25px -25px 24px}
+.definition:nth-child(2):before{background:#325b53}
+.definition:nth-child(3):before{background:#b18b4f}
+.definition .english{font:.8rem var(--code);color:#76594d}
+.definition h3{margin:11px 0 15px}
+.definition p{font-size:.97rem;color:#554e46;margin:0}
+.definitions-foot{max-width:810px;margin-top:30px;font-size:1rem;color:#514b42}
+.case{background:#ede6d8;padding:84px 0 88px;border-top:1px solid #c6b99f}
+.case .kicker{color:#8e3f30}
+.case .section-head{margin-bottom:28px}
+.case-grid{display:grid;grid-template-columns:.99fr 1.01fr;gap:34px;align-items:start}
+.case-story{background:#fffbf2;border:1px solid #c7b6a1;padding:30px;box-shadow:8px 8px 0 #b8a58b6b;transform:rotate(-.6deg)}
+.case-story .spread-caption{font:.77rem var(--code);color:#765e51}
+.case-story h3{font:700 clamp(2.1rem,3vw,3rem)/1.05 var(--display);letter-spacing:-.04em;color:#8c3429;margin:18px 0 16px}
+.case-story .poster{background:#efdfc5;border:1px solid #cbb597;padding:12px;margin:21px 0}
+.case-story svg{width:100%;height:auto;display:block}
+.case-story .poster figcaption{font:.81rem var(--code);color:#735947;margin-top:8px}
+.case-story p{color:#4f483f}
+.case-story .smallnote{font-size:.84rem;line-height:1.6}
+.case-doc{background:#303834;padding:29px;color:#f6f0de}
+.case-doc h3{color:#fff2df}
+.case-doc .badge-doc{display:inline-block;padding:8px 10px;background:#dfcc9b;color:#362e2a;font:750 .75rem var(--code);margin:9px 0 17px}
+.case-doc p{color:#e4e6d9}
+.case-doc .document{background:#fbf6e8;padding:22px 24px;color:#302f28;border:1px solid #d3c4a9}
+.case-doc .document h4{font:750 1rem var(--code);margin:0 0 15px}
+.case-doc .document p{color:#4c4439;font-size:.95rem}
+.case-doc .document .signed{display:block;font:.78rem var(--code);border-top:1px solid #bfa98a;padding-top:12px;color:#655247}
+.case-doc .document .highlight{background:#fae8a5;padding:1px 3px}
+.case-doc .case-warning{font-size:.84rem;margin-top:18px;color:#e0d7c9}
+.headlines{padding:85px 0;background:#f8f5e9}
+.headline-compare{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.headline-controls{display:grid;gap:10px;align-content:start}
+.headline-btn{display:flex;gap:15px;align-items:center;text-align:left;padding:18px 20px;background:#f5ead7;border:1px solid #baa994;color:#47392e}
+.headline-btn[aria-pressed="true"]{background:#324943;color:#fffaf0;border-color:#324943}
+.headline-btn .n{font:1.7rem var(--display);width:37px;flex:none}
+.headline-btn strong{display:block;font-size:.96rem}
+.headline-btn small{display:block;font-size:.82rem;line-height:1.6;margin-top:4px}
+.newspaper{border-top:9px double #272e2d;border-bottom:5px solid #323935;padding:24px;background:#fffcf2;min-height:385px;position:relative}
+.newspaper:after{content:"";position:absolute;top:6px;right:8px;width:32px;height:32px;border-top:1px solid #d8c7a8;border-right:1px solid #d8c7a8}
+.newspaper .masthead{font:700 1.4rem var(--display);text-align:center;border-bottom:1px solid #bcb3a2;padding-bottom:12px;color:#36372f}
+.newspaper .paper-kicker{font:.75rem var(--code);text-align:center;color:#6f5a4d;margin:16px 0 11px}
+.newspaper h3{font:700 clamp(1.9rem,2.8vw,2.75rem)/1.09 var(--display);margin:12px 0 16px}
+.newspaper .paper-lede{color:#5d5147;line-height:1.76}
+.newspaper .paper-note{border-left:4px solid #a84e35;padding:12px 15px;background:#f0e5d3;color:#4a4036;font-size:.89rem}
+.headline-foot{max-width:830px;margin-top:28px;line-height:1.9;color:#4d453e}
+.evidence-area{background:#2f3b39;color:#f3efe1;padding:85px 0 95px}
+.evidence-area .kicker{color:#e8cf8e}
+.evidence-area h2{color:#fbf7e8}
+.evidence-area .section-head p{color:#d1dfd7}
+.evidence-layout{display:grid;grid-template-columns:1.12fr .88fr;gap:22px}
+.cork{padding:29px 25px;border:10px solid #a17a54;background:repeating-linear-gradient(5deg,#bc9b73 0 20px,#b08b65 20px 22px);box-shadow:inset 0 0 45px #51341c40;display:grid;grid-template-columns:repeat(2,1fr);gap:17px;align-content:start}
+.clue{position:relative;padding:21px 19px 25px;min-height:178px;border:1px solid #c4baa7;background:#fffbef;color:#40342e;text-align:left;box-shadow:4px 7px 0 #4d392a30}
+.clue:nth-child(2n){transform:rotate(1.2deg)}
+.clue:nth-child(3n){transform:rotate(-1deg);background:#f8efdc}
+.clue:before{content:"";position:absolute;top:8px;left:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:#8e372f;box-shadow:0 2px 0 #532d28}
+.clue[aria-pressed="true"]{outline:3px solid #356457;outline-offset:-3px;box-shadow:4px 7px 0 #d6e9bb6b}
+.clue .e-id{font:750 .72rem var(--code);color:#8e392e}
+.clue strong{display:block;font:700 1.38rem/1.23 var(--display);margin:13px 0 7px}
+.clue small{display:block;font-size:.84rem;line-height:1.55;color:#635246}
+.evidence-panel{padding:30px 27px;background:#f6f0e0;color:#352e28;border:1px solid #decbab}
+.evidence-panel .e-progress{font:750 .75rem var(--code);color:#7c4536}
+.evidence-panel h3{font-size:2rem;margin:12px 0 14px}
+.evidence-panel .e-content{line-height:1.88;color:#514439;min-height:150px}
+.evidence-panel .interpret{border-left:4px solid #54756b;padding:15px 17px;background:#e7e4d4;font-size:.91rem;color:#3a4d43;margin-top:16px}
+.evidence-panel .interpret strong{display:block;margin-bottom:6px}
+.evidence-panel .collection{font:.77rem var(--code);color:#705748;margin:23px 0 0}
+.evidence-panel .progress{height:10px;background:#cbbca5;margin-top:11px;overflow:hidden}
+.evidence-panel .progress span{display:block;height:100%;width:0;background:#5c796a;transition:width .2s}
+.evidence-tip{margin-top:28px;font-size:.89rem;color:#d9ded2;max-width:910px;line-height:1.83}
+.image-context{padding:91px 0;background:#e6e4d7}
+.photo-layout{display:grid;grid-template-columns:1.09fr .91fr;gap:38px;align-items:start}
+.photo-figure{margin:0;padding:15px;background:#fffaf0;border:1px solid #c4b7a2;box-shadow:9px 10px 0 #b2aa9980}
+.photo-view{background:#d9e0db;position:relative;overflow:hidden}
+.photo-view svg{width:100%;height:auto;display:block}
+.photo-view .image-crop{opacity:1;transition:opacity .3s}
+.photo-view .image-full{opacity:0;transition:opacity .3s}
+.photo-view[data-view="original"] .image-crop{opacity:0}
+.photo-view[data-view="original"] .image-full{opacity:1}
+.photo-figure figcaption{font-size:.84rem;color:#665c4e;margin-top:14px;line-height:1.7}
+.photo-side h3{font-size:2.25rem}
+.photo-side p{color:#535249;line-height:1.85}
+.photo-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.photo-actions button,.action{background:#395f54;color:#fffdf4;border:1px solid #315448;padding:11px 18px;font-weight:750}
+.photo-actions button[aria-pressed="true"]{background:#a14735;border-color:#a14735}
+.photo-actions button:hover,.action:hover{background:#294c41}
+.photo-meta{padding:18px;background:#f7f2e8;border-left:5px solid #a44834;min-height:120px;color:#4c4139}
+.photo-meta strong{display:block;margin-bottom:5px}
+.photo-meta p{margin:0;font-size:.93rem}
+.photo-side .foot{font-size:.84rem;color:#5b554c;margin-top:18px}
+.method{padding:85px 0;background:#fffaf1}
+.method-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+.method-card{border-top:5px solid #46675c;padding:24px 21px 20px;background:#f0e9dc;min-height:290px}
+.method-card:nth-child(2){border-color:#b65e47}
+.method-card:nth-child(3){border-color:#b08a48}
+.method-card:nth-child(4){border-color:#66727b}
+.method-card .num{font:2.8rem var(--display);color:#ab937d}
+.method-card h3{font-size:1.4rem;margin:12px 0}
+.method-card p{font-size:.91rem;color:#514941;line-height:1.73}
+.method-warning{max-width:900px;margin-top:30px;padding:19px 23px;border-left:5px solid #a24a3b;background:#eaddc9;color:#51443d}
+.verdict{background:#ede6d8;padding:87px 0}
+.verdict-layout{display:grid;grid-template-columns:.96fr 1.04fr;gap:27px}
+.claim-list{display:grid;gap:12px;align-content:start}
+.claim-btn{padding:20px;background:#fff9eb;border:2px solid #c3b39a;color:#3c352e;text-align:left}
+.claim-btn[aria-pressed="true"]{border-color:#a74a36;background:#f5dfc8}
+.claim-btn .num{font:.78rem var(--code);color:#91432d}
+.claim-btn strong{display:block;font:700 1.35rem/1.4 var(--display);margin-top:9px}
+.claim-btn small{font-size:.86rem;color:#655243;display:block;margin-top:8px}
+.claim-work{padding:28px;background:#293b39;color:#f4f0e5}
+.claim-work h3{font-size:1.9rem;margin:13px 0}
+.claim-work p{color:#dbe5de;line-height:1.81}
+.claim-work .options{display:grid;gap:10px;margin:22px 0 12px}
+.claim-work .options button{padding:12px 14px;text-align:left;border:1px solid #8fa89c;background:#345049;color:#fff9ec}
+.claim-work .options button[aria-pressed="true"]{background:#eee1be;color:#29342d;border-color:#eee1be;font-weight:800}
+.claim-feedback{padding:15px 19px;background:#182f2e;border-left:4px solid #dec88c;color:#f2e8d6;line-height:1.75;min-height:97px;margin-top:16px}
+.claim-counter{font:.8rem var(--code);color:#e3cb9b}
+.distribution{padding:87px 0;background:#2a3435;color:#f6f4eb}
+.distribution .kicker{color:#e9cf93}
+.distribution h2{color:#fffaf1}
+.distribution .section-head p{color:#d7e0dc}
+.flow-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:37px;align-items:center}
+.flow-figure{margin:0;padding:18px;border:1px solid #627b78;background:#182b2d}
+.flow-figure svg{width:100%;height:auto;display:block}
+.flow-figure .path{stroke-dasharray:9 14;animation:circulate 7s linear infinite}
+.flow-figure.is-paused .path{animation-play-state:paused}
+@keyframes circulate{to{stroke-dashoffset:-115}}
+.flow-figure figcaption{font-size:.81rem;color:#d2dfd7;margin-top:14px}
+.flow-aside p{color:#dfdfd6;line-height:1.85}
+.flow-aside .action{background:#9a4433;border-color:#9a4433}
+.flow-aside .action:hover{background:#773527}
+.choice-grid{display:grid;gap:9px;margin:20px 0}
+.choice-grid button{padding:13px 15px;text-align:left;background:#344746;color:#f1f2e9;border:1px solid #8fa59f}
+.choice-grid button[aria-pressed="true"]{background:#e8d8ac;color:#2e3430;border-color:#e8d8ac;font-weight:760}
+.choice-explained{border-left:4px solid #e4c18a;padding:15px 18px;background:#354746;min-height:110px;color:#f7efdc}
+.movement{margin-top:21px;padding:9px 13px;border:1px solid #a9beb3;background:transparent;color:#f4f5ed}
+.movement:hover{background:#4b645c}
+.propagation{padding:84px 0;background:#f6f1e7}
+.propagation-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px}
+.propagation-grid p{color:#4e4942;line-height:1.91}
+.propagation .subsection{margin-top:35px}
+.propagation .subsection h3{font-size:1.75rem}
+.propagation .subsection ul{padding-left:21px;line-height:1.9;color:#4f473e}
+.share-check{padding:85px 0;background:#e0e5dc}
+.share-grid{display:grid;grid-template-columns:1fr .89fr;gap:37px;align-items:start}
+.share-grid h2{max-width:690px}
+.share-grid p{color:#3d514d;line-height:1.84}
+.checklist{border:1px solid #8aa79a;background:#f5f7ef;padding:27px}
+.checklist h3{font-size:1.75rem;margin-bottom:13px}
+.checkline{display:flex;gap:13px;margin:14px 0;align-items:flex-start;padding-bottom:13px;border-bottom:1px solid #c1d0c3;cursor:pointer}
+.checkline input{flex:none;margin-top:7px;accent-color:#2b665b;width:19px;height:19px}
+.checkline span{font-size:.94rem;line-height:1.65}
+.checkline strong{display:block}
+.check-result{margin-top:19px;padding:16px 18px;background:#dbe8d9;border-left:4px solid #336e61;min-height:93px;color:#254f45}
+.checklist button{margin-top:15px}
+.review{background:#f7f5ed;padding:87px 0}
+.review-grid{display:grid;grid-template-columns:.68fr 1.32fr;gap:55px}
+.question{border:0;margin:0 0 24px;padding:0 0 24px;border-bottom:1px solid #c6c6bb}
+.question legend{font-weight:800;line-height:1.58;margin-bottom:15px;padding:0;width:100%}
+.question label{display:flex;gap:11px;margin:9px 0;padding:11px 14px;background:#fffdf5;border:1px solid #cbc7b7;cursor:pointer}
+.question label:has(input:checked){background:#e8ece1;border-color:#538174}
+.question input{flex:none;margin-top:6px;accent-color:#347161}
+.question-feedback{font-size:.9rem;color:#3e5f55;min-height:1.4em;margin:11px 0 0}
+.review-actions{display:flex;flex-wrap:wrap;gap:11px}
+.review-actions button{padding:12px 17px;border:1px solid #4b6f61;background:#355e52;color:#fff;font-weight:800}
+.review-actions button:hover{background:#244c41}
+.review-actions button.alt{background:transparent;color:#345a51}
+.review-result{font:1.4rem/1.45 var(--display);margin-top:20px}
+.ending{padding:60px 0 66px;background:#344540;color:#f8f8ed}
+.ending h2{color:#f9f8eb;max-width:970px}
+.ending p{color:#d8e8d9;max-width:810px;font-size:1.07rem;line-height:1.86}
+.sources{padding:48px 0 80px;color:#524f47}
+.sources h2{font-size:1.5rem}
+.sources p{font-size:.9rem;line-height:1.81}
+.sources a{overflow-wrap:anywhere}
+@media(max-width:990px){.cover-body,.intro,.section-head,.case-grid,.headline-compare,.evidence-layout,.photo-layout,.verdict-layout,.flow-layout,.propagation-grid,.share-grid,.review-grid{grid-template-columns:1fr}.cover-body{padding:49px 0}.cover-figure{max-width:780px}.intro{gap:12px}.intro>.side{border-right:0}.intro>.side strong{font-size:3.7rem}.section-head{gap:11px}.method-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:660px){.container{width:calc(100% - 28px)}.cover-meta{font-size:.66rem;flex-wrap:wrap}.cover h1{font-size:clamp(3.2rem,11.8vw,5rem)}.cover-body{padding:42px 0}.intro,.section,.headlines,.evidence-area,.image-context,.method,.verdict,.distribution,.propagation,.share-check,.review{padding:58px 0}.definitions,.method-grid{grid-template-columns:1fr}.definition{min-height:0}.case-doc,.case-story,.evidence-panel,.claim-work{padding:21px}.cork{gap:10px;padding:18px 14px;border-width:7px}.clue{padding:19px 12px;min-height:188px}.clue strong{font-size:1.15rem}.flow-figure{padding:8px}.headline-btn{padding:14px}.newspaper{min-height:0}.cover-figure{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.flow-figure .path{stroke-dasharray:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Skip to the investigation</a>
+<main id="conteudo">
+<section class="cover" aria-labelledby="title">
+ <div class="container">
+  <div class="cover-meta"><span class="micro">DOSSIER NO. 06 / FACT-CHECKING LAB</span><span class="stamp">Educational / fictional material</span></div>
+  <div class="cover-body">
+   <div>
+    <span class="kicker" style="color:#efd795">Journalism • evidence • context</span>
+    <h1 id="title">The anatomy of a <em>fake news story.</em></h1>
+    <p class="lead">A headline that seems urgent, an image that seems to prove everything and a source no one can identify. Before believing it—or debunking it on impulse—open the dossier and reconstruct the trail of evidence.</p>
+    <div class="banner"><span>Authorship</span><span>Dates and context</span><span>Sources</span><span>Images</span><span>Corrections</span></div>
+   </div>
+   <figure class="cover-figure">
+    <svg viewBox="0 0 680 610" role="img" aria-labelledby="hero-svg-title hero-svg-desc">
+     <title id="hero-svg-title">Journalistic investigation desk with documents and a magnifying glass</title>
+     <desc id="hero-svg-desc">Original vector collage of overlapping papers, an illustrative photograph, red annotations, a fictional-content stamp and a magnifying glass examining a news story. No document reproduces a real case.</desc>
+     <rect x="22" y="29" width="623" height="554" rx="11" fill="#c8b99f" stroke="#9e8d75" stroke-width="11"/>
+     <path d="M37 45 H631 V565 H37Z" fill="#ebe3d3" stroke="#b6a78e" stroke-width="3"/>
+     <g transform="translate(71 66) rotate(-7 190 220)">
+      <rect x="0" y="0" width="365" height="440" fill="#fdfbf1" stroke="#8b8171" stroke-width="3"/>
+      <text x="25" y="38" font-size="20" font-family="Georgia,serif" fill="#373b36" font-weight="700">NEWSROOM ARCHIVE</text>
+      <path d="M25 49 H336" stroke="#363b37" stroke-width="4"/>
+      <text x="25" y="94" font-size="29" font-family="Georgia,serif" fill="#743a2c" font-weight="700">WHAT DOES THE</text>
+      <text x="25" y="129" font-size="29" font-family="Georgia,serif" fill="#743a2c" font-weight="700">EVIDENCE SAY?</text>
+      <g fill="#91958e"><rect x="25" y="162" width="311" height="7"/><rect x="25" y="184" width="288" height="7"/><rect x="25" y="206" width="303" height="7"/><rect x="25" y="228" width="256" height="7"/><rect x="25" y="269" width="310" height="7"/><rect x="25" y="291" width="292" height="7"/><rect x="25" y="313" width="311" height="7"/></g>
+      <path d="M16 259 H338 M17 341 H338" stroke="#ac523c" stroke-width="6" opacity=".83"/>
+      <rect x="26" y="363" width="190" height="38" fill="#e9d4bc"/><text x="38" y="389" fill="#833c2d" font-size="21" font-family="monospace">CHECK SOURCE</text>
+     </g>
+     <g transform="translate(346 141) rotate(10 138 171)">
+      <rect x="0" y="0" width="279" height="352" fill="#fff8ea" stroke="#8a7660" stroke-width="5"/>
+      <rect x="19" y="19" width="241" height="191" fill="#a6b9af"/>
+      <rect x="19" y="156" width="241" height="54" fill="#788a82"/>
+      <path d="M43 158 Q88 129 147 152 T253 148 V210 H20 V157Z" fill="#61796f"/>
+      <path d="M49 123 H227" stroke="#50655d" stroke-width="6"/>
+      <rect x="66" y="74" width="128" height="90" fill="#d2b28d" stroke="#826751" stroke-width="5"/>
+      <path d="M73 86 H187 M73 106 H187 M73 127 H187" stroke="#8c6f54" stroke-width="6"/>
+      <text x="28" y="241" font-family="monospace" font-size="16" fill="#554a40">DATE? PLACE? AUTHOR?</text>
+      <path d="M26 257 H253" stroke="#b74836" stroke-width="6"/>
+      <text x="34" y="296" font-family="Georgia,serif" font-size="26" fill="#9a4131" font-weight="700">DO NOT CONCLUDE</text>
+      <text x="58" y="325" font-family="Georgia,serif" font-size="24" fill="#9a4131">BEFORE CHECKING</text>
+     </g>
+     <g fill="none" stroke="#5c6158" stroke-width="15">
+      <circle cx="432" cy="195" r="75" fill="#f2e4bc77"/><path d="M483 244 L572 327" stroke-width="25" stroke-linecap="round"/>
+     </g>
+     <g fill="#a44d38" font-family="monospace" font-size="22" font-weight="800" transform="translate(72 510) rotate(-6)"><text x="0" y="0">ALL FICTIONAL</text></g>
+    </svg>
+    <figcaption>Original SVG illustration: the laboratory documents, photographs and annotations are all invented.</figcaption>
+   </figure>
+  </div>
+ </div>
+ <div class="cutline" aria-hidden="true"></div>
+</section>
+
+<section class="intro container" aria-labelledby="intro">
+ <div class="side"><strong>01</strong><span class="kicker">Before clicking</span></div>
+ <div>
+  <h2 id="intro">Not every piece of incorrect information begins with a deliberate lie.</h2>
+  <p class="lede">The term "fake news" groups together phenomena that must be distinguished for an investigation to make sense.</p>
+  <p>A claim may simply be incorrect, may have been fabricated to deceive, or may contain a real fact presented in a distorted context. A true news story may also harm someone by disclosing private material without a justified public interest. A good verification process examines <strong>the content, context, origin and evidence</strong>, without automatically concluding that everyone who shared something knew it was misleading.</p>
+  <p>Another caution: not everything that contradicts our opinion is false, and an emotional publication is not necessarily incorrect. Warning signs help determine what to investigate, but do not replace documents, verifiable methods and independent confirmation.</p>
+  <div class="accent-line"><strong>Investigation rule:</strong> a lack of evidence for a claim does not, by itself, establish that it is false; in many cases the responsible classification will be "insufficient information."</div>
+ </div>
+</section>
+
+<section class="section container" aria-labelledby="types">
+ <div class="section-head"><span class="kicker">02 / Critical vocabulary</span><div><h2 id="types">Three different information problems.</h2><p>The terms below follow common distinctions in the information disorder literature, but intent to deceive is generally difficult to establish without additional data.</p></div></div>
+ <div class="definitions">
+  <article class="definition"><span class="english">MISINFORMATION</span><h3>Incorrect information</h3><p>False or inaccurate content distributed without evidence of deliberate intent to deceive. A <strong>fictional</strong>example: someone misunderstands a change of date and passes on the mistaken version, believing it to be true.</p></article>
+  <article class="definition"><span class="english">DISINFORMATION</span><h3>Deliberate disinformation</h3><p>False or misleading content intentionally produced or distributed to mislead. Intent requires factual support; it is not legitimate to attribute it merely because a publication is incorrect.</p></article>
+  <article class="definition"><span class="english">MALINFORMATION</span><h3>Harmful use of true information</h3><p>Authentic information used to cause harm, such as exposing private details without a justified public interest. Not every truthful criticism is an example of this category.</p></article>
+ </div>
+ <p class="definitions-foot">Manipulation can involve complete fabrication, image editing, composites, false attribution, reuse of old content or removal of context. To describe a case, it is better to identify <em>the demonstrable mechanism</em> than to apply labels before investigating.</p>
+</section>
+
+<section class="case" aria-labelledby="caseTitle">
+ <div class="container">
+  <div class="section-head"><span class="kicker">03 / Central case · FICTION</span><div><h2 id="caseTitle">The rumor about the library that "shut down."</h2><p>The city of Prismatic Village, the Traveling Library, the notices and the posts are entirely invented for this exercise. They do not refer to a real municipality, service or event.</p></div></div>
+  <div class="case-grid">
+   <article class="case-story" aria-label="Fictional post to investigate">
+    <span class="fiction">Simulated screenshot of a post</span>
+    <div class="spread-caption" style="margin-top:18px">FICTIONAL NETWORK / UNIDENTIFIED PROFILE / DAY 13</div>
+    <h3>"THEY SHUT DOWN THE TRAVELING LIBRARY! No neighborhood will have books anymore!"</h3>
+    <p>The text claims the project was permanently discontinued and uses an image of a parked vehicle as supposed proof. It provides neither the original document, the name of a responsible person nor a verification date.</p>
+    <figure class="poster">
+     <svg viewBox="0 0 580 290" role="img" aria-labelledby="postimg-title postimg-desc">
+      <title id="postimg-title">Fictional image of a parked mobile library</title>
+      <desc id="postimg-desc">Vector drawing of a beige and red vehicle parked outside a workshop with its door closed. The cropped post hides a sign identifying scheduled maintenance.</desc>
+      <rect width="580" height="290" fill="#b5c6c0"/>
+      <rect y="193" width="580" height="97" fill="#91958a"/>
+      <rect x="39" y="23" width="508" height="181" fill="#dac2a5" stroke="#94745e" stroke-width="6"/>
+      <path d="M42 104 H545" stroke="#a68468" stroke-width="5"/>
+      <rect x="63" y="113" width="461" height="86" fill="#718b86"/>
+      <g transform="translate(70 133)">
+       <rect x="4" y="16" width="407" height="111" rx="15" fill="#e7d1b4" stroke="#8d4b3a" stroke-width="5"/>
+       <path d="M8 75 H409" stroke="#a14b37" stroke-width="18"/>
+       <rect x="264" y="28" width="108" height="43" fill="#6d9c9d"/>
+       <rect x="16" y="32" width="107" height="44" fill="#739b9a"/>
+       <rect x="155" y="30" width="91" height="69" fill="#e4bf8f" stroke="#b16d47" stroke-width="4"/>
+       <g fill="#292f30"><circle cx="86" cy="132" r="26"/><circle cx="334" cy="132" r="26"/></g>
+       <g fill="#b8b0a1"><circle cx="86" cy="132" r="10"/><circle cx="334" cy="132" r="10"/></g>
+       <text x="130" y="113" font-family="Georgia,serif" font-size="20" fill="#5d3731">Books for everyone</text>
+      </g>
+      <rect x="0" y="0" width="580" height="290" fill="none" stroke="#f6efdf" stroke-width="13"/>
+     </svg>
+     <figcaption>Figure 2. Original fictional illustrative image. The photograph does not exist; the artwork simulates the kind of crop that can conceal context.</figcaption>
+    </figure>
+    <p class="smallnote"><strong>The problem with the post:</strong> an isolated image shows a parked vehicle, but does not prove that a public service was permanently canceled.</p>
+   </article>
+   <div class="case-doc">
+    <span class="kicker" style="color:#ecd49f">Reference archive · FICTION</span>
+    <h3>One piece of the puzzle</h3>
+    <p>During the verification process, we found the notice below, created solely for this activity. Compare the statement in the post with what the document <em>actually says within the simulated case</em>.</p>
+    <div class="document">
+      <h4>PRISMATIC VILLAGE · DEMONSTRATION NOTICE NO. 04</h4>
+      <p>The Traveling Library visit scheduled for <strong>Cedar Neighborhood on day 14</strong> will be <span class="highlight">rescheduled to day 17</span> for vehicle maintenance.</p>
+      <p>Visits to other neighborhoods <strong>remain on the schedule</strong>. The updated calendar will be available on the project's timetable.</p>
+      <span class="signed">DOCUMENT INVENTED FOR THE LESSON · DAY 12 · NO REAL SIGNATURE</span>
+    </div>
+    <p class="case-warning">This is not a genuine official source. The analysis works because the exercise provides consistent pieces of a closed fictional universe; in the real world, the authenticity and independence of sources would need to be verified.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="headlines" aria-labelledby="headlinesTitle">
+ <div class="container">
+  <div class="section-head"><span class="kicker">04 / Headline laboratory</span><div><h2 id="headlinesTitle">The same event, three framings.</h2><p>Choose a headline and see how it changes the reader's initial impression. The case and every version remain fictional.</p></div></div>
+  <div class="headline-compare">
+   <div class="headline-controls" role="group" aria-label="Compare ways of presenting the library schedule change">
+    <button class="headline-btn" type="button" data-headline="alarm" aria-pressed="true"><span class="n">A</span><span><strong>Appeal to urgency and fear</strong><small>Turns a local postponement into a shutdown of the entire service.</small></span></button>
+    <button class="headline-btn" type="button" data-headline="precise" aria-pressed="false"><span class="n">B</span><span><strong>Accurate description of the event</strong><small>Shows the location, nature and new date of the visit.</small></span></button>
+    <button class="headline-btn" type="button" data-headline="question" aria-pressed="false"><span class="n">C</span><span><strong>A question that insinuates without proving</strong><small>Uses a question to induce a conclusion without sufficient evidence.</small></span></button>
+   </div>
+   <div class="newspaper" aria-live="polite" aria-atomic="true">
+     <div class="masthead">THE OBSERVER · FICTIONAL EDITION</div>
+     <div class="paper-kicker" id="headlineType">EXAMPLE OF MISLEADING FRAMING</div>
+     <h3 id="headlineText">"The Traveling Library has shut down! Neighborhoods lose access to books."</h3>
+     <p class="paper-lede" id="headlineLead">The statement goes beyond a local notice and presents the shutdown as fact, even though the provided document deals only with a specific change of date.</p>
+     <div class="paper-note" id="headlineCritique">Warning sign: unjustified generalization, unsupported certainty and emotional appeal. Attracting attention does not prove individual intent to deceive.</div>
+   </div>
+  </div>
+  <p class="headline-foot">A responsible headline must match the available evidence. Even a question can mislead readers when it suggests something unsupported is plausible. Journalism can be clear, impactful and critical without extending the factual scope of a document.</p>
+ </div>
+</section>
+
+<section class="evidence-area" aria-labelledby="dossierTitle">
+ <div class="container">
+  <div class="section-head"><span class="kicker">05 / Evidence board</span><div><h2 id="dossierTitle">Open each document before drawing a conclusion.</h2><p>Six clues have been constructed for the exercise. Some help verify the claim; others merely show what cannot be concluded. The counter tracks documents examined, not grades.</p></div></div>
+  <div class="evidence-layout">
+   <div class="cork" role="group" aria-label="Fictional documents to investigate">
+    <button type="button" class="clue" data-clue="post" aria-pressed="false"><span class="e-id">P-01 / CIRCULATION</span><strong>Viral post</strong><small>What exactly is the claim? Are the original author and source identified?</small></button>
+    <button type="button" class="clue" data-clue="notice" aria-pressed="false"><span class="e-id">P-02 / DOCUMENT</span><strong>Notice No. 04</strong><small>Does the text describe a shutdown or a change of date?</small></button>
+    <button type="button" class="clue" data-clue="schedule" aria-pressed="false"><span class="e-id">P-03 / SCHEDULE</span><strong>Project calendar</strong><small>What remains scheduled for the other neighborhoods?</small></button>
+    <button type="button" class="clue" data-clue="photo" aria-pressed="false"><span class="e-id">P-04 / IMAGE</span><strong>Parked vehicle</strong><small>What was the earlier context of the same drawing?</small></button>
+    <button type="button" class="clue" data-clue="audio" aria-pressed="false"><span class="e-id">P-05 / RUMOR</span><strong>Anonymous audio</strong><small>Can an unattributed account prove the service was discontinued?</small></button>
+    <button type="button" class="clue" data-clue="correction" aria-pressed="false"><span class="e-id">P-06 / CORRECTION</span><strong>Clarification notice</strong><small>What kind of correction can be supported?</small></button>
+   </div>
+   <div class="evidence-panel">
+    <span class="e-progress" id="clueCounter">0 of 6 documents examined</span>
+    <h3 id="clueTitle">Select the first clue</h3>
+    <div class="e-content" id="clueBody" aria-live="polite" aria-atomic="true">Read the documents in any order. For each clue, ask: where does it come from, what does it demonstrate, how could it be confirmed, and what inference would still go too far?</div>
+    <div class="interpret"><strong>Conclusion justified at this stage</strong><span id="clueReason">No evidence has been examined in this panel. Avoid drawing conclusions before comparing different sources.</span></div>
+    <p class="collection" id="clueCollection">READING PROGRESS · 0%</p>
+    <div class="progress" role="progressbar" aria-label="Fictional documents examined" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="clueProgress"><span id="clueBar"></span></div>
+    <button type="button" class="action" style="margin-top:23px" id="resetClues">Restart investigation</button>
+   </div>
+  </div>
+  <p class="evidence-tip">A primary source can contain errors; an institutional publication is not automatically infallible. In the real world, verify document authenticity, look for archived versions, compare independent sources and record corrections. This dossier is a closed exercise with invented, predefined evidence.</p>
+ </div>
+</section>
+
+<section class="image-context" aria-labelledby="imageTitle">
+ <div class="container">
+  <div class="section-head"><span class="kicker">06 / Image workshop</span><div><h2 id="imageTitle">A genuine image can also support a misleading caption.</h2><p>In this simulation, the image is an SVG drawn for the lesson. Compare the published crop with the complete framing and observe how the interpretation changes.</p></div></div>
+  <div class="photo-layout">
+   <figure class="photo-figure">
+    <div class="photo-view" id="photoView" data-view="crop">
+     <svg viewBox="0 0 650 450" role="img" aria-labelledby="photo-svg-title photo-svg-desc">
+      <title id="photo-svg-title">Comparison of a cropped image with its complete version</title>
+      <desc id="photo-svg-desc">A fictional workshop houses a mobile library vehicle. In the crop, the scheduled maintenance notice is hidden. Selecting the full version reveals the maintenance sign and the illustrated context.</desc>
+      <rect width="650" height="450" fill="#bccac3"/>
+      <rect y="300" width="650" height="150" fill="#a8a89d"/>
+      <rect x="52" y="48" width="550" height="257" fill="#e4d3b6" stroke="#9e8669" stroke-width="9"/>
+      <rect x="87" y="103" width="472" height="188" fill="#6f8985"/>
+      <g class="image-full">
+       <rect x="172" y="61" width="309" height="65" rx="5" fill="#f4e4b9" stroke="#a15840" stroke-width="5"/>
+       <text x="327" y="89" font-family="monospace" font-size="21" text-anchor="middle" fill="#753c31" font-weight="800">SCHEDULED MAINTENANCE</text>
+       <text x="327" y="114" font-family="monospace" font-size="14" text-anchor="middle" fill="#753c31">LIBRARY VEHICLE</text>
+      </g>
+      <g transform="translate(71 178)">
+       <rect x="4" y="18" width="472" height="128" rx="20" fill="#e9d8b9" stroke="#9b4e3d" stroke-width="7"/>
+       <path d="M7 82 H474" stroke="#9e4c3b" stroke-width="22"/>
+       <rect x="35" y="33" width="115" height="53" fill="#79a2a1"/>
+       <rect x="300" y="33" width="122" height="53" fill="#79a2a1"/>
+       <rect x="180" y="35" width="93" height="68" fill="#e9ca9e" stroke="#a37351" stroke-width="5"/>
+       <text x="192" y="121" font-family="Georgia,serif" font-size="21" fill="#654338">Traveling Library</text>
+       <g fill="#282f31"><circle cx="107" cy="147" r="31"/><circle cx="377" cy="147" r="31"/></g>
+       <g fill="#b6aa9b"><circle cx="107" cy="147" r="13"/><circle cx="377" cy="147" r="13"/></g>
+      </g>
+      <g class="image-full">
+       <g fill="#395a52"><rect x="33" y="336" width="117" height="40"/><rect x="495" y="329" width="132" height="54"/></g>
+       <text x="38" y="363" font-size="15" font-family="monospace" fill="#f7f5e2">WORKSHOP</text>
+       <text x="510" y="360" font-size="13" font-family="monospace" fill="#e8f3e5">DAY 08 · FICTION</text>
+       <path d="M85 399 H565" stroke="#64786e" stroke-width="7"/>
+      </g>
+      <g class="image-crop">
+       <rect x="0" y="0" width="650" height="156" fill="#e3e3d6e0"/>
+       <text x="325" y="65" text-anchor="middle" font-family="Georgia,serif" font-size="35" font-weight="700" fill="#963f31">"Has the service ended?"</text>
+       <text x="325" y="100" text-anchor="middle" font-family="monospace" font-size="17" fill="#79594a">FICTIONAL CAPTION / NO SOURCE</text>
+       <rect x="0" y="392" width="650" height="58" fill="#e3e3d6de"/>
+       <text x="325" y="426" text-anchor="middle" font-family="monospace" font-size="18" fill="#734b41">Original context omitted</text>
+      </g>
+     </svg>
+    </div>
+    <figcaption>Figure 3. The drawing and both versions are fictional and produced for this lesson. The control illustrates manipulation through captions and concealment of context; it does not search the internet for images.</figcaption>
+   </figure>
+   <div class="photo-side">
+    <span class="kicker">Image investigation</span>
+    <h3>What was left outside the frame?</h3>
+    <p>Old, cropped or newly captioned images can seem to prove events they do not actually show. The first task is to find the original source, capture time, location and other publications of the same image.</p>
+    <div class="photo-actions" role="group" aria-label="Choose an image version">
+     <button type="button" data-view="crop" aria-pressed="true">Shared crop</button>
+     <button type="button" data-view="original" aria-pressed="false">View full context</button>
+    </div>
+    <div class="photo-meta" id="photoMeta" role="status" aria-live="polite" aria-atomic="true"><strong>Cropped version / FICTIONAL</strong><p>A caption suggests a shutdown, but the image shows neither an administrative decision nor the continuity of the service. The absence of the maintenance sign leaves out important context.</p></div>
+    <p class="foot">In the real world, use reverse image search to find earlier appearances, compare framing and verify date, location and provenance. Metadata may be missing or altered; no single tool provides absolute certainty.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="method" aria-labelledby="methodTitle">
+ <div class="container">
+  <div class="section-head"><span class="kicker">07 / Verification method</span><div><h2 id="methodTitle">Four steps of a good fact-check.</h2><p>In addition to reading the content, investigate who published it, find the original evidence and confirm the context using independent sources. A single publication should not be the sole judge of its own credibility.</p></div></div>
+  <div class="method-grid">
+   <article class="method-card"><span class="num">01</span><h3>Identify the claim</h3><p>Separate verifiable claims from opinion, humor, prediction and interpretation. Here the verifiable statement is "the entire service was permanently discontinued." Do not replace it with an easier claim to refute.</p></article>
+   <article class="method-card"><span class="num">02</span><h3>Leave the publication</h3><p>Investigate laterally: look for information about the publisher, correction history, organization, funding and independent coverage. A logo, professional appearance or similar-looking domain is not enough.</p></article>
+   <article class="method-card"><span class="num">03</span><h3>Find the original</h3><p>Check the complete document, data, date, authorship, earlier images and archived versions. Distinguish a source that witnessed the event from someone who merely copied another post.</p></article>
+   <article class="method-card"><span class="num">04</span><h3>Write a limited conclusion</h3><p>State exactly what the evidence shows, what remains unknown and how to correct an error. If the author's intent cannot be established, do not invent it.</p></article>
+  </div>
+  <div class="method-warning"><strong>Important:</strong> fact-checkers also make mistakes. Transparent methods, traceable sources, impartial selection and correction policies are core values of professional fact-checking initiatives, not guarantees of infallibility.</div>
+ </div>
+</section>
+
+<section class="verdict" aria-labelledby="verdictTitle">
+ <div class="container">
+  <div class="section-head"><span class="kicker">08 / Editor's desk</span><div><h2 id="verdictTitle">What conclusion does each claim permit?</h2><p>Do not confuse the falsity of a claim with the mental state of the person who published it. Select each statement, choose a classification and compare it with the evidence provided by the fictional dossier.</p></div></div>
+  <div class="verdict-layout">
+   <div class="claim-list" role="group" aria-label="Select a claim from the fictional case">
+    <button type="button" class="claim-btn" data-claim="shutdown" aria-pressed="true"><span class="num">STATEMENT 01</span><strong>"The mobile library was permanently discontinued."</strong><small>Compare with the fictional notice and schedule.</small></button>
+    <button type="button" class="claim-btn" data-claim="postpone" aria-pressed="false"><span class="num">STATEMENT 02</span><strong>"The Cedar Neighborhood visit was moved from day 14 to day 17."</strong><small>Compare with the fictional primary document.</small></button>
+    <button type="button" class="claim-btn" data-claim="intent" aria-pressed="false"><span class="num">STATEMENT 03</span><strong>"The publisher knew the statement was wrong."</strong><small>Requires evidence of intent, not merely of content.</small></button>
+   </div>
+   <div class="claim-work">
+    <span class="kicker" style="color:#ead2a0" id="claimIndex">CLAIM 01 / 03</span>
+    <h3 id="claimTitle">Permanent shutdown</h3>
+    <p id="claimPrompt">The notice describes postponing one visit and maintaining the schedule for the other neighborhoods. How does this relate to the claim of a complete shutdown?</p>
+    <div class="options" role="group" aria-label="Classify the selected claim">
+     <button type="button" class="verdict-choice" data-verdict="support" aria-pressed="false">Supported by the exercise evidence</button>
+     <button type="button" class="verdict-choice" data-verdict="contradict" aria-pressed="false">Contradicted by the exercise evidence</button>
+     <button type="button" class="verdict-choice" data-verdict="unknown" aria-pressed="false">Insufficient information to conclude</button>
+    </div>
+    <div class="claim-feedback" id="claimFeedback" role="status" aria-live="polite" aria-atomic="true">Choose a classification. The goal is to justify the conclusion with evidence, not guess someone's intent.</div>
+    <p class="claim-counter" id="claimCounter">0 of 3 claims examined</p>
+    <button type="button" class="action" id="resetClaims">Reset classifications</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="distribution" aria-labelledby="spreadTitle">
+ <div class="container">
+  <div class="section-head"><span class="kicker">09 / Circulation and platforms</span><div><h2 id="spreadTitle">Why can a message spread before it is verified?</h2><p>Interactions, recommendations and sharing choices influence reach. The drawing below is an original logical diagram, without measuring any platform or claiming that every algorithm prioritizes disinformation.</p></div></div>
+  <div class="flow-layout">
+   <figure class="flow-figure" id="flowFigure">
+    <svg viewBox="0 0 690 440" role="img" aria-labelledby="flow-svg-title flow-svg-desc">
+     <title id="flow-svg-title">Conceptual diagram of a post's circulation</title>
+     <desc id="flow-svg-desc">A post in the center connects through dashed arrows to a person who shares it, an algorithmic recommendation, groups and final readers. The moving arrows are decorative and can be paused.</desc>
+     <rect width="690" height="440" fill="#182b2d"/>
+     <g class="path" fill="none" stroke="#cdbd7d" stroke-width="5" stroke-linecap="round">
+      <path d="M344 220 Q233 145 140 130"/><path d="M347 220 Q453 125 558 111"/>
+      <path d="M344 220 Q252 321 140 355"/><path d="M344 220 Q461 333 561 339"/>
+      <path d="M142 135 Q179 68 305 67"/><path d="M555 115 Q481 48 386 66"/>
+     </g>
+     <g fill="#385a58" stroke="#90b5a8" stroke-width="4">
+      <circle cx="345" cy="220" r="77"/><rect x="28" y="73" width="225" height="93" rx="10"/><rect x="442" y="61" width="227" height="94" rx="10"/>
+      <rect x="23" y="304" width="235" height="93" rx="10"/><rect x="438" y="300" width="230" height="93" rx="10"/>
+     </g>
+     <g text-anchor="middle" fill="#f3e9d2" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="20">
+      <text x="345" y="213">ORIGINAL</text><text x="345" y="241">POST</text>
+      <text x="141" y="110">Sharing</text><text x="141" y="138" font-size="17">by an individual</text>
+      <text x="555" y="99">Recommendation</text><text x="555" y="129" font-size="17">by the platform</text>
+      <text x="141" y="339">Groups and networks</text><text x="141" y="365" font-size="17">of contacts</text>
+      <text x="552" y="335">New readers</text><text x="552" y="364" font-size="17">and responses</text>
+     </g>
+    </svg>
+    <figcaption>Figure 4. Hypothetical SVG network. The drawing represents possible relationships, not empirical data on virality or a recommendation formula.</figcaption>
+   </figure>
+   <div class="flow-aside">
+    <h3 style="font-size:2rem;color:#f1e2c8">Your decision is also part of the journey.</h3>
+    <p>Recommendation models vary across platforms, products and time. Interactions, inferred preferences, social networks and content characteristics can influence exposure. A widely viewed post does not become true through repetition; nor is it correct to assume every share was motivated by deception.</p>
+    <p>In the simulation below, you have received the fictional headline. Choose a reaction and read the likely consequence, without invented reach figures.</p>
+    <div class="choice-grid" role="group" aria-label="What to do when receiving an unverified post">
+     <button type="button" data-spread="forward" aria-pressed="false">Forward immediately</button>
+     <button type="button" data-spread="pause" aria-pressed="false">Pause and do not amplify the post</button>
+     <button type="button" data-spread="verify" aria-pressed="true">Verify first, correct afterward</button>
+    </div>
+    <div class="choice-explained" id="spreadFeedback" role="status" aria-live="polite" aria-atomic="true">Verifying before sharing provides an opportunity to compare the message with the notice and schedule in the scenario. If someone has already received the claim, a clear contextualized correction may be more useful than repeating the headline without explanation.</div>
+    <button type="button" class="movement" id="pauseMovement" aria-pressed="false">Pause diagram animation</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="propagation" aria-labelledby="literacyTitle">
+ <div class="container">
+  <div class="section-head"><span class="kicker">10 / Beyond the headline</span><div><h2 id="literacyTitle">Context, authorship, editing and corrections.</h2><p>A complete investigation also involves factors that a screenshot often conceals. Methods change when the subject involves health, science, data, politics, privacy or material produced using AI tools.</p></div></div>
+  <div class="propagation-grid">
+   <div>
+    <h3>Who publishes it, and why?</h3><p>Look for verifiable authorship, publication date, correction history, responsible organization and editorial independence. Read beyond the page under investigation: other reliable sources can clarify the publisher's history. Professional website design and follower counts are not substitutes for evidence.</p>
+    <h3>What is the temporal context?</h3><p>Old content republished as current can completely change the meaning of a photograph, map or statistic. Compare the event date, capture date and sharing date; check whether a statement was cropped and whether the complete version was subsequently altered.</p>
+   </div>
+   <div>
+    <h3>Images, videos and synthetic content</h3><p>Generative tools and traditional editors can produce convincing composites, while authentic images can be used with false captions. Visual artifacts, watermarks and AI classifiers can offer clues but do not provide a conclusive diagnosis. Seek origin, independent evidence and observable context.</p>
+    <h3>When and how should a correction be made?</h3><p>Clearly show which statement has changed, cite sources and record what has not yet been established. A good correction does not depend on humiliating the person who shared the claim: it works with evidence and avoids unnecessarily repeating misleading content prominently.</p>
+   </div>
+  </div>
+  <div class="subsection"><h3>A reproducible fact-checking routine</h3><ul>
+    <li>Record the <strong>exact claim</strong> and the address or screenshot to be checked, without amplifying personal data.</li>
+    <li>Find the <strong>original document, study or image</strong>, with its date and context, and examine its limitations.</li>
+    <li>Compare <strong>independent</strong> sources and verify whether they genuinely support the same conclusion.</li>
+    <li>Describe the result accurately: supported, contradicted, mixed or still insufficient, according to the available method and data.</li>
+    <li>Document the methodology and be prepared to <strong>correct your own fact-check</strong> in light of new evidence.</li>
+   </ul></div>
+ </div>
+</section>
+
+<section class="share-check" aria-labelledby="shareTitle">
+ <div class="container">
+  <div class="share-grid">
+   <div>
+    <span class="kicker">11 / Before sharing</span><h2 id="shareTitle">A good habit costs less than a rumor.</h2>
+    <p>This list is not a certification that the publication is true. It is intended to interrupt impulsive sharing and organize a minimal verification process before amplifying an important claim.</p>
+    <p>Check what you have <strong>actually</strong>verified, not what seems likely. Without access to the original source, the responsible answer is often "I don't know yet."</p>
+    <div class="accent-line">Even if every box is checked, review the quality of the evidence. A chain of profiles copying each other is not equivalent to multiple independent confirmations.</div>
+   </div>
+   <div class="checklist">
+    <h3>My review before sending</h3>
+    <div role="group" aria-label="Voluntary verification checklist">
+     <label class="checkline"><input type="checkbox" data-check="source"><span><strong>I found the original publisher.</strong> I checked authorship, date and editorial responsibility.</span></label>
+     <label class="checkline"><input type="checkbox" data-check="evidence"><span><strong>I located the source material.</strong> I did not rely solely on a cropped screenshot or anonymous audio.</span></label>
+     <label class="checkline"><input type="checkbox" data-check="context"><span><strong>I validated the context.</strong> I compared the place, period, exact claim and limitations of the sources.</span></label>
+     <label class="checkline"><input type="checkbox" data-check="independent"><span><strong>I sought independent confirmation.</strong> I did not confuse republications from the same origin with separate evidence.</span></label>
+     <label class="checkline"><input type="checkbox" data-check="privacy"><span><strong>I assessed harm and privacy.</strong> I will not expose personal data or unnecessarily amplify an accusation.</span></label>
+    </div>
+    <div class="check-result" id="checkResult" role="status" aria-live="polite" aria-atomic="true">0 of 5 points reviewed. If you could not verify an important claim, avoid presenting it as fact.</div>
+    <button type="button" class="action" id="resetChecklist">Clear checklist</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="review" aria-labelledby="reviewTitle">
+ <div class="container">
+  <div class="section-head"><span class="kicker">12 / Reasoning assessment</span><div><h2 id="reviewTitle">Can you justify your conclusion?</h2><p>Four applied scenarios distinguish misleading information, lack of evidence and intent. The score is formative and does not count as an official Moodle grade.</p></div></div>
+  <div class="review-grid">
+   <aside>
+    <h3>An editor should not rush to a conclusion.</h3>
+    <p>A publication does not become false just because it seems strange; another does not become true because it received thousands of shares. The claim must be examined against the evidence.</p>
+    <p>If a question is difficult, return to the evidence board and headline activity. The skill that matters here is not guessing correctly, but explaining <em>why</em> the conclusion does—or does not—fit the data.</p>
+   </aside>
+   <form id="reviewForm" novalidate>
+    <fieldset class="question" data-answer="b" data-explain="The fictional case document states that one visit was postponed and the others continue; this contradicts the claim that the entire project was permanently discontinued.">
+     <legend>1. In the fictional case, what is the central problem with the post claiming "the library was permanently discontinued"?</legend>
+     <label><input type="radio" name="q1" value="a"> The statement is true because there is an image of a parked vehicle.</label>
+     <label><input type="radio" name="q1" value="b"> The statement generalizes a local postponement and contradicts the provided notice.</label>
+     <label><input type="radio" name="q1" value="c"> The lack of authorship automatically proves deliberate intent.</label>
+     <p class="question-feedback" aria-live="polite"></p>
+    </fieldset>
+    <fieldset class="question" data-answer="c" data-explain="Looking for earlier appearances and the original source helps establish date and context; an authentic photograph can be used in a false narrative.">
+     <legend>2. A real photograph reappears years later with a new caption. What is the best initial investigation?</legend>
+     <label><input type="radio" name="q2" value="a"> Trust the caption because the image is authentic.</label>
+     <label><input type="radio" name="q2" value="b"> Use only an AI detector as absolute proof.</label>
+     <label><input type="radio" name="q2" value="c"> Look for earlier uses, date, location and original publication.</label>
+     <p class="question-feedback" aria-live="polite"></p>
+    </fieldset>
+    <fieldset class="question" data-answer="a" data-explain="Intent to deceive is not automatically established by the falsity of a message. These are separate questions requiring different evidence.">
+     <legend>3. The investigation demonstrates that a statement was incorrect but finds no evidence of intent. What can be concluded about the author?</legend>
+     <label><input type="radio" name="q3" value="a"> There is insufficient data to attribute deliberate intent.</label>
+     <label><input type="radio" name="q3" value="b"> They necessarily knew it was false.</label>
+     <label><input type="radio" name="q3" value="c"> The inaccuracy cannot be established without knowing intent.</label>
+     <p class="question-feedback" aria-live="polite"></p>
+    </fieldset>
+    <fieldset class="question" data-answer="b" data-explain="Different pages may reproduce the same text; lateral reading requires assessing independence, provenance and actual evidence, not counting copies.">
+     <legend>4. Ten websites repeat the same story, all based on a single post with no original document. Which interpretation is appropriate?</legend>
+     <label><input type="radio" name="q4" value="a"> Ten repetitions are equivalent to ten independent pieces of evidence.</label>
+     <label><input type="radio" name="q4" value="b"> The origin must be investigated and genuinely independent confirmations sought.</label>
+     <label><input type="radio" name="q4" value="c"> The number of copies proves the claim is false.</label>
+     <p class="question-feedback" aria-live="polite"></p>
+    </fieldset>
+    <div class="review-actions"><button id="gradeReview" type="button">Check and explain</button><button type="reset" class="alt">Try again</button></div>
+    <p class="review-result" id="reviewResult" role="status" aria-live="polite"></p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="ending">
+ <div class="container"><span class="kicker" style="color:#f3d7a2">DOSSIER CONCLUSION</span><h2>The best debunk begins with a well-formulated question.</h2>
+  <p>Claims can be checked rigorously without concluding more than the documents allow. Identifying what was said, finding the source, contextualizing images, seeking independent confirmation and acknowledging gaps creates an investigative approach more useful than simply collecting "true" and "false" labels.</p>
+ </div>
+</section>
+
+<section class="sources container" aria-labelledby="sourcesTitle">
+ <h2 id="sourcesTitle">References and methodological transparency</h2>
+ <p>This page contains four original SVG scenes and diagrams: an investigation desk, a fictional post featuring a vehicle, a contextualized image comparison and a circulation diagram. All documents, internal dates, city names, schedules, characters and posts are invented. No real service or institution is accused; the fictional elements cannot be used as evidence outside the activity.</p>
+ <p>Verifiable supporting readings: <a href="https://www.unesco.org/en/articles/journalism-fake-news-disinformation" target="_blank" rel="noopener noreferrer">UNESCO: Journalism, Fake News &amp; Disinformation</a>; <a href="https://www.unesco.org/mil4teachers/en/module4" target="_blank" rel="noopener noreferrer">UNESCO: Media and Information Literacy, Module 4</a>; <a href="https://ifcncodeofprinciples.poynter.org/the-commitments" target="_blank" rel="noopener noreferrer">International Fact-Checking Network: principles of transparency, sources and corrections</a>; <a href="https://ucmethod.org/concept/lateral-reading/" target="_blank" rel="noopener noreferrer">Civic Online Reasoning: lateral reading</a>; <a href="https://firstdraftnews.org/long-form-article/verifying-online-information/" target="_blank" rel="noopener noreferrer">First Draft: visual information verification</a>.</p>
+</section>
+</main>
+<script>
+(function(){
+"use strict";
+var d=document,byId=function(s){return d.getElementById(s);};
+function press(buttons,selected,key){
+ buttons.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset[key]===selected));});
+}
+var headlines={
+ alarm:{kind:"EXAMPLE OF MISLEADING FRAMING",title:"\"The Traveling Library has shut down! Neighborhoods lose access to books.\"",lead:"The statement goes beyond a local notice and presents the shutdown as fact, even though the provided document deals only with a specific change of date.",crit:"Warning sign: unjustified generalization, unsupported certainty and emotional appeal. Attracting attention does not prove individual intent to deceive."},
+ precise:{kind:"EXAMPLE OF A CONTEXTUALIZED HEADLINE",title:"\"The Traveling Library visit to Cedar Neighborhood moves from day 14 to day 17.\"",lead:"The headline stays within the scope of the fictional notice. Other visits remain scheduled, according to the calendar constructed for the exercise.",crit:"Positive point: it identifies the location, change and new date. In a real investigation, the newsroom would still need to verify the document's authenticity."},
+ question:{kind:"EXAMPLE OF UNSUBSTANTIATED INSINUATION",title:"\"Could the postponement be the beginning of the end for all mobile libraries?\"",lead:"A question may seem cautious, but it suggests a connection without presenting data to justify the hypothesis of a widespread shutdown.",crit:"Warning sign: a speculative question capable of inducing an unsupported conclusion. A question mark does not eliminate the need for evidence and context."}
+};
+var headlineButtons=Array.prototype.slice.call(d.querySelectorAll("[data-headline]"));
+headlineButtons.forEach(function(b){b.addEventListener("click",function(){
+ var key=b.dataset.headline,h=headlines[key];press(headlineButtons,key,"headline");
+ byId("headlineType").textContent=h.kind;byId("headlineText").textContent=h.title;
+ byId("headlineLead").textContent=h.lead;byId("headlineCritique").textContent=h.crit;
+});});
+var clues={
+ post:{title:"Post without verifiable identification",text:"The fictional post from day 13 claims that the service was permanently discontinued. It does not identify the decision that supposedly ended the project, the body that made it or any original documentation. Reactions and shares do not remedy this omission.",reason:"Evidence that the claim circulated, not that it is true. The text is the claim to be tested, not independent evidence."},
+ notice:{title:"Demonstration notice No. 04",text:"The fictional notice from day 12 reschedules only the Cedar Neighborhood visit from day 14 to day 17 during vehicle maintenance. It states that visits to other neighborhoods remain scheduled. Within the simulated universe, it contradicts the general shutdown.",reason:"A strong documentary item within the closed case, but a real fact-checker would need to verify the issuing website, authorship, integrity and any updates."},
+ schedule:{title:"Service route schedule",text:"The fictional calendar lists Bridges Neighborhood on day 15, Trees Neighborhood on day 16 and Cedar Neighborhood on day 17. The exercise establishes that these entries were supplied with the notice, without claiming that any real service exists.",reason:"The schedule is consistent with continued visits; comparing sources and versions is more reliable than drawing a conclusion from the appearance of a photograph."},
+ photo:{title:"Image of the vehicle at the workshop",text:"The same vehicle drawing shows a maintenance sign when the framing is expanded. The viral caption omitted the notice, but even the full image cannot establish on its own whether the public service continues or was discontinued.",reason:"The image and caption must be evaluated separately. Provenance and context help; the administrative status still requires documentation."},
+ audio:{title:"Audio with no identifiable author",text:"An invented message attributes the shutdown to an unidentified person but provides no job title, original recording, document or context. We do not know the origin and cannot conclude that there was bad faith.",reason:"The audio is a clue for further investigation, not independent confirmation. Do not invent identity, intent or authority."},
+ correction:{title:"Proposed responsible correction",text:"A fictional correction might clarify: 'The supplied material does not show a general shutdown; the Cedar Neighborhood visit moved from day 14 to day 17, and the other routes remain scheduled.' This does not turn the invented notice into a real document.",reason:"The correction states the exact scope of the evidence and avoids repeating the alarmist headline as truth. It must be revised if new evidence emerges."}
+};
+var opened={};
+var clueButtons=Array.prototype.slice.call(d.querySelectorAll("[data-clue]"));
+function showClue(key){
+ var v=clues[key];if(!v)return;
+ opened[key]=true;
+ byId("clueTitle").textContent=v.title;byId("clueBody").textContent=v.text;
+ byId("clueReason").textContent=v.reason;
+ press(clueButtons,key,"clue");
+ var n=Object.keys(opened).length;
+ byId("clueCounter").textContent=n+" of 6 documents examined";
+ byId("clueProgress").setAttribute("aria-valuenow",String(n));
+ byId("clueBar").style.width=(n/6*100)+"%";
+ byId("clueCollection").textContent="READING PROGRESS · "+Math.round(n/6*100)+"%";
+}
+clueButtons.forEach(function(b){b.addEventListener("click",function(){showClue(b.dataset.clue);});});
+byId("resetClues").addEventListener("click",function(){
+ opened={};clueButtons.forEach(function(b){b.setAttribute("aria-pressed","false");});
+ byId("clueTitle").textContent="Select the first clue";
+ byId("clueBody").textContent="Read the documents in any order. For each clue, ask: where does it come from, what does it demonstrate, how could it be confirmed, and what inference would still go too far?";
+ byId("clueReason").textContent="No evidence has been examined in this panel. Avoid drawing conclusions before comparing different sources.";
+ byId("clueCounter").textContent="0 of 6 documents examined";
+ byId("clueProgress").setAttribute("aria-valuenow","0");
+ byId("clueBar").style.width="0%";
+ byId("clueCollection").textContent="READING PROGRESS · 0%";
+});
+var photoTexts={
+ crop:{title:"Cropped version / FICTIONAL",text:"A caption suggests a shutdown, but the image shows neither an administrative decision nor the continuity of the service. The absence of the maintenance sign leaves out important context."},
+ original:{title:"Full context / FICTIONAL",text:"The complete illustration shows a scheduled maintenance sign at the workshop, with a fictional date preceding the post. The parked vehicle does not prove a general shutdown; it must be compared with the notice and schedule."}
+};
+var photoButtons=Array.prototype.slice.call(d.querySelectorAll("[data-view]"));
+photoButtons.forEach(function(b){b.addEventListener("click",function(){
+ var key=b.dataset.view;
+ byId("photoView").dataset.view=key;
+ press(photoButtons,key,"view");
+ var text=photoTexts[key],meta=byId("photoMeta");meta.replaceChildren();
+ var strong=d.createElement("strong");strong.textContent=text.title;
+ var p=d.createElement("p");p.textContent=text.text;
+ meta.appendChild(strong);meta.appendChild(p);
+});});
+var claims={
+ shutdown:{title:"Permanent shutdown",prompt:"The notice describes postponing one visit and maintaining the schedule for the other neighborhoods. How does this relate to the claim of a complete shutdown?",right:"contradict",detail:"Within this closed case, the claim is contradicted by the notice and schedule created for the activity. This does not establish the publisher's intent."},
+ postpone:{title:"Postponement of the Cedar Neighborhood visit",prompt:"The statement says that the Cedar Neighborhood visit moved from day 14 to day 17. Does the fictional notice presented earlier confirm this change?",right:"support",detail:"Yes: the fictional notice and schedule support this specific information. In a real case, authenticating the documents and checking for further changes would be essential."},
+ intent:{title:"The publisher's intent",prompt:"The post is incorrect in the context of the exercise. Is there any evidence that the person who shared it knew about the notice and intended to deceive readers?",right:"unknown",detail:"There is no evidence of the author's intent, prior knowledge or motivation. The falsity of the claim and intent to deceive require separate evaluations."}
+};
+var claimKeys=["shutdown","postpone","intent"],claimSelected="shutdown",claimAnswers={};
+var claimButtons=Array.prototype.slice.call(d.querySelectorAll("[data-claim]"));
+var verdictButtons=Array.prototype.slice.call(d.querySelectorAll("[data-verdict]"));
+function showClaim(){
+ var c=claims[claimSelected];
+ byId("claimIndex").textContent="CLAIM "+String(claimKeys.indexOf(claimSelected)+1).padStart(2,"0")+" / 03";
+ byId("claimTitle").textContent=c.title;byId("claimPrompt").textContent=c.prompt;
+ press(claimButtons,claimSelected,"claim");
+ var answered=claimAnswers[claimSelected];
+ verdictButtons.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.verdict===answered));});
+ byId("claimFeedback").textContent=answered
+  ?(answered===c.right?"Appropriate classification. ":"This conclusion is not supported. ")+c.detail
+  :"Choose a classification. The goal is to justify the conclusion with evidence, not guess someone's intent.";
+ byId("claimCounter").textContent=Object.keys(claimAnswers).length+" of 3 claims examined";
+}
+claimButtons.forEach(function(b){b.addEventListener("click",function(){claimSelected=b.dataset.claim;showClaim();});});
+verdictButtons.forEach(function(b){b.addEventListener("click",function(){claimAnswers[claimSelected]=b.dataset.verdict;showClaim();});});
+byId("resetClaims").addEventListener("click",function(){claimAnswers={};claimSelected="shutdown";showClaim();});
+showClaim();
+var spreadButtons=Array.prototype.slice.call(d.querySelectorAll("[data-spread]"));
+var spread={
+ forward:"Forwarding without verification may increase the visibility of the misleading claim among contacts and groups. This does not allow us to quantify its reach or assume the intent of the person sharing it. A repeated post does not become more truthful.",
+ pause:"Stopping the forwarding avoids adding your immediate participation to its circulation. If the subject is important, you can return to the investigation before forming a definitive opinion.",
+ verify:"Verifying before sharing provides an opportunity to compare the message with the notice and schedule in the scenario. If someone has already received the claim, a clear contextualized correction may be more useful than repeating the headline without explanation."
+};
+spreadButtons.forEach(function(b){b.addEventListener("click",function(){press(spreadButtons,b.dataset.spread,"spread");byId("spreadFeedback").textContent=spread[b.dataset.spread];});});
+byId("pauseMovement").addEventListener("click",function(){
+ var pressed=byId("pauseMovement").getAttribute("aria-pressed")==="true";
+ var newValue=!pressed;
+ byId("pauseMovement").setAttribute("aria-pressed",String(newValue));
+ byId("pauseMovement").textContent=newValue?"Resume diagram animation":"Pause diagram animation";
+ byId("flowFigure").classList.toggle("is-paused",newValue);
+});
+var checks=Array.prototype.slice.call(d.querySelectorAll("[data-check]"));
+function updateChecks(){
+ var n=checks.filter(function(c){return c.checked;}).length;
+ byId("checkResult").textContent=n+" of 5 points reviewed. "+(n===5
+  ?"You examined every step. This does not guarantee truthfulness: evaluate the quality of the sources and the conclusion before sharing."
+  :"If you could not verify an important claim, avoid presenting it as fact.");
+}
+checks.forEach(function(c){c.addEventListener("change",updateChecks);});
+byId("resetChecklist").addEventListener("click",function(){checks.forEach(function(c){c.checked=false;});updateChecks();});
+updateChecks();
+var review=byId("reviewForm"),reviewResult=byId("reviewResult");
+byId("gradeReview").addEventListener("click",function(){
+ var score=0,answered=0,qs=Array.prototype.slice.call(review.querySelectorAll(".question"));
+ qs.forEach(function(q){
+  var selected=q.querySelector("input:checked"),fb=q.querySelector(".question-feedback");
+  if(!selected){fb.textContent="Select an answer before checking.";return;}
+  answered++;var correct=selected.value===q.dataset.answer;if(correct)score++;
+  fb.textContent=(correct?"Correct. ":"Reassess the evidence. ")+q.dataset.explain;
+ });
+ reviewResult.textContent=answered<qs.length
+  ?"You answered "+answered+" of "+qs.length+" questions. Correct so far: "+score+"."
+  :score+" of "+qs.length+" answers correct. "+(score===qs.length?"You successfully separated claims, evidence and limitations.":"Read the feedback to review the inferences.");
+});
+review.addEventListener("reset",function(){review.querySelectorAll(".question-feedback").forEach(function(x){x.textContent="";});reviewResult.textContent="";});
+}());
+</script>
+</body>
+</html>
