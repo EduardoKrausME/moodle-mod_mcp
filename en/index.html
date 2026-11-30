@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a32">
+  <meta name="description" content="Explore interactive examples of pages, quizzes, surveys, timelines, case studies, simulations and games for Moodle Mod MCP.">
+  <title>Example gallery | Mod MCP</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#examples">Skip to examples</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Mod MCP gallery - Home"><span class="brand-symbol">M</span><span>mod<span class="brand-accent">MCP</span><small>Interactive examples</small></span></a>
+      <a class="header-link" href="https://github.com/EduardoKrausME/moodle-mod_mcp" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+    <nav class="nav-shell" aria-label="Content types"><div class="container"><div class="nav-list" id="category-nav" role="group" aria-label="Select a content type"></div></div></nav>
+  </header>
+  <main id="main">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Library of interactive experiences</p>
+        <h1 id="hero-title">A good idea becomes a <em>learning experience.</em></h1>
+        <p class="hero-description">See how each format actually works: open an example, interact with it and explore the complete HTML to adapt it to your Moodle site.</p>
+        <div class="hero-pills"><span>HTML + CSS + JavaScript</span><span>Interactive preview</span><span>No external dependencies</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="art-top"><span></span><span></span><span></span><i>mod_mcp / preview</i></div><div class="art-content"><div class="art-kicker">INTERACTIVE EXPERIENCE</div><div class="art-head"></div><div class="art-line long"></div><div class="art-line medium"></div><div class="art-items"><div><b>01</b><i></i></div><div><b>02</b><i></i></div><div><b>03</b><i></i></div></div></div><div class="art-corner">▶</div></div>
+    </section>
+    <section class="gallery-section" id="examples" aria-labelledby="section-title">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow subdued" id="section-eyebrow">EXPLORE FORMATS</p><h2 id="section-title">Examples</h2><p id="section-description">Select a format from the menu above.</p></div><div class="counter" id="example-count" aria-live="polite">Loading…</div></div>
+        <div class="tools"><label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Search examples</span><input id="search" type="search" placeholder="Search by topic, format or feature…" autocomplete="off"></label><label class="filter-box" id="subtype-label" hidden><span class="sr-only">Filter by game type</span><select id="subtype"><option value="">All games</option></select></label></div>
+        <div id="state" role="status" aria-live="polite"></div>
+        <div id="cards" class="cards" aria-live="off"></div>
+        <nav id="pagination" class="pagination" aria-label="Example pages" hidden></nav>
+      </div>
+    </section>
+    <section class="bottom-note container"><div><h2>Want to create something similar in your Moodle site?</h2><p>These examples run in the browser and demonstrate what Mod MCP can do. To publish activities, manage permissions and record real learner data, use the plugin's official workflow and documented APIs.</p></div></section>
+  </main>
+  <dialog id="preview-dialog" class="preview-dialog" aria-labelledby="dialog-title"><div class="dialog-inner"><div class="dialog-bar"><div class="dialog-heading"><p class="eyebrow subdued">INTERACTIVE PREVIEW</p><h2 id="dialog-title"></h2><p id="dialog-description"></p></div><button id="close-dialog" class="icon-btn" type="button" aria-label="Close preview">×</button></div><div class="dialog-actions"><div id="dialog-tabs" class="dialog-tabs" role="tablist" aria-label="Example view"><button id="tab-preview" class="dialog-tab" type="button" role="tab" data-view="preview" aria-controls="dialog-preview" aria-selected="true" tabindex="0">View preview</button><button id="tab-html" class="dialog-tab" type="button" role="tab" data-view="html" aria-controls="code-view" aria-selected="false" tabindex="-1">View HTML</button><button id="tab-prompt" class="dialog-tab" type="button" role="tab" data-view="prompt" aria-controls="prompt-view" aria-selected="false" tabindex="-1">View prompt</button></div><button id="copy-code" class="btn btn-outline" type="button" hidden>Copy HTML</button><span id="copy-message" role="status" aria-live="polite"></span><a id="open-tab" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Open in a new tab ↗</a></div><div id="dialog-preview" class="dialog-preview" role="tabpanel" aria-labelledby="tab-preview" tabindex="0"><iframe id="large-frame" title="Full-size interactive example" sandbox="allow-scripts"></iframe></div><pre id="code-view" class="code-view" role="tabpanel" aria-labelledby="tab-html" tabindex="0" hidden><code id="source-code"></code></pre><pre id="prompt-view" class="code-view prompt-view" role="tabpanel" aria-labelledby="tab-prompt" tabindex="0" hidden><code id="prompt-text"></code></pre></div></dialog>
+</body>
+</html>
