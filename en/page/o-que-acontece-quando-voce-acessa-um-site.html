@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="A visual and interactive laboratory for understanding how browsers, DNS, TCP or QUIC connections, TLS, HTTP, caches and rendering deliver Web pages.">
+<title>Inside a request | Web Laboratory</title>
+<style>
+:root{color-scheme:dark;--night:#07131d;--panel:#0c2330;--panel2:#122c38;--line:#355565;--ink:#eaf5f1;--muted:#b5cbd0;--mint:#8af5cb;--cyan:#69dbed;--amber:#ffd78b;--red:#ffb0a0;--code:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--ui:system-ui,-apple-system,"Segoe UI",sans-serif;--max:1240px;font-family:var(--ui);background:var(--night);color:var(--ink)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-width:300px;line-height:1.68;background:radial-gradient(circle at 3% 11%,#113949 0,transparent 29%),var(--night)}
+p,h1,h2,h3,figure{margin-top:0}
+p{margin-bottom:1.15em}
+h1,h2,h3{line-height:1.19}
+h2{font-size:clamp(1.75rem,3.7vw,3.3rem);letter-spacing:-.045em;font-weight:760}
+h3{font-size:1.16rem}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+a{color:#9df6e4;text-underline-offset:4px}
+a:hover{color:#ffd78b}
+:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+[hidden]{display:none!important}
+.container{width:min(var(--max),calc(100% - 44px));margin-inline:auto}
+.mono{font-family:var(--code)}
+.kicker{font:700 .77rem/1.5 var(--code);letter-spacing:.15em;text-transform:uppercase;color:var(--mint)}
+.screen-reader-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-90px;background:#fff;color:#14252e;padding:12px 16px;z-index:50}
+.skip:focus{top:12px}
+.mast{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid #31515b}
+.mast:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#06121e 10%,#10323d 65%,#06121d),radial-gradient(circle,#298b83 0,transparent 60%);z-index:-2}
+.mast:after{content:"";inset:0;position:absolute;background-image:linear-gradient(#67dac309 1px,transparent 1px),linear-gradient(90deg,#67dac309 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000 0%,transparent 94%);z-index:-1;pointer-events:none}
+.mastline{padding:23px 0;display:flex;justify-content:space-between;gap:18px;align-items:center;border-bottom:1px solid #4c69705e}
+.mastline .tag{font-size:.75rem;border:1px solid #47747a;padding:7px 11px;color:#d1e7e5;white-space:nowrap}
+.mastintro{display:grid;grid-template-columns:1fr .9fr;gap:38px;align-items:center;padding:78px 0 71px}
+.mast h1{font-size:clamp(3.15rem,6.7vw,6.1rem);letter-spacing:-.076em;line-height:.98;max-width:820px;margin:20px 0 28px}
+.mast h1 .accent{color:var(--mint)}
+.mast .lead{font-size:clamp(1rem,1.5vw,1.14rem);color:#cbdde0;max-width:580px;line-height:1.83}
+.keyline{display:flex;flex-wrap:wrap;gap:9px;margin-top:30px}
+.keyline span{font:700 .78rem/1.3 var(--code);padding:9px 12px;background:#122e38;border:1px solid #3b6570;color:#d7f7f0}
+.cover-illustration{margin:0;min-width:0}
+.cover-illustration svg{display:block;width:100%;height:auto;filter:drop-shadow(0 20px 28px #0005)}
+.cover-illustration figcaption{color:#a8c2c4;font-size:.79rem;margin-top:12px}
+.markerbar{border-top:1px solid #345865;background:#092532;color:#8bd6c9}
+.markerbar .container{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;padding:13px 0;font:.76rem var(--code)}
+.story-intro{display:grid;grid-template-columns:190px 1fr;gap:54px;padding:87px 0 77px}
+.story-num{font:6.3rem/1 var(--code);letter-spacing:-.1em;color:#497b80}
+.story-intro .introtext{max-width:880px;font-size:1.12rem;line-height:1.97;color:#d4e1df}
+.story-intro .introtext strong{color:#e5fff7}
+.story-intro h2{margin-bottom:24px}
+.story-intro .opening{font-size:1.35rem;color:#f5fff8}
+.lab-shell{background:#0c1d2a;border-top:1px solid #4c7783;border-bottom:1px solid #4c7783;padding:72px 0 82px}
+.lab-title{display:flex;justify-content:space-between;gap:28px;align-items:end;margin-bottom:32px}
+.lab-title h2{margin:12px 0 0;max-width:760px}
+.lab-title p{max-width:330px;color:var(--muted);font-size:.9rem;margin:0}
+.workbench{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,.83fr);gap:17px;align-items:start}
+.workbench-main{background:#0b2734;border:1px solid #47707a}
+.bench-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 19px;background:#183946;border-bottom:1px solid #537481}
+.window-dots{display:inline-flex;gap:7px;align-items:center}
+.window-dots span{display:block;width:9px;height:9px;border:1px solid #6f99a1;border-radius:50%}
+.window-dots span:first-child{background:#c87368;border-color:#c87368}
+.window-dots span:nth-child(2){background:#dfa65a;border-color:#dfa65a}
+.window-dots span:nth-child(3){background:#62a18c;border-color:#62a18c}
+.bench-top strong{font:700 .82rem var(--code);color:#e2f6f4}
+.bench-top .smallstate{font:.71rem var(--code);color:#b9d4d6}
+.topology{padding:15px 12px 10px;background:radial-gradient(ellipse at 45% 45%,#123f4b,transparent 72%),#0a222e;min-height:360px}
+.topology svg{display:block;width:100%;height:auto}
+.topology .wire{fill:none;stroke:#476e79;stroke-width:3;stroke-dasharray:8 9}
+.topology .wire.current{stroke:#83ebca;stroke-width:4;animation:flow 1.25s linear infinite}
+.topology .device{fill:#153d49;stroke:#66939b;stroke-width:2}
+.topology .iconline{fill:none;stroke:#c3e9e4;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.topology .node-label{font:700 17px var(--code);fill:#d7eeec;text-anchor:middle}
+.topology .node-note{font:12px var(--code);fill:#b0cbd0;text-anchor:middle}
+.topology .cluster [data-active-shape]{opacity:0;transition:opacity .2s}
+.topology .cluster.active [data-active-shape]{opacity:1}
+.topology .cluster.active .device{stroke:#a0ffda;stroke-width:4;fill:#1e5761}
+.topology .cluster.active .node-label{fill:#a3ffdb}
+@keyframes flow{to{stroke-dashoffset:-34}}
+.topology.freeze *, .topology.freeze *:before,.topology.freeze *:after{animation-play-state:paused!important}
+.diagram-caption{font-size:.8rem;color:#b8d2d3;padding:0 20px 17px;margin:0}
+.trace-pane{border-top:1px solid #476b75;padding:23px 24px 26px}
+.trace-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.trace-heading h3{margin:0;font:700 .9rem var(--code);letter-spacing:.09em}
+.trace-counter{font:.77rem var(--code);color:#b7d9dc}
+.trace-step{min-height:180px;margin-top:16px}
+.trace-step .step-kind{color:var(--amber);font:700 .78rem var(--code);text-transform:uppercase}
+.trace-step h3{font-size:1.45rem;margin:8px 0 12px}
+.trace-step p{color:#d5e7e4;margin:0;line-height:1.78}
+.trace-log{padding:14px 16px;background:#061924;color:#b6f8df;font:.75rem/1.8 var(--code);white-space:pre-wrap;overflow-wrap:anywhere;min-height:79px;max-height:140px;overflow:auto;border:1px solid #315968;margin-top:16px}
+.trace-progress{height:8px;background:#35545e;margin:14px 0;border-radius:0;overflow:hidden}
+.trace-progress span{display:block;background:linear-gradient(90deg,#48b9b2,#c2f0a7);height:100%;width:0;transition:width .22s}
+.trace-controls{display:flex;flex-wrap:wrap;gap:9px}
+.btn{padding:10px 15px;font-weight:750;border:1px solid #8ecbbf;background:#133b46;color:#e6fff7;border-radius:3px}
+.btn:hover:not(:disabled){background:#1f5360}
+.btn-primary{background:#a0f2ce;color:#10302b;border-color:#b5ffe3}
+.btn-primary:hover:not(:disabled){background:#d0ffe8;color:#0c2724}
+.btn-danger{border-color:#a9867b;color:#ffe0d2}
+.bench-side{display:grid;gap:16px}
+.console-card{background:#101c26;border:1px solid #4a6975;padding:24px}
+.console-card h3{font-size:1.08rem;margin:0 0 12px}
+.console-card p{color:#c2d6d7;font-size:.87rem}
+.select-label{display:block;font:.74rem var(--code);margin-bottom:10px;color:var(--mint)}
+select{width:100%;padding:12px 14px;border:1px solid #66858e;background:#102c39;color:#f2fff8;border-radius:0}
+.select-help{color:#c4d7db;font-size:.81rem;min-height:4em;margin:13px 0 0}
+.byte-block{padding:14px 16px;background:#06121b;border:1px solid #2d5361;font:.74rem/1.8 var(--code);white-space:pre-wrap;overflow-wrap:anywhere;color:#a9e9e2;min-height:156px;max-height:285px;overflow:auto}
+.notice{border-left:3px solid var(--amber);padding:12px 17px;background:#f8d99014;color:#f5e4c4;font-size:.86rem}
+.lab-message{font-size:.8rem;color:#d1dfe0;margin-top:18px}
+.lesson{padding:87px 0;border-bottom:1px solid #2d4b57}
+.lesson-title{display:grid;grid-template-columns:180px 1fr;gap:35px;margin-bottom:35px}
+.lesson-title .index{font:.82rem var(--code);color:var(--mint);padding-top:11px}
+.lesson-title h2{margin:0;max-width:820px}
+.lesson-title .desc{max-width:760px;font-size:1.08rem;color:#c5d6d5;line-height:1.87;margin:21px 0 0}
+.lesson p,.lesson li{color:#d1e0dc}
+.text-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:46px;align-items:start}
+.text-grid h3{font-size:1.4rem}
+.text-grid p{font-size:1.04rem;line-height:1.86}
+.illustration{margin:0;background:#102b38;border:1px solid #3f6570;padding:20px}
+.illustration svg{width:100%;height:auto;display:block}
+.illustration figcaption{font-size:.79rem;color:#bed2d3;margin-top:15px}
+.url-window{border:1px solid #638692;background:#0d2935;padding:20px 18px}
+.url-window .url{display:block;background:#071823;white-space:normal;overflow-wrap:anywhere;border:1px solid #4d7785;padding:17px 13px;line-height:2.1;font:1rem var(--code)}
+.url-window .url .protocol{color:#a8f0da}.url-window .url .host{color:#fff0ba}.url-window .url .path{color:#80d7ff}.url-window .url .query{color:#f5b3aa}
+.segment-tools{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 16px}
+.segment-tools button{font:.77rem var(--code);background:#193946;border:1px solid #658491;color:#e9f8f5;padding:11px 14px}
+.segment-tools button[aria-pressed="true"]{background:#9debcf;color:#082923;border-color:#9debcf}
+.segment-detail{min-height:96px;line-height:1.8;color:#d5e9e5;font-size:.95rem}
+.fact-strip{margin-top:22px;background:#16323c;border-left:4px solid #76d7bb;padding:18px 22px;color:#e7f4ed}
+.callouts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.callout{border-top:4px solid #86dbbe;background:#122d37;padding:23px 22px}
+.callout:nth-child(2){border-color:#f9cd86}.callout:nth-child(3){border-color:#82bde3}
+.callout h3{font-size:1.15rem;margin:0 0 11px}
+.callout p{font-size:.93rem;line-height:1.72;margin:0}
+.explainer{padding:75px 0;background:#dae6df;color:#192f33}
+.explainer h2,.explainer p,.explainer li{color:#192f33}
+.explainer .index{color:#356c68}
+.explainer .lesson-title .desc{color:#3d5554}
+.explainer .illustration{background:#edf5f0;border-color:#a8beb7}
+.explainer .illustration figcaption{color:#385554}
+.explainer .text-grid p{color:#344f4d}
+.explainer .fact-strip{background:#f1f8f3;color:#274340;border-color:#237b72}
+.protocols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:35px}
+.protocol-card{padding:30px;background:#092534;border:1px solid #496d7b}
+.protocol-card h3{font-size:1.5rem;color:#c0ffdf}
+.protocol-card p{color:#d4e5e3}
+.protocol-card .top-id{font:.76rem var(--code);color:#e8ce98}
+.protocol-card svg{width:100%;height:auto;display:block;margin:20px 0;border:1px solid #315364;background:#0b1f2b}
+.protocol-card ul{padding-left:20px;margin:20px 0 0}
+.protocol-card li{font-size:.92rem}
+.tab-strap{display:flex;flex-wrap:wrap;gap:9px}
+.tab-strap button{border:1px solid #7095a1;background:#122f3c;color:#f2faf4;padding:11px 16px}
+.tab-strap button[aria-pressed="true"]{background:#9deecf;border-color:#9deecf;color:#0e2b2c;font-weight:800}
+.http-view{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.http-view>div{min-width:0}
+.http-view h3{font:.9rem var(--code);color:#c7e8e0}
+.http-view pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;background:#060f19;border:1px solid #315b6a;padding:22px;color:#c6f4e8;min-height:270px;font:.86rem/1.82 var(--code)}
+.http-summary{margin-top:19px;min-height:79px;color:#d6e3dc}
+.cache-map{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:35px 0}
+.cache-item{border:1px solid #6e9299;padding:20px;background:#122f3b;position:relative}
+.cache-item .head{font:.74rem var(--code);color:#a8e9d8}
+.cache-item h3{font-size:1.3rem;margin:9px 0}
+.cache-item p{font-size:.89rem;color:#d5e8e5}
+.cache-item:not(:last-child)::after{content:"→";position:absolute;right:-18px;top:31px;color:#e2c38a;font-size:1.45rem;z-index:1;background:#102c35}
+.error-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.error{border:1px solid #4d6c78;padding:22px;background:#102936}
+.error small{font:700 .77rem var(--code);color:#e7c998}
+.error h3{margin:9px 0 12px}
+.error p{font-size:.91rem}
+.security{padding:80px 0;background:#1a2f32;border-top:1px solid #527368}
+.security h2{max-width:930px}
+.security-items{display:grid;grid-template-columns:repeat(3,1fr);gap:19px;margin-top:35px}
+.security-item{padding:26px;border-left:3px solid #b6e3c9;background:#233d40}
+.security-item h3{color:#d3fadd}
+.security-item p{font-size:.93rem;color:#d9e9e2}
+.latency{padding:79px 0;border-bottom:1px solid #47626a;background:#081b27}
+.latency-layout{display:grid;grid-template-columns:1fr .83fr;gap:36px}
+.latency-control{margin-bottom:20px}
+.latency-control label{display:flex;justify-content:space-between;gap:15px;font-size:.9rem;font-weight:730}
+.latency-control output{font-family:var(--code);color:var(--mint);font-variant-numeric:tabular-nums}
+.latency-control input{width:100%;accent-color:#86e9c4;margin:11px 0}
+.latency-result{background:#132e3b;border:1px solid #56818a;padding:26px}
+.latency-total{font:clamp(2.6rem,5.5vw,4.7rem) var(--code);color:var(--mint);letter-spacing:-.05em;margin:15px 0 7px}
+.bargraph{display:flex;height:32px;border:1px solid #617983;margin:20px 0}
+.bargraph span{min-width:1px;transition:width .17s}
+.bargraph span:nth-child(1){background:#4ea29b}
+.bargraph span:nth-child(2){background:#b4a878}
+.bargraph span:nth-child(3){background:#6b95cc}
+.bargraph span:nth-child(4){background:#d78c72}
+.bargraph span:nth-child(5){background:#99ca8d}
+.latency-legend{display:flex;flex-wrap:wrap;gap:12px;font:.73rem var(--code);color:#d2e4df}
+.latency-legend b{display:inline-block;width:9px;height:9px;margin-right:5px}
+.latency-note{font-size:.85rem;color:#c9dddb;margin-top:18px}
+.render-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:11px;margin:35px 0 31px}
+.render-node{border:1px solid #5b7b86;background:#10313a;padding:18px 13px;min-height:145px;position:relative}
+.render-node:not(:last-child):after{content:"→";position:absolute;right:-18px;top:34px;color:var(--amber);font-size:1.3rem;z-index:2;background:#081f29}
+.render-node .number{font:.76rem var(--code);color:#a4eddb}
+.render-node h3{font-size:1rem;margin:10px 0}
+.render-node p{font-size:.8rem;color:#b9d0cb;line-height:1.48}
+.review{padding:82px 0 99px;background:#112e35}
+.review .summary{max-width:760px;color:#cbe1d9}
+.review-grid{display:grid;grid-template-columns:1fr .7fr;gap:46px}
+.question{border:0;border-bottom:1px solid #50717b;padding:0 0 22px;margin-bottom:23px;min-width:0}
+.question legend{padding:0;margin-bottom:15px;font-weight:800;line-height:1.65}
+.question label{display:flex;gap:11px;padding:11px 14px;margin:9px 0;border:1px solid #587681;background:#0b2633;cursor:pointer}
+.question label:has(input:checked){border-color:#a5f5d5;background:#1b4b4b}
+.question input{margin-top:7px;flex:none;accent-color:#82e6be}
+.question-feedback{font-size:.9rem;color:#ccf7df;min-height:1.4em;margin:10px 0 0}
+.result{font:1.13rem/1.7 var(--code);color:#e7ffe7;margin-top:19px}
+.summary-plate{background:#092631;border:1px solid #537b85;padding:26px}
+.summary-plate h3{font-size:1.65rem;margin-top:0}
+.summary-plate p{color:#cbe1db}
+.summary-plate code{color:#f5d39a;overflow-wrap:anywhere}
+.references{padding:42px 0 70px;color:#cbdad4}
+.references h2{font-size:1.4rem}
+.references p{font-size:.85rem}
+.references a{overflow-wrap:anywhere}
+@media(max-width:990px){.mastintro,.workbench,.text-grid,.latency-layout,.review-grid{grid-template-columns:1fr}.mastintro{padding:58px 0}.cover-illustration{max-width:740px}.lab-title{display:block}.lab-title p{max-width:800px;margin-top:20px}.story-intro{grid-template-columns:1fr;gap:6px}.story-num{font-size:3.6rem}.lesson-title{grid-template-columns:1fr;gap:12px}.lesson-title .index{padding:0}.cover-illustration figcaption{margin:12px 0}.workbench{gap:13px}}
+@media(max-width:710px){.container{width:calc(100% - 30px)}.mast h1{font-size:clamp(2.9rem,12vw,4.1rem)}.mastline .tag{white-space:normal}.mastintro{padding:42px 0}.story-intro,.lesson{padding:59px 0}.lab-shell,.latency,.security,.review{padding:58px 0}.callouts,.protocols,.http-view,.cache-map,.error-grid,.security-items{grid-template-columns:1fr}.cache-item:not(:last-child)::after{content:"↓";right:18px;top:auto;bottom:-23px}.render-flow{grid-template-columns:1fr 1fr}.render-node:not(:last-child):after{content:""}.trace-pane{padding:20px 17px}.topology{padding:7px 2px;min-height:0}.bench-top .smallstate{width:100%}}
+@media(max-width:420px){.render-flow{grid-template-columns:1fr}.latency-legend{gap:7px}.mastline{flex-wrap:wrap}.kicker{letter-spacing:.06em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.topology .wire.current{stroke-dasharray:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<section class="mast" aria-labelledby="title">
+ <div class="container">
+  <div class="mastline"><span class="kicker">REQUEST / LAB <span aria-hidden="true">•</span> ISSUE 04 OF 10</span><span class="tag mono">EXPERIMENTAL DOCUMENT / NO REAL REQUESTS</span></div>
+  <div class="mastintro">
+    <div>
+      <span class="kicker">The invisible path of the Web</span>
+      <h1 id="title">You entered a URL. <span class="accent">What happens now?</span></h1>
+      <p class="lead">In fractions of a second, your browser may resolve names, negotiate a secure connection, fetch data, execute code and assemble pixels. It does not always repeat all these steps: connections and caches change the route. Open the laboratory and follow a request, step by step.</p>
+      <div class="keyline" aria-label="Topics covered"><span>DNS</span><span>TCP / QUIC</span><span>TLS</span><span>HTTP</span><span>CACHE</span><span>DOM / CSSOM</span></div>
+    </div>
+    <figure class="cover-illustration">
+      <svg viewBox="0 0 690 540" role="img" aria-labelledby="cover-title cover-desc">
+        <title id="cover-title">Original illustration of a browser, network packets and a server</title>
+        <desc id="cover-desc">In an abstract dark blue scene, a browser window on the left connects through glowing dotted paths to a server and a document structure on the right.</desc>
+        <defs><linearGradient id="glow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6af0bd"/><stop offset="1" stop-color="#75a8e2"/></linearGradient><pattern id="mesh" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#417988"/></pattern></defs>
+        <rect x="18" y="16" width="654" height="510" rx="16" fill="#0b2431" stroke="#47717a"/>
+        <rect x="18" y="16" width="654" height="510" rx="16" fill="url(#mesh)"/>
+        <path d="M188 257 C258 160 305 183 362 255 S493 342 575 229" fill="none" stroke="#6df4d1" stroke-width="4" stroke-dasharray="9 13"/>
+        <path d="M176 375 C264 377 272 474 372 430 S483 364 550 386" fill="none" stroke="#699ecc" stroke-width="3" stroke-dasharray="5 12"/>
+        <g transform="translate(48 99)">
+          <rect x="0" y="0" width="268" height="245" rx="12" fill="#143845" stroke="#90d8d3" stroke-width="3"/>
+          <path d="M0 42 H268" stroke="#618a90" stroke-width="3"/>
+          <g fill="#7ba8ab"><circle cx="24" cy="22" r="6"/><circle cx="43" cy="22" r="6"/><circle cx="62" cy="22" r="6"/></g>
+          <rect x="87" y="12" width="160" height="21" rx="8" fill="#061b27"/>
+          <text x="100" y="27" font-family="monospace" font-size="12" fill="#a4f5d6">https://exemplo.test</text>
+          <rect x="21" y="66" width="226" height="41" rx="3" fill="#216174"/>
+          <rect x="21" y="122" width="111" height="89" rx="4" fill="#315b68"/>
+          <rect x="148" y="122" width="99" height="13" rx="2" fill="#6bb6bb"/>
+          <rect x="148" y="148" width="94" height="8" rx="2" fill="#508996"/>
+          <rect x="148" y="172" width="82" height="8" rx="2" fill="#508996"/>
+          <rect x="148" y="196" width="92" height="8" rx="2" fill="#508996"/>
+          <text x="35" y="93" font-family="monospace" font-size="17" font-weight="700" fill="#e5fff3">PAGE</text>
+        </g>
+        <g transform="translate(425 140)">
+          <rect x="0" y="0" width="190" height="290" rx="14" fill="#152f43" stroke="#7ad9c8" stroke-width="4"/>
+          <rect x="17" y="21" width="156" height="73" rx="8" fill="#0b202e" stroke="#4d818f"/>
+          <rect x="17" y="109" width="156" height="73" rx="8" fill="#0b202e" stroke="#4d818f"/>
+          <rect x="17" y="198" width="156" height="73" rx="8" fill="#0b202e" stroke="#4d818f"/>
+          <g fill="#7bffdc"><circle cx="43" cy="57" r="9"/><circle cx="43" cy="146" r="9"/><circle cx="43" cy="237" r="9"/></g>
+          <g stroke="#568ea0" stroke-width="7" stroke-linecap="round"><path d="M67 52 H147 M67 69 H128 M67 141 H147 M67 159 H118 M67 231 H147 M67 246 H128"/></g>
+        </g>
+        <g fill="#a0ffdc"><circle cx="355" cy="247" r="11"/><circle cx="382" cy="320" r="8"/><circle cx="335" cy="434" r="6"/></g>
+        <rect x="52" y="461" width="286" height="36" rx="4" fill="#09212b" stroke="#456e75"/>
+        <text x="70" y="485" font-family="monospace" font-size="17" fill="#b7ffe4">GET /guia  →  200 OK</text>
+      </svg>
+      <figcaption>Original vector illustration. Real communication involves different protocols, messages and devices, not a single cable between browser and server.</figcaption>
+    </figure>
+  </div>
+ </div>
+ <div class="markerbar"><div class="container"><span>CASE STUDY: https://exemplo.test/guia?tema=web</span><span>TYPE: INTERACTIVE JOURNEY / 20–25 MIN</span></div></div>
+</section>
+
+<section class="story-intro container" aria-labelledby="intro">
+ <div><div class="story-num">01</div><span class="kicker">The starting question</span></div>
+ <div class="introtext"><h2 id="intro">One click does not necessarily correspond to a single request.</h2>
+  <p class="opening">When opening a page, the browser must obtain a document and often additional resources such as stylesheets, scripts, fonts and images.</p>
+  <p>Before contacting a server, it may find a fresh cached response. If it needs the network, it resolves a name to appropriate addresses or endpoints, establishes or reuses connections, sends HTTP messages and receives responses. It then interprets HTML, CSS and JavaScript to produce the interface. Each external resource may trigger further operations.</p>
+  <p>There are also different routes: a response may come from an edge cache, a reverse proxy, an application that queries a database or static files. The sequence you will see is <strong>an educational model of navigation</strong>, not a real traffic capture, and separates scenarios that cannot occur simultaneously in the same request.</p>
+ </div>
+</section>
+
+<section class="lab-shell" aria-labelledby="traceTitle">
+ <div class="container">
+  <div class="lab-title"><div><span class="kicker">02 / NETWORK TRACE</span><h2 id="traceTitle">Follow a packet, find the detour.</h2></div><p>Choose a scenario. Use Next step or Play to follow the flow. All addresses, logs and results below are illustrative; no packets are sent.</p></div>
+  <div class="workbench">
+   <div class="workbench-main">
+    <div class="bench-top"><span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span><strong>TRAFFIC MAP // https://exemplo.test/guia</strong><span class="smallstate">ISOLATED / SIMULATED ENVIRONMENT</span></div>
+    <div class="topology" id="topology" role="img" aria-label="Network map with browser, DNS resolver, connection, CDN, origin server and rendering engine; the current step's node and path are highlighted.">
+     <svg viewBox="0 0 940 510" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="mapgrad" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0c2a39"/><stop offset="1" stop-color="#081c29"/></linearGradient></defs>
+      <rect x="0" y="0" width="940" height="510" fill="url(#mapgrad)"/>
+      <g stroke="#2a4d59" stroke-width="1" opacity=".65"><path d="M0 96 H940 M0 196 H940 M0 296 H940 M0 396 H940 M130 0 V510 M260 0 V510 M390 0 V510 M520 0 V510 M650 0 V510 M780 0 V510"/></g>
+      <g><path class="wire" id="wire-browser-dns" d="M194 169 L383 82"/><path class="wire" id="wire-browser-link" d="M194 204 L384 242"/><path class="wire" id="wire-link-edge" d="M531 244 L710 137"/><path class="wire" id="wire-edge-origin" d="M764 187 L754 331"/><path class="wire" id="wire-edge-render" d="M667 137 L188 382"/><path class="wire" id="wire-browser-render" d="M132 258 L130 361"/><path class="wire" id="wire-dns-browser" d="M374 91 L197 169"/></g>
+      <g class="cluster" id="node-browser"><circle cx="131" cy="189" r="74" data-active-shape fill="#6affbd" opacity="0.12"/><rect class="device" x="45" y="136" width="172" height="105" rx="8"/><path class="iconline" d="M45 162 H217 M65 150 h7 m10 0 h7 m12 0 h7 M72 184 H185 M72 202 H164 M72 220 H129"/><text class="node-label" x="132" y="272">BROWSER</text><text class="node-note" x="132" y="295">client</text></g>
+      <g class="cluster" id="node-dns"><circle cx="462" cy="91" r="72" data-active-shape fill="#6affbd" opacity="0.12"/><rect class="device" x="385" y="32" width="154" height="99" rx="7"/><g class="iconline"><circle cx="462" cy="77" r="26"/><path d="M436 77 H488 M462 51 C448 63 448 90 462 103 M462 51 C476 63 476 90 462 103 M443 64 H481 M443 90 H481"/></g><text class="node-label" x="462" y="154">DNS</text><text class="node-note" x="462" y="175">resolver</text></g>
+      <g class="cluster" id="node-link"><circle cx="465" cy="264" r="76" data-active-shape fill="#6affbd" opacity="0.12"/><rect class="device" x="388" y="205" width="154" height="104" rx="7"/><g class="iconline"><path d="M425 257 H507 M425 257 l21-17 m-21 17 21 17 M507 257 l-21-17 m21 17-21 17"/><path d="M438 224 H495 M438 288 H495"/></g><text class="node-label" x="462" y="331">CONNECTION</text><text class="node-note" x="462" y="352">TCP/TLS or QUIC</text></g>
+      <g class="cluster" id="node-edge"><circle cx="751" cy="129" r="70" data-active-shape fill="#6affbd" opacity="0.12"/><rect class="device" x="677" y="68" width="149" height="108" rx="7"/><path class="iconline" d="M698 89 H806 M698 116 H806 M698 143 H806"/><g fill="#8bf0d6"><circle cx="718" cy="96" r="4"/><circle cx="718" cy="123" r="4"/><circle cx="718" cy="150" r="4"/></g><text class="node-label" x="753" y="201">CDN / EDGE</text><text class="node-note" x="753" y="221">edge cache</text></g>
+      <g class="cluster" id="node-origin"><circle cx="753" cy="382" r="70" data-active-shape fill="#6affbd" opacity="0.12"/><rect class="device" x="675" y="322" width="154" height="112" rx="8"/><path class="iconline" d="M694 344 H811 M694 370 H811 M694 395 H811 M694 419 H811"/><g fill="#91e4c7"><circle cx="706" cy="350" r="3"/><circle cx="706" cy="376" r="3"/><circle cx="706" cy="401" r="3"/></g><text class="node-label" x="754" y="463">ORIGIN</text><text class="node-note" x="754" y="485">application / files</text></g>
+      <g class="cluster" id="node-render"><circle cx="131" cy="407" r="65" data-active-shape fill="#6affbd" opacity="0.12"/><rect class="device" x="53" y="360" width="160" height="98" rx="7"/><path class="iconline" d="M55 382 H211 M76 399 H139 M76 418 H188 M76 438 H170"/><text class="node-label" x="131" y="486">RENDER</text><text class="node-note" x="131" y="503">pixels</text></g>
+     </svg>
+    </div>
+    <p class="diagram-caption">Figure 2. Abstract service map: node positions do not represent physical topology, geography or a mandatory order. The active segment indicates the selected logical phase.</p>
+    <div class="trace-pane">
+     <div class="trace-heading"><h3>TRACE / CURRENT STEP</h3><span class="trace-counter" id="traceCounter">1 / 7</span></div>
+     <div class="trace-progress" role="progressbar" aria-label="Simulated request progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="traceProgress"><span id="traceBar"></span></div>
+     <div class="trace-step" aria-live="polite" aria-atomic="true"><span class="step-kind" id="stepKind">CLIENT</span><h3 id="stepTitle">Start the journey</h3><p id="stepText">Select a scenario and begin the investigation.</p></div>
+     <pre class="trace-log" id="traceLog" aria-label="Educational step log">[demo] waiting to start</pre>
+     <div class="trace-controls"><button class="btn btn-primary" id="nextStep" type="button">Next step</button><button class="btn" id="autoPlay" type="button" aria-pressed="false">Play</button><button class="btn" id="resetTrace" type="button">Reset</button><button class="btn btn-danger" id="pauseVisuals" type="button" aria-pressed="false">Pause animations</button></div>
+     <p class="lab-message" id="traceStatus" role="status" aria-live="polite"></p>
+    </div>
+   </div>
+   <aside class="bench-side" aria-label="Simulated network configuration and messages">
+    <div class="console-card"><label class="select-label" for="scenario">NETWORK SCENARIO</label>
+      <select id="scenario">
+       <option value="cold">First visit: HTTPS + HTTP/2</option>
+       <option value="warm">Valid document in the browser cache</option>
+       <option value="h3">First HTTP/3 connection over QUIC</option>
+       <option value="edge">Response in the edge cache (CDN)</option>
+       <option value="dnsfail">Unresolved domain (NXDOMAIN)</option>
+       <option value="tlsfail">Invalid certificate / connection interrupted</option>
+       <option value="notfound">HTTP 404: resource not found</option>
+       <option value="serverfail">HTTP 500: application failure</option>
+      </select>
+      <p class="select-help" id="scenarioHelp">DNS, TCP connection, TLS, request, origin and rendering: a simplified first HTTPS visit.</p>
+      <div class="notice">Conceptual flow, without DNS queries, real HTTP or measured timing. A page usually fetches multiple resources, not just one document.</div>
+    </div>
+    <div class="console-card"><h3>Illustrative messages</h3><p>The content changes with each step: observe how a connection failure differs from an HTTP response with an error status.</p>
+      <pre class="byte-block" id="wireText" aria-label="Example message associated with the step" aria-live="polite">GET /guia HTTP/1.1
+Host: exemplo.test
+
+[textual example only]</pre>
+    </div>
+    <div class="console-card"><h3>What to look for</h3><p id="questionPrompt">A cold request may need to resolve the domain and negotiate a connection; the browser still needs to interpret the response it receives.</p><p class="kicker">REMINDER / HTTPS DOES NOT MEAN A TRUSTWORTHY SITE</p></div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="lesson container" aria-labelledby="urlTitle">
+ <div class="lesson-title"><span class="index">03 / URL</span><div><h2 id="urlTitle">The address is a set of instructions.</h2><p class="desc">Scheme, host, path and query have different roles. The fragment after <code>#</code>, when present, is used locally by the browser and is not part of the path sent in the HTTP request.</p></div></div>
+ <div class="text-grid">
+  <div>
+   <div class="url-window"><div class="kicker">BREAK DOWN THE ADDRESS</div>
+    <code class="url"><span class="protocol">https://</span><span class="host">exemplo.test</span><span class="path">/guia</span><span class="query">?tema=web</span></code>
+    <div class="segment-tools" role="group" aria-label="URL components">
+      <button type="button" data-part="scheme" aria-pressed="true">Scheme</button><button type="button" data-part="host" aria-pressed="false">Host</button><button type="button" data-part="path" aria-pressed="false">Path</button><button type="button" data-part="query" aria-pressed="false">Query</button>
+    </div>
+    <p class="segment-detail" id="urlDetail" role="status" aria-live="polite">https indicates HTTP navigation protected by TLS. The scheme influences the protocol and security policy used by the browser.</p>
+   </div>
+   <div class="fact-strip"><strong>Note:</strong> DNS does not receive the entire URL to resolve the name. In simplified terms, the resolver is queried about domain names and record types, not about the path <code>/guia</code> or about <code>?tema=web</code>.</div>
+  </div>
+  <div>
+   <h3>Not everything goes to the network</h3>
+   <p>The browser considers the scheme, origin, cache policies, existing connections, proxies and other conditions before making new requests. The presence of <code>https://</code> does not require every click to repeat TCP and TLS negotiation.</p>
+   <p>O <strong>host</strong> identifies the requested logical name, which may point to a load balancer, distribution network or multiple IPv4/IPv6 addresses. The path is interpreted by the application receiving the request; the server need not have a file with exactly that name.</p>
+   <p>The query text (<em>query string</em>) can guide filters or search, but should not contain secrets: URLs may appear in histories, logs, shared links and other surfaces. Sensitive data requires appropriate handling.</p>
+  </div>
+ </div>
+</section>
+
+<section class="explainer" aria-labelledby="dnsTitle">
+ <div class="container">
+  <div class="lesson-title"><span class="index">04 / DNS</span><div><h2 id="dnsTitle">Who translates a name into possible destinations?</h2><p class="desc">DNS is a distributed naming system. A recursive resolver can answer from cache or consult authorities through the appropriate hierarchy; it does not need to query the entire tree on every visit.</p></div></div>
+  <div class="text-grid">
+   <figure class="illustration">
+    <svg viewBox="0 0 750 480" role="img" aria-labelledby="dns-svg-title dns-svg-desc">
+     <title id="dns-svg-title">Educational diagram of DNS resolution</title>
+     <desc id="dns-svg-desc">A browser queries a recursive resolver; on a cache miss, the resolver follows referrals from the root to the top-level domain and authoritative servers before returning records.</desc>
+     <rect width="750" height="480" fill="#edf5f0"/>
+     <g fill="none" stroke="#488479" stroke-width="4" stroke-dasharray="9 9"><path d="M166 135 H269 M388 135 H490 M579 185 V262 M490 316 H388 M264 316 H152 V186"/></g>
+     <g fill="#bbdfcc" stroke="#427e71" stroke-width="3">
+      <rect x="21" y="79" width="145" height="107" rx="12"/><rect x="265" y="79" width="123" height="107" rx="12"/><rect x="489" y="79" width="225" height="107" rx="12"/>
+      <rect x="492" y="260" width="221" height="108" rx="12"/><rect x="264" y="260" width="122" height="108" rx="12"/><rect x="20" y="260" width="149" height="108" rx="12"/>
+     </g>
+     <g font-family="Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle" fill="#254840" font-size="21">
+      <text x="94" y="117">Browser</text><text x="94" y="148" font-size="17">query</text><text x="325" y="119">Resolver</text><text x="325" y="148" font-size="17">cache?</text><text x="602" y="119">Root (.)</text><text x="602" y="148" font-size="17">referral</text>
+      <text x="603" y="299">TLD (model)</text><text x="603" y="330" font-size="17">referral</text><text x="325" y="300">Server</text><text x="325" y="327" font-size="18">authoritative</text><text x="94" y="302">Response</text><text x="94" y="332" font-size="18">A / AAAA</text>
+     </g>
+     <text x="25" y="424" font-size="18" font-family="Segoe UI,Arial,sans-serif" fill="#3e5b57">Demonstration route for a cache miss; servers and details are simplified.</text>
+    </svg>
+    <figcaption>Figure 3. Original SVG diagram. <code>.test</code> is reserved for testing; this page performs no real queries.</figcaption>
+   </figure>
+   <div>
+    <h3>A distributed question</h3>
+    <p>The operating system and browser may keep information in cache. If no suitable answer is available, there is usually a query to a <strong>recursive resolver</strong>, which checks its own caches and, when necessary, finds the authoritative servers. DNS response lifetimes are influenced by TTL and resolver policies.</p>
+    <p>Records <code>A</code> e <code>AAAA</code> are used for IPv4 and IPv6 addresses. Records <code>CNAME</code> can point to alternative names; <code>HTTPS</code>/<code>SVCB</code> can advertise service parameters and alternatives. The resolved name may represent a CDN infrastructure, not the final application machine.</p>
+    <p>DNS is not synonymous with secure transport: traditional queries may be unencrypted. Mechanisms such as DNS-over-HTTPS and DNS-over-TLS exist, but availability and settings vary.</p>
+   </div>
+  </div>
+  <div class="fact-strip"><strong>Investigation point:</strong> the error <code>NXDOMAIN</code> means that the name does not exist in that DNS query context. It occurs before any HTTP response from the application; therefore it is not equivalent to receiving HTTP <code>404</code>.</div>
+ </div>
+</section>
+
+<section class="lesson container" aria-labelledby="transportTitle">
+ <div class="lesson-title"><span class="index">05 / TRANSPORT AND SECURITY</span><div><h2 id="transportTitle">TCP and QUIC take different paths.</h2><p class="desc">An explanation of "three steps for every HTTPS connection" would be misleading. HTTP/2 normally uses TCP + TLS; HTTP/3 uses QUIC, which incorporates a TLS 1.3-based cryptographic handshake.</p></div></div>
+ <div class="protocols">
+  <div class="protocol-card"><span class="top-id">SCENARIO A / HTTPS WITH HTTP/2</span><h3>TCP + TLS</h3>
+   <svg viewBox="0 0 570 280" role="img" aria-labelledby="tcp-title tcp-desc">
+    <title id="tcp-title">Example timeline of TCP and TLS establishment</title><desc id="tcp-desc">Client and server exchange SYN, SYN-ACK and ACK to establish TCP; they then perform the TLS handshake and send protected HTTP traffic.</desc>
+    <g font-family="Consolas,monospace" fill="#bff7e5" font-size="18"><text x="35" y="31">Client</text><text x="442" y="31">Server</text></g>
+    <g stroke="#548b8f" stroke-width="2"><path d="M94 49 V260 M475 49 V260"/></g>
+    <g fill="none" stroke="#76d8c0" stroke-width="3"><path d="M94 65 L475 103 M475 111 L94 148 M94 158 L475 174"/></g>
+    <g fill="#e3c892" font-family="Consolas,monospace" font-size="17"><text x="240" y="73">SYN →</text><text x="225" y="128">← SYN-ACK</text><text x="246" y="162">ACK →</text></g>
+    <path d="M94 192 L475 211 M475 219 L94 236 M94 244 L475 260" fill="none" stroke="#92b8ea" stroke-width="3"/>
+    <text x="177" y="205" font-family="Consolas,monospace" font-size="16" fill="#c9e2fa">TLS handshake</text>
+    <text x="215" y="268" font-family="Consolas,monospace" font-size="15" fill="#e7f2eb">Protected HTTP/2</text>
+   </svg>
+   <p>The TCP handshake generally starts with SYN, SYN-ACK and ACK. The TLS handshake follows, authenticating the server by certificate and establishing keys. Connection reuse and session resumption can avoid steps in future requests.</p>
+   <ul><li>TCP provides reliable, ordered transport.</li><li>TLS protects communication over the established connection.</li><li>HTTP/2 multiplexes streams over that connection.</li></ul>
+  </div>
+  <div class="protocol-card"><span class="top-id">SCENARIO B / HTTPS WITH HTTP/3</span><h3>QUIC + TLS 1.3</h3>
+   <svg viewBox="0 0 570 280" role="img" aria-labelledby="quic-title quic-desc">
+    <title id="quic-title">Simplified QUIC connection timeline</title><desc id="quic-desc">Client and server exchange QUIC messages incorporating TLS 1.3; HTTP/3 traffic uses QUIC streams over UDP, without a separate TCP handshake.</desc>
+    <g font-family="Consolas,monospace" fill="#bff7e5" font-size="18"><text x="35" y="31">Client</text><text x="442" y="31">Server</text></g>
+    <g stroke="#548b8f" stroke-width="2"><path d="M94 49 V260 M475 49 V260"/></g>
+    <path d="M94 72 L475 103 M475 123 L94 160 M94 183 L475 213" fill="none" stroke="#9fead5" stroke-width="4"/>
+    <g font-family="Consolas,monospace" font-size="17" fill="#e3c892"><text x="211" y="67">QUIC Initial</text><text x="205" y="129">QUIC + TLS 1.3</text><text x="199" y="197">HTTP/3 over QUIC</text></g>
+    <rect x="204" y="222" width="177" height="36" rx="7" fill="#174a4b" stroke="#83cbb5"/>
+    <text x="292" y="246" text-anchor="middle" font-family="Consolas,monospace" font-size="17" fill="#e7fff2">UDP / port 443*</text>
+   </svg>
+   <p>QUIC uses UDP as a foundation and implements flow control, loss recovery and multiple streams, integrating the TLS 1.3 handshake. On the Web, HTTP/3 selection may depend on advertised alternatives and client policies; not every visit necessarily uses QUIC.</p>
+   <ul><li>There is no separate TCP handshake for QUIC.</li><li>The initial handshake includes cryptographic negotiation.</li><li>Subsequent requests can reuse the connection; UDP 443 is the usual case for HTTPS.</li></ul>
+  </div>
+ </div>
+ <div class="fact-strip"><strong>What does HTTPS guarantee?</strong> Under appropriate conditions, it protects confidentiality and integrity of traffic between negotiated endpoints and authenticates the identity presented by the server. It does not guarantee that content is true, that the site contains no malware or that all connection metadata remains hidden.</div>
+</section>
+
+<section class="lesson container" aria-labelledby="httpTitle">
+ <div class="lesson-title"><span class="index">06 / HTTP</span><div><h2 id="httpTitle">One message, one result; do not confuse status codes with transport.</h2><p class="desc">HTTP defines request and response semantics: method, resource, headers, status and body. The textual example below uses HTTP/1.1 for readability; HTTP/2 and HTTP/3 carry the same concepts with different framing.</p></div></div>
+ <div class="tab-strap" role="group" aria-label="Choose an educational HTTP response">
+  <button type="button" data-http="200" aria-pressed="true">200 OK</button>
+  <button type="button" data-http="301" aria-pressed="false">301 Redirect</button>
+  <button type="button" data-http="304" aria-pressed="false">304 Not Modified</button>
+  <button type="button" data-http="403" aria-pressed="false">403 Forbidden</button>
+  <button type="button" data-http="404" aria-pressed="false">404 Not Found</button>
+  <button type="button" data-http="500" aria-pressed="false">500 Server Error</button>
+ </div>
+ <div class="http-view"><div><h3>EDUCATIONAL REQUEST / HTTP/1.1</h3><pre id="httpRequest">GET /guia HTTP/1.1
+Host: exemplo.test
+Accept: text/html
+User-Agent: Example-Browser
+
+[no body]</pre></div><div><h3>EDUCATIONAL RESPONSE / HTTP/1.1</h3><pre id="httpResponse">HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Cache-Control: max-age=300
+ETag: "guia-v1"
+
+&lt;!doctype html&gt;
+&lt;html&gt;...&lt;/html&gt;</pre></div></div>
+ <p class="http-summary" id="httpExplanation" role="status" aria-live="polite">200 indicates that the server responded successfully. The browser still needs to interpret the HTML and may request CSS, JavaScript and other resources.</p>
+ <div class="callouts">
+  <div class="callout"><h3>GET / POST</h3><p>GET requests a representation of a resource; POST submits a request for processing according to the semantics defined by the server. Authorization and effects depend on the application, not just the method.</p></div>
+  <div class="callout"><h3>Content-Type</h3><p>Helps the client interpret the response format, such as <code>text/html</code>, <code>application/json</code> or <code>text/css</code>. An incorrect header may cause failures or risks.</p></div>
+  <div class="callout"><h3>Authentication</h3><p>Cookies, authorization headers and sessions may determine whether the client has access. HTTPS protects the channel, but permissions must be checked on the server.</p></div>
+ </div>
+</section>
+
+<section class="lesson container" aria-labelledby="cacheTitle">
+ <div class="lesson-title"><span class="index">07 / CACHES</span><div><h2 id="cacheTitle">Sometimes the network need not be consulted at all.</h2><p class="desc">Caches store representations and metadata for reuse under conditions defined by headers and policies. Browser caches and network edge caches are different.</p></div></div>
+ <div class="cache-map" aria-label="Three conceptual locations where responses can be obtained">
+  <div class="cache-item"><span class="head">LEVEL 01</span><h3>Browser cache</h3><p>A still-valid response can be used locally. If revalidation is needed, the browser may send <code>If-None-Match</code> and receive <code>304</code>.</p></div>
+  <div class="cache-item"><span class="head">LEVEL 02</span><h3>CDN / edge</h3><p>The edge can serve a stored copy according to directives. On a cache miss, it forwards the request to the origin or another layer.</p></div>
+  <div class="cache-item"><span class="head">LEVEL 03</span><h3>Origin server</h3><p>The origin server may generate content, access databases and use its own internal caches. Not every response should be stored.</p></div>
+ </div>
+ <div class="text-grid">
+  <div><h3>A valid cache entry is not the same as a 304 response</h3><p><code>Cache-Control: max-age=300</code> may allow reuse of a response for a certain period according to policy. When revalidation is needed, the client may send a conditional request with <code>If-None-Match</code> based on an ETag. If nothing has changed, the server responds <code>304 Not Modified</code>, usually without transmitting a new representation body.</p></div>
+  <div><h3>Details matter</h3><p><code>no-store</code> instructs compliant caches not to store the response; <code>private</code> restricts shared caches; responses containing personal information require extra care. Service workers may also intercept requests and implement other local strategies, but they are not part of the simplified flow of the main simulation.</p></div>
+ </div>
+</section>
+
+<section class="latency" aria-labelledby="latencyTitle">
+ <div class="container">
+  <div class="lesson-title"><span class="index">08 / PERFORMANCE</span><div><h2 id="latencyTitle">Where does the time go?</h2><p class="desc">Adjust invented durations to investigate bottlenecks. They are not observed metrics, and this sum represents only a sequential educational budget. The real Web involves parallelism, connection reuse, overlap and congestion constraints.</p></div></div>
+  <div class="latency-layout">
+   <div>
+    <div class="latency-control"><label for="latDns">Illustrative DNS resolution <output for="latDns" id="latDnsOut">30 ms</output></label><input type="range" id="latDns" min="0" max="300" step="10" value="30"></div>
+    <div class="latency-control"><label for="latConnect">Illustrative connection and TLS <output for="latConnect" id="latConnectOut">90 ms</output></label><input type="range" id="latConnect" min="0" max="400" step="10" value="90"></div>
+    <div class="latency-control"><label for="latServer">Server processing <output for="latServer" id="latServerOut">120 ms</output></label><input type="range" id="latServer" min="0" max="900" step="10" value="120"></div>
+    <div class="latency-control"><label for="latTransfer">Document transfer <output for="latTransfer" id="latTransferOut">70 ms</output></label><input type="range" id="latTransfer" min="0" max="900" step="10" value="70"></div>
+    <div class="latency-control"><label for="latRender">Initial rendering <output for="latRender" id="latRenderOut">80 ms</output></label><input type="range" id="latRender" min="0" max="900" step="10" value="80"></div>
+    <button class="btn" type="button" id="resetLatency">Reset educational values</button>
+   </div>
+   <div class="latency-result" role="status" aria-live="polite" aria-atomic="true">
+    <div class="kicker">TOTAL BUDGET / EXAMPLE MODEL</div><div class="latency-total" id="latTotal">390 ms</div>
+    <div class="bargraph" role="img" id="latGraph" aria-label="Chart of percentage contribution by step">
+     <span id="barDns"></span><span id="barConnect"></span><span id="barServer"></span><span id="barTransfer"></span><span id="barRender"></span>
+    </div>
+    <div class="latency-legend">
+     <span><b style="background:#4ea29b"></b>DNS</span><span><b style="background:#b4a878"></b>Connection</span><span><b style="background:#6b95cc"></b>Server</span><span><b style="background:#d78c72"></b>Transfer</span><span><b style="background:#99ca8d"></b>Render</span>
+    </div>
+    <p class="latency-note" id="latInsight">Server processing is the largest component of this example.</p>
+    <p class="latency-note"><strong>Note:</strong> do not treat the total as LCP, TTFB, actual speed or a loading-time guarantee. TTFB observes the arrival of the first byte, while rendering happens afterward and may depend on many other resources.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="lesson container" aria-labelledby="renderTitle">
+ <div class="lesson-title"><span class="index">09 / RENDERING</span><div><h2 id="renderTitle">The response becomes pixels, not just text.</h2><p class="desc">Receiving HTML is just the beginning. The browser parses the document, builds structures, applies styles, calculates positions and paints the interface. JavaScript can modify these structures and trigger additional work.</p></div></div>
+ <div class="render-flow" aria-label="Simplified browser rendering stages">
+  <div class="render-node"><span class="number">01 / HTML</span><h3>Parsing and DOM</h3><p>HTML tokens are converted into nodes and relationships.</p></div>
+  <div class="render-node"><span class="number">02 / CSS</span><h3>CSSOM</h3><p>Style rules are parsed; files do not always arrive with the HTML.</p></div>
+  <div class="render-node"><span class="number">03 / STYLE</span><h3>Render tree</h3><p>Relevant nodes and computed styles guide layout.</p></div>
+  <div class="render-node"><span class="number">04 / GEOMETRY</span><h3>Layout</h3><p>Boxes receive dimensions and positions in the viewport.</p></div>
+  <div class="render-node"><span class="number">05 / VISUAL</span><h3>Paint / composite</h3><p>Painting and compositing layers produce the frame.</p></div>
+ </div>
+ <div class="text-grid">
+  <div><p>An HTML parser can discover references to <code>&lt;link rel="stylesheet"&gt;</code>, <code>&lt;script&gt;</code>, images and other resources. Depending on attributes and context, scripts may block document parsing; CSS may be needed before displaying content with the expected style. Font and image resources can change layout and paint at different times.</p></div>
+  <div><p><strong>JavaScript is not required for every page</strong>, but it can fetch data, create components and change the DOM. Layout, paint and compositing are related tasks, not always performed in exactly that order for every change. To understand actual slowness, use browser performance tools instead of inferring timing solely from the number of scripts.</p></div>
+ </div>
+</section>
+
+<section class="lesson container" aria-labelledby="errorsTitle">
+ <div class="lesson-title"><span class="index">10 / DIAGNOSTICS</span><div><h2 id="errorsTitle">Four failures, four different investigations.</h2><p class="desc">Not every error screen is an HTTP response. Knowing which layer failed saves hours of troubleshooting and avoids changing the wrong server.</p></div></div>
+ <div class="error-grid">
+  <div class="error"><small>DNS / NAME RESOLUTION</small><h3>NXDOMAIN</h3><p>The requested name was not found in the queried DNS. Investigate the domain, authoritative configuration, resolver and records. This is not an application HTTP 404.</p></div>
+  <div class="error"><small>TRANSPORT / TLS</small><h3>Certificate failure</h3><p>Identity verification failed, for example because a certificate is invalid or incompatible. The client should interrupt the secure connection rather than ignore validation. There is no trusted application HTTP response on this route.</p></div>
+  <div class="error"><small>HTTP / APPLICATION</small><h3>404 Not Found</h3><p>An HTTP response indicates that the resource representation was not found in that context. Examine routes, rewrite rules, permissions and the requested path.</p></div>
+  <div class="error"><small>HTTP / ORIGIN</small><h3>500 Internal Server Error</h3><p>The server responded that an internal failure occurred during processing. Investigate logs and request correlation, treating sensitive details as information that must not be shown to users.</p></div>
+ </div>
+</section>
+
+<section class="security" aria-labelledby="secureTitle">
+ <div class="container"><span class="kicker">11 / OPERATIONAL SECURITY</span><h2 id="secureTitle">Encryption protects the channel; the application must still be secure.</h2>
+  <div class="security-items">
+   <div class="security-item"><h3>Certificate trust</h3><p>TLS validation verifies the identity presented for the host and establishes channel protection. A padlock does not certify the reputation of the content, seller or site creator.</p></div>
+   <div class="security-item"><h3>Data and permissions</h3><p>A server must validate authorization and inputs. HTTPS does not eliminate XSS, CSRF, access control failures or information exposure in URLs and logs. Session cookies need appropriate attributes.</p></div>
+   <div class="security-item"><h3>Browser policies</h3><p>Same-origin policy, CORS, CSP, HSTS and mixed-content policies have different purposes. CORS does not authenticate users, and CSP does not replace sanitization and data handling.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="review" aria-labelledby="reviewTitle">
+ <div class="container"><span class="kicker">12 / CHECKPOINT</span><h2 id="reviewTitle">Can you explain where the request stopped?</h2><p class="summary">Solve troubleshooting scenarios that are realistic in principle but use invented data. The answers are formative and do not represent an official Moodle grade.</p>
+  <div class="review-grid">
+   <form id="reviewForm" novalidate>
+    <fieldset class="question" data-correct="b" data-explain="DNS precedes the service connection attempt; NXDOMAIN is not an HTTP status received from the application.">
+     <legend>1. The browser shows a name-resolution error without establishing a connection. Which layer should you investigate first?</legend>
+     <label><input type="radio" name="q1" value="a"> The page CSS, because it might hide the document.</label>
+     <label><input type="radio" name="q1" value="b"> DNS, records, resolvers and domain configuration.</label>
+     <label><input type="radio" name="q1" value="c"> The background color returned in the HTML.</label><p class="question-feedback" aria-live="polite"></p>
+    </fieldset>
+    <fieldset class="question" data-correct="c" data-explain="HTTP/3 uses QUIC over UDP with integrated TLS 1.3; there is no separate TCP handshake in that connection.">
+     <legend>2. In a successful first HTTP/3 connection, which statement is correct?</legend>
+     <label><input type="radio" name="q2" value="a"> HTTP/3 requires TCP before starting QUIC.</label>
+     <label><input type="radio" name="q2" value="b"> TLS is unnecessary because HTTP/3 is always public.</label>
+     <label><input type="radio" name="q2" value="c"> QUIC uses UDP and incorporates cryptographic negotiation.</label><p class="question-feedback" aria-live="polite"></p>
+    </fieldset>
+    <fieldset class="question" data-correct="a" data-explain="A still-valid cached response can avoid a new network request for that representation; local rendering remains necessary.">
+     <legend>3. The browser has a fresh, reusable HTML response in its cache. What might happen?</legend>
+     <label><input type="radio" name="q3" value="a"> The document can come from cache, without a new network request.</label>
+     <label><input type="radio" name="q3" value="b"> It must receive HTTP 304 on every visit.</label>
+     <label><input type="radio" name="q3" value="c"> No rendering will be necessary.</label><p class="question-feedback" aria-live="polite"></p>
+    </fieldset>
+    <fieldset class="question" data-correct="b" data-explain="HTTP 404 is a valid HTTP protocol response; DNS or TLS failures may prevent an application HTTP response.">
+     <legend>4. A request returns HTTP 404. Does that necessarily mean the TLS handshake failed?</legend>
+     <label><input type="radio" name="q4" value="a"> Yes: all 4xx codes mean TLS failures.</label>
+     <label><input type="radio" name="q4" value="b"> No: an HTTP response indicated that the resource was not found.</label>
+     <label><input type="radio" name="q4" value="c"> Yes: the browser could not find any IP address.</label><p class="question-feedback" aria-live="polite"></p>
+    </fieldset>
+    <div class="trace-controls"><button class="btn btn-primary" type="button" id="gradeReview">Check and explain</button><button class="btn" type="reset">Repeat review</button></div>
+    <p class="result" id="reviewResult" role="status" aria-live="polite"></p>
+   </form>
+   <aside class="summary-plate"><span class="kicker">MIND MAP</span><h3>Troubleshoot by layer</h3>
+    <p><code>URL → cache → DNS → secure transport → HTTP → resources → DOM/CSSOM → render</code></p>
+    <p>This chain is a model, not an immutable rule. The browser may reuse data and connections, send concurrent requests, use service workers or receive responses from intermediaries. In HTTP/3, QUIC changes the transport step.</p>
+    <p>When you encounter an error, identify the last layer for which there is reliable evidence before changing DNS, server, certificate, application or CSS configuration.</p>
+    <div class="notice">The demonstration does not collect data, access external networks, save responses or assign grades. Examples and addresses are fictional.</div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="references container" aria-labelledby="refsTitle">
+ <h2 id="refsTitle">Technical reading to verify the concepts</h2>
+ <p>Original SVG diagrams; no third-party images or external calls were used. Content conceptually adapted from public documentation without reproducing diagrams from other sources. References: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview" target="_blank" rel="noopener noreferrer">MDN: HTTP overview</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work" target="_blank" rel="noopener noreferrer">MDN: How browsers work</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path" target="_blank" rel="noopener noreferrer">MDN: Critical rendering path</a>, <a href="https://www.rfc-editor.org/rfc/rfc9114.html" target="_blank" rel="noopener noreferrer">RFC 9114: HTTP/3</a> e <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" target="_blank" rel="noopener noreferrer">MDN: HTTP caching</a>.</p>
+</section>
+</main>
+<script>
+(function(){
+"use strict";
+var doc=document;
+var byId=function(id){return doc.getElementById(id);};
+var nodes=["browser","dns","link","edge","origin","render"];
+var wires=["browser-dns","dns-browser","browser-link","link-edge","edge-origin","edge-render","browser-render"];
+var scenarioHelp={
+ cold:"Educational first visit over HTTP/2: DNS lookup, TCP, TLS, request, application, response and rendering.",
+ warm:"The HTML document is fresh in the browser cache: there is no need to query DNS or send a new HTTP request for this document.",
+ h3:"Educational HTTP/3 flow: DNS lookup, QUIC initialization with TLS 1.3, HTTP/3 and document processing.",
+ edge:"The browser needs the network, but the cached copy is valid at the CDN. The origin is not contacted in this example.",
+ dnsfail:"The name returns NXDOMAIN. There is no TLS connection or application HTTP response.",
+ tlsfail:"Certificate validation fails: the browser stops navigation before using the application response.",
+ notfound:"The server returns an HTTP 404 response. The connection may have worked perfectly.",
+ serverfail:"The origin returns HTTP 500 after an internal failure; the browser receives an HTTP error, not a DNS error."
+};
+function step(node,wire,kind,title,description,log,raw){
+ return {node:node,wire:wire,kind:kind,title:title,description:description,log:log,raw:raw};
+}
+var begin=step("browser","","CLIENT","The browser receives a URL","The browser interprets the requested address, identifies the scheme, host and path, and checks whether it already has a reusable representation.","[browser] https://exemplo.test/guia?tema=web","https://exemplo.test/guia?tema=web");
+var dns=step("dns","browser-dns","DNS","Resolve the name","Because there is no suitable cached answer in this scenario, a recursive resolver obtains information to find the service. It may return multiple addresses or service parameters.","[dns] exemplo.test → illustrative endpoint","QNAME: exemplo.test\nQTYPE: A / AAAA\nANSWER: illustrative addresses\n[no real query]");
+var tcp=step("link","browser-link","TRANSPORT","Establish TCP and negotiate TLS","For this HTTP/2 scenario, the client establishes a TCP connection and validates the certificate during the TLS handshake. In real navigation, an existing connection could be reused.","[tcp] SYN / SYN-ACK / ACK\n[tls] identity and keys negotiated","TCP: SYN → SYN-ACK → ACK\nTLS: certificate verified\nALPN: h2\n[educational sequence]");
+var quic=step("link","browser-link","TRANSPORT","Start QUIC with TLS 1.3","HTTP/3 uses QUIC over UDP and integrates the cryptographic handshake. There is no separate TCP handshake. The client may also choose another protocol according to support and policies.","[quic] Initial + TLS 1.3\n[alpn] h3","QUIC over UDP\nHandshake with TLS 1.3\nALPN: h3\n[educational sequence]");
+var request=step("edge","link-edge","HTTP","Send an HTTP request","The client requests the resource from the infrastructure serving the host, which may be a CDN or proxy. HTTP/2 and HTTP/3 have their own framing; the displayed text is an educational representation of the semantics.","[http] GET /guia\n[accept] text/html","GET /guia\n:authority: exemplo.test\naccept: text/html\n[semantic display, not actual frames]");
+var origin=step("origin","edge-origin","APPLICATION","Contact the origin","The intermediary forwards the request to the origin. An application may execute rules, query services and databases or simply return a static file.","[origin] route /guia\n[backend] response prepared","ROUTE: /guia\nAPPLICATION: request processed\nCONTENT: text/html\n[fictional representation]");
+var ok=step("edge","edge-render","HTTP 200","HTML response received","The server responds with status 200 and an HTML representation. The browser may fetch resources referenced by the document in other requests.","[http] 200 OK\n[body] HTML document","HTTP/2 200\ncontent-type: text/html\ncache-control: max-age=300\n\n<body>Example content</body>");
+var okH3=step("edge","edge-render","HTTP/3 200","HTML response over HTTP/3","The HTML representation returns using HTTP/3 over QUIC; concepts such as status, headers and body follow HTTP semantics even though transport framing differs.","[http3] 200 OK\n[quic] secure transport","HTTP/3 200\ncontent-type: text/html\ncache-control: max-age=300\n\n<body>HTTP/3 example</body>");
+var draw=step("render","edge-render","RENDER","Interpret and display pixels","The browser transforms HTML into a DOM, processes CSS, computes styles and layout and performs painting/compositing. Scripts and other resources may trigger additional work.","[render] DOM + CSSOM\n[layout] boxes\n[paint] pixels","HTML → DOM\nCSS → CSSOM\nstyle → layout → paint / composite");
+var warm=step("browser","","BROWSER CACHE","Document already cached","A fresh, reusable representation of the document exists. The server need not be contacted for this HTML in this scenario; images and other resources may have different policies.","[cache] fresh hit\n[network] no HTTP request for the document","Cache-Control: max-age=300\nState: fresh\nLocal response reused");
+var edge=step("edge","link-edge","CDN / EDGE","Valid response in the edge cache","The CDN finds a usable representation and responds without contacting the origin server in this example. The browser still receives a network response and must render it.","[edge] cache HIT\n[origin] not contacted","HTTP/2 200\ncache-status: CDN; hit\ncontent-type: text/html\n[illustrative example]");
+var notFound=step("edge","edge-render","HTTP 404","The route was not found","The application returned an HTTP 404 response. DNS and transport may have worked; the status concerns the representation of the requested resource.","[http] 404 Not Found\n[network] request completed","HTTP/2 404\ncontent-type: text/html\n\n<p>Resource not found</p>");
+var serverError=step("edge","edge-render","HTTP 500","Internal server failure","The origin could not process the request as expected and responded with status 500. Investigation should use logs and tracing without revealing internal data to the user.","[http] 500 Internal Server Error","HTTP/2 500\ncontent-type: text/html\n\n<p>Internal failure</p>");
+var failureDns=step("dns","browser-dns","DNS ERROR","Name not resolved: NXDOMAIN","The resolver reports that the name does not exist in the query context. Without a valid destination, the browser does not proceed to connect to the application. This is not HTTP 404.","[dns] NXDOMAIN\n[stop] no HTTP request","DNS: NXDOMAIN\nHTTP: no response\nTLS: not started");
+var failureTLS=step("link","browser-link","TLS ERROR","Identity not validated","The browser should not continue communicating as if the host were authenticated when certificate validation fails. This is not HTTP 403 or 500.","[tls] certificate validation failed\n[stop] application request not sent","TLS: certificate verification failed\nHTTP: no secure response obtained");
+var traces={
+ cold:[begin,dns,tcp,request,origin,ok,draw],
+ warm:[begin,warm,step("render","browser-render","RENDER","Build the page from cache","The HTML content can be used from cache, but still needs parsing and painting. Other resources may have different cache conditions.","[render] local document\n[pixels] new display","Local cache → DOM / CSSOM → layout → paint")],
+ h3:[begin,dns,quic,request,origin,okH3,draw],
+ edge:[begin,dns,tcp,request,edge,draw],
+ dnsfail:[begin,failureDns],
+ tlsfail:[begin,dns,failureTLS],
+ notfound:[begin,dns,tcp,request,origin,notFound,step("render","edge-render","ERROR RENDERING","Display the error representation","The application may return its own HTML page for status 404; the browser may also display appropriate information.","[render] HTTP error page","HTTP 404 received → rendering")],
+ serverfail:[begin,dns,tcp,request,origin,serverError,step("render","edge-render","ERROR RENDERING","Display the error safely","The browser may render a received error document; the application must not expose stack traces or secrets to users.","[render] generic error, no secrets","HTTP 500 received → error page")]
+};
+var current="cold",index=0,timer=null,visualPaused=false;
+var scenario=byId("scenario");
+var controls={next:byId("nextStep"),play:byId("autoPlay"),reset:byId("resetTrace"),pause:byId("pauseVisuals")};
+function stopAuto(){
+ if(timer!==null){clearInterval(timer);timer=null;}
+ controls.play.textContent="Play";
+ controls.play.setAttribute("aria-pressed","false");
+}
+function renderTrace(){
+ var stages=traces[current],s=stages[index],pct=Math.round((index+1)/stages.length*100);
+ byId("traceCounter").textContent=(index+1)+" / "+stages.length;
+ byId("stepKind").textContent=s.kind;
+ byId("stepTitle").textContent=s.title;
+ byId("stepText").textContent=s.description;
+ byId("traceLog").textContent=s.log;
+ byId("wireText").textContent=s.raw;
+ byId("traceBar").style.width=pct+"%";
+ byId("traceProgress").setAttribute("aria-valuenow",String(pct));
+ nodes.forEach(function(n){byId("node-"+n).classList.toggle("active",n===s.node);});
+ wires.forEach(function(w){byId("wire-"+w).classList.toggle("current",w===s.wire);});
+ controls.next.disabled=index===stages.length-1;
+ byId("traceStatus").textContent=index===stages.length-1?"Flow complete. Choose another scenario or reset to compare.":"Step "+(index+1)+" of "+stages.length+".";
+}
+function moveNext(){
+ var stages=traces[current];
+ if(index<stages.length-1){index++;renderTrace();}
+ if(index===stages.length-1)stopAuto();
+}
+function resetTrace(){stopAuto();index=0;renderTrace();}
+function changeScenario(){
+ current=scenario.value;
+ if(!Object.prototype.hasOwnProperty.call(traces,current))current="cold";
+ byId("scenarioHelp").textContent=scenarioHelp[current];
+ resetTrace();
+}
+scenario.addEventListener("change",changeScenario);
+controls.next.addEventListener("click",moveNext);
+controls.reset.addEventListener("click",resetTrace);
+controls.play.addEventListener("click",function(){
+ if(timer!==null){stopAuto();return;}
+ if(index===traces[current].length-1){index=0;renderTrace();}
+ controls.play.textContent="Pause playback";
+ controls.play.setAttribute("aria-pressed","true");
+ timer=setInterval(moveNext,2100);
+});
+controls.pause.addEventListener("click",function(){
+ visualPaused=!visualPaused;
+ byId("topology").classList.toggle("freeze",visualPaused);
+ controls.pause.setAttribute("aria-pressed",String(visualPaused));
+ controls.pause.textContent=visualPaused?"Resume animations":"Pause animations";
+});
+doc.addEventListener("visibilitychange",function(){if(doc.hidden)stopAuto();});
+changeScenario();
+var parts={
+ scheme:"https indicates HTTP communication over a connection protected by TLS, directly in TCP/TLS or integrated into QUIC. The scheme also helps define the page origin.",
+ host:"exemplo.test is a logical host name. DNS helps find endpoints, which may be CDNs or load balancers. The name does not necessarily identify a single machine.",
+ path:"/guia is the requested route. The server may interpret it in an application, through rewriting or as a physical file; DNS does not query this path.",
+ query:"?tema=web carries query parameters. They may guide the content served but should not be treated as secure storage for passwords, tokens or other secrets."
+};
+var partsButtons=Array.prototype.slice.call(doc.querySelectorAll("[data-part]"));
+partsButtons.forEach(function(b){b.addEventListener("click",function(){
+ partsButtons.forEach(function(item){item.setAttribute("aria-pressed",String(item===b));});
+ byId("urlDetail").textContent=parts[b.dataset.part];
+});});
+var httpSamples={
+ "200":{
+ request:"GET /guia HTTP/1.1\nHost: exemplo.test\nAccept: text/html\nUser-Agent: Example-Browser\n\n[no body]",
+ response:"HTTP/1.1 200 OK\nContent-Type: text/html; charset=utf-8\nCache-Control: max-age=300\nETag: \"guia-v1\"\n\n<!doctype html>\n<html>...</html>",
+ explanation:"200 indicates that the server responded successfully. The browser still needs to interpret the HTML and may request CSS, JavaScript and other resources."
+ },
+ "301":{
+ request:"GET /inicio HTTP/1.1\nHost: exemplo.test\nAccept: text/html",
+ response:"HTTP/1.1 301 Moved Permanently\nLocation: https://exemplo.test/guia\n\n[optional body]",
+ explanation:"301 indicates a permanent redirect. The browser may follow the address in the Location header; excessive redirects add work and latency."
+ },
+ "304":{
+ request:"GET /guia HTTP/1.1\nHost: exemplo.test\nIf-None-Match: \"guia-v1\"",
+ response:"HTTP/1.1 304 Not Modified\nETag: \"guia-v1\"\nCache-Control: max-age=300\n\n[no representation body]",
+ explanation:"304 responds to a conditional request: the browser reuses the body of the representation it already stored, along with updated metadata. It does not mean that no request was made."
+ },
+ "403":{
+ request:"GET /privado HTTP/1.1\nHost: exemplo.test\nAccept: text/html",
+ response:"HTTP/1.1 403 Forbidden\nContent-Type: text/plain\n\nAccess denied",
+ explanation:"403 indicates that the server understood the request and refuses to fulfill it. Authorization is an application decision; TLS may have worked normally."
+ },
+ "404":{
+ request:"GET /nao-existe HTTP/1.1\nHost: exemplo.test\nAccept: text/html",
+ response:"HTTP/1.1 404 Not Found\nContent-Type: text/html\n\n<h1>Not found</h1>",
+ explanation:"404 means the server did not find a current representation for the requested route. The host may have resolved and the secure connection may have been established successfully."
+ },
+ "500":{
+ request:"GET /guia HTTP/1.1\nHost: exemplo.test\nAccept: text/html",
+ response:"HTTP/1.1 500 Internal Server Error\nContent-Type: text/plain\n\nInternal error",
+ explanation:"500 indicates an unspecified internal failure at the origin or application. Server logs and correlation IDs help investigate without displaying stack traces or private data."
+ }
+};
+var statusButtons=Array.prototype.slice.call(doc.querySelectorAll("[data-http]"));
+statusButtons.forEach(function(b){b.addEventListener("click",function(){
+ statusButtons.forEach(function(item){item.setAttribute("aria-pressed",String(item===b));});
+ var v=httpSamples[b.dataset.http];
+ byId("httpRequest").textContent=v.request;
+ byId("httpResponse").textContent=v.response;
+ byId("httpExplanation").textContent=v.explanation;
+});});
+var latIds=["latDns","latConnect","latServer","latTransfer","latRender"];
+var barIds=["barDns","barConnect","barServer","barTransfer","barRender"];
+function refreshLatency(){
+ var vals=latIds.map(function(id){var value=Number(byId(id).value);byId(id+"Out").textContent=value+" ms";return value;});
+ var total=vals.reduce(function(a,b){return a+b;},0);
+ byId("latTotal").textContent=total+" ms";
+ barIds.forEach(function(id,i){byId(id).style.width=(total===0?0:vals[i]/total*100)+"%";});
+ var names=["DNS","Connection + TLS","Server","Transfer","Rendering"];
+ var max=Math.max.apply(null,vals);
+ var maxIndex=vals.indexOf(max);
+ byId("latInsight").textContent=total===0?"All five budget components are zero; this does not represent actual instantaneous loading.":"The largest component in this example is "+names[maxIndex]+" ("+max+" ms). Reducing this component would have the greatest impact on this simplified sum.";
+ byId("latGraph").setAttribute("aria-label","Illustrative breakdown: "+names.map(function(n,i){return n+" "+vals[i]+" ms";}).join(", ")+". Total "+total+" ms.");
+}
+latIds.forEach(function(id){byId(id).addEventListener("input",refreshLatency);});
+byId("resetLatency").addEventListener("click",function(){
+ [30,90,120,70,80].forEach(function(v,i){byId(latIds[i]).value=String(v);});
+ refreshLatency();
+});
+refreshLatency();
+var review=byId("reviewForm"),reviewOutput=byId("reviewResult");
+byId("gradeReview").addEventListener("click",function(){
+ var score=0,answered=0;
+ var questions=Array.prototype.slice.call(review.querySelectorAll(".question"));
+ questions.forEach(function(q){
+  var chosen=q.querySelector("input:checked");
+  var fb=q.querySelector(".question-feedback");
+  if(!chosen){fb.textContent="Select an answer before checking.";return;}
+  answered++;
+  var right=chosen.value===q.dataset.correct;if(right)score++;
+  fb.textContent=(right?"Correct. ":"Review this point. ")+q.dataset.explain;
+ });
+ reviewOutput.textContent=answered<questions.length
+  ?"You answered "+answered+" of "+questions.length+" questions. Correct so far: "+score+"."
+  :score+" of "+questions.length+" answers correct. "+(score===questions.length?"You correctly distinguished the layers.":"Read the explanations to correct your assumptions.");
+});
+review.addEventListener("reset",function(){
+ review.querySelectorAll(".question-feedback").forEach(function(f){f.textContent="";});
+ reviewOutput.textContent="";
+});
+}());
+</script>
+</body>
+</html>
