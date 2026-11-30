@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Formative cardiac anatomy and physiology quiz with original SVG plates, twelve challenges, explanations and review.">
+<title>Heart atlas | Interactive quiz</title>
+<style>
+:root{--paper:#f5f0e7;--sheet:#fffbf3;--ink:#332a31;--wine:#84364a;--wine-dark:#63263a;--rose:#ad6673;--deep:#3e293d;--blue:#3d7884;--teal:#1c6371;--sand:#e6d8c7;--rule:#d4c5b9;--muted:#625860;--gold:#b18555;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,Consolas,"Liberation Mono",monospace;color:var(--ink);font-family:var(--sans);background:var(--paper)}
+*,*:before,*:after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-width:290px;background:radial-gradient(ellipse at 10% 3%,#fff5e7 0%,transparent 34%),var(--paper);line-height:1.65}
+button,input{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.5}
+a{color:#703b59;text-underline-offset:3px}
+a:hover{color:var(--teal)}
+:focus-visible{outline:3px solid #247c95;outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{width:min(1170px,calc(100% - 44px));margin-inline:auto}
+.skip{position:absolute;top:-140px;left:14px;padding:12px;background:white;z-index:20}
+.skip:focus{top:12px}
+.kicker{font:800 .73rem/1.6 var(--mono);text-transform:uppercase;letter-spacing:.13em;color:#844154}
+.mono{font-family:var(--mono)}
+.masthead{background:#f1e8da;position:relative;overflow:hidden}
+.masthead:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 13%,#e5bfc078,transparent 52%);pointer-events:none}
+.masthead .wrap{position:relative}
+.folio{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:19px 0;border-bottom:2px solid #b6998f;font:.73rem var(--mono);color:#795461;letter-spacing:.07em;text-transform:uppercase}
+.folio strong{color:#63374a}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;min-height:360px;padding:40px 0 31px}
+.hero-title{font:normal clamp(2.7rem,5.7vw,5.8rem)/1.07 var(--serif);letter-spacing:-.052em;margin:13px 0 19px}
+.hero-title em{color:var(--wine);font-weight:400}
+.hero-lead{font-size:1.07rem;color:#62515b;max-width:625px;line-height:1.86;margin:0}
+.hero-plate{position:relative;max-width:400px;justify-self:center;width:100%}
+.hero-plate svg{display:block;width:100%;height:auto}
+.hero-plate .caption{position:absolute;right:0;bottom:0;border-top:1px solid #bd9f95;padding:6px 4px;font:.71rem var(--mono);color:#674e59;background:#f1e8daaa}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hero-tags span{border:1px solid #bca9a0;background:#fff9eea6;padding:6px 10px;font:.77rem var(--mono);color:#704953}
+.color-band{height:10px;background:linear-gradient(90deg,#3e8493 0 23%,#b4c9bb 23% 40%,#faf4e7 40% 53%,#d8999b 53% 74%,#9b435a 74% 100%)}
+.progress-section{padding:26px 0 19px}
+.progress-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#6a5260;font:.79rem/1.7 var(--mono);margin-bottom:9px}
+.progress-track{height:10px;background:#e4d6cf;border:1px solid #cbb7ad;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#327888,#8b455b);transition:width .3s ease}
+.progress-caption{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px;font:.77rem var(--mono);color:#6b5860}
+.notice{border-left:4px solid #3b7a8a;padding:12px 17px;background:#e7eeee;font-size:.88rem;color:#3e5861;line-height:1.8}
+.main-shell{padding:26px 0 62px}
+.question-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.03fr);gap:24px;align-items:start}
+.plate{margin:0;border:1px solid #d1bdb4;background:#fbf4e9;padding:18px}
+.plate-number{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #d5c1b7;padding:0 0 12px;margin-bottom:12px;font:.73rem/1.6 var(--mono);color:#885166;letter-spacing:.07em}
+.plate-picture{min-height:365px;display:grid;place-items:center}
+.plate-picture svg{width:100%;max-height:440px;height:auto;display:block}
+.plate figcaption{border-top:1px solid #d5c1b7;padding-top:12px;font-size:.81rem;color:#675e61;line-height:1.75}
+.plate-note{margin-top:10px;font:.76rem/1.65 var(--mono);color:#725e67}
+.question-card{background:var(--sheet);border:1px solid #cebdb7;padding:clamp(19px,3.2vw,35px);min-height:570px;display:flex;flex-direction:column}
+.question-index{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid #d7c5bd;font:.75rem var(--mono);color:#98556a}
+.question-card h2{font:normal clamp(1.7rem,3vw,2.55rem)/1.2 var(--serif);letter-spacing:-.028em;margin:20px 0 15px}
+.question-instruction{font:.91rem/1.77 var(--sans);color:#645a60;margin:0 0 18px}
+.answers{border:0;padding:0;margin:0;min-width:0}
+.answers legend{font:.76rem/1.65 var(--mono);color:#7d5662;letter-spacing:.045em;margin-bottom:9px}
+.options{display:grid;gap:9px}
+.option{display:flex;align-items:center;gap:12px;border:1px solid #d6c5bc;background:#fbf5ed;padding:12px 14px;cursor:pointer;min-height:59px;transition:border-color .16s,background .16s}
+.option:hover{border-color:#44798a;background:#f0f5f2}
+.option.selected{border:2px solid #356d7d;padding:11px 13px;background:#e8f1ee}
+.option input{flex:none;width:19px;height:19px;accent-color:#7c3e55}
+.option-copy{min-width:0;font-size:.91rem;line-height:1.55}
+.option-art{flex:none;width:52px;height:42px;display:grid;place-items:center}
+.option-art svg{width:50px;height:40px}
+.sequence{display:grid;gap:8px;list-style:none;padding:0;margin:0}
+.sequence-item{display:grid;grid-template-columns:29px minmax(0,1fr) auto;gap:9px;align-items:center;background:#fbf5ee;border:1px solid #d3c1b9;padding:9px 10px}
+.sequence-item .num{font:.85rem var(--mono);color:#8f4a5d}
+.sequence-item .label{font-size:.89rem;line-height:1.4}
+.order-buttons{display:flex;gap:5px}
+.order-buttons button{border:1px solid #b49a9f;color:#744259;background:white;width:33px;height:34px;display:grid;place-items:center;font-size:1.04rem}
+.order-buttons button:not(:disabled):hover{background:#e7edf0}
+.answer-help{color:#74646c;font-size:.81rem;line-height:1.75;margin:13px 0 0}
+.feedback{padding:16px 18px;margin:23px 0 0;border-left:5px solid #9f6d7d;background:#f0e6e4;color:#563c49;line-height:1.78}
+.feedback.correct{border-color:#2d727a;background:#e4f0ea;color:#2b555b}
+.feedback strong{display:block;font:700 1.05rem var(--serif);margin-bottom:7px}
+.feedback p{margin:0}
+.feedback .feedback-extra{font-size:.84rem;margin-top:8px}
+.actions{margin-top:auto;padding-top:25px;display:flex;gap:9px;flex-wrap:wrap}
+.btn{border:1px solid #71354b;padding:11px 17px;background:#7e3e55;color:#fff;font-size:.89rem;font-weight:740;min-height:46px}
+.btn:hover:not(:disabled){background:#62273d}
+.btn.secondary{background:#fff8ee;color:#74435a}
+.btn.secondary:hover:not(:disabled){background:#f1e2e1}
+.btn.teal{border-color:#2c6574;background:#2b7181}
+.btn.teal:hover:not(:disabled){background:#225869}
+.btn.next{margin-left:auto}
+.tips{margin-top:21px;background:#eae1dd;border-left:4px solid #98708a;padding:15px 20px;color:#5c505a;font-size:.88rem}
+.tips b{color:#784b60}
+.summary{max-width:1000px;margin:0 auto;background:#fffbf3;border:1px solid #cdbbb3;padding:clamp(23px,5vw,51px)}
+.summary h2{font:normal clamp(2.2rem,4.8vw,4rem)/1.13 var(--serif);letter-spacing:-.04em;margin:14px 0 20px}
+.summary-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:22px 0}
+.stat{background:#f0e5de;border-top:4px solid #9f6277;padding:15px 18px}
+.stat:nth-child(2){border-color:#3e8290}
+.stat:nth-child(3){border-color:#9c926e}
+.stat b{font:normal 2.6rem/1.2 var(--serif);display:block;color:#6b394e}
+.stat span{display:block;font:.75rem/1.55 var(--mono);color:#625761;margin-top:7px}
+.review-list{padding:0;list-style:none;display:grid;gap:11px}
+.review-item{display:grid;grid-template-columns:1fr auto;gap:13px;align-items:center;background:#faf1e9;border:1px solid #dac6bb;padding:13px 15px}
+.review-item strong{font-size:.94rem}
+.review-item p{margin:3px 0 0;color:#665b60;font-size:.83rem}
+.review-item button{border:1px solid #bca3a3;background:#fff;padding:9px 10px;color:#79445b;font-size:.8rem}
+.references{border-top:1px solid var(--rule);padding:30px 0 44px;color:#60575e;font-size:.82rem;line-height:1.85}
+.references h2{font:normal 1.65rem var(--serif);margin:0 0 10px}
+.references p{margin:8px 0}
+.references a{overflow-wrap:anywhere}
+.motion-reduce *,.motion-reduce *:before,.motion-reduce *:after{animation:none!important;transition:none!important}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr .65fr}.question-grid{grid-template-columns:1fr}.plate-picture{min-height:230px}.plate-picture svg{max-height:360px}.question-card{min-height:0}.main-shell{padding-top:18px}}
+@media(max-width:620px){.wrap{width:min(100% - 28px,1170px)}.folio{font-size:.66rem}.hero-grid{grid-template-columns:1fr;padding:26px 0 23px;gap:15px;min-height:auto}.hero-plate{max-width:250px}.hero-title{font-size:clamp(2.5rem,11vw,4rem)}.hero-lead{font-size:.98rem}.question-grid{gap:13px}.plate{padding:12px}.plate-picture{min-height:0}.question-card{padding:19px}.btn{flex:1 1 42%;padding:11px}.btn.next{margin-left:0}.summary-stats{grid-template-columns:1fr}.review-item{grid-template-columns:1fr}.sequence-item{grid-template-columns:20px minmax(0,1fr) 76px}.order-buttons button{width:33px}.progress-section{padding-top:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+@media print{.actions,.progress-track,.skip{display:none!important}.question-grid{display:block}.plate,.question-card{break-inside:avoid}.hero-grid{min-height:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#atividade">Go to the question</a>
+<header class="masthead">
+ <div class="wrap">
+  <div class="folio"><strong>ATLAS / FORMATIVE ASSESSMENT</strong><span>Plate I · Cardiovascular system</span></div>
+  <div class="hero-grid">
+   <div>
+    <div class="kicker">A laboratory of questions</div>
+    <h1 class="hero-title">The heart in <em>12 challenges</em></h1>
+    <p class="hero-lead">Observe anatomical plates, follow the path of blood and investigate how valves, muscles and electrical impulses work together. One question at a time, always with an explanation after checking.</p>
+    <div class="hero-tags"><span>12 questions</span><span>Original SVG illustrations</span><span>No official grade</span></div>
+   </div>
+   <div class="hero-plate" aria-hidden="true">
+    <svg viewBox="0 0 390 315" xmlns="http://www.w3.org/2000/svg">
+     <defs><linearGradient id="heroTone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c88085"/><stop offset="1" stop-color="#8a3a55"/></linearGradient></defs>
+     <circle cx="197" cy="153" r="130" fill="#e5d6ca" stroke="#cbaea4"/>
+     <g opacity=".33" stroke="#a58a82"><circle cx="197" cy="153" r="104" fill="none"/><circle cx="197" cy="153" r="82" fill="none"/><path d="M54 153H336M197 23V283" stroke-dasharray="3 7"/></g>
+     <path d="M177 75 C143 38 111 74 113 126 C115 175 149 232 193 268 C248 220 287 167 277 110 C270 71 226 50 197 92 Z" fill="url(#heroTone)" stroke="#71384d" stroke-width="4"/>
+     <path d="M172 72V25 Q172 10 188 12 L203 17 L206 93" fill="none" stroke="#417987" stroke-width="23" stroke-linecap="round"/>
+     <path d="M222 81V33 Q222 4 251 25 L258 68" fill="none" stroke="#a85262" stroke-width="23" stroke-linecap="round"/>
+     <path d="M136 100 C153 90 168 103 183 120 C201 137 220 132 241 111" fill="none" stroke="#f2cfbd" stroke-width="4" opacity=".76"/>
+     <path d="M185 122C170 154 181 203 196 245M215 133C226 177 215 213 197 246" fill="none" stroke="#e6b4a7" stroke-width="3"/>
+     <circle cx="134" cy="117" r="7" fill="#f7e4c3"/><circle cx="233" cy="103" r="7" fill="#f7e4c3"/>
+     <g font-family="Georgia,serif" font-size="17" fill="#614653"><text x="26" y="40">FIG. I</text><text x="303" y="290">HEART</text></g>
+     <path d="M29 67H92M282 241H358" stroke="#a17977"/>
+    </svg>
+    <span class="caption">Schematic illustration / not clinical</span>
+   </div>
+  </div>
+ </div>
+</header>
+<div class="color-band" aria-hidden="true"></div>
+<div class="wrap">
+ <section class="progress-section" aria-label="Quiz progress">
+  <div class="progress-meta"><span id="progressStep">QUESTION 01 / 12</span><span id="progressDone">0 of 12 checked</span></div>
+  <div class="progress-track" id="progressBar" role="progressbar" aria-label="Questions checked" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-caption"><span id="progressTopic">The anatomy of a four-chambered heart</span><button class="btn secondary" type="button" id="motionToggle" aria-pressed="false">Reduce motion</button></div>
+  <p class="notice">This quiz is a local formative review. Answers are not sent to Moodle, no official grade is recorded and the drawings are not intended for clinical diagnosis.</p>
+ </section>
+ <main id="atividade" class="main-shell">
+  <section id="questionScreen" class="question-grid" aria-label="Current question">
+   <figure class="plate">
+    <div class="plate-number"><span id="plateNum">PLATE 01</span><span id="plateLabel">STRUCTURE</span></div>
+    <div id="platePicture" class="plate-picture"></div>
+    <figcaption id="plateCaption">Schematic anatomical plate.</figcaption>
+    <div class="plate-note">Original vector illustration · Not to anatomical scale</div>
+   </figure>
+   <div class="question-card">
+    <div class="question-index"><span id="questionSection">01 / STRUCTURE</span><span id="questionType">SINGLE CHOICE</span></div>
+    <h2 id="questionTitle" tabindex="-1">Loading the first question…</h2>
+    <p id="questionInstruction" class="question-instruction"></p>
+    <div id="answerMount"></div>
+    <p class="answer-help" id="answerHelp"></p>
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+    <div class="actions">
+     <button type="button" id="previousButton" class="btn secondary">Previous</button>
+     <button type="button" id="checkButton" class="btn">Check answer</button>
+     <button type="button" id="nextButton" class="btn teal next">Next question →</button>
+    </div>
+   </div>
+  </section>
+  <section id="summaryScreen" class="summary" hidden aria-labelledby="summaryTitle">
+   <div class="kicker">Conclusion / review with explanations</div>
+   <h2 id="summaryTitle" tabindex="-1">What did you discover about the heart?</h2>
+   <p>The indicators below reflect only this interaction, without academic records. Making mistakes and reviewing are part of learning; return to the plates whenever you like.</p>
+   <div class="summary-stats">
+    <div class="stat"><b id="totalReviewed">0</b><span>QUESTIONS CHECKED</span></div>
+    <div class="stat"><b id="totalMastered">0</b><span>CORRECT ANSWERS AT THE END</span></div>
+    <div class="stat"><b id="totalFirst">0</b><span>CORRECT ON FIRST ATTEMPT</span></div>
+   </div>
+   <h3 style="font:normal 1.65rem Georgia,serif;margin:22px 0 14px">Revisit plates</h3>
+   <ol id="reviewList" class="review-list"></ol>
+   <div class="actions"><button class="btn secondary" type="button" id="restartButton">Start over</button><button class="btn teal" type="button" id="reviewFirstButton">Review the first question</button></div>
+  </section>
+ </main>
+ <aside class="tips" aria-label="Instructions"><b>How to use:</b> select one answer or several when requested. In the ordering question, use the arrows for each step. Check your answer to receive feedback and advance; you can go back, change choices and try again.</aside>
+ <section class="references" aria-labelledby="sourcesTitle">
+  <h2 id="sourcesTitle">Sources and limitations of the material</h2>
+  <p>The plates are original SVG drawings produced for this exercise, without photographs, clinical images, personal data or external files. Shapes, dimensions, paths and curves have been simplified to illustrate concepts; they do not represent a medical examination or physiological measurements.</p>
+  <p>References for verification: <a href="https://www.nhlbi.nih.gov/health/heart/anatomy" target="_blank" rel="noopener noreferrer">NHLBI / heart anatomy</a>, <a href="https://www.nhlbi.nih.gov/health/heart/blood-flow" target="_blank" rel="noopener noreferrer">NHLBI / blood circulation</a>, <a href="https://www.nhlbi.nih.gov/health/heart/heart-beats" target="_blank" rel="noopener noreferrer">NHLBI / heartbeat</a>, <a href="https://www.heart.org/en/health-topics/heart-valve-problems-and-disease/about-heart-valves" target="_blank" rel="noopener noreferrer">American Heart Association / valves</a>, <a href="https://my.clevelandclinic.org/health/body/21648-heart-conduction-system" target="_blank" rel="noopener noreferrer">Cleveland Clinic / electrical conduction</a> e <a href="https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)" target="_blank" rel="noopener noreferrer">WHO / cardiovascular prevention</a>.</p>
+ </section>
+</div>
+<script>
+(function(){
+'use strict';
+var root=document, total=12;
+var $=function(id){return root.getElementById(id);};
+var questions=[
+  {
+    "section": "Heart chambers",
+    "type": "single",
+    "figure": "chambers",
+    "figureTitle": "The four chambers in a frontal view",
+    "caption": "In this view, the anatomical right is on the viewer's left. Letters identify the chambers without indicating scale.",
+    "title": "Which letter represents the chamber that pumps blood into the systemic circulation?",
+    "instruction": "Observe anatomical orientation and consider where blood leaves for the aorta.",
+    "options": [
+      [
+        "a",
+        "A · Right atrium"
+      ],
+      [
+        "b",
+        "B · Right ventricle"
+      ],
+      [
+        "c",
+        "C · Left atrium"
+      ],
+      [
+        "d",
+        "D · Left ventricle"
+      ]
+    ],
+    "correct": "d",
+    "hint": "The aorta receives blood ejected from the left ventricle.",
+    "explain": "Letter D corresponds to the left ventricle, whose muscular wall is thicker and which pumps blood into the aorta. The anatomical left appears on the right of the frontal figure."
+  },
+  {
+    "section": "Venous return",
+    "type": "single",
+    "figure": "venous",
+    "figureTitle": "Systemic return to the heart",
+    "caption": "The two venae cavae connect to the right atrium. The diagram shows only the first destination of systemic venous return.",
+    "title": "When blood returns from tissues through the venae cavae, which chamber does it reach first?",
+    "instruction": "Follow the bluish arrows returning from the body.",
+    "options": [
+      [
+        "a",
+        "Left atrium"
+      ],
+      [
+        "b",
+        "Left ventricle"
+      ],
+      [
+        "c",
+        "Right atrium"
+      ],
+      [
+        "d",
+        "Right ventricle"
+      ]
+    ],
+    "correct": "c",
+    "hint": "The venae cavae empty into the right side of the heart.",
+    "explain": "The superior and inferior venae cavae empty into the right atrium. Blood then passes through the tricuspid valve into the right ventricle."
+  },
+  {
+    "section": "Pulmonary circuit",
+    "type": "single",
+    "figure": "pulmonary",
+    "figureTitle": "A journey from the right ventricle to the lungs",
+    "caption": "Blue arrows indicate relatively less oxygenated blood; red arrows show the return of more oxygenated blood after gas exchange.",
+    "title": "Which path correctly summarizes pulmonary circulation?",
+    "instruction": "Do not confuse the vessel name with the oxygenation level of the blood.",
+    "options": [
+      [
+        "a",
+        "Right ventricle → pulmonary arteries → lungs → pulmonary veins → left atrium"
+      ],
+      [
+        "b",
+        "Left ventricle → venae cavae → lungs → right atrium"
+      ],
+      [
+        "c",
+        "Right atrium → aorta → lungs → left ventricle"
+      ],
+      [
+        "d",
+        "Right ventricle → pulmonary veins → lungs → pulmonary arteries → left atrium"
+      ]
+    ],
+    "correct": "a",
+    "hint": "Arteries carry blood away from the heart; veins bring blood back.",
+    "explain": "The right ventricle ejects blood into the pulmonary arteries, and blood returns through the pulmonary veins to the left atrium. Under usual conditions, the pulmonary artery contains less oxygenated blood than the pulmonary veins."
+  },
+  {
+    "section": "Valves",
+    "type": "single",
+    "figure": "valve",
+    "figureTitle": "Passage between the left chambers",
+    "caption": "The plate indicates the left atrioventricular valve between the atrium and ventricle without reproducing its exact morphology.",
+    "title": "Which valve prevents backflow from the left ventricle into the left atrium during ventricular contraction?",
+    "instruction": "Identify the valve between the two chambers, not the valve at the aortic outlet.",
+    "options": [
+      [
+        "a",
+        "Pulmonary"
+      ],
+      [
+        "b",
+        "Mitral (bicuspid)"
+      ],
+      [
+        "c",
+        "Tricuspid"
+      ],
+      [
+        "d",
+        "Aortic"
+      ]
+    ],
+    "correct": "b",
+    "hint": "The mitral valve is the left atrioventricular valve.",
+    "explain": "The mitral valve, also called the bicuspid valve, separates the left atrium and ventricle. During ventricular systole it closes, while the aortic valve may open when the pressure gradient favors ejection."
+  },
+  {
+    "section": "Ventricular systole",
+    "type": "single",
+    "figure": "ejection",
+    "figureTitle": "The ventricular ejection phase",
+    "caption": "The drawing compares conceptual valve positions during ejection; actual opening depends on pressure gradients.",
+    "title": "During ventricular ejection, which combination of valves is expected?",
+    "instruction": "Consider flow direction: from the ventricles toward the great arteries.",
+    "options": [
+      [
+        "a",
+        "Atrioventricular valves open and semilunar valves closed"
+      ],
+      [
+        "b",
+        "All open throughout systole"
+      ],
+      [
+        "c",
+        "Atrioventricular valves closed and semilunar valves open"
+      ],
+      [
+        "d",
+        "All closed throughout ejection"
+      ]
+    ],
+    "correct": "c",
+    "hint": "Ejection must occur through the pulmonary and aortic arterial outlets.",
+    "explain": "During ejection, the aortic and pulmonary valves are open, while the mitral and tricuspid valves remain closed, limiting backflow into the atria. During isovolumetric contraction, which precedes ejection, all valves are closed."
+  },
+  {
+    "section": "Ventricular diastole",
+    "type": "single",
+    "figure": "filling",
+    "figureTitle": "Ventricular filling",
+    "caption": "Arrows descend from the atria to the ventricles during filling; the figure does not represent actual pressures.",
+    "title": "During normal ventricular filling, which valves allow blood to pass from the atria?",
+    "instruction": "Compare inflow with the outlets toward the arteries.",
+    "options": [
+      [
+        "a",
+        "Mitral and tricuspid"
+      ],
+      [
+        "b",
+        "Aortic and pulmonary"
+      ],
+      [
+        "c",
+        "Only the aortic valve"
+      ],
+      [
+        "d",
+        "All four"
+      ]
+    ],
+    "correct": "a",
+    "hint": "The atrioventricular valves connect atria and ventricles.",
+    "explain": "During much of ventricular filling, the mitral and tricuspid valves are open, while the semilunar valves are closed. Opening results from pressure differences, and atrial contraction contributes to final filling."
+  },
+  {
+    "section": "Electrocardiogram",
+    "type": "multiple",
+    "figure": "ecg",
+    "figureTitle": "Waves of an idealized ECG",
+    "caption": "Schematic tracing not derived from a patient. The letters P, QRS and T represent electrical phenomena, not directly measured contractions.",
+    "title": "Which associations between ECG waves and electrical events are correct?",
+    "instruction": "Select all correct associations. An ECG detects electrical activity, not pumped volume.",
+    "options": [
+      [
+        "a",
+        "P wave: atrial depolarization"
+      ],
+      [
+        "b",
+        "QRS complex: ventricular depolarization"
+      ],
+      [
+        "c",
+        "T wave: ventricular repolarization"
+      ],
+      [
+        "d",
+        "P wave: blood ejection through the aorta"
+      ],
+      [
+        "e",
+        "QRS complex: directly measured ventricular filling"
+      ]
+    ],
+    "correct": [
+      "a",
+      "b",
+      "c"
+    ],
+    "hint": "P, QRS and T correspond to changes in electrical activity in cardiac tissue.",
+    "explain": "P represents atrial depolarization; QRS, ventricular depolarization; T, ventricular repolarization. Mechanical events occur in association with these, but an ECG does not measure flow or ejected volume."
+  },
+  {
+    "section": "Electrical conduction",
+    "type": "single",
+    "figure": "conduction",
+    "figureTitle": "The heart's conduction system",
+    "caption": "Points and lines represent the organization of activation without reproducing actual conduction speeds or intervals.",
+    "title": "Which structure briefly delays conduction between atrial and ventricular activation?",
+    "instruction": "Look for the electrical passage at the junction of the atria and ventricles.",
+    "options": [
+      [
+        "a",
+        "Superior vena cava"
+      ],
+      [
+        "b",
+        "Atrioventricular (AV) node"
+      ],
+      [
+        "c",
+        "Aortic valve"
+      ],
+      [
+        "d",
+        "Pulmonary veins"
+      ]
+    ],
+    "correct": "b",
+    "hint": "AV identifies the structure located between atria and ventricles.",
+    "explain": "The atrioventricular (AV) node introduces a physiological conduction delay, promoting the coordinated sequence between atria and ventricles. The sinoatrial node normally initiates the rhythm."
+  },
+  {
+    "section": "Pressure gradients",
+    "type": "single",
+    "figure": "pressure",
+    "figureTitle": "Conceptual comparison of pressures",
+    "caption": "Curves have no clinical values or units: the aim is to compare left ventricular and aortic pressure, not estimate a person's pressure.",
+    "title": "What favors opening of the aortic valve and the start of ejection?",
+    "instruction": "Consider when the ventricular curve rises above aortic pressure.",
+    "options": [
+      [
+        "a",
+        "Left ventricular pressure higher than aortic pressure"
+      ],
+      [
+        "b",
+        "Aortic pressure higher than left ventricular pressure"
+      ],
+      [
+        "c",
+        "No pressure difference at any point in the cycle"
+      ],
+      [
+        "d",
+        "Voluntary opening of the valve by the nervous system"
+      ]
+    ],
+    "correct": "a",
+    "hint": "Blood tends to flow along the pressure gradient when a passage is open.",
+    "explain": "During ejection, left ventricular pressure becomes sufficient to exceed aortic pressure and open the valve. The curves are educational only and cannot calculate blood pressure or diagnose disease."
+  },
+  {
+    "section": "Systemic sequence",
+    "type": "sequence",
+    "figure": "systemic",
+    "figureTitle": "From the pump to the tissues and back",
+    "caption": "An educational path for following a portion of blood; circulatory circuits operate continuously, not in separate turns.",
+    "title": "Arrange the five steps of the systemic circuit in order.",
+    "instruction": "Use the up and down buttons to reconstruct the blood path, starting at the left ventricle.",
+    "items": [
+      [
+        "t",
+        "Tissue capillaries"
+      ],
+      [
+        "v",
+        "Systemic veins"
+      ],
+      [
+        "l",
+        "Left ventricle"
+      ],
+      [
+        "r",
+        "Right atrium"
+      ],
+      [
+        "a",
+        "Aorta and systemic arteries"
+      ]
+    ],
+    "correct": [
+      "l",
+      "a",
+      "t",
+      "v",
+      "r"
+    ],
+    "hint": "Start with left ventricular ejection and end with return to the right atrium.",
+    "explain": "In the systemic circuit, blood leaves the left ventricle through the aorta, travels along arteries to tissue capillaries and returns through systemic veins to the right atrium."
+  },
+  {
+    "section": "Coronary circulation",
+    "type": "single",
+    "figure": "coronary",
+    "figureTitle": "Blood supply to the heart muscle itself",
+    "caption": "Gold lines schematically represent vessels on the heart's surface. The image cannot assess obstructions or disease.",
+    "title": "Which vessels supply blood to the heart muscle (myocardium)?",
+    "instruction": "Do not confuse blood inside the chambers with the supply to the muscle tissue itself.",
+    "options": [
+      [
+        "a",
+        "Venae cavae, directly from their lumens"
+      ],
+      [
+        "b",
+        "Coronary arteries and their branches"
+      ],
+      [
+        "c",
+        "Pulmonary arteries, directly inside the myocardium"
+      ],
+      [
+        "d",
+        "Mitral and tricuspid valves"
+      ]
+    ],
+    "correct": "b",
+    "hint": "These vessels originate in the initial portion of the aorta and supply the myocardium.",
+    "explain": "The coronary arteries and their branches supply the myocardium, which also needs oxygen and nutrients. The drawing does not represent patients' arteries and cannot support clinical assessment."
+  },
+  {
+    "section": "Cardiovascular prevention",
+    "type": "multiple",
+    "figure": "prevention",
+    "figureTitle": "Habits, follow-up and environment",
+    "caption": "Original pictograms illustrate care options without promising absolute prevention or replacing individualized follow-up.",
+    "title": "Which measures are part of recognized cardiovascular prevention strategies?",
+    "instruction": "Select all strategies consistent with public health evidence.",
+    "options": [
+      [
+        "a",
+        "Maintain physical activity adapted to individual circumstances"
+      ],
+      [
+        "b",
+        "Avoid tobacco and exposure to smoke"
+      ],
+      [
+        "c",
+        "Monitor blood pressure when indicated"
+      ],
+      [
+        "d",
+        "Stop medication without professional advice when there are no symptoms"
+      ],
+      [
+        "e",
+        "Rely only on heart rate to rule out disease"
+      ]
+    ],
+    "correct": [
+      "a",
+      "b",
+      "c"
+    ],
+    "hint": "Prevention involves habits, appropriate assessments and professional follow-up when needed.",
+    "explain": "Appropriate physical activity, avoiding smoking and monitoring risk factors such as blood pressure are widely recommended. Medication decisions require clinical guidance, and heart rate alone does not rule out disease."
+  }
+];
+var answer=Object.create(null),checked=Object.create(null),firstTry=Object.create(null),index=0,reduceMotion=false;
+function wrapSvg(title,desc,body){
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 370" role="img" aria-labelledby="plateSvgTitle plateSvgDesc"><title id="plateSvgTitle">'+title+'</title><desc id="plateSvgDesc">'+desc+'</desc>'+
+ '<rect x="1" y="1" width="538" height="368" fill="#fff8ed" stroke="#d2bdb3"/>'+
+ '<path d="M30 40H510M30 328H510" stroke="#d6c0b7"/>'+
+ '<text x="29" y="25" font-family="monospace" font-size="11" fill="#795665">HEART ATLAS · EDUCATIONAL DIAGRAM</text>'+
+ body+'<text x="30" y="351" font-family="monospace" font-size="11" fill="#8c6a6b">NOT TO SCALE · NOT A CLINICAL EXAM</text></svg>';
+}
+function text(x,y,t,color,size){return '<text x="'+x+'" y="'+y+'" font-family="system-ui,sans-serif" font-size="'+(size||14)+'" fill="'+(color||'#514351')+'">'+t+'</text>';}
+function arrow(x1,y1,x2,y2,c){return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+c+'" stroke-width="7" stroke-linecap="round"/><path d="M'+x2+' '+y2+'l-13 -9v18z" fill="'+c+'" transform="rotate('+(Math.atan2(y2-y1,x2-x1)*180/Math.PI)+' '+x2+' '+y2+')"/>';}
+function heartBase(){
+ return '<path d="M248 89C209 52 157 72 152 126C144 202 203 286 266 320C335 273 397 184 384 120C375 76 326 58 281 99Z" fill="#dcacaa" stroke="#9d5965" stroke-width="4"/>'+
+ '<path d="M267 113C251 166 265 251 266 307" fill="none" stroke="#fff1df" stroke-width="5"/>'+
+ '<path d="M165 180Q216 160 261 185M274 179Q329 159 373 178" fill="none" stroke="#fbe2ce" stroke-width="4"/>';
+}
+function art(kind){
+ var body='', blue='#3d7884',red='#9a425b', gold='#b18555',dark='#4d4050';
+ if(kind==='chambers'){
+  body=heartBase()+'<path d="M175 104C188 99 222 105 244 132L245 178Q209 165 166 181Z" fill="#6f9aa2" opacity=".85"/>'+
+   '<path d="M167 188Q220 170 254 199L259 287Q207 253 179 210Z" fill="#427d8a" opacity=".86"/>'+
+   '<path d="M288 129Q327 94 362 111L369 174Q323 157 278 180Z" fill="#cb8f91"/>'+
+   '<path d="M282 198Q319 167 370 191Q349 256 273 306Z" fill="#9d485c"/>'+
+   '<g font-family="Georgia,serif" font-size="26" fill="white" text-anchor="middle"><text x="207" y="143">A</text><text x="214" y="231">B</text><text x="324" y="145">C</text><text x="321" y="231">D</text></g>'+
+   text(30,93,"Frontal view")+text(30,119,"Anatomical right")+text(391,119,"Anatomical")+text(391,140,"left");
+ }
+ else if(kind==='venous'){
+  body='<rect x="315" y="80" width="166" height="225" rx="75" fill="#ebd0c9" stroke="#bd9291"/>'+
+   '<path d="M390 70V143M390 286V214" stroke="'+blue+'" stroke-width="33" stroke-linecap="round"/>'+
+   '<path d="M390 151Q430 143 435 185Q430 232 390 228Q354 224 350 188Q355 150 390 151Z" fill="#75a6af" stroke="#396f7c" stroke-width="4"/>'+
+   '<path d="M390 232V284" stroke="'+blue+'" stroke-width="12"/>'+
+   text(26,77,"Superior vena cava",dark,16)+arrow(220,89,356,90,blue)+
+   text(26,247,"Inferior vena cava",dark,16)+arrow(220,267,356,267,blue)+
+   text(343,195,"ATRIUM",dark,16)+text(343,215,"RIGHT",dark,16);
+ }
+ else if(kind==='pulmonary'){
+  body='<path d="M70 123Q100 75 134 121L149 230Q100 251 62 224Z" fill="#e9c7c7" stroke="#b57882" stroke-width="3"/>'+
+   '<path d="M398 120Q439 77 467 127L476 226Q444 252 393 228Z" fill="#e9c7c7" stroke="#b57882" stroke-width="3"/>'+
+   '<path d="M267 154C226 126 208 173 223 217Q245 259 270 274Q300 252 315 211C325 166 295 129 267 154Z" fill="#ca9498" stroke="#874359" stroke-width="4"/>'+
+   '<path d="M256 186L164 134L117 164M286 186L384 133L433 170" fill="none" stroke="'+blue+'" stroke-width="13" stroke-linecap="round"/>'+
+   '<path d="M115 207L202 254L244 228M427 208L340 253L291 233" fill="none" stroke="'+red+'" stroke-width="13" stroke-linecap="round"/>'+
+   text(70,70,"LUNG")+text(391,70,"LUNG")+text(236,307,"HEART")+
+   text(20,286,"Blue: outflow to lungs",blue,12)+text(305,286,"Red: return",red,12);
+ }
+ else if(kind==='valve'){
+  body='<rect x="147" y="65" width="243" height="97" rx="45" fill="#e6b7b3" stroke="#aa6775" stroke-width="4"/>'+
+   '<path d="M147 248Q153 182 240 191H308Q385 191 390 250Q371 305 263 310Q163 292 147 248Z" fill="#a14d62" stroke="#873f55" stroke-width="4"/>'+
+   '<path d="M264 153V194" stroke="'+red+'" stroke-width="30"/>'+
+   '<path d="M224 175Q260 208 267 185Q282 210 315 175" fill="#f7e3ce" stroke="#9d6e65" stroke-width="3"/>'+
+   '<path d="M261 115V148" stroke="#fff3e5" stroke-width="6"/>'+
+   text(178,112,"LEFT ATRIUM")+text(183,267,"LEFT VENTRICLE",'#fff5e6')+
+   text(28,183,"VALVE ?",'#8c4b62',19)+'<path d="M125 177L216 177" stroke="'+gold+'" stroke-width="3" stroke-dasharray="5 5"/>';
+ }
+ else if(kind==='ejection'||kind==='filling'){
+  var ejec=kind==='ejection';
+  body='<rect x="63" y="90" width="182" height="92" rx="40" fill="#e0b9b4" stroke="#ad7581" stroke-width="3"/>'+
+   '<rect x="294" y="90" width="182" height="92" rx="40" fill="#e0b9b4" stroke="#ad7581" stroke-width="3"/>'+
+   '<path d="M83 205Q55 299 154 311Q250 297 227 205Z" fill="#709ba5" stroke="#3d7884" stroke-width="3"/>'+
+   '<path d="M314 205Q290 297 386 311Q485 299 454 205Z" fill="#b66370" stroke="#913e54" stroke-width="3"/>'+
+   '<path d="M152 92V57M383 92V57" stroke="'+red+'" stroke-width="14"/>'+
+   (ejec?'<path d="M152 196V80M385 196V80" stroke="#fff1dd" stroke-width="6" stroke-dasharray="9 7"/>':
+   '<path d="M152 114V240M385 114V240" stroke="#fff1dd" stroke-width="6" stroke-dasharray="9 7"/>')+
+   text(98,135,"RIGHT ATR.",dark,15)+text(331,135,"LEFT ATR.",dark,15)+
+   text(118,273,"RV",'#fff',17)+text(350,273,"LV",'#fff',17)+
+   text(57,333,ejec?"AV closed · Outlets open":"AV open · Outlets closed",dark,16);
+ }
+ else if(kind==='ecg'){
+  body='<g stroke="#e7d5c7" stroke-width="1"><path d="M36 88H505M36 138H505M36 188H505M36 238H505M36 288H505M65 65V310M135 65V310M205 65V310M275 65V310M345 65V310M415 65V310M485 65V310"/></g>'+
+   '<path d="M40 214H91Q110 158 133 214H194L211 234L231 119L249 285L268 214H338Q367 166 402 214H501" stroke="'+red+'" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+
+   '<g font-family="Georgia,serif" font-size="21" fill="'+dark+'"><text x="112" y="145">P</text><text x="220" y="83">QRS</text><text x="361" y="146">T</text></g>'+
+   text(54,317,"Baseline",dark,13);
+ }
+ else if(kind==='conduction'){
+  body=heartBase()+
+   '<circle cx="185" cy="116" r="13" fill="#f6d481" stroke="#755c51" stroke-width="3"/>'+
+   '<circle cx="255" cy="177" r="12" fill="#f6d481" stroke="#755c51" stroke-width="3"/>'+
+   '<path d="M185 116Q232 122 255 177L268 233L233 277M268 233L316 274" fill="none" stroke="'+gold+'" stroke-width="8" stroke-linecap="round" stroke-dasharray="7 6"/>'+
+   text(28,104,"SA NODE",dark,16)+'<path d="M98 108L170 116" stroke="'+gold+'" stroke-width="2"/>'+
+   text(342,173,"AV NODE",dark,16)+'<path d="M335 171L269 177" stroke="'+gold+'" stroke-width="2"/>'+
+   text(30,307,"Ventricular distribution",dark,13)+'<path d="M196 299L230 278" stroke="'+gold+'" stroke-width="2"/>';
+ }
+ else if(kind==='pressure'){
+  body='<path d="M65 65V289H487" fill="none" stroke="#6b6263" stroke-width="3"/>'+
+   '<path d="M65 235C130 238 154 238 175 203C195 153 240 116 291 125C335 134 369 198 403 223C436 243 457 240 480 236" fill="none" stroke="'+red+'" stroke-width="6"/>'+
+   '<path d="M65 161C160 163 185 172 222 174C252 178 286 169 310 174C354 179 376 171 480 170" fill="none" stroke="'+blue+'" stroke-width="5" stroke-dasharray="12 7"/>'+
+   '<path d="M201 73V290" stroke="'+gold+'" stroke-width="3" stroke-dasharray="5 7"/>'+
+   '<circle cx="201" cy="172" r="8" fill="'+gold+'" stroke="#fff8ed" stroke-width="3"/>'+
+   text(70,54,"Relative pressure (conceptual)",dark,15)+
+   text(280,95,"Left ventricle",red,14)+text(342,150,'Aorta',blue,14)+
+   text(182,316,"Time →",dark,13);
+ }
+ else if(kind==='systemic'){
+  body='<g fill="#efe4d6" stroke="#c6a79f" stroke-width="3"><rect x="30" y="132" rx="19" width="126" height="94"/><rect x="212" y="61" rx="19" width="115" height="86"/><rect x="377" y="132" rx="19" width="125" height="94"/><rect x="211" y="254" rx="19" width="115" height="63"/></g>'+
+   '<path d="M155 161Q175 90 213 90M328 105Q375 110 383 151" fill="none" stroke="'+red+'" stroke-width="10" stroke-linecap="round"/>'+
+   '<path d="M440 231Q434 282 328 286M211 285Q113 285 95 229" fill="none" stroke="'+blue+'" stroke-width="10" stroke-linecap="round"/>'+
+   text(56,172,"LV",dark,23)+text(231,95,'AORTA',dark,13)+text(395,167,"TISSUES",dark,13)+text(229,282,"VEINS",dark,13)+text(59,202,"RIGHT ATR. ←",dark,12)+
+   text(28,53,"Order from LV to right atrium",dark,14);
+ }
+ else if(kind==='coronary'){
+  body=heartBase()+
+   '<path d="M279 108Q286 150 302 169Q345 191 340 241M283 150Q250 166 239 199Q226 236 204 249M304 182Q272 195 272 252M231 206Q205 189 190 193" fill="none" stroke="'+gold+'" stroke-width="8" stroke-linecap="round"/>'+
+   '<g fill="#f8df91" stroke="#a67948" stroke-width="2"><circle cx="302" cy="169" r="6"/><circle cx="239" cy="199" r="6"/><circle cx="340" cy="241" r="6"/></g>'+
+   text(27,100,"Coronary",dark,16)+text(27,122,"circulation",dark,16)+text(27,144,"branches",dark,16)+
+   '<path d="M120 135L232 197" stroke="'+gold+'" stroke-width="3"/>';
+ }
+ else if(kind==='prevention'){
+  body='<g fill="#e9d9cc" stroke="#aa8f83" stroke-width="3"><circle cx="121" cy="140" r="81"/><circle cx="270" cy="140" r="81"/><circle cx="418" cy="140" r="81"/></g>'+
+   '<g stroke="'+blue+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="8" fill="none"><circle cx="113" cy="93" r="14"/><path d="M119 116L133 157L165 174M130 158L95 190M112 136L82 152"/></g>'+
+   '<path d="M248 88L294 184M302 93L242 179" stroke="'+red+'" stroke-width="11" stroke-linecap="round"/>'+
+   '<path d="M244 98L296 98L296 166L244 166Z" fill="none" stroke="'+red+'" stroke-width="5"/>'+
+   '<rect x="381" y="101" width="74" height="80" rx="9" fill="#fff6ea" stroke="'+gold+'" stroke-width="4"/>'+
+   '<path d="M393 126H444M393 146H444" stroke="'+gold+'" stroke-width="5"/>'+
+   text(72,254,"ACTIVITY",dark,15)+text(226,254,"NO TOBACCO",dark,15)+text(367,254,"MONITOR",dark,15)+
+   text(112,283,"Complementary measures, not individual guarantees",dark,13);
+ }
+ return wrapSvg("Plate: "+questions[index].figureTitle,questions[index].caption,body);
+}
+function chosen(q){
+ if(q.type==='sequence'){return (answer[index]||q.items.map(function(x){return x[0];})).slice();}
+ return q.type==='multiple'?(answer[index]||[]).slice():(answer[index]||'');
+}
+function equal(a,b){
+ if(Array.isArray(a)&&Array.isArray(b)){
+  if(a.length!==b.length)return false;
+  return a.slice().sort().join('|')===b.slice().sort().join('|');
+ }
+ return a===b;
+}
+function correctCount(){return questions.filter(function(q,i){return checked[i]&&checked[i].ok;}).length;}
+function reviewedCount(){return Object.keys(checked).length;}
+function updateProgress(){
+ var done=reviewedCount();
+ $('progressStep').textContent="QUESTION "+String(index+1).padStart(2,'0')+' / '+total;
+ $('progressDone').textContent=done+" of "+total+" checked";
+ $('progressFill').style.width=(done*100/total)+'%';
+ $('progressBar').setAttribute('aria-valuenow',String(done));
+ $('progressTopic').textContent=questions[index].section;
+}
+function updateSelections(){
+ Array.prototype.forEach.call($('answerMount').querySelectorAll('.option'),function(el){el.classList.toggle('selected',!!el.querySelector('input').checked);});
+}
+function render(focus){
+ var q=questions[index],isSequence=q.type==='sequence';
+ $('summaryScreen').hidden=true;$('questionScreen').hidden=false;
+ $('plateNum').textContent="PLATE "+String(index+1).padStart(2,'0');
+ $('plateLabel').textContent=q.section.toUpperCase();
+ $('platePicture').innerHTML=art(q.figure);
+ $('plateCaption').textContent=q.caption;
+ $('questionSection').textContent=String(index+1).padStart(2,'0')+' / '+q.section.toUpperCase();
+ $('questionType').textContent=isSequence?"ORDERING":q.type==='multiple'?"MULTIPLE SELECTION":"SINGLE CHOICE";
+ $('questionTitle').textContent=q.title;
+ $('questionInstruction').textContent=q.instruction;
+ $('answerHelp').textContent=isSequence?"Use ↑ and ↓ to move each step.":q.type==='multiple'?"Select one or more answers before checking.":"Choose one answer and check it.";
+ var mount=$('answerMount');mount.replaceChildren();
+ if(isSequence){
+  var ul=document.createElement('ol');ul.className='sequence';ul.setAttribute('aria-label',"Steps in editable order");
+  var current=chosen(q);
+  current.forEach(function(id,j){
+   var li=document.createElement('li');li.className='sequence-item';
+   var n=document.createElement('span');n.className='num';n.textContent=String(j+1).padStart(2,'0');
+   var lab=document.createElement('span');lab.className='label';lab.textContent=q.items.find(function(it){return it[0]===id;})[1];
+   var group=document.createElement('span');group.className='order-buttons';
+   [-1,1].forEach(function(delta){
+    var b=document.createElement('button');b.type='button';b.textContent=delta<0?'↑':'↓';b.disabled=delta<0?j===0:j===current.length-1;
+    b.dataset.position=String(j);b.dataset.delta=String(delta);
+    b.setAttribute('aria-label',(delta<0?"Move up: ":"Move down: ")+lab.textContent);
+    group.appendChild(b);
+   });
+   li.appendChild(n);li.appendChild(lab);li.appendChild(group);ul.appendChild(li);
+  });mount.appendChild(ul);
+ }else{
+  var field=document.createElement('fieldset');field.className='answers';
+  var legend=document.createElement('legend');legend.textContent=q.type==='multiple'?"Select all correct answers":"Choose the answer";field.appendChild(legend);
+  var opts=document.createElement('div');opts.className='options';
+  q.options.forEach(function(opt){
+   var lab=document.createElement('label');lab.className='option';
+   var inp=document.createElement('input');inp.type=q.type==='multiple'?'checkbox':'radio';inp.name='q'+index;inp.value=opt[0];
+   inp.checked=q.type==='multiple'?chosen(q).indexOf(opt[0])!==-1:chosen(q)===opt[0];
+   var label=document.createElement('span');label.className='option-copy';label.textContent=opt[1];
+   lab.appendChild(inp);lab.appendChild(label);opts.appendChild(lab);
+  });field.appendChild(opts);mount.appendChild(field);updateSelections();
+ }
+ var state=checked[index];var fb=$('feedback');
+ fb.hidden=!state;fb.className='feedback'+(state&&state.ok?' correct':'');
+ if(state){
+  fb.replaceChildren();
+  var strong=document.createElement('strong');strong.textContent=state.ok?"Correct: you identified the essential relationship.":"Not yet. Examine the plate again.";
+  var detail=document.createElement('p');detail.textContent=state.ok?q.explain:q.hint+' '+q.explain;
+  fb.appendChild(strong);fb.appendChild(detail);
+  var small=document.createElement('p');small.className='feedback-extra';small.textContent=state.ok?"Answer checked. You can advance or go back to review.":"You can change your answer and check again, or advance and review later.";
+  fb.appendChild(small);
+ }
+ $('previousButton').disabled=index===0;
+ $('checkButton').textContent=state?"Try again":"Check answer";
+ $('nextButton').disabled=!state;
+ $('nextButton').textContent=index===total-1?"View result →":"Next question →";
+ updateProgress();
+ if(focus){$('questionTitle').focus();$('questionScreen').scrollIntoView({block:'start',behavior:reduceMotion?'auto':'smooth'});}
+}
+function invalidate(){if(checked[index])delete checked[index];$('feedback').hidden=true;$('checkButton').textContent="Check answer";$('nextButton').disabled=true;updateProgress();}
+$('answerMount').addEventListener('change',function(e){
+ var input=e.target;
+ if(!input.matches('input'))return;
+ var q=questions[index];
+ if(q.type==='multiple'){answer[index]=Array.prototype.map.call($('answerMount').querySelectorAll('input:checked'),function(it){return it.value;});}
+ else{answer[index]=input.value;}
+ invalidate();updateSelections();
+});
+$('answerMount').addEventListener('click',function(e){
+ var b=e.target.closest('button[data-position]');if(!b)return;
+ var q=questions[index],current=chosen(q);
+ var pos=Number(b.dataset.position),next=pos+Number(b.dataset.delta);
+ if(next<0||next>=current.length)return;
+ var temp=current[pos];current[pos]=current[next];current[next]=temp;answer[index]=current;
+ invalidate();render(false);
+ var selector='button[data-position="'+next+'"][data-delta="'+b.dataset.delta+'"]';
+ var focusButton=$('answerMount').querySelector(selector);if(focusButton&&!focusButton.disabled)focusButton.focus();
+});
+$('checkButton').addEventListener('click',function(){
+ if(checked[index]){invalidate();$('questionTitle').focus();return;}
+ var q=questions[index],value=chosen(q),missing=q.type==='sequence'?false:q.type==='multiple'?value.length===0:!value;
+ if(missing){$('feedback').hidden=false;$('feedback').className='feedback';$('feedback').textContent="Select an answer before checking.";return;}
+ var ok=q.type==='sequence'?value.length===q.correct.length&&value.every(function(id,i){return id===q.correct[i];}):equal(value,q.correct);
+ if(firstTry[index]===undefined)firstTry[index]=ok;
+ checked[index]={ok:ok};
+ render(false);
+});
+$('previousButton').addEventListener('click',function(){if(index>0){index--;render(true);}});
+$('nextButton').addEventListener('click',function(){
+ if(!checked[index])return;
+ if(index===total-1){showSummary();return;}
+ index++;render(true);
+});
+function showSummary(){
+ $('questionScreen').hidden=true;$('summaryScreen').hidden=false;
+ $('progressStep').textContent="REVIEW COMPLETE";
+ $('progressTopic').textContent="Summary of the cardiac journey";
+ $('totalReviewed').textContent=String(reviewedCount())+' / '+total;
+ $('totalMastered').textContent=String(correctCount())+' / '+total;
+ $('totalFirst').textContent=String(Object.keys(firstTry).filter(function(k){return firstTry[k]===true;}).length)+' / '+total;
+ var list=$('reviewList');list.replaceChildren();
+ questions.forEach(function(q,i){
+  var li=document.createElement('li');li.className='review-item';
+  var block=document.createElement('div');
+  var strong=document.createElement('strong');strong.textContent=String(i+1).padStart(2,'0')+'. '+q.section;
+  var p=document.createElement('p');p.textContent=checked[i]?(checked[i].ok?"Correct. ":"Needs review. ")+q.explain:"Not yet checked. "+q.explain;
+  block.appendChild(strong);block.appendChild(p);
+  var b=document.createElement('button');b.type='button';b.textContent="Review plate";b.dataset.review=String(i);
+  li.appendChild(block);li.appendChild(b);list.appendChild(li);
+ });
+ $('summaryTitle').focus();$('summaryScreen').scrollIntoView({block:'start',behavior:reduceMotion?'auto':'smooth'});
+}
+$('reviewList').addEventListener('click',function(e){var b=e.target.closest('button[data-review]');if(!b)return;index=Number(b.dataset.review);render(true);});
+$('restartButton').addEventListener('click',function(){answer=Object.create(null);checked=Object.create(null);firstTry=Object.create(null);index=0;render(true);});
+$('reviewFirstButton').addEventListener('click',function(){index=0;render(true);});
+$('motionToggle').addEventListener('click',function(){reduceMotion=!reduceMotion;document.body.classList.toggle('motion-reduce',reduceMotion);this.setAttribute('aria-pressed',String(reduceMotion));this.textContent=reduceMotion?"Restore motion":"Reduce motion";});
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){reduceMotion=true;document.body.classList.add('motion-reduce');$('motionToggle').setAttribute('aria-pressed','true');$('motionToggle').textContent="Restore motion";}
+if(questions.length!==total){throw new Error("Inconsistent question count");}
+render(false);
+})();
+</script>
+</body>
+</html>
