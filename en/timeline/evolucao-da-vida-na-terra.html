@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep Time | Evolution of Life on Earth</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#213b36;--dark:#112d2b;--leaf:#70d0b3;--ink:#213b36;--pale:#f3f7ed;--paper:#fffdf7;--line:#cbd9ca;background:#f3f7ed}
+*{box-sizing:border-box}body{margin:0;min-width:320px;background:#f3f7ed}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #e6a538;outline-offset:3px}button:disabled{opacity:.39;cursor:not-allowed}
+.wrap{max-width:1380px;padding:clamp(13px,2.8vw,36px);margin:0 auto}
+.hero{border-radius:25px;background:radial-gradient(ellipse at 85% 0%,#2e6758,transparent 55%),#112d2b;color:white;padding:clamp(22px,4vw,48px);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-70px;top:-90px;width:340px;height:340px;border:2px solid #a4f2c627;border-radius:50%;box-shadow:0 0 0 40px #a4f2c608,0 0 0 84px #a4f2c608;pointer-events:none}
+.eyebrow{font-size:.72rem;letter-spacing:.23em;color:#b3e4cf;text-transform:uppercase;font-weight:850;margin:0 0 13px}
+.hero h1{font-family:Georgia,serif;font-size:clamp(2rem,5vw,4.45rem);line-height:1.07;letter-spacing:-.04em;max-width:850px;margin:0}
+.hero p:last-child{max-width:760px;line-height:1.67;color:#d9ebdf;margin:14px 0 0}
+.clockarea{background:#fffdf7;border:1px solid #b3cfbf;margin:-12px clamp(10px,2vw,24px) 18px;padding:20px clamp(14px,2vw,24px) 15px;position:relative;z-index:1;border-radius:14px;box-shadow:0 8px 26px #1d4c3a16}
+.clockhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.clockhead h2{font-size:1rem;margin:0;color:#244c40}
+.clockhead strong{font:900 1.3rem ui-monospace,Consolas,monospace;color:#1c6050}
+.clockhead p{color:#556a60;font-size:.83rem;line-height:1.55;margin:7px 0 0}
+.timebar{position:relative;height:24px;background:linear-gradient(to right,#3d5f77 0%,#3d5f77 88.28%,#8dbe76 88.28%,#8dbe76 94.52%,#d6ad70 94.52%,#d6ad70 98.565%,#8a7fc3 98.565%,#8a7fc3 100%);border-radius:7px;margin:19px 0 7px;border:1px solid #9db2a7}
+.timebar:before{content:"";position:absolute;top:-6px;bottom:-6px;left:var(--position,0%);width:3px;background:#132c26;z-index:2;box-shadow:0 0 0 2px white;transform:translateX(-1px)}
+.timebar:after{content:"";position:absolute;left:var(--position,0%);top:-12px;border:7px solid transparent;border-top-color:#132c26;transform:translateX(-7px)}
+.timeaxis{display:flex;justify-content:space-between;font:750 .69rem ui-monospace,Consolas,monospace;color:#56665f}
+.work{display:grid;grid-template-columns:275px minmax(0,1fr);gap:18px;align-items:start}
+.strata{background:#e7ede3;border:1px solid #c9d7c7;border-radius:17px;padding:18px 13px;position:relative}
+.strata h2,.educate h2{font-size:1.05rem;margin:0 5px 7px}
+.strata>p{color:#62736a;font-size:.81rem;line-height:1.55;margin:0 5px 15px}
+.era-filters{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:13px}
+.era-filter{border:1px solid #94ac98;border-radius:9px;background:#fffdf7;color:#2b5146;min-height:43px;font-size:.73rem;font-weight:830;padding:7px}
+.era-filter[aria-pressed="true"]{background:#214b42;color:#fff;border-color:#214b42}
+.strata-list{max-height:605px;overflow-y:auto;display:grid;gap:6px;padding:3px 1px 5px;scrollbar-color:#7b9e8c transparent}
+.stratum{border:1px solid #bdcec0;border-left:7px solid var(--era,#7bac9b);border-radius:9px;padding:9px 10px;background:#fffdf7;min-height:59px;text-align:left;color:#294c42}
+.stratum[aria-current="true"]{background:#1d483e;color:#fff;border-color:#1d483e;box-shadow:inset 0 0 0 2px var(--era)}
+.stratum .age{display:block;font:780 .7rem ui-monospace,Consolas,monospace;opacity:.8}
+.stratum .name{display:block;font-size:.83rem;font-weight:850;line-height:1.25;margin-top:3px}
+.stratum.seen:not([aria-current="true"]){background:#ecf6ee}
+.strata-bottom{margin-top:13px;padding-top:12px;border-top:1px solid #b2c9b6}
+.count{font-size:.78rem;font-weight:800;color:#49645a}.fillbar{height:8px;background:#cfdecf;border-radius:99px;overflow:hidden;margin:9px 0}.fillbar span{display:block;height:100%;width:6%;background:#398c73;transition:width .2s}
+.reset{border:0;background:transparent;color:#1b6b62;text-decoration:underline;font-weight:780;padding:9px 0}
+.fossil{background:white;border:1px solid #c9d7c7;border-radius:17px;overflow:hidden}
+.fossil-head{padding:clamp(17px,3vw,30px) clamp(17px,3vw,33px) 0}
+.overline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#587268;font:850 .75rem ui-monospace,Consolas,monospace;letter-spacing:.09em}
+.era-pill{background:#e0f1e7;color:#245b46;padding:7px 10px;border-radius:99px;font-family:system-ui,sans-serif;font-size:.75rem;letter-spacing:0}
+.fossil h2{font-family:Georgia,serif;letter-spacing:-.027em;line-height:1.12;font-size:clamp(1.7rem,3.5vw,3.1rem);margin:17px 0 6px;color:#173f35}
+.fossil-date{margin:0 0 15px;color:#8a5c39;font-size:.9rem;font-weight:840}
+.specimen{position:relative;display:grid;place-items:center;min-height:290px;isolation:isolate;background:radial-gradient(circle at 50% 40%,#e3f0df,transparent 56%),repeating-linear-gradient(175deg,#eef2e7 0 26px,#e7ede0 27px 29px);border-block:1px solid #c9dccb}
+.specimen:before{content:"";position:absolute;inset:18px;pointer-events:none;border:1px dashed #9eb8a7;border-radius:50% 47% 53% 44%;opacity:.7}
+.specimen svg{width:min(91%,500px);height:275px;color:#285e52;position:relative;z-index:1;filter:drop-shadow(7px 10px 0 #6f9b7b16)}
+.specimen-label{position:absolute;left:16px;top:13px;font:850 .7rem ui-monospace,monospace;letter-spacing:.12em;color:#5c8675}
+.specimen-label.end{left:auto;top:auto;right:16px;bottom:12px}
+.facts{padding:clamp(17px,3vw,31px)}
+.facts .description{font-size:1rem;line-height:1.73;color:#364f46;margin:0 0 17px}
+.factpair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fact{border-radius:11px;border:1px solid #d7e3d6;background:#f8faf4;padding:14px}
+.fact b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#327561;margin-bottom:7px}
+.fact p{margin:0;color:#4c6356;font-size:.88rem;line-height:1.59}
+.source{font-size:.8rem;color:#56665d;line-height:1.6;margin:15px 0}
+.source a{color:#12675d;font-weight:800;overflow-wrap:anywhere}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:11px}
+.actions button{border:1px solid #2d6656;background:transparent;color:#245c4d;padding:11px 15px;min-height:44px;border-radius:10px;font-weight:850}
+.actions button:last-child{background:#275b4d;color:white}
+.educate{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.branch,.quiz{background:#fffdf8;border:1px solid #cbd9ca;border-radius:17px;padding:clamp(17px,2.6vw,27px)}
+.educate p{color:#536a60;line-height:1.58;font-size:.88rem;margin:8px 0 15px}
+.branch-illustration{display:block;width:100%;height:135px;color:#438b74;background:#ecf4e9;border-radius:11px;border:1px solid #d3e5d5;padding:10px}
+.branch-choices{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.branch-choices button{border:1px solid #8db2a0;border-radius:9px;background:#eff7ee;padding:9px 11px;min-height:44px;color:#265748;font-size:.8rem;font-weight:830}
+.branch-choices button[aria-pressed="true"]{background:#225847;color:#fff}
+.branch-explain{font-size:.86rem!important;background:#e7f3e9;border-left:4px solid #4d9f7c;padding:12px;border-radius:0 8px 8px 0;min-height:75px;margin:0!important}
+.quiz h2{margin-bottom:6px}
+.question{border:0;border-top:1px solid #d6dfd5;margin:15px 0 0;padding:12px 0 0}
+.question legend{font-weight:830;color:#244e42;font-size:.88rem;line-height:1.4;padding:0 4px}
+.options{display:flex;flex-wrap:wrap;gap:8px;margin:11px 0}
+.option{border:1px solid #a7bfae;border-radius:9px;background:#f0f7f0;min-height:42px;color:#235444;padding:8px 12px;font-size:.84rem;font-weight:800}
+.option[aria-pressed="true"]{background:#234f41;color:#fff}
+.feedback{font-size:.8rem!important;line-height:1.48!important;margin:8px 0!important;color:#895837!important}
+.feedback.good{color:#196c48!important}
+.finalnote{padding:17px 2px 4px;color:#60746b;font-size:.8rem;line-height:1.66}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:1000px){.work{grid-template-columns:1fr}.strata-list{display:flex;overflow-x:auto;overflow-y:hidden;max-height:none;padding:7px 2px 15px}.stratum{flex:0 0 155px;scroll-snap-align:center}.strata{padding:15px}.era-filters{display:flex;flex-wrap:wrap}.strata-bottom{margin-top:3px}.educate{grid-template-columns:1fr}}
+@media(max-width:580px){.wrap{padding:11px}.hero{border-radius:13px;padding:23px 18px}.clockarea{padding:20px 12px 13px;margin:-9px 7px 15px}.timeaxis{font-size:.6rem}.strata{border-radius:12px}.fossil-head,.facts{padding:18px}.fossil h2{font-size:1.9rem}.specimen{min-height:215px}.specimen svg{height:205px}.factpair{grid-template-columns:1fr}.actions button{padding:11px 10px}.educate{gap:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero"><p class="eyebrow">Virtual museum of paleobiology · deep time</p><h1>Evolution of Life on Earth</h1><p>A journey through 4.6 billion years, from microorganisms and ancient seas to forests, dinosaurs and today's diversity. Explore different branches of life rather than imagining a ladder ending in humans.</p></header>
+<section class="clockarea" aria-label="Proportional geological time scale">
+ <div class="clockhead"><div><h2>If Earth's history lasted only 24 hours...</h2><p>The marker shows the approximate time of the selected event. Unlike the event list, the scale below is proportional to time.</p></div><strong id="earth-clock">00:00:00</strong></div>
+ <div id="timebar" class="timebar" role="img" aria-label="Proportional scale of Earth's history, from formation to the present"></div>
+ <div class="timeaxis"><span>00h · formation</span><span>12h</span><span>24h · present</span></div>
+</section>
+<div class="work">
+<aside class="strata" aria-label="Geological time column"><h2>Layers of time</h2><p>Filter broad time divisions. Use ↑ ↓, Home and End in the list to navigate the discoveries.</p>
+ <div class="era-filters" id="era-filters" role="group" aria-label="Filter time divisions"></div>
+ <nav class="strata-list" id="strata-list" aria-label="Milestones of life's evolution, from oldest to newest"></nav>
+ <div class="strata-bottom"><span class="count" id="visited-count">1 of 17 milestones explored</span><div id="visited-meter" class="fillbar" role="progressbar" aria-label="Milestones visited" aria-valuemin="0" aria-valuemax="17" aria-valuenow="1"><span id="visited-fill"></span></div><button type="button" class="reset" id="restart">Restart exploration</button></div>
+</aside>
+<section class="fossil" aria-labelledby="fossil-title"><div class="fossil-head"><div class="overline"><span id="fossil-number">SPECIMEN 01 / 17</span><span class="era-pill" id="fossil-era">Precambrian</span></div>
+ <h2 id="fossil-title">The formation of Earth</h2><p class="fossil-date" id="fossil-date">c. 4.6 billion years ago</p></div>
+ <div class="specimen"><span class="specimen-label">EDUCATIONAL DIAGRAM</span><svg viewBox="0 0 420 300" role="img" aria-labelledby="specimen-title specimen-desc"><title id="specimen-title">Original illustration</title><desc id="specimen-desc">Schematic drawing, not to scale.</desc><defs>
+<symbol id="life-planet" viewBox="0 0 420 300"><g fill="none" stroke="currentColor" stroke-width="5"><circle cx="208" cy="145" r="112"/><path d="M130 60q-35 55 4 77l40-8 36 34-12 62m53-174-21 50 47 23 37 58-42 51m-169-20 42-8 15 36m38-207q66 102 1 220"/><ellipse cx="208" cy="145" rx="58" ry="112"/><path d="M96 145h224M120 82h177M120 209h177"/></g></symbol>
+<symbol id="life-microbes" viewBox="0 0 420 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><ellipse cx="136" cy="140" rx="43" ry="72" transform="rotate(-24 136 140)"/><ellipse cx="260" cy="135" rx="57" ry="34" transform="rotate(19 260 135)"/><circle cx="209" cy="230" r="36"/><path d="M128 118q22 28 5 58m107-39q26-23 48 7M198 223l16 19m-69-134-32-15m165 38 31-21M93 188l-35 19"/></g></symbol>
+<symbol id="life-oxygen" viewBox="0 0 420 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M62 228q53-35 107 0t106 0t87 0M74 199q59-29 113 0t108 0t57 0"/><circle cx="136" cy="117" r="27"/><circle cx="252" cy="92" r="30"/><circle cx="270" cy="155" r="18"/><path d="M136 75V42m0 127v26m70-103-25-18m100 20 39-19m-37 82 26 24M88 118H59"/></g></symbol>
+<symbol id="life-cell" viewBox="0 0 420 300"><g fill="none" stroke="currentColor" stroke-width="5"><path d="M208 38c59-13 130 54 120 119s-83 112-153 99S78 195 88 131 154 48 208 38z"/><circle cx="213" cy="145" r="48"/><circle cx="219" cy="141" r="17"/><path d="M117 91q25-19 41-3m105 126q31 3 37-21M137 198q21-25 44-7M280 92q-25 13-19 36"/></g></symbol>
+<symbol id="life-colony" viewBox="0 0 420 300"><g stroke="currentColor" stroke-width="4" fill="none"><circle cx="208" cy="74" r="32"/><circle cx="152" cy="120" r="32"/><circle cx="262" cy="120" r="32"/><circle cx="208" cy="166" r="32"/><circle cx="152" cy="212" r="32"/><circle cx="262" cy="212" r="32"/><path d="M186 95l-13 8m67 0-13-8m-53 41 15 17m39 0 15-17m-75 61 17-18m45 0 15 18"/></g></symbol>
+<symbol id="life-ediacara" viewBox="0 0 420 300"><g fill="none" stroke="currentColor" stroke-width="5"><path d="M208 250V59M208 95q-63-18-77-55 66 3 77 55zm0 0q66-20 79-55-62 5-79 55zm0 51q-78-13-93-55 74-6 93 55zm0 0q75-15 91-55-66-6-91 55zm0 50q-75-2-102-44 69-16 102 44zm0 0q73-3 101-44-68-15-101 44zM78 250h262"/></g></symbol>
+<symbol id="life-trilobite" viewBox="0 0 420 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M210 44q-79 3-85 70l19 117 66 30 66-30 19-117q-8-67-85-70zM210 44v217M126 112h169M133 137h154M140 165h140M144 190h132M152 217h116"/><path d="M125 110l-29-9m196 9 30-9M134 156l-33 6m185-6 33 6"/></g></symbol>
+<symbol id="life-landplant" viewBox="0 0 420 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M74 253h274M208 249V68M208 104q-81 7-93-51 75-7 93 51zm0 27q86-17 103-74-83-3-103 74zm0 48q-72-2-101-59 76-13 101 59zm0 33q79-8 101-66-76 0-101 66z"/><path d="M208 240q-31-13-53-2m53 0q28-13 55-2"/></g></symbol>
+<symbol id="life-tetrapod" viewBox="0 0 420 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M67 167q70-75 159-54l57 22 51 39-50 35-96 2-65-22-58 34m123-104 29 55-29 37m-48-47-21 48-39 23m206-71 35-26"/><circle cx="294" cy="163" r="6"/><path d="M49 239q55-16 108 0t104 0t101 0"/></g></symbol>
+<symbol id="life-extinction" viewBox="0 0 420 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M55 247q45-58 90-31t73-55 97 57 53 29M78 175h54l21-35 32 30 25-72 44 47 31-24 28 45M187 70l-25-33m25 33 23-37M211 172l13 31m-41 8-25 25m97-34 37 24"/><path d="M55 247h314"/></g></symbol>
+<symbol id="life-dinosaur" viewBox="0 0 420 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M36 202q49-5 77-40l68-20 55-2 36-57 36-12 24 24-13 26-37 10-25 44-45 32-65 5-32 25m70-30-17 50m64-50 20 50M88 186l-32-32M312 94l21 4M48 260h331"/><circle cx="302" cy="91" r="5"/></g></symbol>
+<symbol id="life-mammal" viewBox="0 0 420 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M77 213q13-91 104-88l33-46 44 36 30-15 25 42 36 21-8 53-58 18-77-2-31 22-33-19-52 7z"/><path d="M196 126l-3-55m33 45 32-43m-22 156 23 24m-115-33-10 33M81 210 50 183"/><circle cx="303" cy="158" r="7"/></g></symbol>
+<symbol id="life-bird" viewBox="0 0 420 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M49 173q67 6 128-80l32 40 35-58q43 83 120 98-83 37-153 26-83 23-162-26zM210 132l-20 97 21 37 17-37-17-97M76 173l68 10m132 0 60-10m-145-80-14-34m83 6-16 10"/></g></symbol>
+<symbol id="life-flower" viewBox="0 0 420 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="210" cy="130" r="27"/><ellipse cx="210" cy="69" rx="25" ry="38"/><ellipse cx="210" cy="194" rx="25" ry="38"/><ellipse cx="148" cy="130" rx="38" ry="25"/><ellipse cx="272" cy="130" rx="38" ry="25"/><path d="M210 219v53m0-29q-48-46-78-23 24 35 78 23zm0 0q49-45 79-23-21 34-79 23z"/></g></symbol>
+<symbol id="life-impact" viewBox="0 0 420 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="206" cy="177" r="89"/><path d="M45 35l115 114m-75-14 80 14-13-75M206 88v178M119 177h176M154 108l103 140m0-140L154 248M48 268h323"/><circle cx="206" cy="177" r="20"/></g></symbol>
+<symbol id="life-hominin" viewBox="0 0 420 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="214" cy="73" r="34"/><path d="M207 107l-8 91m-1-45-59 43m59-44 56 47m-56-1-39 74m39-74 63 74M74 274h280"/><path d="M320 70v122m-34-68 34-43 32 43m-66 24 34-40 34 40"/></g></symbol>
+<symbol id="life-human" viewBox="0 0 420 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="210" cy="67" r="32"/><path d="M210 100v103m0-82-72 60m72-60 72 60m-72 22-45 72m45-72 45 72M80 276h260"/><path d="M122 69q-36 22-39 58m213-58q36 23 39 58" stroke-dasharray="8 10"/></g></symbol>
+</defs><use id="specimen-use" href="#life-planet"></use></svg><span class="specimen-label end">ORIGINAL SVG · NOT TO SCALE</span></div>
+ <div class="facts"><p class="description" id="fossil-description"></p><div class="factpair"><div class="fact"><b>Why it mattered</b><p id="fossil-impact"></p></div><div class="fact"><b>What remains uncertain or should not be oversimplified</b><p id="fossil-limits"></p></div></div>
+ <p class="source">Further reading: <a id="fossil-source" href="https://www.nhm.ac.uk/" target="_blank" rel="noopener noreferrer">Scientific source</a></p>
+ <div class="actions"><button type="button" id="previous">← Previous milestone</button><button type="button" id="next">Next milestone →</button></div>
+ </div>
+</section></div>
+<div class="educate">
+<section class="branch" aria-labelledby="branch-title"><h2 id="branch-title">A tree, not a ladder</h2><p>In evolution, species branch from common ancestors, without a hierarchy of “higher” or “lower” organisms. This simplified diagram is not a complete phylogeny.</p>
+ <svg class="branch-illustration" role="img" aria-labelledby="branch-svg-title branch-svg-desc" viewBox="0 0 600 150"><title id="branch-svg-title">Simplified branching evolutionary tree</title><desc id="branch-svg-desc">A common ancestral lineage branches into mammals, dinosaurs including birds, and other lineages. This schematic is not a complete phylogeny.</desc>
+  <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M27 73H142 M142 73L217 28H370 M142 73H390 M142 73L271 126H380"/></g><g font-size="18" fill="#235b46" font-family="system-ui,sans-serif" font-weight="750"><text x="26" y="57">ancestors</text><text x="385" y="27">mammals</text><text x="400" y="64">dinosaurs</text><text x="405" y="88">including birds</text><text x="290" y="143">other branches</text></g>
+ </svg>
+ <div class="branch-choices" id="branch-choices" role="group" aria-label="Explore evolutionary relationships"></div><p class="branch-explain" id="branch-explanation" aria-live="polite">Select an evolutionary relationship to investigate.</p>
+</section>
+<section class="quiz" aria-labelledby="quiz-title"><h2 id="quiz-title">Evidence lab</h2><p>Three questions check important ideas. Feedback is formative, with no grade recorded.</p><div id="questions"></div></section>
+</div>
+<p class="finalnote">The approximate 4.6-billion-year scale is used only as a 24-hour analogy. “c.” means approximately; biological event ages are estimates and may change with new evidence. No illustration represents an actual fossil or a reconstruction to scale. Nothing is saved to Moodle.</p>
+<p id="announce" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+</main>
+<script>
+"use strict";
+const events = [{"id":"terra","ageMa":4600,"date":"c. 4.6 billion years ago","short":"Earth forms","era":"pre","period":"Hadean","topic":"Young planet","title":"The formation of Earth","body":"Material in the early Solar System accumulated by accretion; the surface underwent intense changes as the planet cooled.","impact":"Meteorites, ancient minerals and radiometric dating allow us to reconstruct part of this history.","care":"Earth formed approximately 4.54 billion years ago. The educational clock uses a rounded span of 4.6 billion years, not an exact formation date.","motif":"planet","source":"USGS · Age of the Earth","url":"https://pubs.usgs.gov/gip/geotime/age.html"},{"id":"microbios","ageMa":3500,"date":"c. 3.5 billion years ago","short":"Evidence of microbial life","era":"pre","period":"Archean","topic":"Early evidence","title":"Microorganisms leave traces in rocks","body":"Structures such as stromatolites and other ancient records provide evidence of very early microbial communities.","impact":"Microscopic life dominated most of Earth's history and gradually altered environments.","care":"These fossils do not necessarily mark the origin of life; interpretations of older traces remain debated.","motif":"microbes","source":"Smithsonian · History of Life on Earth","url":"https://naturalhistory.si.edu/education/teaching-resources/life-science/early-life-earth-animal-origins"},{"id":"oxigenio","ageMa":2400,"date":"c. 2.4 billion years ago","short":"Great Oxidation Event","era":"pre","period":"Proterozoic","topic":"Environmental change","title":"Oxygen transforms the atmosphere","body":"Photosynthetic organisms, including ancestors of present-day cyanobacteria, contributed to the accumulation of atmospheric oxygen.","impact":"This change affected many microorganisms and opened new metabolic possibilities for life.","care":"The process extended over a long interval, involving chemical fluxes as well as biological oxygen production; it was not an instantaneous event.","motif":"oxygen","source":"NASA Astrobiology · Whiffs and the Rise of Oxygen","url":"https://astrobiology.nasa.gov/news/whiffs-and-the-rise-of-oxygen/"},{"id":"eucariotos","ageMa":1800,"date":"c. 1.8 billion years ago","short":"Eukaryotic cells","era":"pre","period":"Proterozoic","topic":"Cellular complexity","title":"Cells with nuclei appear in the record","body":"Eukaryotic lineages developed cells with complex internal structures. Their origins involved evolutionary relationships among microorganisms, including endosymbiosis in the origin of mitochondria.","impact":"This cellular organisation enabled the later diversity of protists, fungi, plants and animals.","care":"The fossil record is incomplete and the exact timing of early eukaryotic origins remains debated.","motif":"cell","source":"University of Hawaii · Change Over Time","url":"https://manoa.hawaii.edu/exploringourfluidearth/physical/ocean-floor/change-over-time"},{"id":"multicelulares","ageMa":1000,"date":"c. 1 billion years ago","short":"Multicellular organisms","era":"pre","period":"Proterozoic","topic":"Cellular cooperation","title":"Many cells form an organism","body":"Several lineages independently evolved multicellularity, with cells working together in coordinated ways.","impact":"Cellular cooperation enabled new shapes, sizes and specialised functions.","care":"Multicellularity evolved more than once, including before this illustrative milestone, and does not necessarily imply an animal.","motif":"colony","source":"Natural History Museum · Origin of Life","url":"https://www.nhm.ac.uk/discover/origin-of-life-on-earth.html"},{"id":"ediacara","ageMa":575,"date":"c. 575 million years ago","short":"Ediacaran organisms","era":"pre","period":"Ediacaran","topic":"Marine life","title":"Large bodies appear in the seas","body":"Fossils of macroscopic soft-bodied organisms document Ediacaran communities with body forms unlike many living organisms.","impact":"These communities help investigate the diversification of complex life before the Cambrian.","care":"Not all of these fossils can confidently be classified as direct ancestors of living animals.","motif":"ediacara","source":"Natural History Museum · Origin of Life","url":"https://www.nhm.ac.uk/discover/origin-of-life-on-earth.html"},{"id":"cambriano","ageMa":539,"date":"c. 539 million years ago","short":"Cambrian diversification","era":"paleo","period":"Cambrian","topic":"Marine ecosystems","title":"Animals diversify in the oceans","body":"Over tens of millions of years, various animal groups diversified, and many left skeletons or mineralised parts in the fossil record.","impact":"The diversity of body forms and ecological interactions increased in marine environments.","care":"The Cambrian explosion was not instantaneous and does not mark the origin of life. The Cambrian boundary is dated to approximately 538.8 million years ago.","motif":"trilobite","source":"National Park Service · Diversification of Life","url":"https://www.nps.gov/subjects/fossils/diversification-of-life.htm"},{"id":"plantas","ageMa":470,"date":"c. 470 million years ago","short":"Plants on land","era":"paleo","period":"Ordovician","topic":"Colonisation of land","title":"Plant lineages colonise land","body":"Fossil spores provide evidence of early land plants. Their expansion involved adaptations to limit dehydration and reproduce in terrestrial environments.","impact":"Vegetation transformed soils, nutrient cycles and habitats for many other organisms.","care":"Colonisation was gradual; microorganisms and other lineages inhabited land before modern plants.","motif":"landplant","source":"Sam Noble Museum · Ordovician terrestrial communities","url":"https://samnoblemuseum.ou.edu/common-fossils-of-oklahoma/paleocommunities/terrestrial-communities/ordovician/"},{"id":"tetrapodes","ageMa":375,"date":"c. 375 million years ago","short":"Vertebrate transition","era":"paleo","period":"Devonian","topic":"New forms of locomotion","title":"Fins and limbs in shallow-water environments","body":"Among lobe-finned vertebrates, lineages with robust fins gave rise to early tetrapods. Tiktaalik, about 375 million years old, retained fins with limb-like bones; it is one of several fossils documenting the transition.","impact":"Changes to appendages and breathing helped vertebrates exploit water margins and terrestrial environments.","care":"This was not an individual fish deciding to leave the water. It involved populations and many intermediate forms, not a single proven chain of direct ancestors.","motif":"tetrapod","source":"University of Chicago · How fish fins evolved","url":"https://news.uchicago.edu/story/how-fish-fins-evolved-just-transition-land"},{"id":"permi","ageMa":252,"date":"c. 252 million years ago","short":"End-Permian extinction","era":"paleo","period":"Permian–Triassic boundary","topic":"Biodiversity crisis","title":"A mass extinction reorganises the biosphere","body":"Major environmental disruptions associated with extensive volcanism and climatic and oceanic changes accompanied the largest known mass extinction in the geological record.","impact":"Ecosystem recovery created opportunities for later diversification without a predetermined direction.","care":"Estimates of species loss vary by group and method; an exact universal percentage would be misleading.","motif":"extinction","source":"International Commission on Stratigraphy · Geologic Chart","url":"https://stratigraphy.org/chart/"},{"id":"dinossauros","ageMa":230,"date":"c. 230 million years ago","short":"Early dinosaurs","era":"meso","period":"Triassic","topic":"Archosaur lineages","title":"Early dinosaur lineages appear","body":"During the Triassic, dinosaurs arose among archosaur reptiles and initially coexisted with many other groups. Recognisable dinosaurs are known from rocks about 230 million years old.","impact":"Through the Mesozoic, dinosaurs diversified into many lifestyles and sizes.","care":"Earlier possible dinosaur fossils are debated, so this date is a representative milestone rather than a precise origin. Not every contemporary reptile was a dinosaur, and not all dinosaurs were giants.","motif":"dinosaur","source":"Natural History Museum · Where did dinosaurs come from?","url":"https://www.nhm.ac.uk/discover/where-did-dinosaurs-come-from.html"},{"id":"mamiferos","ageMa":210,"date":"c. 210 million years ago","short":"Early mammals","era":"meso","period":"Late Triassic","topic":"Another evolutionary branch","title":"Early mammals coexist with dinosaurs","body":"Among synapsids, early mammalian lineages already showed adaptations such as differentiated teeth and changes in jaws and hearing.","impact":"Mammals diversified throughout the Mesozoic while dinosaurs dominated many terrestrial habitats.","care":"Some fossils assigned to early mammals are older than this illustrative date, and classification is debated. Mammals did not descend from dinosaurs; the lineages coexisted.","motif":"mammal","source":"Natural History Museum · Early mammal fossil tooth records","url":"https://www.nhm.ac.uk/press-office/press-releases/earliest-known-mammal-is-identified-using-fossil-tooth-records.html"},{"id":"aves","ageMa":150,"date":"c. 150 million years ago","short":"Early birds","era":"meso","period":"Late Jurassic","topic":"Feathered dinosaurs","title":"Birds evolve within dinosaurs","body":"Fossils such as Archaeopteryx combine feathers, wings, teeth and other features associated with theropod dinosaurs.","impact":"The evolution of feathers and flight opened new ecological opportunities in the lineage leading to modern birds.","care":"Birds are living dinosaurs; feathers did not originate solely for flight.","motif":"bird","source":"Natural History Museum · What were the first birds like?","url":"https://www.nhm.ac.uk/discover/what-were-the-first-birds-like.html"},{"id":"flores","ageMa":130,"date":"c. 130 million years ago","short":"Flowering plants","era":"meso","period":"Cretaceous","topic":"Plant reproduction","title":"Angiosperms diversify","body":"Flowering plants appear in the Cretaceous fossil record and diversify, developing varied relationships with pollinators, seed dispersers and terrestrial ecosystems.","impact":"Flowers and fruits transformed many food webs and interactions with animals.","care":"The precise time and place of angiosperm origins remain under investigation; land plants existed long before flowering plants.","motif":"flower","source":"Natural History Museum · Origin of Life","url":"https://www.nhm.ac.uk/discover/origin-of-life-on-earth.html"},{"id":"kpg","ageMa":66,"date":"66 million years ago","short":"End-Cretaceous extinction","era":"ceno","period":"K–Pg boundary","topic":"Impact and extinction","title":"Non-avian dinosaurs disappear","body":"The Chicxulub asteroid impact and the resulting global environmental disruptions are strongly linked to the Cretaceous–Paleogene mass extinction.","impact":"Surviving birds and several mammalian groups diversified in new environments throughout the Cenozoic.","care":"Not all dinosaurs disappeared: birds are the surviving dinosaur lineage.","motif":"impact","source":"International Commission on Stratigraphy · Geologic Chart","url":"https://stratigraphy.org/chart/"},{"id":"homininios","ageMa":6,"date":"c. 6 million years ago","short":"Hominin lineage","era":"ceno","period":"Neogene","topic":"Branching evolution","title":"The hominin branch diversifies","body":"Around the divergence of lineages leading to present-day humans and chimpanzees, early hominins appeared with different combinations of traits.","impact":"Human evolutionary history includes multiple species, dispersals and adaptations, not a march from one species to the next.","care":"Humans do not descend from present-day chimpanzees; the two lineages share common ancestors.","motif":"hominin","source":"Smithsonian · Introduction to Human Evolution","url":"https://humanorigins.si.edu/education/introduction-human-evolution"},{"id":"sapiens","ageMa":0.3,"date":"c. 300,000 years ago","short":"Homo sapiens","era":"ceno","period":"Quaternary","topic":"Our species","title":"Homo sapiens emerges in Africa","body":"Fossil and genetic evidence places the origin of Homo sapiens in Africa, through a complex population history spanning hundreds of thousands of years.","impact":"Cumulative culture and the transmission of knowledge expanded possibilities for adaptation across regions.","care":"Our species occupies only a tiny fraction of geological time and is not evolution's ultimate goal.","motif":"human","source":"Smithsonian · Human Origins","url":"https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens"}];
+const ERAS=[
+  {
+    "id": "all",
+    "label": "All",
+    "name": "All time divisions",
+    "color": "#6f9d83"
+  },
+  {
+    "id": "pre",
+    "label": "Precambrian",
+    "name": "Precambrian",
+    "color": "#6797ab"
+  },
+  {
+    "id": "paleo",
+    "label": "Paleozoic",
+    "name": "Paleozoic",
+    "color": "#7f9d56"
+  },
+  {
+    "id": "meso",
+    "label": "Mesozoic",
+    "name": "Mesozoic",
+    "color": "#c48c48"
+  },
+  {
+    "id": "ceno",
+    "label": "Cenozoic",
+    "name": "Cenozoic",
+    "color": "#977bc2"
+  }
+];
+const BRANCHES=[
+  {
+    "id": "aves",
+    "name": "Birds and dinosaurs",
+    "content": "Birds are the surviving lineage of theropod dinosaurs. The extinction 66 million years ago eliminated non-avian dinosaurs, but not every dinosaur lineage."
+  },
+  {
+    "id": "mamiferos",
+    "name": "Mammals and dinosaurs",
+    "content": "Mammals and dinosaurs arose from distinct branches of terrestrial vertebrates and coexisted during the Mesozoic. Neither group descends from the other."
+  },
+  {
+    "id": "humanos",
+    "name": "Humans and other primates",
+    "content": "Humans and present-day chimpanzees share common ancestors. Humans did not descend from modern chimpanzees, and many other hominin species existed."
+  }
+];
+const QUESTIONS=[
+  {
+    "question": "What does the 'Cambrian explosion' mean?",
+    "options": [
+      "All life appeared in a single day",
+      "Animals diversified over millions of years",
+      "All marine animals became extinct"
+    ],
+    "right": 1,
+    "why": "Cambrian diversification unfolded over many millions of years; life is much older."
+  },
+  {
+    "question": "Which group of dinosaurs survives today?",
+    "options": [
+      "Birds",
+      "All large sauropods",
+      "None"
+    ],
+    "right": 0,
+    "why": "Birds are theropod dinosaurs and their lineage survived the end-Cretaceous extinction."
+  },
+  {
+    "question": "Which statement best describes human evolution?",
+    "options": [
+      "Present-day chimpanzees evolved into humans",
+      "All fossils form a single evolutionary ladder",
+      "Humans and present-day chimpanzees share common ancestors"
+    ],
+    "right": 2,
+    "why": "Evolution produces branching lineages, not an inevitable sequence culminating in our species."
+  }
+];
+const el=id=>document.getElementById(id);
+const state={filter:"all",active:events[0].id,seen:new Set([events[0].id]),answers:new Map(),branch:null};
+function visible(){return events.filter(e=>state.filter==="all"||e.era===state.filter);}
+function dayTime(ageMa){
+ const t=Math.round((4600-ageMa)/4600*86400);
+ const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;
+ return [h,m,s].map(n=>String(n).padStart(2,"0")).join(":");
+}
+function renderFilters(){
+ const host=el("era-filters");host.replaceChildren();
+ ERAS.forEach(era=>{
+  const button=document.createElement("button");button.type="button";button.className="era-filter";button.textContent=era.label;
+  button.setAttribute("aria-pressed",String(state.filter===era.id));
+  button.addEventListener("click",()=>setFilter(era.id));host.append(button);
+ });
+}
+function renderList(){
+ const host=el("strata-list"),list=visible();host.replaceChildren();
+ list.forEach((event,index)=>{
+  const button=document.createElement("button");button.type="button";button.className="stratum";
+  const era=ERAS.find(e=>e.id===event.era);
+  button.style.setProperty("--era",era.color);
+  button.classList.toggle("seen",state.seen.has(event.id));
+  button.setAttribute("aria-current",String(event.id===state.active));
+  button.setAttribute("aria-label",event.date+": "+event.short);
+  const age=document.createElement("span");age.className="age";age.textContent=event.date;
+  const label=document.createElement("span");label.className="name";label.textContent=event.short;
+  button.append(age,label);
+  button.addEventListener("click",()=>select(event.id));
+  button.addEventListener("keydown",e=>{
+    let n=null;
+    if(e.key==="ArrowDown"||e.key==="ArrowRight")n=Math.min(index+1,list.length-1);
+    if(e.key==="ArrowUp"||e.key==="ArrowLeft")n=Math.max(index-1,0);
+    if(e.key==="Home")n=0;
+    if(e.key==="End")n=list.length-1;
+    if(n!==null){e.preventDefault();select(list[n].id);host.querySelectorAll(".stratum")[n].focus({preventScroll:true});}
+  });
+  host.append(button);
+ });
+}
+function select(id){
+ const list=visible();const index=list.findIndex(e=>e.id===id);
+ if(index<0)return;
+ const e=list[index];state.active=id;state.seen.add(id);
+ const era=ERAS.find(t=>t.id===e.era);
+ const fields={
+  "fossil-number":"SPECIMEN "+String(events.indexOf(e)+1).padStart(2,"0")+" / "+events.length,
+  "fossil-era":era.name+" · "+e.period,
+  "fossil-title":e.title,"fossil-date":e.date,
+  "fossil-description":e.body,"fossil-impact":e.impact,"fossil-limits":e.care,
+  "fossil-source":e.source,
+  "specimen-title":"Illustration: "+e.short,
+  "specimen-desc":"Original schematic drawing of the event "+e.short+". It is not a paleontological reconstruction to scale.",
+  "earth-clock":dayTime(e.ageMa),
+  "visited-count":state.seen.size+" of "+events.length+" milestones explored"
+ };
+ Object.entries(fields).forEach(([id,value])=>el(id).textContent=value);
+ el("fossil-source").href=e.url;
+ el("specimen-use").setAttribute("href","#life-"+e.motif);
+ const progress=((4600-e.ageMa)/4600*100);
+ el("timebar").style.setProperty("--position",progress+"%");
+ el("timebar").setAttribute("aria-label","Event "+e.short+" at "+dayTime(e.ageMa)+" on a day representing Earth's history.");
+ el("previous").disabled=index===0;el("next").disabled=index===list.length-1;
+ el("visited-meter").setAttribute("aria-valuenow",String(state.seen.size));
+ el("visited-fill").style.width=state.seen.size/events.length*100+"%";
+ const host=el("strata-list"),buttons=host.querySelectorAll(".stratum");
+ buttons.forEach((button,i)=>{button.setAttribute("aria-current",String(list[i].id===id));button.classList.toggle("seen",state.seen.has(list[i].id));});
+ const target=buttons[index];
+ if(target){
+  const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+  if(window.matchMedia("(max-width: 1000px)").matches)host.scrollTo({left:Math.max(0,target.offsetLeft-host.offsetLeft-host.clientWidth/2+target.clientWidth/2),behavior});
+  else host.scrollTo({top:Math.max(0,target.offsetTop-host.offsetTop-host.clientHeight/2+target.clientHeight/2),behavior});
+ }
+ el("announce").textContent="Milestone "+(events.indexOf(e)+1)+": "+e.short+", "+e.date+". On the one-day scale: "+dayTime(e.ageMa);
+}
+function setFilter(id){
+ if(!ERAS.some(x=>x.id===id))return;
+ state.filter=id;
+ el("era-filters").querySelectorAll(".era-filter").forEach((button,i)=>button.setAttribute("aria-pressed",String(ERAS[i].id===id)));
+ const subset=visible();if(!subset.some(x=>x.id===state.active))state.active=subset[0].id;
+ renderList();select(state.active);
+ el("announce").textContent="Filter "+ERAS.find(x=>x.id===id).name+": "+subset.length+" milestones.";
+}
+function navigate(delta,button){
+ const list=visible(),idx=list.findIndex(x=>x.id===state.active),target=idx+delta;
+ if(idx<0||target<0||target>=list.length)return;
+ select(list[target].id);if(button.disabled)el("strata-list").querySelectorAll(".stratum")[target].focus({preventScroll:true});
+}
+el("previous").addEventListener("click",()=>navigate(-1,el("previous")));
+el("next").addEventListener("click",()=>navigate(1,el("next")));
+function renderBranches(){
+ const host=el("branch-choices");host.replaceChildren();
+ BRANCHES.forEach(branch=>{
+  const button=document.createElement("button");button.type="button";button.textContent=branch.name;
+  button.setAttribute("aria-pressed",String(state.branch===branch.id));
+  button.addEventListener("click",()=>{
+    state.branch=branch.id;host.querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",String(BRANCHES[i].id===state.branch)));
+    el("branch-explanation").textContent=branch.content;
+  });
+  host.append(button);
+ });
+}
+function renderQuiz(){
+ const host=el("questions");host.replaceChildren();
+ QUESTIONS.forEach((q,index)=>{
+  const box=document.createElement("fieldset");box.className="question";
+  const title=document.createElement("legend");title.textContent=(index+1)+". "+q.question;
+  const options=document.createElement("div");options.className="options";
+  const feedback=document.createElement("p");feedback.className="feedback";feedback.setAttribute("aria-live","polite");
+  feedback.textContent="Choose an answer.";
+  const buttons=q.options.map((value,i)=>{
+    const button=document.createElement("button");button.type="button";button.className="option";button.textContent=value;
+    button.setAttribute("aria-pressed","false");
+    button.addEventListener("click",()=>{
+      state.answers.set(index,i);
+      buttons.forEach((b,k)=>b.setAttribute("aria-pressed",String(k===i)));
+      const correct=i===q.right;
+      feedback.textContent=(correct?"Correct. ":"Review this. ")+q.why;
+      feedback.classList.toggle("good",correct);
+    });
+    options.append(button);return button;
+  });
+  box.append(title,options,feedback);host.append(box);
+ });
+}
+el("restart").addEventListener("click",()=>{
+ state.filter="all";state.active=events[0].id;state.seen.clear();state.seen.add(events[0].id);
+ state.answers.clear();state.branch=null;
+ renderFilters();renderList();renderBranches();renderQuiz();select(state.active);
+ el("branch-explanation").textContent="Select an evolutionary relationship to investigate.";
+ el("announce").textContent="Exploration restarted, Earth's first milestone selected.";
+});
+renderFilters();renderList();renderBranches();renderQuiz();select(events[0].id);
+</script>
+</body>
+</html>
