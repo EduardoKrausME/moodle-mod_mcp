@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Herbarium · A Global History of the Banana</title>
+<style>
+:root{color-scheme:light;--forest:#173f30;--green:#226247;--lime:#e6f2cd;--cream:#f8f2e5;--paper:#fffdf5;--ink:#203d2c;--muted:#53695b;--gold:#f0bc53;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{min-width:320px;margin:0;background:repeating-linear-gradient(135deg,#e9e3d7 0 1px,transparent 1px 21px),var(--cream)}
+button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #c27b1e;outline-offset:4px}button:disabled{cursor:not-allowed;opacity:.4}
+.page{max-width:1380px;margin:0 auto;padding:clamp(14px,2.7vw,38px)}
+.mast{background:radial-gradient(circle at 87% 45%,#3b765345 0,transparent 45%),var(--forest);color:#fffdeb;border-radius:25px;padding:clamp(24px,4vw,48px);position:relative;overflow:hidden;isolation:isolate}
+.mast:after{content:"";position:absolute;width:320px;height:440px;right:-65px;top:-125px;border:2px solid #a4d29235;border-radius:100% 5% 90% 10%;transform:rotate(-35deg);box-shadow:-20px 20px 0 8px #bddb8430;pointer-events:none;z-index:-1}
+.kicker{font:800 .72rem ui-monospace,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:#bee4af;margin:0 0 12px}
+.mast h1{font-family:Georgia,serif;letter-spacing:-.04em;line-height:1.1;font-size:clamp(2rem,4.9vw,4.4rem);max-width:810px;margin:0}
+.mast .lead{max-width:760px;line-height:1.65;color:#e4f2db;margin:16px 0 0}
+.header-tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.header-tags span{font-size:.73rem;font-weight:800;border:1px solid #bdd5ae7a;border-radius:100px;padding:7px 12px;color:#e7f5d8}
+.main-grid{display:grid;grid-template-columns:minmax(210px,285px) minmax(0,1fr);gap:19px;align-items:start;margin-top:22px}
+.index{border:1px solid #d2d7c1;background:#eaf0dc;border-radius:17px;padding:19px 14px}
+.index h2,.routes h2,.cultivars h2,.review h2{font-size:1.13rem;margin:0 0 7px}
+.index>p,.routes>p,.cultivars>p,.review>p{color:#566958;font-size:.85rem;line-height:1.6;margin:5px 0 14px}
+.chapters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 13px}
+.chapter{border:1px solid #91aa86;border-radius:100px;background:#f9fdf0;color:#36513b;font-size:.74rem;font-weight:800;min-height:37px;padding:6px 11px}
+.chapter[aria-pressed="true"]{background:#285d3d;border-color:#285d3d;color:#fff}
+.journey{display:grid;gap:6px;max-height:660px;overflow-y:auto;padding:5px 3px 9px 13px;scrollbar-color:#96b28b transparent}
+.stop{position:relative;border:1px solid #c7d5b8;border-left:5px solid #b0c987;border-radius:10px;min-height:64px;display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:9px 8px;background:var(--paper);color:#254934}
+.stop:before{content:"";position:absolute;left:-15px;width:9px;height:9px;border:2px solid #819e7b;background:#f0f5e4;border-radius:50%}
+.stop[aria-current="true"]{border-color:#257044;background:#d8eabd;box-shadow:inset 4px 0 #306744}
+.stop[aria-current="true"]:before,.stop.seen:before{background:#3d8251;border-color:#3d8251}
+.stop .stamp{font:800 .68rem ui-monospace,Consolas,monospace;color:#536d53;min-width:61px}
+.stop .label{font-size:.82rem;line-height:1.28;font-weight:850}
+.index-bottom{border-top:1px solid #b8c6ae;padding:13px 2px 0;margin-top:12px}
+.count{font-size:.79rem;font-weight:800;color:#436149}
+.bar{height:8px;border-radius:100px;background:#c4d4ae;overflow:hidden;margin:10px 0}
+.bar-fill{width:6.7%;height:100%;background:#337b4b;transition:width .2s}
+.reset{border:0;text-decoration:underline;padding:10px 1px;background:transparent;color:#215a3f;font-size:.81rem;font-weight:800}
+.story{background:var(--paper);border:1px solid #dad7c5;border-radius:17px;overflow:hidden;box-shadow:7px 8px 0 #d8d1bf55}
+.story-head{padding:clamp(19px,2.8vw,33px) clamp(19px,2.8vw,35px) 0}
+.overline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font:800 .75rem ui-monospace,Consolas,monospace;letter-spacing:.09em;color:#557452}
+.overline .region{border:1px solid #bdd3a9;background:#e9f1d8;border-radius:100px;padding:7px 12px;font:800 .76rem system-ui,sans-serif;color:#336543;letter-spacing:0}
+.story h2{font:normal clamp(1.8rem,3.4vw,3.2rem)/1.12 Georgia,serif;letter-spacing:-.03em;color:#1a4632;margin:19px 0 8px}
+.date{font:800 .86rem ui-monospace,Consolas,monospace;color:#8c5b29;margin:0 0 19px}
+.illustration{position:relative;display:grid;place-items:center;min-height:280px;border-block:1px solid #c9d9b4;background:radial-gradient(circle at 50% 43%,#f8f0c4 0,transparent 51%),repeating-linear-gradient(0deg,#f1f5e9 0 29px,#d5e5c5 30px 31px)}
+.illustration:before{content:"";position:absolute;inset:15px;border:1px dashed #a6c09c;border-radius:47% 54% 43% 50%;pointer-events:none}
+.illustration svg{width:min(94%,485px);height:275px;position:relative;z-index:1;color:#2b7750;filter:drop-shadow(5px 6px 0 #93aa6540)}
+.plate-label{position:absolute;top:13px;left:18px;color:#496c4b;font:850 .69rem ui-monospace,Consolas,monospace;letter-spacing:.1em}
+.plate-label.end{top:auto;bottom:14px;left:auto;right:17px}
+.body{padding:clamp(19px,2.8vw,33px)}
+.body .summary{font-size:1rem;line-height:1.75;margin:0 0 20px;color:#3c5145}
+.critical{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.critical div{background:#f0f6e9;border:1px solid #d8e2cd;border-radius:11px;padding:15px}
+.critical b{display:block;font-size:.71rem;letter-spacing:.08em;text-transform:uppercase;color:#317049;margin-bottom:8px}
+.critical p{line-height:1.6;font-size:.88rem;color:#4b5c51;margin:0}
+.critical .caution{background:#fff2df;border-color:#e9d4ac}
+.critical .caution b{color:#925c26}
+.references{font-size:.82rem;color:#5c6b5d;line-height:1.6;margin:17px 0}
+.references a{color:#1b6249;font-weight:850;overflow-wrap:anywhere}
+.actions{display:flex;justify-content:space-between;gap:12px}
+.actions button{min-height:46px;border-radius:9px;padding:11px 16px;background:transparent;border:1px solid #387552;color:#276042;font-weight:850}
+.actions button:last-child{background:#286647;color:white}
+.understory{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:19px;margin-top:22px}
+.routes,.cultivars,.review{border:1px solid #d7d5c2;border-radius:17px;background:#fffdf7;padding:clamp(17px,2.4vw,27px)}
+.route-graphic{width:100%;height:226px;background:#e8f3db;border:1px solid #d4e0c4;border-radius:12px;display:block}
+.route-buttons{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 11px}
+.route-button{border:1px solid #a6bea2;background:#f0f7e7;color:#285744;border-radius:8px;min-height:44px;padding:8px 11px;font-size:.82rem;font-weight:820}
+.route-button[aria-pressed="true"]{background:#236443;color:#fff}
+.route-copy,.cultivar-copy{margin:0;color:#4d6555;line-height:1.63;min-height:70px;font-size:.87rem;background:#f0f6e8;border-left:4px solid #66a16d;padding:12px}
+.route-caveat{color:#6c6d56;font-size:.78rem;line-height:1.58;margin:12px 0 0}
+.cultivar-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cultivar{border:1px solid #b7c9aa;border-radius:11px;background:#eef5e4;padding:8px 5px;min-height:108px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#35513a}
+.cultivar[aria-pressed="true"]{background:#d8eab3;border:2px solid #39704a}
+.cultivar svg{width:75px;height:58px;color:#487d48}.cultivar b{font-size:.76rem;text-align:center;line-height:1.3}
+.cultivar-copy{margin-top:13px}
+.cultivar-copy strong{display:block;margin:0 0 5px;color:#25583f}
+.review{margin-top:22px}
+.questions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.question{border:1px solid #d6e1cd;border-radius:12px;min-width:0;padding:15px;margin:0}
+.question legend{font-size:.88rem;font-weight:850;line-height:1.43;padding:0 4px;color:#285339}
+.options{display:grid;gap:8px;margin:12px 0 0}
+.option{border:1px solid #9db9a2;background:#f2f7ee;color:#28513c;min-height:44px;border-radius:8px;padding:10px;text-align:left;font-size:.84rem}
+.option[aria-pressed="true"]{background:#276647;border-color:#276647;color:#fff}
+.feedback{font-size:.83rem;line-height:1.5;color:#95632f;min-height:43px;margin:12px 0 0}
+.feedback.correct{color:#267244}
+.note{font-size:.8rem;line-height:1.7;color:#607063;margin:20px 2px 8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:995px){.main-grid{grid-template-columns:1fr}.journey{display:flex;overflow-x:auto;overflow-y:hidden;max-height:none;padding:10px 3px 16px;scroll-snap-type:x proximity}.stop{flex:0 0 153px;flex-direction:column;align-items:flex-start;justify-content:center;scroll-snap-align:start}.stop:before{display:none}.understory{grid-template-columns:1fr}}
+@media(max-width:640px){.page{padding:12px}.mast{border-radius:14px;padding:23px 18px}.story-head,.body{padding:18px}.story h2{font-size:2rem}.illustration{min-height:200px}.illustration svg{height:195px}.critical{grid-template-columns:1fr}.questions{grid-template-columns:1fr}.actions button{padding:11px 10px}.route-graphic{height:198px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.journey{scroll-snap-type:none}}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="mast">
+<p class="kicker">Travel herbarium · Illustrated botanical history</p>
+<h1>A Global History of the Banana</h1>
+<p class="lead">One fruit, many journeys. Explore cultivar selection, intercontinental travel, farming and the challenges of protecting banana plants today. Not all bananas are alike, and not every ancient route has been established.</p>
+<div class="header-tags"><span>15 historical milestones</span><span>Schematic journey map</span><span>3 cultivar groups to compare</span></div>
+</header>
+<div class="main-grid">
+ <aside class="index" aria-label="Botanical history index">
+  <h2>A bunch of milestones</h2><p>Choose a period or use the arrow keys, Home and End in the list. Filters change the selection without erasing progress.</p>
+  <div id="chapters" class="chapters" role="group" aria-label="Filter historical periods"></div>
+  <nav id="journey" class="journey" aria-label="Chronological milestones in banana history"></nav>
+  <div class="index-bottom"><span class="count" id="count">1 of 15 milestones explored</span><div id="meter" class="bar" role="progressbar" aria-label="Milestones visited" aria-valuemin="0" aria-valuemax="15" aria-valuenow="1"><div class="bar-fill" id="meter-fill"></div></div><button type="button" class="reset" id="reset">Restart exploration</button></div>
+ </aside>
+ <section class="story" aria-labelledby="event-title">
+  <div class="story-head"><div class="overline"><span id="folio">PLATE 01 / 15</span><span class="region" id="region">New Guinea Highlands</span></div><h2 id="event-title">Evidence of cultivation in New Guinea</h2><p id="event-date" class="date">c. 5000–4500 BCE</p></div>
+  <div class="illustration"><span class="plate-label">ORIGINAL BOTANICAL ILLUSTRATION</span><svg viewBox="0 0 420 290" role="img" aria-labelledby="illustration-title illustration-desc"><title id="illustration-title">Illustration of the historical milestone</title><desc id="illustration-desc">Original schematic drawing.</desc><defs>
+<symbol id="ban-swamp" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linecap="round"><path d="M46 235q43-25 85 0t85 0t85 0t76 0M55 261q42-18 84 0t84 0t83 0t69 0M199 236V91m0 78q-75-89-110-44 57 42 110 44zm0-15q63-100 116-61-57 40-116 61zM199 110q-32-76-7-88 37 27 7 88zM166 227l-21-45m90 49 20-39"/></g></symbol>
+<symbol id="ban-seed" viewBox="0 0 420 290"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M73 92q70-59 130-22 43 21 30 83-14 44-98 70-50 9-62-32 27-38 0-99zM225 83q91-48 120 8 27 56-31 112-48 36-94 5 30-61 5-125z"/><circle cx="132" cy="137" r="13"/><circle cx="173" cy="166" r="12"/><circle cx="287" cy="128" r="12"/><path d="M67 246h286m-217-23v21m149-41v43"/></g></symbol>
+<symbol id="ban-basket" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linejoin="round"><path d="M88 137h240l-32 124H121zM122 137q-20-66 40-91m128 91q-4-75-64-95M107 168h201m-194 38h184m-162-69 17 122m57-122v124m57-124-13 124M147 109q-7-51 30-62m29 72q8-70 43-72"/><path d="M167 42q14-23 27 0m31 7q14-25 26-4"/></g></symbol>
+<symbol id="ban-sail" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M77 197h260l-45 38H116zM201 195V36m-12 17L94 179h95zm24-3 113 130H213zM38 256q42-18 84 0t84 0t84 0t89 0M201 37l38 16-38 9"/><path d="M97 130q-35-11-48 18m277-48q26-13 47 3"/></g></symbol>
+<symbol id="ban-ship" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linejoin="round"><path d="M70 203h281l-45 41H111zM100 167h219v36H100zM133 148h153v19H133zM170 148V51h81v97m-81-58h81M198 51V29M52 262q37-16 74 0t74 0t74 0t94 0"/><path d="M287 82l39-24M93 103 64 83"/></g></symbol>
+<symbol id="ban-greenhouse" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linejoin="round"><path d="M50 253V119l159-83 161 83v134zM209 36v217m-159-134h320M99 95v158m219-158v158M130 253V146h159v107M78 253h275"/><path d="M211 240V133m0 55q-43-70-70-29 26 25 70 29zm0-23q42-68 69-23-25 25-69 23z"/></g></symbol>
+<symbol id="ban-display" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M69 241h280M99 240v-78h222v78M123 163v-19h173v19M106 130q52-8 95-60m-10 60q34-14 57-60m-37 70q58-2 90-50"/><path d="M88 96q51-19 71 30m48-49q42-20 64 29m-80 30q49-24 78-1"/><circle cx="145" cy="112" r="5"/></g></symbol>
+<symbol id="ban-crates" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linejoin="round"><path d="M68 122h132v114H68zM205 92h147v144H205zM117 58h103v64H117zM68 143h132m-132 68h132m137-99H218m-13 99h147M88 122l91 114m0-114L88 236m141-144 100 144m0-144-100 144"/><path d="M69 253h287"/></g></symbol>
+<symbol id="ban-cold" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M62 203h285l-45 42H108zM100 137h212v66H100zM157 137V64h98v73M147 100h120M195 47v109m-34-81 69 55m0-55-69 55M50 259q39-15 78 0t78 0t79 0t84 0"/></g></symbol>
+<symbol id="ban-fungus" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M210 241V103m0 64q-64-70-97-38 45 40 97 38zm0-23q59-79 95-39-45 38-95 39M210 102q-19-60-44-54m44 54q18-66 48-55M61 246h302"/><circle cx="104" cy="83" r="12"/><circle cx="309" cy="65" r="16"/><circle cx="322" cy="194" r="10"/><circle cx="93" cy="202" r="9"/><path d="M133 83h32m144 30 23 28m-208 37-19-22" stroke-dasharray="8 10"/></g></symbol>
+<symbol id="ban-lab" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linejoin="round"><path d="M93 64h234v198H93zM93 115h234M135 118v144m81-144v144m77-144v144M163 58V35h92v23m-91 106v58m0-31q-33-43-43-10 19 19 43 10m0-14q35-41 43-11-16 21-43 11"/><path d="M94 260h233"/></g></symbol>
+<symbol id="ban-spores" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linejoin="round"><path d="M61 243h295m-146-1V112m0 71q-78-75-108-34 50 43 108 34zm0-26q73-88 110-49-45 50-110 49z"/><circle cx="95" cy="67" r="23"/><circle cx="285" cy="63" r="15"/><circle cx="326" cy="211" r="15"/><circle cx="86" cy="210" r="11"/><circle cx="312" cy="137" r="8"/><path d="M173 89 151 57m117 37 21 23m-110 113-24 17"/></g></symbol>
+<symbol id="ban-shield" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linejoin="round"><path d="M210 29q-62 40-133 41v85q3 73 133 120 129-47 133-120V70q-71-1-133-41z"/><path d="M155 151l38 41 78-86M114 98q46-5 90-27m104 27q-40-6-76-23"/></g></symbol>
+<symbol id="ban-field" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linecap="round"><path d="M50 253q76-31 153 0t164 0M101 252V101m0 83q-75-88-78-36 28 46 78 36zm0-18q81-96 109-44-35 42-109 44zM311 253V100m0 79q-66-89-87-43 31 49 87 43zm0-19q67-81 94-35-29 37-94 35z"/><path d="M101 101q-10-49-30-49m240 48q-17-49-34-50"/></g></symbol>
+<symbol id="ban-diversity" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linejoin="round"><path d="M209 257V123m0 56q-66-52-100-35 26 43 100 35zm0-38q77-57 110-22-25 42-110 22zM209 123q-32-53-3-85 29 32 3 85zM63 257h294M105 241q-50-55-41-79 50 7 65 70m185 9q39-55 46-82-49 5-66 68"/><circle cx="209" cy="89" r="10"/></g></symbol>
+<symbol id="banana-fruit" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M25 23q-18 48 8 56 33 8 49-46-24 25-45 26-11-11-12-36zM15 19l10 4m57 10 8-7"/></g></symbol>
+</defs><use id="drawing-use" href="#ban-swamp"></use></svg><span class="plate-label end">EDUCATIONAL PLATE · NOT TO SCALE</span></div>
+  <div class="body">
+   <p class="summary" id="event-what"></p>
+   <div class="critical"><div><b>What changed</b><p id="event-change"></p></div><div class="caution"><b>Critical perspective</b><p id="event-care"></p></div></div>
+   <p class="references">Further reading: <a id="event-source" href="https://genebanks.cgiar.org/resources/crops/banana/" target="_blank" rel="noopener noreferrer">Reference</a></p>
+   <div class="actions"><button type="button" id="previous">← Previous</button><button type="button" id="next">Next milestone →</button></div>
+  </div>
+ </section>
+</div>
+<div class="understory">
+<section class="routes" aria-labelledby="routes-title"><h2 id="routes-title">Routes of a travelling plant</h2><p>Select a route to explore how banana plants and people moved in different periods. The lines show broad connections, not verified individual journeys.</p>
+ <svg class="route-graphic" role="img" viewBox="0 0 620 240" aria-labelledby="map-title map-desc">
+ <title id="map-title">Original conceptual map of major historical banana connections</title><desc id="map-desc">Schematic map with four regions: New Guinea and Southeast Asia, South Asia, Africa and the Americas, linked by three broad conceptual routes of crop dispersal. It is not a geographical map with coordinates.</desc>
+ <g stroke="#a7c399" stroke-width="2" fill="none" stroke-dasharray="5 8"><path d="M30 55h550m-550 60h550m-550 60h550"/></g>
+ <g stroke="#4c9369" stroke-width="6" stroke-linecap="round" fill="none"><path id="route-path-pacifico" d="M475 49q-45-40-122 50" stroke-dasharray="11 9"/><path id="route-path-indico" d="M351 122q-115-37-172 43" stroke-dasharray="11 9"/><path id="route-path-atlantico" d="M180 177q-58-92-136-20" stroke-dasharray="11 9"/></g>
+ <g fill="#f9f6e9" stroke="#4f8c62" stroke-width="3"><circle cx="493" cy="47" r="19"/><circle cx="355" cy="116" r="19"/><circle cx="176" cy="178" r="19"/><circle cx="45" cy="161" r="19"/></g>
+ <g fill="#24513a" font-family="system-ui,sans-serif" font-weight="800" font-size="15"><text x="420" y="84">New Guinea /</text><text x="420" y="102">Southeast Asia</text><text x="314" y="156">South Asia</text><text x="141" y="216">Africa</text><text x="13" y="197">Americas</text></g>
+ <g fill="#e0ae45"><circle cx="493" cy="47" r="7"/><circle cx="355" cy="116" r="7"/><circle cx="176" cy="178" r="7"/><circle cx="45" cy="161" r="7"/></g>
+ </svg>
+ <div id="route-buttons" class="route-buttons" role="group" aria-label="Explore dispersal routes"></div>
+ <p id="route-copy" class="route-copy" aria-live="polite">Select a connection to read its historical context.</p>
+ <p class="route-caveat">The diagram does not show continents to scale, borders, exact trade flows or every migration. Some dispersal hypotheses remain debated.</p>
+</section>
+<section class="cultivars" aria-labelledby="cultivars-title"><h2 id="cultivars-title">Three bananas, three stories</h2><p>Compare cultivar groups. The colours and shapes of the drawings are stylised and are not reliable criteria for agronomic identification.</p>
+ <div id="cultivar-buttons" class="cultivar-buttons" role="group" aria-label="Compare banana groups"></div>
+ <div class="cultivar-copy" id="cultivar-copy" role="status" aria-live="polite"><strong>Choose a cultivar group.</strong>Explore key differences in history and use.</div>
+</section>
+</div>
+<section class="review" aria-labelledby="review-title"><h2 id="review-title">Observation notebook</h2><p>Three questions on botany, diversity and plant health. Feedback is formative and no grades are recorded.</p><div class="questions" id="questions"></div></section>
+<p class="note">This is an educational selection, with approximate dates where indicated. Original SVG drawings are embedded in the file, with no remote images or libraries, no collection of student data and no Moodle grade recording. Restarting clears answers and progress from this page's memory. BCE means Before Common Era; CE means Common Era.</p>
+<p class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></p>
+</main>
+<script>
+"use strict";
+const events=[{"id":"kuk","year":-5000,"date":"c. 5000–4500 BCE","title":"Evidence of cultivation in New Guinea","short":"Kuk: early cultivation","region":"New Guinea Highlands","chapter":"origens","subject":"Domestication","motif":"swamp","route":"pacifico","what":"At the Kuk archaeological site, evidence of farming practices points to cultivation of plants including bananas around 7,000–6,400 calibrated years before present (approximately 5000–4500 BCE). Generations of farmers reshaped the landscape to produce food.","change":"The relationship between farmers and plants of the genus Musa began a long history of selection and propagation, with no single inventor.","care":"Cultivation, domestication and the biological origin of bananas are distinct processes. The dates are approximate and archaeological interpretations continue to be refined.","source":"UNESCO · Kuk Early Agricultural Site","url":"https://whc.unesco.org/en/list/887/","artDescription":"A leafy plant rises above wavy wetland lines."},{"id":"hybrids","year":-3000,"date":"3rd–2nd millennia BCE (illustrative)","title":"Wild relatives meet","short":"Genetic diversity","region":"Southeast Asia and islands","chapter":"origens","subject":"Genetics","motif":"seed","route":"pacifico","what":"Cultivated bananas developed through human selection, crossing and recombination among wild lineages, primarily Musa acuminata and Musa balbisiana. Different genetic combinations produced fruits with diverse uses.","change":"Selection for fruits with few or no seeds favoured consumption and vegetative propagation of plants valued by local communities.","care":"These combinations did not arise in a particular year. This chronological position represents prolonged processes whose exact sequence remains under investigation; domestication involved multiple lineages and regions.","source":"CGIAR Genebanks · Banana genetic diversity","url":"https://genebanks.cgiar.org/resources/crops/banana/","artDescription":"Two stylised fruit cross-sections contain circular seeds."},{"id":"india","year":-500,"date":"c. 5th century BCE","title":"Bananas become part of South Asian agriculture","short":"Cultivation in South Asia","region":"South Asia","chapter":"rotas","subject":"Food","motif":"basket","route":"indico","what":"Bananas formed part of agricultural and food traditions in South Asia. Over centuries, banana types spread and were adapted to different environments and preparations.","change":"Dessert bananas and cooking varieties became part of diverse diets, farming systems and cultural practices.","care":"The approximate date of 500 BCE is a historical estimate, not the proven first arrival in all of India. Wild Musa evidence does not by itself establish cultivation or domestication; varieties and regions have different histories.","source":"FAO · Origins and distribution of bananas","url":"https://www.fao.org/4/t0207e/T0207E01.htm","artDescription":"A woven basket holds stylised curved fruit."},{"id":"africa","year":600,"date":"1st millennium CE (illustrative)","title":"Indian Ocean connections and Africa","short":"Journeys to Africa","region":"Indian Ocean and Africa","chapter":"rotas","subject":"Crop dispersal","motif":"sail","route":"indico","what":"Bananas and other Southeast Asian crops travelled through human networks connected to the Indian Ocean. Archaeobotanical and genetic research investigates how cultivars reached African regions and Madagascar.","change":"In different African regions, cooking and dessert bananas became important foods and components of farming systems.","care":"There is no single route or agreed date for every introduction. This milestone is a broad historical window; earlier and later dispersal hypotheses remain debated.","source":"Journal of Archaeological Research · Asian crop dispersal in Africa","url":"https://link.springer.com/article/10.1007/s10963-019-09136-x","artDescription":"A sailing vessel with triangular sails floats above waves."},{"id":"atlantic","year":1500,"date":"15th–16th centuries","title":"Bananas cross the Atlantic","short":"Atlantic crossings","region":"Atlantic and Americas","chapter":"rotas","subject":"Dispersal","motif":"ship","route":"atlantico","what":"The expansion of seafaring, colonial settlements and Atlantic exchanges brought banana plants to regions of the Americas, especially after 1500. Tropical crops became part of local landscapes and economies under colonial conditions.","change":"Bananas were adapted to conditions across the Americas, where many cultivars and food traditions coexist today.","care":"The process was linked to colonialism and coercive labour in various territories. It was not a single voyage of one cultivar.","source":"FAO · Origins and distribution","url":"https://www.fao.org/4/t0207e/T0207E01.htm","artDescription":"A schematic ship with a hull and upright superstructure rides on waves; it is not a period-specific vessel."},{"id":"cavendish","year":1835,"date":"1830s","title":"A banana acquires a name in British horticulture","short":"Cavendish naming","region":"United Kingdom / colonial circulation","chapter":"comercio","subject":"Cultivar","motif":"greenhouse","route":"atlantico","what":"Banana plants related to the Cavendish group were grown in nineteenth-century British botanical collections, including the estate associated with the Cavendish name. Their agricultural ancestors were Asian.","change":"Decades later, Cavendish bananas became prominent in commercial supply chains because of agronomic characteristics and resistance to an important race of Panama disease.","care":"The European name does not mean that bananas were domesticated in Europe or that the Cavendish subgroup is one genetically identical plant worldwide.","source":"University of California, Santa Cruz · Modern History of the Banana","url":"https://humwp.ucsc.edu/cwh/bananas/Site/Modern%20History%20of%20the%20Banana.html","artDescription":"A leafy plant stands inside a pitched-roof greenhouse."},{"id":"expo","year":1876,"date":"1876","title":"Bananas appear at a major exhibition","short":"Bananas on display","region":"Philadelphia / United States","chapter":"comercio","subject":"Market","motif":"display","route":"atlantico","what":"At the Philadelphia Centennial Exhibition, bananas were showcased to American consumers encountering tropical fruits. Trade still faced difficulties with transport and preservation.","change":"Demand for tropical fruits expanded as trading networks and logistics developed.","care":"Exhibitions illustrate the history of consumption but do not mark the first arrival of bananas in North America.","source":"Yale National Initiative · History of the banana","url":"https://teachers.yale.edu/curriculum/units/2022/2/1/3","artDescription":"Curved fruit shapes are arranged on a display stand."},{"id":"trade","year":1899,"date":"1899","title":"Large companies control export supply chains","short":"Large-scale trade","region":"Caribbean and Central America","chapter":"comercio","subject":"Economics","motif":"crates","route":"atlantico","what":"By the late nineteenth century, the export industry was becoming concentrated among companies controlling land, transport and distribution. United Fruit Company was founded in 1899 amid growing corporate power.","change":"Bananas became a major international commodity, but expansion involved unequal power, labour disputes and social and environmental impacts.","care":"Increased trade did not distribute benefits equally among workers, local communities and governments.","source":"University of California, Santa Cruz · Modern History of the Banana","url":"https://humwp.ucsc.edu/cwh/bananas/Site/Modern%20History%20of%20the%20Banana.html","artDescription":"Three slatted wooden shipping crates are stacked together."},{"id":"coldship","year":1910,"date":"Early 20th century","title":"Steam and refrigeration extend journeys","short":"Refrigerated ships","region":"Global shipping routes","chapter":"comercio","subject":"Logistics","motif":"cold","route":"atlantico","what":"Steamships, organised logistics and refrigerated transport made it possible to carry large volumes of bananas over greater distances with less deterioration.","change":"Supply to distant markets became more regular, making bananas a common product in importing cities.","care":"Refrigeration did not originate in a single year and was not adopted simultaneously by all fleets.","source":"FAO · The World Banana Economy: technological developments","url":"https://www.fao.org/4/y5102e/y5102e07.htm","artDescription":"A cargo ship carries a snowflake-like symbol representing refrigeration."},{"id":"panama","year":1950,"date":"Mid-20th century","title":"Panama disease transforms plantations","short":"Gros Michel crisis","region":"Central America and Caribbean","chapter":"saude","subject":"Plant health","motif":"fungus","route":"atlantico","what":"Fusarium wilt, also known as Panama disease, devastated many Gros Michel (AAA) plantations. Exporters increasingly adopted Cavendish bananas, resistant to race 1 of the pathogen.","change":"The cultivar shift demonstrated the vulnerability of genetically uniform monocultures to disease.","care":"Gros Michel did not become extinct; it lost its dominant role in export markets. Resistance to race 1 does not confer resistance to every race.","source":"Research review · Fusarium Tropical Race 4 in Latin America and the Caribbean","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC11286425/","artDescription":"A banana plant is surrounded by circles and dashed lines symbolising disease, not microscopic pathogen anatomy."},{"id":"genebank","year":1985,"date":"Late 20th century","title":"Genebanks help conserve Musa","short":"Conserving cultivars","region":"International networks","chapter":"futuro","subject":"Biodiversity","motif":"lab","route":"pacifico","what":"Germplasm collections and in vitro cultivation techniques expanded to conserve banana cultivars, wild species and genetic material, supporting research and breeding.","change":"Ex situ conservation safeguards genetic resources for food, research and disease response.","care":"The date illustrates the strengthening of networks and techniques rather than the creation of a single genebank in 1985. Conservation on farms and in local landscapes also matters.","source":"CGIAR Genebanks · Banana","url":"https://genebanks.cgiar.org/resources/crops/banana/","artDescription":"A plant is shown inside a compartmented laboratory collection."},{"id":"tr4","year":1990,"date":"From the 1990s (illustrative)","title":"A new threat affects Cavendish","short":"Fusarium TR4","region":"Asia and subsequent spread","chapter":"saude","subject":"Plant health","motif":"spores","route":"pacifico","what":"Tropical Race 4 (TR4), a race of the fungus causing Fusarium wilt, spread from affected regions in Asia, damaging Cavendish and other banana cultivars. Symptoms associated with what later became known as TR4 were recorded in Taiwan in the 1970s.","change":"The threat drives surveillance, quarantine, agricultural diversification and research into cultivars and resistance.","care":"TR4 is a soil-borne plant pathogen, not a food safety hazard to people eating bananas. Management requires plant-health measures. The 1990s marker illustrates subsequent spread, not the first detection.","source":"FAO · TR4 basics","url":"https://www.fao.org/tr4gn/tr4-basics/en/","artDescription":"A leafy plant with surrounding circular symbols represents the spread of a pathogen."},{"id":"colombia","year":2019,"date":"2019","title":"TR4 is confirmed in Latin America","short":"Alert in Colombia","region":"Colombia","chapter":"saude","subject":"Surveillance","motif":"shield","route":"atlantico","what":"Authorities confirmed the presence of TR4 in Colombia in 2019, a milestone for plant-health monitoring of banana plantations in Latin America.","change":"The identification strengthened prevention and regional cooperation to limit dispersal through contaminated soil and planting material.","care":"Detection in one region does not mean that all plantations on the continent are infected.","source":"FAO · 2019 phytosanitary alert for Colombia","url":"https://www.fao.org/world-banana-forum/news/detail-events/en/c/1204990/","artDescription":"A shield with a check mark represents protective measures and surveillance."},{"id":"peru","year":2021,"date":"2021","title":"The plant-health alert reaches Peru","short":"TR4 in Peru","region":"Peru","chapter":"saude","subject":"Surveillance","motif":"field","route":"atlantico","what":"FAO issued an alert following confirmation of TR4 on banana plantations in Peru, stressing the importance of cooperation and surveillance systems.","change":"The production chain depends on preventive measures as well as agronomic research and collaboration among growers.","care":"Responses must be guided by official authorities and local measures. This is a crop-health problem, not a reason to avoid eating bananas. These alerts are selected historical milestones, not a current inventory of affected countries.","source":"FAO · TR4 phytosanitary alert in Peru","url":"https://www.fao.org/world-banana-forum/news/detail-events/en/c/1400204/","artDescription":"Two leafy banana plants stand above a wavy field line."},{"id":"future","year":2025,"date":"2020s","title":"Genetic diversity for a resilient future","short":"Cultivars and research","region":"Global cooperation","chapter":"futuro","subject":"Biodiversity","motif":"diversity","route":"pacifico","what":"Researchers investigate traditional cultivars, wild relatives, new farming systems and genetic techniques to reduce vulnerabilities and expand food options.","change":"More resilient production depends on biodiversity, soil management, pathogen control and fair working and trading conditions.","care":"There is no universal solution or single banana immune to everything. Technologies, policies and practices must be assessed for each region.","source":"CGIAR Genebanks · Banana genetic resources","url":"https://genebanks.cgiar.org/resources/crops/banana/","artDescription":"A central leafy plant and smaller surrounding plant forms represent crop diversity."}];
+const chapters=[
+  {
+    "id": "all",
+    "label": "All",
+    "name": "All periods"
+  },
+  {
+    "id": "origens",
+    "label": "Origins",
+    "name": "Selection and domestication"
+  },
+  {
+    "id": "rotas",
+    "label": "Routes",
+    "name": "Regional dispersal"
+  },
+  {
+    "id": "comercio",
+    "label": "Trade",
+    "name": "Exports and logistics"
+  },
+  {
+    "id": "saude",
+    "label": "Crop health",
+    "name": "Plant health"
+  },
+  {
+    "id": "futuro",
+    "label": "Diversity",
+    "name": "Conservation and research"
+  }
+];
+const routes=[
+  {
+    "id": "pacifico",
+    "label": "Islands and diversity",
+    "text": "New Guinea and Southeast Asia were home to important wild lineages and early agricultural practices. Genetic changes and movement between islands contributed to present-day diversity; no single route is known for all cultivars."
+  },
+  {
+    "id": "indico",
+    "label": "Indian Ocean and Africa",
+    "text": "The movement of crops between Asian and African regions involved different communities and periods. Hypotheses vary regarding the roles of Madagascar, maritime routes and other regional connections."
+  },
+  {
+    "id": "atlantico",
+    "label": "Atlantic and Americas",
+    "text": "Atlantic exchanges during the colonial period brought banana plants to various regions of the Americas. Later, export networks connected producing regions with distant markets, with unequal economic and social relationships."
+  }
+];
+const cultivars=[
+  {
+    "id": "cavendish",
+    "name": "Cavendish",
+    "genome": "AAA",
+    "color": "#e9ca5e",
+    "desc": "A dessert banana subgroup important in exports. It was favoured for resistance to race 1 of Panama disease but can be affected by TR4. It does not represent all banana diversity."
+  },
+  {
+    "id": "gros",
+    "name": "Gros Michel",
+    "genome": "AAA",
+    "color": "#dba94e",
+    "desc": "A dessert banana subgroup formerly dominant in much of the export trade that suffered major losses from Panama disease. It is not extinct, but lost its dominant commercial position."
+  },
+  {
+    "id": "plantain",
+    "name": "Plantain",
+    "genome": "AAB (common group)",
+    "color": "#82a75a",
+    "desc": "Many cooking bananas known as plantains belong to AAB genetic groups and are staple foods in different regions. Common names vary; not all cooking bananas share the same genome."
+  }
+];
+const questions=[
+  {
+    "question": "Why is a banana plant not a tree?",
+    "options": [
+      "It is a large herbaceous plant with a pseudostem",
+      "All bananas grow from seeds",
+      "It is a climbing plant"
+    ],
+    "right": 0,
+    "why": "A banana plant is a giant herb. Its pseudostem is formed by overlapping leaf sheaths."
+  },
+  {
+    "question": "How are many seedless commercial bananas propagated?",
+    "options": [
+      "By suckers and vegetative planting material",
+      "Only by mature seeds",
+      "By germinating peels"
+    ],
+    "right": 0,
+    "why": "Many cultivated bananas are parthenocarpic, meaning fruit develops without fertilisation. Seedless commercial cultivars are propagated vegetatively by suckers or tissue culture."
+  },
+  {
+    "question": "Why did the shift from Gros Michel to Cavendish not eliminate every risk?",
+    "options": [
+      "Cavendish is immune to all fungi",
+      "Cavendish resists race 1, but TR4 can affect it",
+      "Bananas stopped being cultivated"
+    ],
+    "right": 1,
+    "why": "Cavendish is resistant to race 1, but susceptible to TR4. Diversity and plant-health management remain important."
+  }
+];
+const byId=id=>document.getElementById(id);
+const state={filter:"all",active:events[0].id,seen:new Set([events[0].id]),route:null,cultivar:null,answers:new Map()};
+const visible=()=>events.filter(e=>state.filter==="all"||e.chapter===state.filter);
+function drawFilters(){
+ const host=byId("chapters");host.replaceChildren();
+ for(const chapter of chapters){
+  const button=document.createElement("button");button.className="chapter";button.type="button";button.textContent=chapter.label;
+  button.setAttribute("aria-pressed",String(chapter.id===state.filter));
+  button.addEventListener("click",()=>filterTo(chapter.id));
+  host.append(button);
+ }
+}
+function drawStops(){
+ const host=byId("journey"),list=visible();host.replaceChildren();
+ list.forEach((event,index)=>{
+  const button=document.createElement("button");button.type="button";button.className="stop";button.dataset.eventId=event.id;
+  button.classList.toggle("seen",state.seen.has(event.id));
+  button.setAttribute("aria-current",String(event.id===state.active));
+  button.setAttribute("aria-label",event.date+": "+event.short);
+  const stamp=document.createElement("span");stamp.className="stamp";stamp.textContent=event.date;
+  const label=document.createElement("span");label.className="label";label.textContent=event.short;
+  button.append(stamp,label);
+  button.addEventListener("click",()=>select(event.id));
+  button.addEventListener("keydown",e=>{
+   let n=null;
+   if(e.key==="ArrowDown"||e.key==="ArrowRight")n=Math.min(list.length-1,index+1);
+   if(e.key==="ArrowUp"||e.key==="ArrowLeft")n=Math.max(0,index-1);
+   if(e.key==="Home")n=0;
+   if(e.key==="End")n=list.length-1;
+   if(n!==null){e.preventDefault();select(list[n].id);host.querySelectorAll(".stop")[n].focus();}
+  });
+  host.append(button);
+ });
+}
+function select(id){
+ const list=visible(),index=list.findIndex(e=>e.id===id);
+ if(index<0)return;
+ const event=list[index];state.active=id;state.seen.add(id);
+ const values={
+  folio:"PLATE "+String(events.indexOf(event)+1).padStart(2,"0")+" / "+events.length,
+  region:event.region,
+  "event-title":event.title,
+  "event-date":event.date,
+  "event-what":event.what,
+  "event-change":event.change,
+  "event-care":event.care,
+  "event-source":event.source,
+  "illustration-title":"Illustration: "+event.short,
+  "illustration-desc":event.artDescription+" Original schematic illustration; not an archaeological record or photograph.",
+  count:state.seen.size+" of "+events.length+" milestones explored"
+ };
+ for(const [id,value] of Object.entries(values))byId(id).textContent=value;
+ byId("event-source").href=event.url;
+ byId("drawing-use").setAttribute("href","#ban-"+event.motif);
+ byId("previous").disabled=index===0;
+ byId("next").disabled=index===list.length-1;
+ byId("meter").setAttribute("aria-valuenow",String(state.seen.size));
+ byId("meter-fill").style.width=100*state.seen.size/events.length+"%";
+ const existing=byId("journey").querySelectorAll(".stop");
+ if(existing.length!==list.length||Array.from(existing).some((button,i)=>button.dataset.eventId!==list[i].id))drawStops();
+ else existing.forEach((button,i)=>{button.setAttribute("aria-current",String(list[i].id===id));button.classList.toggle("seen",state.seen.has(list[i].id));});
+ if(event.route!==state.route)showRoute(event.route);
+ const host=byId("journey"),target=host.querySelectorAll(".stop")[index];
+ if(target){
+  const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+  if(window.matchMedia("(max-width:995px)").matches)host.scrollTo({left:Math.max(0,target.offsetLeft-host.offsetLeft-host.clientWidth/2+target.clientWidth/2),behavior});
+  else host.scrollTo({top:Math.max(0,target.offsetTop-host.offsetTop-host.clientHeight/2+target.clientHeight/2),behavior});
+ }
+ byId("announcement").textContent="Milestone "+(events.indexOf(event)+1)+": "+event.short+", "+event.date+".";
+}
+function filterTo(id){
+ if(!chapters.some(c=>c.id===id))return;
+ state.filter=id;byId("chapters").querySelectorAll(".chapter").forEach((button,i)=>button.setAttribute("aria-pressed",String(chapters[i].id===id)));
+ const list=visible();if(!list.some(e=>e.id===state.active))state.active=list[0].id;
+ select(state.active);
+ byId("announcement").textContent="Filter "+chapters.find(c=>c.id===id).name+": "+list.length+" milestones.";
+}
+byId("previous").addEventListener("click",()=>{const list=visible(),i=list.findIndex(e=>e.id===state.active);if(i>0){select(list[i-1].id);if(byId("previous").disabled)byId("journey").querySelectorAll(".stop")[i-1].focus();}});
+byId("next").addEventListener("click",()=>{const list=visible(),i=list.findIndex(e=>e.id===state.active);if(i>=0&&i<list.length-1){select(list[i+1].id);if(byId("next").disabled)byId("journey").querySelectorAll(".stop")[i+1].focus();}});
+function drawRoutes(){
+ const host=byId("route-buttons");host.replaceChildren();
+ routes.forEach(route=>{
+  const button=document.createElement("button");button.type="button";button.className="route-button";button.textContent=route.label;
+  button.setAttribute("aria-pressed",String(state.route===route.id));
+  button.addEventListener("click",()=>showRoute(route.id));
+  host.append(button);
+ });
+}
+function showRoute(id){
+ const route=routes.find(x=>x.id===id);if(!route)return;
+ state.route=id;
+ const controls=byId("route-buttons").querySelectorAll(".route-button");
+ if(controls.length!==routes.length)drawRoutes();
+ else controls.forEach((button,i)=>button.setAttribute("aria-pressed",String(routes[i].id===id)));
+ byId("route-copy").textContent=route.text;
+ for(const item of routes){
+  const path=byId("route-path-"+item.id);
+  path.style.opacity=item.id===id?"1":".18";
+  path.style.strokeWidth=item.id===id?"8":"5";
+ }
+}
+function drawCultivars(){
+ const host=byId("cultivar-buttons");host.replaceChildren();
+ cultivars.forEach((item,index)=>{
+  const button=document.createElement("button");button.type="button";button.className="cultivar";
+  button.setAttribute("aria-pressed",String(state.cultivar===item.id));
+  button.setAttribute("aria-label","Compare "+item.name+", "+item.genome);
+  const art=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  art.setAttribute("viewBox","0 0 100 100");
+  art.setAttribute("role","img");
+  art.setAttribute("aria-label","Original schematic illustration of a banana in the group "+item.name);
+  const line=document.createElementNS("http://www.w3.org/2000/svg","path");
+  line.setAttribute("d",index===2?"M21 23Q8 61 28 77Q55 93 86 35Q56 57 37 57Q24 42 21 23Z":index===1?"M19 22Q4 62 33 75Q67 82 84 31Q58 56 40 57Q29 37 19 22Z":"M25 23Q7 66 36 79Q72 82 83 34Q57 59 39 60Q30 38 25 23Z");
+  line.setAttribute("fill",item.color);line.setAttribute("stroke","#3e6843");line.setAttribute("stroke-width","5");line.setAttribute("stroke-linejoin","round");
+  const artTitle=document.createElementNS("http://www.w3.org/2000/svg","title");artTitle.textContent=item.name;
+   const artDesc=document.createElementNS("http://www.w3.org/2000/svg","desc");artDesc.textContent="Stylised curved fruit shape; colour and shape are not diagnostic.";art.append(artTitle,artDesc,line);
+  const label=document.createElement("b");label.textContent=item.name;button.append(art,label);
+  button.addEventListener("click",()=>showCultivar(item.id));host.append(button);
+ });
+}
+function showCultivar(id){
+ const item=cultivars.find(c=>c.id===id);if(!item)return;
+ state.cultivar=id;byId("cultivar-buttons").querySelectorAll(".cultivar").forEach((button,i)=>button.setAttribute("aria-pressed",String(cultivars[i].id===id)));
+ const host=byId("cultivar-copy");host.replaceChildren();
+ const title=document.createElement("strong");title.textContent=item.name+" · "+item.genome;
+ const description=document.createElement("span");description.textContent=item.desc;
+ host.append(title,description);
+}
+function drawQuestions(){
+ const host=byId("questions");host.replaceChildren();
+ questions.forEach((question,index)=>{
+  const fieldset=document.createElement("fieldset");fieldset.className="question";
+  const legend=document.createElement("legend");legend.textContent=(index+1)+". "+question.question;
+  const options=document.createElement("div");options.className="options";
+  const feedback=document.createElement("p");feedback.className="feedback";feedback.setAttribute("aria-live","polite");feedback.textContent="Choose an answer.";
+  const buttons=question.options.map((choice,i)=>{
+   const button=document.createElement("button");button.type="button";button.className="option";button.textContent=choice;button.setAttribute("aria-pressed","false");
+   button.addEventListener("click",()=>{
+    state.answers.set(index,i);
+    buttons.forEach((b,k)=>b.setAttribute("aria-pressed",String(i===k)));
+    const correct=i===question.right;feedback.textContent=(correct?"Correct. ":"Review this. ")+question.why;
+    feedback.classList.toggle("correct",correct);
+   });
+   options.append(button);return button;
+  });
+  fieldset.append(legend,options,feedback);host.append(fieldset);
+ });
+}
+byId("reset").addEventListener("click",()=>{
+ state.filter="all";state.active=events[0].id;state.seen.clear();state.seen.add(events[0].id);
+ state.cultivar=null;state.route=null;state.answers.clear();
+ drawFilters();drawQuestions();drawCultivars();select(events[0].id);
+ byId("cultivar-copy").replaceChildren();
+ const prompt=document.createElement("span");prompt.textContent="Choose a cultivar group to explore its differences.";byId("cultivar-copy").append(prompt);
+ byId("announcement").textContent="Exploration restarted; first milestone selected.";
+});
+drawFilters();drawQuestions();drawCultivars();select(events[0].id);
+</script>
+</body>
+</html>
