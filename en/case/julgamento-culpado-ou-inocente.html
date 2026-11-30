@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>The Trial: Guilty or Innocent? - Case study</title>
+<style>
+:root{color-scheme:light;--paper:#fbf9f4;--ground:#eeeae2;--ink:#2a3438;--muted:#58676a;--line:#d7d4ca;--accent:#385d59;--button:#244f4b;--button-on:#fff;--gold:#a87836;--warning:#975137;--focus:#114bca;--shadow:0 12px 34px #26372c15}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.54;cursor:not-allowed}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[hidden]{display:none!important}
+main{max-width:1200px;margin:auto;padding:clamp(12px,3vw,32px)}
+.hero{display:grid;grid-template-columns:1fr .93fr;overflow:hidden;border-radius:23px;background:#263d41;color:#fef8ee;box-shadow:var(--shadow)}
+.hero-copy{padding:clamp(25px,4.4vw,49px);align-self:center}.eyebrow{font-size:.77rem;letter-spacing:.13em;font-weight:850;text-transform:uppercase;color:#edc894;margin:0 0 16px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.025em;line-height:1.12;font-weight:500}
+h1{font-size:clamp(2.45rem,5vw,4.5rem);margin:0 0 20px}h2{font-size:clamp(1.75rem,3vw,2.45rem);margin:0 0 14px}h3{font-size:1.08rem;margin:0 0 9px}
+.hero p:not(.eyebrow){color:#dee8e4;max-width:49ch}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{border:1px solid #9eadaa;border-radius:20px;padding:5px 11px;font-size:.78rem;font-weight:750;color:#f4e0bb}
+.hero-art{display:grid;place-items:center;background:#354a4c;min-height:250px}.hero-art svg{display:block;width:100%;height:100%;max-height:430px}
+.disclaimer,.footer-note{font-size:.84rem;color:var(--muted);margin:16px 3px 24px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.step{padding:8px 12px;background:var(--paper);border:1px solid var(--line);border-radius:30px;color:var(--muted);font-size:.82rem;font-weight:800}
+.step.active{color:var(--button-on);border-color:var(--button);background:var(--button)}.step.done{border-color:var(--accent);color:var(--accent)}
+.panel{padding:clamp(18px,3vw,33px);background:var(--paper);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}
+.sub{font-size:.76rem;font-weight:850;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px}
+.lead{color:var(--muted);max-width:80ch;margin:0 0 18px}.topline{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}
+.count{background:#e5efeb;color:#295a4e;border-radius:11px;padding:9px 13px;font-size:.86rem;font-weight:800}
+.list-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:19px 0}
+.card-button{display:grid;gap:8px;text-align:left;min-height:143px;padding:17px;border:1px solid var(--line);border-radius:13px;background:#f5f5ee;color:var(--ink)}
+.card-button:hover:not(:disabled){border-color:var(--accent)}.card-button[aria-pressed="true"]{background:#e9f2eb;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.card-button .tag{font-size:.74rem;letter-spacing:.07em;color:var(--accent);text-transform:uppercase;font-weight:850}
+.card-button .caption{font-size:.82rem;color:var(--muted);margin-top:auto}.card-button strong{font-size:.99rem}
+.document{padding:19px;background:#e8f0e9;border-left:5px solid var(--accent);border-radius:0 13px 13px 0;min-height:140px}
+.document h3{margin:0 0 6px}.document blockquote{font-family:Georgia,serif;font-size:1.05rem;margin:13px 0;padding:12px 15px;border-left:3px solid #baa077;background:#faf9f3}
+.document p{margin:9px 0}.document small{font-size:.78rem;color:var(--muted);font-weight:750}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.primary,.secondary{border-radius:10px;padding:10px 16px;min-height:46px;font-weight:850}
+.primary{color:var(--button-on);background:var(--button);border:1px solid var(--button)}
+.secondary{color:var(--button);background:transparent;border:1px solid var(--button)}
+.primary:not(:disabled):hover{filter:brightness(1.15)}.hint{font-size:.84rem;color:var(--muted)}
+.witness-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:19px 0}
+.witness{display:grid;gap:7px;padding:15px;min-height:130px;border-radius:13px;background:#f6f4ef;border:1px solid var(--line);text-align:left;color:var(--ink)}
+.witness:hover{border-color:var(--accent)}.witness[aria-pressed="true"]{background:#e8f2eb;border-color:var(--accent)}
+.witness .letter{font:500 1.55rem Georgia,serif;color:var(--accent)}.witness small{font-size:.76rem;color:var(--muted)}.witness strong{font-size:.98rem}
+.questions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.question{min-height:43px;border:1px solid var(--accent);color:var(--button);padding:9px 12px;border-radius:9px;background:var(--paper);text-align:left}
+.question[aria-pressed="true"]{background:#dbece2;border-color:var(--button)}.question:hover{background:#ecf3ea}
+.answer{background:#f5eee1;border-left:4px solid #b68d54;padding:11px 15px;border-radius:0 9px 9px 0;margin:12px 0}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}
+.chain-button{background:#f4f3ed;border:1px solid var(--line);border-radius:12px;text-align:left;padding:15px;min-height:135px;color:var(--ink)}
+.chain-button strong,.chain-button small{display:block}.chain-button small{margin-top:8px;color:var(--muted)}.chain-button[aria-pressed="true"]{border-color:var(--accent);background:#e5f1e9}
+.chain-button .chain-state{font-size:.74rem;color:#8e543d;font-weight:850;letter-spacing:.02em}
+fieldset{border:0;margin:20px 0 26px;padding:0}legend{font-weight:850;font-size:1.08rem;margin-bottom:11px}
+.options{display:grid;gap:10px}.option{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:13px 15px;cursor:pointer}
+.option:has(input:checked){background:#e8f1e8;border-color:var(--accent)}.option input{width:19px;height:19px;margin:3px 0 0;flex:0 0 auto;accent-color:var(--accent)}
+.option strong,.option small{display:block}.option strong{font-size:.94rem}.option small{font-size:.82rem;color:var(--muted);margin-top:4px}
+.citations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.error{color:#ae4039;font-weight:800;min-height:20px}.result{background:#e2f1e6;border:1px solid #93b6a0;border-radius:15px;padding:20px}
+.result.partial{background:#fcf0dc;border-color:#d4af75}.result.review{background:#f7e2dc;border-color:#c8978b}
+.result h3{font:500 1.67rem Georgia,serif}.result p{margin:10px 0}.report-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:17px 0}
+.report-columns section{padding:16px;border:1px solid var(--line);border-radius:12px}
+.report-columns p{font-size:.89rem;margin:8px 0}
+details{border:1px solid var(--line);border-radius:13px;margin-top:15px;padding:14px 17px}summary{cursor:pointer;font-weight:850}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero-art svg{max-height:250px}.chain,.witness-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){main{padding:11px}.hero,.panel{border-radius:14px}.list-grid,.chain,.witness-grid,.citations,.report-columns{grid-template-columns:1fr}.actions>button{flex:1 1 auto}.card-button,.witness,.chain-button{min-height:90px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#213138;--ground:#121e25;--ink:#f2f2eb;--muted:#c1cdd0;--line:#465b60;--accent:#91d9c0;--button:#95dfc8;--button-on:#19382f;--gold:#e9bd79;--focus:#ffe1a1;--shadow:none}.hero{background:#172f37}.count{background:#2a4b43;color:#d3f5e5}.card-button,.witness,.chain-button{background:#293b3d}.card-button[aria-pressed="true"],.witness[aria-pressed="true"],.chain-button[aria-pressed="true"],.option:has(input:checked){background:#2c4b42}.document{background:#274338}.document blockquote{background:#355047}.question{background:#21343a;color:var(--accent)}.question:hover,.question[aria-pressed="true"]{background:#355648}.answer{background:#443b30}.result{background:#244635}.result.partial{background:#453b2b}.result.review{background:#473131}.chain-button .chain-state{color:#f0ba9e}.error{color:#ffb1aa}}
+.panel a{color:var(--accent);text-decoration:underline;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<section class="hero" aria-labelledby="title">
+ <div class="hero-copy"><p class="eyebrow">Fictional case 017 · Aurora Theatre</p><h1 id="title">The Trial:<br>Guilty or Innocent?</h1>
+ <p>The lighting system failed during a performance. A technician was accused of sabotage, but the records do not all tell the same story. Assess reliability, contradictions and reasonable doubt before deciding.</p>
+ <div class="chips"><span>6 documents</span><span>4 witnesses</span><span>4 custody links</span><span>5 stages</span></div>
+ </div>
+ <div class="hero-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 425" role="img" aria-labelledby="court-svg-title court-svg-desc">
+<title id="court-svg-title">Fictional hearing at Aurora Theatre</title>
+<desc id="court-svg-desc">Original vector illustration of a hearing room with a presiding judge seated in the centre, an accused person to the left and a witness to the right, in front of desks and an illustrative panel. The figures do not represent real people or reveal anything about guilt.</desc>
+<defs><linearGradient id="courtwall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4d4543"/><stop offset="1" stop-color="#1f3336"/></linearGradient><linearGradient id="courtwood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b78b58"/><stop offset="1" stop-color="#76583f"/></linearGradient></defs>
+<rect width="700" height="425" fill="url(#courtwall)"/><path d="M0 45h700M60 0v282M640 0v282" stroke="#bd9e70" stroke-opacity=".35" stroke-width="8"/>
+<circle cx="350" cy="100" r="80" fill="#ad9773" opacity=".18"/><path d="M350 38v117M298 82h104M317 150h66" stroke="#d9b67c" stroke-width="7" stroke-linecap="round"/><path d="M299 89 315 127h-34ZM401 89l18 38h-35Z" fill="none" stroke="#d9b67c" stroke-width="5"/>
+<path d="M0 322h700v103H0Z" fill="#182a2e"/><path d="M196 278h310l40 125H155Z" fill="url(#courtwood)" stroke="#e7c294" stroke-width="5"/>
+<rect x="233" y="218" width="235" height="85" rx="8" fill="#75543e" stroke="#bc956b" stroke-width="5"/>
+<circle cx="348" cy="171" r="39" fill="#d2ad8b"/><path d="M309 160q9-52 67-41l11 27-17-9-12-12-35 26Z" fill="#394046"/>
+<path d="M302 196q46-25 89 0l27 75H278Z" fill="#222e36"/><path d="M328 197h44l-22 60Z" fill="#e7eee6"/><path d="M333 199l17 11 17-11-17 50Z" fill="#b7bac0"/>
+<g transform="translate(40 158)"><rect x="0" y="138" width="165" height="82" rx="7" fill="#966d4f" stroke="#c49b71" stroke-width="5"/><circle cx="83" cy="79" r="35" fill="#e0b08c"/><path d="M48 76q5-52 66-41l11 38-14-23-49 11Z" fill="#2d3335"/><path d="M40 111q40-18 82 0l21 43H20Z" fill="#526f70"/><rect x="25" y="161" width="115" height="11" rx="4" fill="#c7ac7d"/></g>
+<g transform="translate(502 155)"><rect x="0" y="140" width="164" height="83" rx="6" fill="#986e4c" stroke="#c49b71" stroke-width="5"/><circle cx="81" cy="81" r="34" fill="#ad846c"/><path d="M44 80q-7-50 40-48 42 4 40 45l-12-30q-30 21-60 12Z" fill="#3c3839"/><path d="M39 109q40-17 87 0l24 45H14Z" fill="#84654e"/><rect x="25" y="163" width="116" height="10" rx="4" fill="#ceb087"/></g>
+<g fill="#f1dbb9" font-family="system-ui" font-size="13" font-weight="800" text-anchor="middle"><text x="350" y="283">PRESIDING JUDGE</text><text x="122" y="396">ACCUSED PERSON</text><text x="583" y="398">WITNESS</text></g>
+</svg></div>
+</section>
+<p class="disclaimer">The hearing and characters are entirely fictional. This exercise develops reasoning about evidence and the presumption of innocence; it is not a model of a real trial, legal advice or a description of any particular jurisdiction's procedure. Finding that a charge has not been proven does not establish that all facts are known. Answers do not generate an official Moodle grade.</p>
+<div class="steps" aria-label="Activity stages"><span id="step1" class="step active" aria-current="step">01 · Case file</span><span id="step2" class="step">02 · Witnesses</span><span id="step3" class="step">03 · Custody</span><span id="step4" class="step">04 · Decision</span><span id="step5" class="step">05 · Assessment</span></div>
+<section id="evidence-panel" class="panel" aria-labelledby="evidence-title">
+ <div class="topline"><div><p class="sub">Stage 1 · Documents</p><h2 id="evidence-title" tabindex="-1">What actually happened?</h2></div><strong class="count" id="evidence-count" aria-live="polite">0 of 6 documents read</strong></div>
+ <p class="lead">The lights failed at 20:14. Consult at least four records and note that evidence may support several hypotheses without establishing responsibility or intent.</p>
+ <div id="exhibit-list" class="list-grid"></div>
+ <div id="exhibit-detail" class="document" role="region" aria-live="polite" aria-label="Selected document" aria-atomic="true"><h3>Choose a document</h3><p>The record, its contributions and limitations will appear here.</p></div>
+ <div class="actions"><button type="button" class="primary" id="to-witness" disabled>Hear witnesses</button><span class="hint" id="evidence-hint">Read at least 4 documents.</span></div>
+</section>
+<section id="witness-panel" class="panel" hidden aria-labelledby="witness-title">
+ <div class="topline"><div><p class="sub">Stage 2 · Testimony and questions</p><h2 id="witness-title" tabindex="-1">What did each person actually see?</h2></div><strong id="witness-count" class="count" aria-live="polite">0 testimonies · 0 questions</strong></div>
+ <p class="lead">Hear at least three witnesses and ask at least two clarifying questions. Testimony is affected by perception, memory and context and must be compared with other records.</p>
+ <div id="witness-list" class="witness-grid"></div>
+ <div id="witness-detail" class="document" role="region" aria-label="Selected testimony" aria-live="polite" aria-atomic="true"><h3>Select a witness</h3><p>You can ask questions and examine the limitations of the account.</p></div>
+ <div id="question-buttons" class="questions" aria-label="Clarifying questions"></div>
+ <div class="actions"><button type="button" class="secondary" id="witness-back">Review documents</button><button type="button" class="primary" id="to-chain" disabled>Inspect chain of custody</button></div>
+</section>
+<section id="chain-panel" class="panel" hidden aria-labelledby="chain-title">
+ <p class="sub">Stage 3 · Integrity and weight of evidence</p><h2 id="chain-title" tabindex="-1">What path did the video take?</h2>
+ <p class="lead">Investigate at least three of the four links in the video's history. A control introduced after receipt cannot automatically establish the original file's authenticity.</p>
+ <div id="chain-list" class="chain" aria-label="Digital custody stages"></div>
+ <div id="chain-detail" class="document" role="region" aria-live="polite" aria-label="Chain of custody" aria-atomic="true"><h3>Select a link</h3><p>Each link describes documented information or a gap.</p></div>
+ <p class="hint" id="chain-count" aria-live="polite">0 of 4 links examined</p>
+ <fieldset><legend>Classify the reliability of each item of evidence for the stated claim</legend>
+  <p class="hint">“Well documented” means strong only for the specific claim. It does not turn evidence into proof of guilt, innocence or the incident's cause.</p>
+  <div id="reliability" class="options"></div>
+ </fieldset>
+ <div class="actions"><button type="button" class="secondary" id="chain-back">Review witnesses</button><button type="button" class="primary" id="to-decision" disabled>Prepare decision</button></div>
+</section>
+<section id="decision-panel" class="panel" hidden aria-labelledby="decision-title">
+ <p class="sub">Stage 4 · Hypotheses, reasoning and decision</p><h2 id="decision-title" tabindex="-1">Which conclusion is defensible?</h2>
+ <p class="lead">Do not confuse a technical hypothesis, responsibility, intent and a decision on the charge. This exercise uses the educational principle that guilt must not be found when evidence leaves reasonable doubt.</p>
+ <form id="decision-form" novalidate>
+  <fieldset><legend>1. Which hypothesis best explains the data without going beyond them?</legend><div class="options" id="hypotheses"></div></fieldset>
+  <fieldset><legend>2. Cite exactly two documents you examined that support a critical analysis</legend><div class="citations" id="citation-options"></div></fieldset>
+  <fieldset><legend>3. What decision would you reach on this case file?</legend><div class="options" id="verdicts"></div></fieldset>
+  <fieldset><legend>4. Which reasoning best respects the burden of proof?</legend><div class="options" id="reasons"></div></fieldset>
+  <fieldset><legend>5. Which next step would reduce uncertainty?</legend><div class="options" id="next-steps"></div></fieldset>
+  <p id="form-error" class="error" role="alert"></p>
+  <div class="actions"><button type="button" class="secondary" id="decision-back">Review custody</button><button type="submit" class="primary">Generate reasoned assessment</button></div>
+ </form>
+</section>
+<section id="report-panel" class="panel" hidden aria-labelledby="report-title">
+ <p class="sub">Stage 5 · Formative analysis</p><h2 id="report-title" tabindex="-1">Your decision and remaining doubts</h2>
+ <div id="report-content" class="result" aria-live="polite"></div>
+ <div id="report-details" class="report-columns"></div>
+ <details><summary>View a reference interpretation</summary>
+ <p>The circuit failure was recorded, but use of credential TX-17 does not necessarily identify its registered holder (E-02); the forwarded video cannot authenticate its provenance or timing (E-05); and a prior technical hypothesis is documented (E-04 and E-06). This does not prove that deliberate intervention was impossible, but the case file alone cannot establish responsibility and intent reliably. In this fictional trial, intentional sabotage has not been proven beyond reasonable doubt. The appropriate educational decision is therefore to find the charge not proven because of insufficient evidence, while supporting technical investigation and evidence preservation, without claiming absolute factual innocence or blaming others. Any further investigation in a real case must respect applicable law and finality of judgments.</p></details>
+ <div class="actions"><button type="button" class="secondary" id="review-decision">Review arguments</button><button type="button" class="secondary" id="review-exhibits">Review case file</button><button type="button" class="primary" id="restart">Restart hearing</button></div>
+</section>
+<p class="footer-note">Fictional content and characters, with an original SVG illustration created for this activity. The simulated evidence does not correspond to real proceedings. Local formative analysis without grade recording, personal data, permanent storage or external dependencies.</p>
+<section class="panel" aria-label="Legal and forensic context"><h2>Legal and forensic context</h2><p>Article 14 of the International Covenant on Civil and Political Rights protects the presumption of innocence and fair-trial guarantees, including the opportunity to challenge evidence and examine witnesses under applicable rules. The UN Human Rights Committee explains that the prosecution bears the burden of proving a criminal charge and the accused receives the benefit of doubt. Proof beyond reasonable doubt is also the standard in US federal criminal trials. Brazil’s Constitution, Article 5(LV) and (LVII), provides defence and adversarial-process guarantees and presumption of innocence until a final criminal conviction. These examples are not identical procedural systems; terminology, admissibility, verdicts and remedies vary by jurisdiction. A finding of insufficient proof is not proof of factual non-involvement, and does not justify reopening a final judgment contrary to law.</p><p>Digital chain of custody documents handling, transfers and preservation. A hash calculated on receipt supports later comparison with that particular copy, but cannot authenticate an unknown source, identify a person or establish what happened before receipt. Gaps in provenance affect evaluation; their legal consequences depend on applicable evidentiary rules. The exercise score measures educational reasoning, not a legal standard or probability of guilt.</p><p>Further reading: <a href="https://www.ohchr.org/en/instruments-mechanisms/instruments/international-covenant-civil-and-political-rights" target="_blank" rel="noopener noreferrer">UN: ICCPR, Article 14</a> · <a href="https://www.uscourts.gov/about-federal-courts/types-cases/criminal-cases" target="_blank" rel="noopener noreferrer">US Courts: Criminal cases</a> · <a href="https://www4.planalto.gov.br/legislacao/portal-legis/legislacao-1/constituicao" target="_blank" rel="noopener noreferrer">Brazil: Federal Constitution, Article 5</a> · <a href="https://doi.org/10.6028/NIST.IR.8387" target="_blank" rel="noopener noreferrer">NIST: Digital Evidence Preservation</a> · <a href="https://csrc.nist.gov/glossary/term/chain_of_CUSTODY" target="_blank" rel="noopener noreferrer">NIST: Chain of custody</a>.</p></section>
+</main>
+<script id="case-data" type="application/json">{"title":"The Trial: Guilty or Innocent?","caseId":"Case 017 · Aurora Theatre","exhibits":[{"id":"e1","name":"Blackout report","type":"Operational record","stamp":"20:14 · Performance night","excerpt":"The stage lighting circuit experienced an overload. Protective equipment switched off the spotlights and the crew evacuated the technical area without casualties.","supports":"Records the failure and its operational consequences.","limits":"Does not identify who caused the failure or whether anyone intended to cause harm."},{"id":"e2","name":"Use of credential TX-17","type":"Electronic record","stamp":"19:42 · Service door","excerpt":"Credential TX-17, registered to technician Luísa, was used at the electrical storeroom door.","supports":"The system recorded presentation of a credential linked to the technician.","limits":"The equipment did not biometrically identify the card user; the crew kept a spare credential for emergencies."},{"id":"e3","name":"Photograph of the panel","type":"Inspection image","stamp":"20:32 · After the blackout","excerpt":"The photograph shows a darkened connector and apparently worn cables. There is no image of the panel before the incident.","supports":"Documents an observable equipment condition after the failure.","limits":"The image alone cannot distinguish pre-existing wear from damage produced during the incident."},{"id":"e4","name":"Maintenance ticket","type":"Signed technical record","stamp":"Ten days before the performance","excerpt":"Ticket 41-AC reports intermittent flickering on the same spotlight circuit and recommends replacing a relay. The internal system records a signature and timestamp.","supports":"Shows that a possible technical fault was known before the blackout.","limits":"Does not establish that the relay caused this event or prove any particular person factually innocent."},{"id":"e5","name":"Forwarded video","type":"Digital copy without preserved provenance","stamp":"Unverifiable time","excerpt":"A six-second clip shows a uniformed person near the technical entrance. The file was forwarded through a messaging application and arrived without original metadata.","supports":"May indicate a person's presence in a nearby area.","limits":"The face is not identifiable, and the recording's provenance, integrity, complete sequence and time have not been confirmed."},{"id":"e6","name":"Replacement part request","type":"Administrative document","stamp":"Three days before the performance","excerpt":"Purchasing recorded a request for a relay compatible with the lighting system. Delivery was expected the following week.","supports":"Records a replacement request made before the incident.","limits":"Does not establish installation, final diagnosis or who accessed the panel during the performance."}],"witnesses":[{"id":"joana","name":"Joana","role":"Stage director","opening":"I saw someone in a red coat near the technical door before the lights went out. I thought it was Luísa.","questions":[{"id":"angle","label":"Where were you standing?","answer":"I was behind the side curtain. A structure partly obscured the door; I did not see the face.","lesson":"Viewing conditions limit identification."},{"id":"time","label":"How did you record the time?","answer":"I did not look at the clock at that moment. I estimated it from the performance sequence.","lesson":"Approximate recollection of time is not equivalent to a timestamp."}]},{"id":"raul","name":"Raul","role":"Maintenance supervisor","opening":"The circuit had been flickering for days. A replacement relay was requested, but the part had not arrived.","questions":[{"id":"test","label":"Did you test the circuit before the show?","answer":"I inspected it visually and the light was stable at that moment; I did not conduct a full load test.","lesson":"A limited inspection does not rule out intermittent faults."},{"id":"record","label":"Is there a record predating the failure?","answer":"Yes, ticket 41-AC was created ten days earlier and signed in the internal system.","lesson":"Earlier documentation is relevant to alternative hypotheses but does not establish the ultimate cause."}]},{"id":"bia","name":"Bia","role":"Sound technician","opening":"I saw Luísa working in the corridor earlier, but I did not see her touch the electrical panel.","questions":[{"id":"badge","label":"How were access credentials controlled?","answer":"The crew had individual cards and a spare credential in a sealed envelope; the checkout record was incomplete that day.","lesson":"A registered credential does not automatically authenticate its user."},{"id":"direct","label":"Did you see anyone handle the panel?","answer":"No. I was in the sound booth when the lights failed.","lesson":"Lack of direct observation neither proves nor rules out an intervention."}]},{"id":"tiago","name":"Tiago","role":"Media operator","opening":"I received a short video of the service door on my phone. I do not know who made the original recording.","questions":[{"id":"source","label":"Were you able to obtain the original file?","answer":"No. The sender provided only a video already forwarded in a group conversation.","lesson":"Unverified provenance weakens integrity and chronology assessment."},{"id":"hash","label":"Was integrity documented on receipt?","answer":"No hash was calculated at the source. We documented and preserved the copy only when it was submitted for investigation.","lesson":"Preserving a copy now does not fill earlier gaps in the chain of custody."}]}],"chain":[{"id":"capture","label":"1. Capture","state":"unverified","summary":"The person and device that produced the recording have not been identified.","meaning":"Without the original and source identification, the recording's time, context and authenticity cannot be confirmed."},{"id":"transfer","label":"2. Sharing","state":"documented gap","summary":"The video was shared through messages and reframed before reaching the operator.","meaning":"Compression and editing may remove context, and there is no verifiable record of the transfers."},{"id":"receipt","label":"3. Receipt","state":"partial record","summary":"The operator recorded the date and declared source of the received copy.","meaning":"The record describes receipt of the copy but does not authenticate the original source."},{"id":"sealed","label":"4. Copy preservation","state":"documented","summary":"The submitted copy was stored with identification and a cryptographic hash calculated after receipt.","meaning":"This control supports future integrity comparisons for that copy; it cannot retroactively validate the original recording."}],"reliability":[{"id":"e2","label":"Credential TX-17 (E-02)","prompt":"How strong is this record for identifying who entered?","best":"limited","rationale":"It establishes recorded use of a card, not the identity of its user."},{"id":"e4","label":"Maintenance ticket (E-04)","prompt":"How strong is this document for establishing earlier faults?","best":"supported","rationale":"A contemporaneous signed and dated record supports the fault history; it does not confirm the blackout's cause."},{"id":"e5","label":"Forwarded video (E-05)","prompt":"How strong is the copy for identifying the person and time?","best":"inconclusive","rationale":"Without provenance, metadata or identification, the video does not support reliable identification or timing."}],"hypotheses":[{"id":"sabotage","title":"Intentional sabotage by Luísa","detail":"Direct attribution to a person based on available records."},{"id":"fault","title":"A pre-existing technical fault may explain the blackout","detail":"A plausible alternative hypothesis, without claiming that the cause is definitively established."},{"id":"unknown","title":"The exact cause remains undetermined","detail":"Recognises the failure, identification limitations and need for further investigation."}],"verdicts":[{"id":"guilty","title":"Convict of intentional sabotage","detail":"Attribute authorship and intent on the basis of the collected material."},{"id":"notproven","title":"Find the charge not proven because of insufficient evidence","detail":"The charge does not overcome reasonable doubt in this fictional case; this does not definitively establish a technical cause."},{"id":"innocentfact","title":"Declare it proven that Luísa was not at the location","detail":"Conclude that absence or non-involvement is already established as a fact."}],"reasons":[{"id":"presumption","title":"The prosecution must establish the charge beyond reasonable doubt with reliable evidence; records consistent with several explanations are insufficient on their own.","detail":"Distinguishes the burden of proof, possible causes and proof of responsibility and intent."},{"id":"badgeproof","title":"The registered card is sufficient to establish who entered and with what intent.","detail":"Treats credential use as identification and proof of intent."},{"id":"faultproof","title":"The pre-existing fault proves that any human intervention is impossible.","detail":"Treats an alternative cause as if it ruled out all other scenarios."}],"steps":[{"id":"preserve","title":"Preserve original files if available, audit access controls and obtain independent technical examination without attributing responsibility before verification.","detail":"A neutral procedure to reduce uncertainty."},{"id":"publish","title":"Publicly identify the accused as responsible before further verification.","detail":"Prematurely assigns responsibility without adequate support."},{"id":"discard","title":"Discard incomplete documents and close the investigation without explaining the gaps.","detail":"Eliminates opportunities for technical review."}]}</script>
+<script>
+"use strict";
+const caseData=JSON.parse(document.getElementById("case-data").textContent);
+(function(){
+ const $=id=>document.getElementById(id),text=(tag,value,cls)=>{const el=document.createElement(tag);el.textContent=value;if(cls)el.className=cls;return el};
+ const seenExhibits=new Set(),seenWitnesses=new Set(),asked=new Set(),seenChain=new Set();
+ let activeExhibit=null,activeWitness=null,activeChain=null,step=1,refs=[];
+ function validate(){
+  for(const group of [caseData.exhibits,caseData.witnesses,caseData.chain,caseData.reliability,caseData.hypotheses,caseData.verdicts,caseData.reasons,caseData.steps]){
+   if(new Set(group.map(x=>x.id)).size!==group.length)throw Error("Duplicate case IDs");
+  }
+  if(caseData.exhibits.length!==6||caseData.witnesses.length!==4||caseData.chain.length!==4)throw Error("Incomplete case file");
+ }
+ function focus(id){const node=$(id);node.focus({preventScroll:true});node.scrollIntoView({block:"start",behavior:"auto"});}
+ function navigate(next){
+  if(next===2&&seenExhibits.size<4)return;
+  if(next===3&&(seenWitnesses.size<3||asked.size<2))return;
+  if(next===4&&(seenChain.size<3||!validReliability()))return;
+  step=next;
+  for(const [i,id] of ["evidence-panel","witness-panel","chain-panel","decision-panel","report-panel"].entries()){
+   $(id).hidden=i+1!==next;
+   const marker=$("step"+(i+1));marker.className="step"+(i+1===next?" active":i+1<next?" done":"");if(i+1===next)marker.setAttribute("aria-current","step");else marker.removeAttribute("aria-current");
+  }
+  if(next===1){renderExhibits();focus("evidence-title");}
+  if(next===2){renderWitnesses();focus("witness-title");}
+  if(next===3){renderChain();focus("chain-title");}
+  if(next===4){renderCitations();focus("decision-title");}
+  if(next===5)focus("report-title");
+ }
+ function renderExhibits(){
+  const root=$("exhibit-list");root.replaceChildren();
+  for(const exhibit of caseData.exhibits){
+   const btn=text("button","","card-button");btn.type="button";btn.setAttribute("aria-pressed",String(activeExhibit===exhibit.id));
+   btn.append(text("span",exhibit.id.toUpperCase()+" · "+exhibit.type,"tag"),text("strong",exhibit.name),text("span",seenExhibits.has(exhibit.id)?"Document examined":"Not yet examined","caption"));
+   btn.addEventListener("click",()=>openExhibit(exhibit.id));root.append(btn);
+  }
+  $("evidence-count").textContent=seenExhibits.size+" of 6 documents read";
+  $("to-witness").disabled=seenExhibits.size<4;
+  $("evidence-hint").textContent=seenExhibits.size>=4?"You may continue examining documents or hear testimony.":"Examine "+(4-seenExhibits.size)+" more document(s).";
+ }
+ function openExhibit(id){
+  const item=caseData.exhibits.find(x=>x.id===id);if(!item)return;
+  activeExhibit=id;seenExhibits.add(id);renderExhibits();$("exhibit-list").children[caseData.exhibits.findIndex(x=>x.id===id)].focus();
+  $("exhibit-detail").replaceChildren(text("h3",item.id.toUpperCase()+" · "+item.name),text("small",item.type+" · "+item.stamp),text("blockquote",item.excerpt),text("p","What it supports: "+item.supports),text("p","Limitation: "+item.limits));
+ }
+ function renderWitnesses(){
+  const root=$("witness-list");root.replaceChildren();
+  for(const witness of caseData.witnesses){
+   const btn=text("button","","witness");btn.type="button";btn.setAttribute("aria-pressed",String(activeWitness===witness.id));
+   btn.append(text("span",witness.name.slice(0,1),"letter"),text("strong",witness.name),text("small",witness.role+(seenWitnesses.has(witness.id)?" · Heard":" · Not heard")));
+   btn.addEventListener("click",()=>openWitness(witness.id));root.append(btn);
+  }
+  $("witness-count").textContent=seenWitnesses.size+" testimonies · "+asked.size+" questions";
+  $("to-chain").disabled=seenWitnesses.size<3||asked.size<2;
+ }
+ function openWitness(id){
+  const witness=caseData.witnesses.find(x=>x.id===id);if(!witness)return;
+  activeWitness=id;seenWitnesses.add(id);renderWitnesses();$("witness-list").children[caseData.witnesses.findIndex(x=>x.id===id)].focus();
+  $("witness-detail").replaceChildren(text("h3",witness.name+" · "+witness.role),text("blockquote",witness.opening),text("p","The initial account describes a perception; clarifying questions help assess its limits."));
+  renderQuestions();
+ }
+ function renderQuestions(){
+  const root=$("question-buttons");root.replaceChildren();
+  const w=caseData.witnesses.find(x=>x.id===activeWitness);if(!w)return;
+  for(const question of w.questions){
+   const key=w.id+":"+question.id,btn=text("button",question.label,"question");btn.type="button";btn.setAttribute("aria-pressed",String(asked.has(key)));
+   btn.addEventListener("click",()=>questionWitness(w.id,question.id));root.append(btn);
+  }
+  for(const question of w.questions){
+   if(!asked.has(w.id+":"+question.id))continue;
+   const block=text("section","","answer");
+   block.append(text("strong","Question: "+question.label),text("p","Answer: "+question.answer),text("p","Assessment: "+question.lesson));
+   root.append(block);
+  }
+ }
+ function questionWitness(id,questionId){
+  if(step!==2||id!==activeWitness)return;
+  const w=caseData.witnesses.find(x=>x.id===id),q=w?.questions.find(x=>x.id===questionId);if(!q)return;
+  asked.add(id+":"+questionId);renderWitnesses();renderQuestions();$("question-buttons").children[w.questions.findIndex(x=>x.id===questionId)].focus();
+ }
+ function renderChain(){
+  const root=$("chain-list");root.replaceChildren();
+  for(const link of caseData.chain){
+   const btn=text("button","","chain-button");btn.type="button";btn.setAttribute("aria-pressed",String(activeChain===link.id));
+   btn.append(text("strong",link.label),text("small",link.state,"chain-state"),text("small",seenChain.has(link.id)?"Link examined":"Select to examine"));
+   btn.addEventListener("click",()=>openChain(link.id));root.append(btn);
+  }
+  $("chain-count").textContent=seenChain.size+" of 4 links examined";
+  $("to-decision").disabled=seenChain.size<3||!validReliability();
+ }
+ function openChain(id){
+  const link=caseData.chain.find(x=>x.id===id);if(!link)return;
+  activeChain=id;seenChain.add(id);renderChain();$("chain-list").children[caseData.chain.findIndex(x=>x.id===id)].focus();
+  $("chain-detail").replaceChildren(text("h3",link.label),text("small",link.state),text("blockquote",link.summary),text("p","Implication for interpretation: "+link.meaning));
+ }
+ function renderReliability(){
+  const root=$("reliability");root.replaceChildren();
+  for(const item of caseData.reliability){
+   const field=document.createElement("fieldset");
+   field.append(text("legend",item.label+" · "+item.prompt));
+   const options=text("div","","options");
+   for(const [id,label] of [["supported","Well documented for this claim"],["limited","Limited: inference requires caution"],["inconclusive","Inconclusive for this claim"]]){
+    const row=text("label","","option"),input=document.createElement("input");
+    input.type="radio";input.name="reliability-"+item.id;input.value=id;
+    row.append(input,text("span",label));options.append(row);
+   }
+   field.append(options);root.append(field);
+  }
+ }
+ function selectedRadio(name){return document.querySelector('input[name="'+name+'"]:checked')?.value||null;}
+ function validReliability(){return caseData.reliability.every(item=>["supported","limited","inconclusive"].includes(selectedRadio("reliability-"+item.id)));}
+ function renderOptions(rootId,options,name){
+  const root=$(rootId);root.replaceChildren();
+  for(const item of options){
+   const label=text("label","","option"),input=document.createElement("input"),body=text("span");
+   input.type="radio";input.name=name;input.value=item.id;
+   body.append(text("strong",item.title),text("small",item.detail));
+   label.append(input,body);root.append(label);
+  }
+ }
+ function renderCitations(){
+  refs=Array.from(document.querySelectorAll('input[name="cite"]:checked')).map(i=>i.value);
+  const root=$("citation-options");root.replaceChildren();
+  for(const item of caseData.exhibits.filter(x=>seenExhibits.has(x.id))){
+   const label=text("label","","option"),input=document.createElement("input"),body=text("span");
+   input.type="checkbox";input.name="cite";input.value=item.id;input.checked=refs.includes(item.id);
+   body.append(text("strong",item.id.toUpperCase()+" · "+item.name),text("small",item.type));label.append(input,body);root.append(label);
+  }
+ }
+ function assessment(choices){
+  let rating=0;
+  for(const item of caseData.reliability)if(choices.reliability[item.id]===item.best)rating++;
+  const useful=choices.citations.includes("e4")&&(choices.citations.includes("e2")||choices.citations.includes("e5"));
+  const score=rating+(choices.hypothesis==="unknown"||choices.hypothesis==="fault"?1:0)+(choices.verdict==="notproven"?1:0)+(choices.reason==="presumption"?1:0)+(choices.next==="preserve"?1:0)+(useful?1:0);
+  const tier=score>=7?"well":score>=4?"partial":"review";
+  return {rating,useful,score,tier};
+ }
+ function renderReport(choices){
+  const evaluation=assessment(choices),root=$("report-content");
+  root.className="result"+(evaluation.tier==="well"?"":evaluation.tier==="partial"?" partial":" review");
+  root.replaceChildren(
+   text("p",evaluation.tier==="well"?"Well-supported reasoning":evaluation.tier==="partial"?"Conclusion with points to review":"Insufficient reasoning","sub"),
+   text("h3",evaluation.tier==="well"?"You assessed evidence and uncertainty consistently.":evaluation.tier==="partial"?"Some reasoning is sound, but some inferences need review.":"Distinguish suspicion, documentation and proof."),
+   text("p",choices.verdict==="notproven"?"You did not find guilt without sufficient evidence of responsibility and intent. That does not mean non-involvement has been established as a fact.":"The collected material does not reliably establish who caused the failure or whether intentional sabotage occurred; your chosen conclusion goes beyond this evidence."),
+   text("p",choices.reason==="presumption"?"You considered the burden of proof and the possibility of competing explanations.":"The presumption of innocence requires avoiding unsupported findings of guilt; neither a card record nor an alternative cause provides complete proof of the facts."),
+   text("p",evaluation.useful?"Your cited documents include a technical history (E-04) and a record with identification or integrity limitations (E-02/E-05).":"E-04, E-02 and E-05 together illustrate a prior technical hypothesis and limitations of evidence of presence or responsibility."),
+   text("p","Reliability assessments consistent with the case file's limits: "+evaluation.rating+" of 3. This result is formative only, not a judicial or academic grade.")
+  );
+  const cols=$("report-details");cols.replaceChildren();
+  function card(title,body){const section=document.createElement("section");section.append(text("h3",title),text("p",body));cols.append(section);}
+  card("Documents you cited",choices.citations.map(id=>{const item=caseData.exhibits.find(x=>x.id===id);return item.id.toUpperCase()+": "+item.supports+" Limitation: "+item.limits;}).join(" "));
+  card("Unresolved points","The identity of the person in the recording, the video's provenance, the credential user and the definitive physical cause of failure remain insufficiently established.");
+  card("Your investigation path",seenExhibits.size+" documents read, "+seenWitnesses.size+" testimonies, "+asked.size+" questions and "+seenChain.size+" custody links examined. Your chosen hypothesis: "+caseData.hypotheses.find(x=>x.id===choices.hypothesis).title);
+  for(const item of caseData.reliability){card(item.label,item.rationale+" Your classification: "+choices.reliability[item.id]+".");}
+  card("Next step",caseData.steps.find(x=>x.id===choices.next).title+" "+(choices.next==="preserve"?"This proposal supports further verification without premature attribution.":"Review this proposal: it may prejudice the investigation or destroy opportunities for verification."));
+ }
+ function submit(event){
+  event.preventDefault();if(step!==4)return;
+  const hypothesis=selectedRadio("hypothesis"),verdict=selectedRadio("verdict"),reason=selectedRadio("reason"),next=selectedRadio("next");
+  const citations=Array.from(document.querySelectorAll('input[name="cite"]:checked')).map(input=>input.value);
+  if(!caseData.hypotheses.some(x=>x.id===hypothesis)||!caseData.verdicts.some(x=>x.id===verdict)||!caseData.reasons.some(x=>x.id===reason)||!caseData.steps.some(x=>x.id===next)||!validReliability()||citations.length!==2||new Set(citations).size!==2||!citations.every(id=>seenExhibits.has(id))){
+   $("form-error").textContent="Choose one hypothesis, exactly two examined documents, one verdict, one reason and one next step.";return;
+  }
+  $("form-error").textContent="";refs=citations;
+  const reliability=Object.fromEntries(caseData.reliability.map(item=>[item.id,selectedRadio("reliability-"+item.id)]));
+  renderReport({hypothesis,verdict,reason,next,citations,reliability});navigate(5);
+ }
+ function reset(){
+  seenExhibits.clear();seenWitnesses.clear();asked.clear();seenChain.clear();
+  activeExhibit=null;activeWitness=null;activeChain=null;refs=[];
+  $("decision-form").reset();$("citation-options").replaceChildren();$("report-content").replaceChildren();$("report-content").className="result";$("report-details").replaceChildren();const resolution=$("report-panel").querySelector("details");if(resolution)resolution.open=false;
+  document.querySelectorAll('input[name^="reliability-"]').forEach(input=>{input.checked=false;});
+  $("exhibit-detail").replaceChildren(text("h3","Choose a document"),text("p","The record, its contributions and limitations will appear here."));
+  $("witness-detail").replaceChildren(text("h3","Select a witness"),text("p","You can ask questions and examine the limitations of the account."));
+  $("chain-detail").replaceChildren(text("h3","Select a link"),text("p","Each link describes documented information or a gap."));
+  $("question-buttons").replaceChildren();$("form-error").textContent="";
+  renderExhibits();renderWitnesses();renderChain();navigate(1);
+ }
+ validate();
+ renderReliability();
+ renderOptions("hypotheses",caseData.hypotheses,"hypothesis");
+ renderOptions("verdicts",caseData.verdicts,"verdict");
+ renderOptions("reasons",caseData.reasons,"reason");
+ renderOptions("next-steps",caseData.steps,"next");
+ $("to-witness").addEventListener("click",()=>navigate(2));
+ $("witness-back").addEventListener("click",()=>navigate(1));
+ $("to-chain").addEventListener("click",()=>navigate(3));
+ $("chain-back").addEventListener("click",()=>navigate(2));
+ $("to-decision").addEventListener("click",()=>navigate(4));
+ $("decision-back").addEventListener("click",()=>navigate(3));
+ $("reliability").addEventListener("change",renderChain);
+ $("decision-form").addEventListener("change",()=>{$("form-error").textContent="";});
+ $("decision-form").addEventListener("submit",submit);
+ $("review-decision").addEventListener("click",()=>navigate(4));
+ $("review-exhibits").addEventListener("click",()=>navigate(1));
+ $("restart").addEventListener("click",reset);
+ renderExhibits();renderWitnesses();renderChain();
+})();
+</script>
+</body>
+</html>
