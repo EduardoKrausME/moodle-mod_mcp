@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>The Foodborne Illness Mystery - Interactive case study</title>
+<style>
+:root{color-scheme:light;--bg:#eaf0ed;--paper:#fffcf5;--ink:#21353a;--muted:#51676a;--line:#d2ddd5;--dark:#183c42;--accent:#1d665c;--on-accent:#fff;--focus:#1455b8;--warn:#aa6f2b;--red:#aa4544;--soft:#e9f4e9;--shadow:0 13px 34px #16342c17}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}[hidden]{display:none!important}
+main{max-width:1270px;margin:auto;padding:clamp(12px,2.9vw,31px)}
+.hero{display:grid;grid-template-columns:1.04fr .96fr;background:var(--dark);color:#fff;border-radius:23px;overflow:hidden;box-shadow:var(--shadow)}
+.hero-copy{padding:clamp(24px,4.2vw,47px);align-self:center}
+.kicker{font-size:.77rem;font-weight:850;text-transform:uppercase;letter-spacing:.11em;color:var(--accent);margin:0 0 9px}
+.hero .kicker{color:#f5ce91;margin-bottom:19px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.13;letter-spacing:-.024em}
+h1{font-size:clamp(2.35rem,5.2vw,4.6rem);margin:0 0 20px}h2{font-size:clamp(1.8rem,3.2vw,2.45rem);margin:0 0 13px}h3{font-size:1.07rem;margin:0 0 10px}
+.hero-copy>p:not(.kicker){color:#d9e7e3;max-width:53ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.chips span{border:1px solid #90aea8;color:#f9e3b5;border-radius:20px;padding:6px 11px;font-size:.78rem;font-weight:800}
+.hero-art{display:grid;place-items:center;background:#25515a}.hero-art svg{width:100%;height:100%;max-height:400px;display:block}
+.disclaimer,.footnote,.fine{font-size:.83rem;color:var(--muted)}.disclaimer{margin:17px 4px 24px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.step{padding:7px 13px;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:30px;font-size:.8rem;font-weight:800}
+.step.current{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.step.done{color:var(--accent);border-color:var(--accent)}
+.panel{min-width:0;padding:clamp(18px,2.9vw,32px);border:1px solid var(--line);border-radius:20px;background:var(--paper);box-shadow:var(--shadow)}
+.topline{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap}.count{padding:8px 12px;border-radius:10px;font-size:.81rem;font-weight:850;color:#23604d;background:#e2f1e6}
+.lead{max-width:75ch;color:var(--muted);margin:0 0 19px}
+.map-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.75fr);gap:17px}
+.map-scroll{border:1px solid #b5c9be;background:#dce9e2;border-radius:15px;overflow-x:auto;scrollbar-color:#52887c transparent}
+.map-scroll svg{display:block;width:100%;min-width:850px;height:auto}
+.map-scroll .room{fill:#c8d9cc;stroke:#9db6a5;stroke-width:5}
+.map-scroll .corridor{fill:#ecf0e5;stroke:#91a9a2;stroke-width:5;stroke-dasharray:10 12}
+.map-scroll .zone{cursor:pointer}.map-scroll .zone-face{fill:#f8fbf2;stroke:#739688;stroke-width:4}
+.map-scroll .zone.selected .zone-face,.map-scroll .zone:focus .zone-face{stroke:#1755bf;stroke-width:8}
+.map-scroll .zone.visited .zone-face{fill:#e4f4e5}.map-scroll .zone:focus{outline:none}
+.map-scroll .zone-icon{fill:#c4e5d4;stroke:#57977a;stroke-width:2}
+.map-scroll .icon-letter{font:900 18px system-ui,sans-serif;text-anchor:middle;fill:#26594d;pointer-events:none}
+.map-scroll .zone-name{font:850 23px system-ui,sans-serif;fill:#2b514b;pointer-events:none}
+.map-scroll .zone-sub{font:600 17px system-ui,sans-serif;fill:#54786c;pointer-events:none}
+.map-scroll .zone-visited{fill:#dedfd7;stroke:#86a49a}.map-scroll .zone.visited .zone-visited{fill:#42976e}
+.map-scroll .map-text{font:800 19px system-ui,sans-serif;fill:#547f6d}
+.map-caption{font-size:.8rem;color:var(--muted);margin:10px 0 15px}
+.zone-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.zone-button{padding:10px 13px;min-height:57px;text-align:left;border-radius:12px;background:var(--paper);border:1px solid var(--line);color:var(--ink)}
+.zone-button[aria-pressed="true"]{border-color:var(--accent);background:#e8f4eb;box-shadow:inset 0 0 0 1px var(--accent)}
+.zone-button strong,.zone-button small{display:block}.zone-button strong{font-size:.87rem}.zone-button small{font-size:.76rem;color:var(--muted)}
+.zone-detail{border:1px solid var(--line);border-radius:15px;padding:19px;background:#eff5ec}
+.zone-detail h3{font-family:Georgia,serif;font-size:1.36rem;font-weight:500}
+.zone-detail p{margin:10px 0}.explain{padding:11px 13px;border-radius:0 10px 10px 0;border-left:4px solid var(--accent);background:#e0f0e3}
+.card-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:17px 0}
+.event-card,.witness-card{width:100%;text-align:left;background:#f6f7f0;border:1px solid var(--line);border-radius:13px;padding:14px;color:var(--ink);min-height:126px;display:grid;gap:8px}
+.event-card:not(:disabled):hover,.witness-card:not(:disabled):hover{border-color:var(--accent)}
+.event-card[aria-pressed="true"],.witness-card[aria-pressed="true"]{border-color:var(--accent);background:#e5f1e7;box-shadow:inset 0 0 0 1px var(--accent)}
+.event-card strong,.witness-card strong{font-size:.95rem;line-height:1.3}.event-card span,.witness-card span{color:var(--muted);font-size:.81rem}
+.event-card small,.witness-card small{font-size:.75rem;color:var(--accent);font-weight:850}
+.document{border-left:5px solid var(--accent);border-radius:0 13px 13px 0;background:#e8f2e6;padding:19px;min-height:130px}
+.document h3{margin-top:0}.document blockquote{margin:13px 0;border-left:3px solid #9db5a1;background:#f8fbf5;padding:12px;font-family:Georgia,serif}
+.document p{margin:9px 0}.document .source{font-size:.77rem;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;font-weight:850}
+.questions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.question{border:1px solid var(--accent);background:var(--paper);color:var(--accent);padding:10px 12px;border-radius:10px;text-align:left}
+.question[aria-pressed="true"]{background:#dceddf}.answer{background:#f2ecdf;border-left:4px solid #b38852;border-radius:0 10px 10px 0;padding:13px 16px;margin:10px 0}
+.table-scroll{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+thead th{background:#e4f1e8;color:#245c4b}
+tbody tr:nth-child(even){background:#f2f6f1}
+.comparison-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:17px 0}
+.compare{background:#f6f8f2;border:1px solid var(--line);padding:15px;border-radius:12px;text-align:left;color:var(--ink);display:grid;gap:6px}
+.compare[aria-pressed="true"]{border-color:var(--accent);background:#e6f3e8}
+.compare strong{font-size:.94rem}.compare small{color:var(--muted);font-size:.81rem}
+.rates{display:grid;grid-template-columns:1fr .9fr;gap:17px;margin:18px 0}
+.rate-box{background:#edf5ed;border:1px solid var(--line);padding:16px;border-radius:14px}
+.rate-box strong{display:block}.rate-box p{margin:7px 0;font-size:.9rem}
+.rate-box svg{width:100%;height:auto;max-width:490px}
+.rate-box svg .bar-exposed{fill:#34876d}.rate-box svg .bar-control{fill:#b8915b}
+.rate-box svg .rate-axis{font:14px system-ui,sans-serif;fill:#345b51}.rate-box svg .rate-label{font:800 16px system-ui,sans-serif;fill:#234c40}
+label.option{display:flex;gap:11px;align-items:start;padding:13px;border:1px solid var(--line);border-radius:11px;cursor:pointer}
+label.option:has(input:checked){border-color:var(--accent);background:#e5f2e8}
+label.option input{width:19px;height:19px;margin:3px 0 0;flex:0 0 auto;accent-color:var(--accent)}
+label.option strong,label.option small{display:block}label.option strong{font-size:.94rem}label.option small{font-size:.8rem;color:var(--muted);margin-top:5px}
+.options{display:grid;gap:9px}.sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+fieldset{margin:22px 0 25px;padding:0;border:0}legend{font-weight:850;font-size:1.06rem;margin-bottom:11px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.primary,.secondary{min-height:45px;border-radius:10px;padding:10px 16px;font-weight:850}
+.primary{background:var(--accent);color:var(--on-accent);border:1px solid var(--accent)}.secondary{border:1px solid var(--accent);background:transparent;color:var(--accent)}
+.primary:not(:disabled):hover{filter:brightness(1.14)}
+.error{color:var(--red);min-height:20px;font-weight:800}
+.report-result{border-radius:15px;padding:20px;border:1px solid #8db9a0;background:#e4f2e8}
+.report-result.partial{background:#fdf0d7;border-color:#d0ae72}.report-result.review{background:#f8e3db;border-color:#c99583}
+.report-result h3{font:500 1.65rem Georgia,serif}
+.report-result p{margin:9px 0}.report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.report-cell{border:1px solid var(--line);padding:15px;border-radius:13px}.report-cell p{font-size:.88rem;color:var(--muted);margin:8px 0}
+.confirm{background:#fff1d9;border:1px solid #d4ab73;border-radius:12px;padding:15px;margin-top:17px}.confirm p{margin:0;font-weight:800}
+details{border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin-top:18px}summary{cursor:pointer;font-weight:850}
+@media(max-width:980px){.hero,.map-layout{grid-template-columns:1fr}.hero-art svg{max-height:270px}.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){main{padding:11px}.panel,.hero{border-radius:14px}.zone-buttons,.card-grid,.comparison-grid,.rates,.sources,.report-grid{grid-template-columns:1fr}.actions>button{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111e25;--paper:#22343b;--ink:#f2f6ec;--muted:#c1d1d1;--line:#4c646a;--accent:#9ae3c2;--on-accent:#12352b;--focus:#ffd591;--shadow:none}.hero{background:#14343c}.count{background:#2a5340;color:#dcf8e3}.step{background:var(--paper)}.zone-detail,.event-card,.witness-card,.compare,.rate-box{background:#2a4140}.zone-button[aria-pressed="true"],.event-card[aria-pressed="true"],.witness-card[aria-pressed="true"],.compare[aria-pressed="true"],label.option:has(input:checked){background:#2c4e42}.document,.explain{background:#284b3c}.document blockquote{background:#325146}.answer{background:#453b2f}.question{background:var(--paper)}.question[aria-pressed="true"]{background:#335848}.rate-box svg .rate-axis,.rate-box svg .rate-label{fill:#e4f0e9}.rate-box svg .bar-exposed{fill:#9ae3c2}.rate-box svg .bar-control{fill:#e4bd7f}thead th{background:#2c5246;color:#e2fae7}tbody tr:nth-child(even){background:#283e3e}.report-result{background:#264936}.report-result.partial{background:#493c27}.report-result.review{background:#4c3131}.confirm{background:#453a2b}.error{color:#ffb7a5}}
+.panel a{color:var(--accent);text-decoration:underline;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<section class="hero" aria-labelledby="case-title">
+ <div class="hero-copy">
+  <p class="kicker">Case file 007 · Pátio da Serra kitchen</p>
+  <h1 id="case-title">The Foodborne Illness Mystery</h1>
+  <p>After dinner, six people reported feeling unwell. There are ambiguous storage entries, shared preparations and different orders. Your task is not to choose someone to blame, but to investigate what the evidence actually supports.</p>
+  <div class="chips"><span>7 interactive areas</span><span>8 chronological records</span><span>4 testimonies</span><span>12 fictional orders</span></div>
+ </div><div class="hero-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 390" role="img" aria-labelledby="hero-food-title hero-food-desc">
+<title id="hero-food-title">Food investigation in the Pátio da Serra kitchen</title>
+<desc id="hero-food-desc">Original vector illustration of a restaurant counter with leafy greens and sauce, a covered pot, dessert and investigation clipboard. Nothing in the image identifies a food as the cause.</desc>
+<rect width="650" height="390" fill="#21464b"/><path d="M0 276 650 248v142H0Z" fill="#122f3a"/>
+<path d="M0 292 650 276M0 340l650-15" stroke="#5f8c83" stroke-width="8"/>
+<ellipse cx="217" cy="280" rx="175" ry="49" fill="#d3dcd1"/><ellipse cx="217" cy="268" rx="150" ry="38" fill="#f6f3df"/>
+<g fill="#75ad72"><ellipse cx="158" cy="254" rx="25" ry="14" transform="rotate(-22 158 254)"/><ellipse cx="193" cy="239" rx="28" ry="16" transform="rotate(18 193 239)"/><ellipse cx="238" cy="255" rx="28" ry="16" transform="rotate(-21 238 255)"/><ellipse cx="267" cy="242" rx="25" ry="17" transform="rotate(34 267 242)"/></g>
+<path d="M183 264q45-17 79 8" stroke="#e7cca4" stroke-width="11" fill="none" stroke-linecap="round"/>
+<rect x="338" y="222" width="126" height="85" rx="8" fill="#d6e1dc"/><path d="M324 217h154l-18-26H340Z" fill="#8aa5a3" stroke="#ecf4e5" stroke-width="5"/><circle cx="401" cy="189" r="7" fill="#f0cb89"/>
+<rect x="479" y="244" width="107" height="56" rx="9" fill="#d6af7c"/><path d="M479 251q49-57 107 0" fill="#f1e4c9"/><path d="M495 256q39-24 76 0" fill="none" stroke="#bb8971" stroke-width="4"/>
+<rect x="448" y="57" width="144" height="167" rx="10" fill="#ebead9" transform="rotate(7 448 57)"/>
+<rect x="490" y="41" width="63" height="18" rx="7" fill="#a5b5ac"/>
+<path d="M474 103l20 5 9-8M474 139l20 5 9-8M474 175l20 5 9-8" stroke="#307b6e" stroke-width="5" fill="none"/>
+<path d="M517 112h49M517 149h51M516 184h42" stroke="#87a29a" stroke-width="5" stroke-linecap="round"/>
+<circle cx="92" cy="80" r="42" fill="#d0ece5" stroke="#d8f4e4" stroke-width="6"/><path d="M93 55v53M72 81h43" stroke="#588c84" stroke-width="7" stroke-linecap="round"/>
+<path d="M105 127q53 21 87-17" fill="none" stroke="#e5ca88" stroke-width="4" stroke-dasharray="6 6"/>
+</svg></div>
+</section>
+<p class="disclaimer">All characters, foods, temperatures, times and reports are fictional. Values in °C are simulated entries, NOT official safety limits or established internal food temperatures. Feeling unwell is not a diagnosis, and this simulation does not identify causative agents, confirmed sources or responsible parties. It does not replace food safety or medical assessment.</p>
+<nav class="steps" aria-label="Investigation stages">
+ <span class="step current" id="step-1" aria-current="step">01 · Kitchen</span><span class="step" id="step-2">02 · Timeline</span><span class="step" id="step-3">03 · Testimony and orders</span><span class="step" id="step-4">04 · Assessment</span><span class="step" id="step-5">05 · Report</span>
+</nav>
+<div class="actions" style="margin:0 0 17px"><button class="secondary" type="button" id="restart-anytime">Restart investigation</button></div>
+<div class="confirm" id="reset-confirm" hidden role="group" aria-label="Confirm restart"><p>Clear all decisions and restart the investigation?</p><div class="actions"><button class="secondary" type="button" id="cancel-reset">Cancel</button><button class="primary" type="button" id="approve-reset">Yes, restart</button></div></div>
+<section id="zones-panel" class="panel" aria-labelledby="zones-heading">
+ <div class="topline"><div><p class="kicker">Stage 1 · Fictional inspection</p><h2 id="zones-heading" tabindex="-1">Where might the clue be?</h2></div><strong class="count" id="zone-count" aria-live="polite">0 of 7 areas examined</strong></div>
+ <p class="lead">Explore at least four areas before consulting records. An area with an incomplete entry calls for more questions, not an immediate conclusion about contamination.</p>
+ <div class="map-layout">
+  <div>
+   <div class="map-scroll"><svg viewBox="0 0 1140 610" role="group" aria-labelledby="floor-title floor-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="floor-title">Interactive floor plan of the fictional Pátio da Serra kitchen</title>
+    <desc id="floor-desc">Original floor plan with seven areas: receiving, cold room, sauce preparation, cooking line, desserts, utensil washing and service pass. Each selectable area has an equivalent button below.</desc>
+    <rect width="1140" height="610" fill="#d7e6da"/><rect class="room" x="22" y="69" width="1094" height="513" rx="24"/>
+    <rect class="corridor" x="35" y="284" width="1070" height="28" rx="10"/>
+    <path d="M18 55h1104M18 573h1104" stroke="#8cb09c" stroke-width="11"/>
+    <text class="map-text" x="39" y="42">RESTAURANT FLOOR PLAN · FICTIONAL SCHEMATIC</text>
+    <g class="zone" data-zone="recebimento" role="button" tabindex="0" aria-label="Receiving; select area" aria-pressed="false">
+  <rect class="zone-face" x="42" y="92" width="270" height="178" rx="14"/>
+  <circle class="zone-icon" cx="82" cy="135" r="24"/>
+  <text class="icon-letter" x="82" y="142">R</text>
+  <text class="zone-name" x="58" y="199">Receiving</text>
+  <text class="zone-sub" x="58" y="231">Incoming supplies</text>
+  <rect class="zone-visited" x="282" y="108" width="16" height="16" rx="8"/>
+ </g>
+<g class="zone" data-zone="refrigeracao" role="button" tabindex="0" aria-label="Cold room 2; select area" aria-pressed="false">
+  <rect class="zone-face" x="339" y="92" width="265" height="178" rx="14"/>
+  <circle class="zone-icon" cx="379" cy="135" r="24"/>
+  <text class="icon-letter" x="379" y="142">°C</text>
+  <text class="zone-name" x="355" y="199">Cold room</text>
+  <text class="zone-sub" x="355" y="231">Storage</text>
+  <rect class="zone-visited" x="574" y="108" width="16" height="16" rx="8"/>
+ </g>
+<g class="zone" data-zone="preparo-frio" role="button" tabindex="0" aria-label="Sauce workstation; select area" aria-pressed="false">
+  <rect class="zone-face" x="631" y="92" width="461" height="178" rx="14"/>
+  <circle class="zone-icon" cx="671" cy="135" r="24"/>
+  <text class="icon-letter" x="671" y="142">CP</text>
+  <text class="zone-name" x="647" y="199">Cold preparation</text>
+  <text class="zone-sub" x="647" y="231">Preparation</text>
+  <rect class="zone-visited" x="1062" y="108" width="16" height="16" rx="8"/>
+ </g>
+<g class="zone" data-zone="cozinha-quente" role="button" tabindex="0" aria-label="Cooking line; select area" aria-pressed="false">
+  <rect class="zone-face" x="42" y="324" width="270" height="230" rx="14"/>
+  <circle class="zone-icon" cx="82" cy="367" r="24"/>
+  <text class="icon-letter" x="82" y="374">HL</text>
+  <text class="zone-name" x="58" y="431">Cooking</text>
+  <text class="zone-sub" x="58" y="463">Hot preparation</text>
+  <rect class="zone-visited" x="282" y="340" width="16" height="16" rx="8"/>
+ </g>
+<g class="zone" data-zone="sobremesas" role="button" tabindex="0" aria-label="Dessert station; select area" aria-pressed="false">
+  <rect class="zone-face" x="339" y="324" width="265" height="230" rx="14"/>
+  <circle class="zone-icon" cx="379" cy="367" r="24"/>
+  <text class="icon-letter" x="379" y="374">D</text>
+  <text class="zone-name" x="355" y="431">Desserts</text>
+  <text class="zone-sub" x="355" y="463">Assembly and service</text>
+  <rect class="zone-visited" x="574" y="340" width="16" height="16" rx="8"/>
+ </g>
+<g class="zone" data-zone="higiene" role="button" tabindex="0" aria-label="Washing and utensils; select area" aria-pressed="false">
+  <rect class="zone-face" x="631" y="324" width="218" height="230" rx="14"/>
+  <circle class="zone-icon" cx="671" cy="367" r="24"/>
+  <text class="icon-letter" x="671" y="374">H</text>
+  <text class="zone-name" x="647" y="431">Hygiene</text>
+  <text class="zone-sub" x="647" y="463">Sanitation</text>
+  <rect class="zone-visited" x="819" y="340" width="16" height="16" rx="8"/>
+ </g>
+<g class="zone" data-zone="expedicao" role="button" tabindex="0" aria-label="Service pass; select area" aria-pressed="false">
+  <rect class="zone-face" x="877" y="324" width="215" height="230" rx="14"/>
+  <circle class="zone-icon" cx="917" cy="367" r="24"/>
+  <text class="icon-letter" x="917" y="374">S</text>
+  <text class="zone-name" x="893" y="431">Service pass</text>
+  <text class="zone-sub" x="893" y="463">To dining room</text>
+  <rect class="zone-visited" x="1062" y="340" width="16" height="16" rx="8"/>
+ </g>
+   </svg></div>
+   <p class="map-caption">Select an area by touch, mouse, Enter or Space. On small screens, scroll horizontally; the list below offers equivalent HTML buttons.</p>
+   <div id="zone-buttons" class="zone-buttons"></div>
+  </div>
+  <aside class="zone-detail" aria-labelledby="zone-title">
+   <p class="kicker" id="zone-type">Selected area</p><h3 id="zone-title" tabindex="-1">Receiving</h3>
+   <p id="zone-observation"></p><p class="explain" id="zone-clue"></p><p id="zone-limitation" class="fine"></p><p class="fine" id="zone-related"></p>
+  </aside>
+ </div>
+ <div class="actions"><button class="primary" type="button" id="to-timeline" disabled>Examine timeline</button><span class="fine" id="zone-hint">Examine at least 4 areas.</span></div>
+</section>
+<section id="timeline-panel" class="panel" hidden aria-labelledby="timeline-heading">
+ <div class="topline"><div><p class="kicker">Stage 2 · Preparation records</p><h2 id="timeline-heading" tabindex="-1">Does the sequence establish a cause?</h2></div><strong class="count" id="event-count" aria-live="polite">0 of 8 records examined</strong></div>
+ <p class="lead">Examine at least four records. Compare receipt, handling, service and report times, but remember that a temporal sequence does not establish that a food caused symptoms.</p>
+ <div id="event-list" class="card-grid"></div><div id="event-detail" class="document" role="region" aria-live="polite" aria-atomic="true" aria-label="Selected chronological record"><h3>Select a record</h3><p>Review the account, reliability and limitations.</p></div>
+ <div class="actions"><button class="secondary" type="button" id="timeline-back">Review kitchen</button><button class="primary" type="button" id="to-interviews" disabled>Compare testimony and orders</button></div>
+</section>
+<section id="interviews-panel" class="panel" hidden aria-labelledby="interviews-heading">
+ <div class="topline"><div><p class="kicker">Stage 3 · Sources and exposure comparison</p><h2 id="interviews-heading" tabindex="-1">Who ordered each food?</h2></div><strong class="count" id="interview-count" aria-live="polite">0 testimonies · 0 questions</strong></div>
+ <p class="lead">Hear at least two people, ask two questions and compare at least two foods. You need not reach a conclusion before investigating concurrent exposures and other meals.</p>
+ <h3>Testimony</h3><div id="witness-list" class="card-grid"></div>
+ <div id="witness-detail" class="document" role="region" aria-live="polite" aria-atomic="true" aria-label="Selected testimony"><h3>Choose a person</h3><p>The answers reveal limitations of records and memory.</p></div>
+ <div id="questions" class="questions"></div>
+ <h3 style="margin-top:24px">Reconstructed orders: sample of 12 fictional customers</h3>
+ <p class="fine">"Yes" indicates the item was ordered, not necessarily consumed. A report indicates subsequent discomfort, not diagnosis. This small selected sample without an appropriate comparison design does not support clinical conclusions.</p>
+ <div class="table-scroll"><table aria-label="Fictional table of orders and reports of discomfort"><thead><tr><th scope="col">Code</th><th scope="col">Cold sauce</th><th scope="col">Dessert</th><th scope="col">Hot dish</th><th scope="col">Reported discomfort</th></tr></thead><tbody id="exposure-rows"></tbody></table></div>
+ <p class="fine">Select foods to calculate descriptive proportions from the twelve orders. The chart has equivalent textual data.</p>
+ <div id="compare-list" class="comparison-grid"></div>
+ <div class="rates">
+  <div class="rate-box" id="comparison-detail" role="region" aria-live="polite" aria-label="Selected comparison"><h3>Choose a food</h3><p>Totals and percentages will be calculated from fictional records.</p></div>
+  <div class="rate-box">
+   <svg id="rates-svg" viewBox="0 0 500 270" role="img" aria-labelledby="rates-title rates-desc" xmlns="http://www.w3.org/2000/svg"><title id="rates-title">Comparison of reports by whether a food was ordered</title><desc id="rates-desc">The chart updates when a food is selected, with figures written alongside it.</desc><g id="rates-plot"></g></svg>
+  </div>
+ </div>
+ <p class="count" id="comparison-count" aria-live="polite">0 of 3 foods compared</p>
+ <div class="actions"><button class="secondary" type="button" id="interviews-back">Review timeline</button><button class="primary" type="button" id="to-analysis" disabled>Prepare assessment</button></div>
+</section>
+<section id="analysis-panel" class="panel" hidden aria-labelledby="analysis-heading">
+ <p class="kicker">Stage 4 · Reasoning</p><h2 id="analysis-heading" tabindex="-1">What conclusion do the sources support?</h2>
+ <p class="lead">Your assessment must distinguish reports, temperature records, associations in orders and confirmation of cause. Select two items of evidence you actually examined and acknowledge their limitations.</p>
+ <form id="analysis-form" novalidate>
+  <fieldset><legend>1. Which provisional hypothesis is defensible?</legend><div id="hypotheses" class="options"></div></fieldset>
+  <fieldset><legend>2. Select exactly two examined sources to support your hypothesis</legend><p class="fine">These may be inspections, records, answers to witness questions or order comparisons. Choose complementary sources where possible.</p><div id="evidence-options" class="sources"></div></fieldset>
+  <fieldset><legend>3. Which interpretation of the entries and proportions is appropriate?</legend><div id="interpretations" class="options"></div></fieldset>
+  <fieldset><legend>4. Which procedure would help test hypotheses without biased selection?</legend><div id="investigations" class="options"></div></fieldset>
+  <fieldset><legend>5. How should you respond preventively without assigning blame?</legend><div id="safeguards" class="options"></div></fieldset>
+  <p id="analysis-error" class="error" role="alert"></p>
+  <div class="actions"><button class="secondary" type="button" id="analysis-back">Review exposures</button><button class="primary" type="submit">Generate reasoned report</button></div>
+ </form>
+</section>
+<section id="report-panel" class="panel" hidden aria-labelledby="report-heading">
+ <p class="kicker">Stage 5 · Report</p><h2 id="report-heading" tabindex="-1">Conclusions, gaps and next steps</h2>
+ <div class="report-result" id="report-result" role="status" aria-live="polite"></div>
+ <div id="report-grid" class="report-grid"></div>
+ <details><summary>View reference interpretation and main limitations</summary>
+  <p>The fictional order figures may suggest an association with cold preparations, but orders and actual consumption differ. Dessert also appears in several reports, and some discomfort was reported by people who did not order cold sauce. The temperature sheets do not sufficiently document method, product or duration. An unsigned checklist and imprecise testimony do not establish cross-contamination or justify blaming workers or suppliers. Complete epidemiological interviews, appropriate tests, food and environmental analysis, batch traceability and technical record verification are missing. Proportionate preventive measures and referral to qualified professionals and authorities may be necessary before final confirmation, based on actual assessment.</p>
+ </details>
+ <div class="actions"><button class="secondary" type="button" id="review-analysis">Review reasoning</button><button class="secondary" type="button" id="review-kitchen">Review kitchen</button><button class="primary" type="button" id="restart">Restart case study</button></div>
+</section>
+<p class="footnote">Original SVG floor plan and illustration; data, people, foods, records, times and temperatures invented solely for this case. The activity runs locally in the browser without libraries or external calls and records no personal data, official grades or Moodle results.</p>
+<section class="panel" aria-label="Epidemiological and food safety context"><h2>Epidemiological and food safety context</h2><p>Foodborne illness includes infections, intoxications and other adverse effects; the cause is not established here. In a real cohort investigation an attack rate is the proportion of people at risk who meet a defined case definition during the specified period. These figures are proportions of self-reported discomfort grouped by recorded orders, not confirmed exposure-specific attack rates. The time a complaint was reported is not necessarily symptom onset; incubation is the interval from relevant exposure to onset and varies with the agent. No incubation period or pathogen can be inferred from these entries alone. Co-exposures, selection, misclassification and confounding limit interpretation; evidence from epidemiology, traceback and laboratory or environmental investigation must be considered together. Laboratory confirmation is not a prerequisite for taking proportionate public health action. Actual temperature criteria depend on the food, process, measurement method, time and applicable rules; the simulated readings are not regulatory thresholds. In Brazil suspected outbreaks should be communicated to health services and investigated by competent surveillance authorities; seek medical assessment as appropriate.</p><p>Further reading: <a href="https://www.who.int/publications/i/item/9789240118607" target="_blank" rel="noopener noreferrer">WHO: Investigating foodborne disease outbreaks</a> · <a href="https://www.cdc.gov/field-epi-manual/php/chapters/analyze-interpret-data.html" target="_blank" rel="noopener noreferrer">CDC: Analysing and interpreting data</a> · <a href="https://www.cdc.gov/field-epi-manual/php/chapters/acute-enteric-disease.html" target="_blank" rel="noopener noreferrer">CDC: Acute enteric disease outbreaks</a> · <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dtha" target="_blank" rel="noopener noreferrer">Brazilian Ministry of Health: Waterborne and foodborne diseases</a> · <a href="https://www.gov.br/anvisa/pt-br/centraisdeconteudo/publicacoes/alimentos/manuais-guias-e-orientacoes/cartilha-boas-praticas-para-servicos-de-alimentacao.pdf" target="_blank" rel="noopener noreferrer">Anvisa: Good practices for food services</a>.</p></section>
+</main>
+<script id="case-data" type="application/json">{"venue":"Fictional Pátio da Serra restaurant","zones":[{"id":"recebimento","name":"Receiving","short":"Receiving","type":"Incoming supplies","x":42,"y":92,"w":270,"h":178,"observation":"A spreadsheet records receipt of dairy products and vegetables at 15:05. A measurement field was filled in later with a different pen.","clue":"Information about the condition of supplies on arrival is incomplete; the later entry needs context.","limitation":"Appearance or a single entry cannot establish a microorganism, non-compliance or the source of a possible illness.","related":"E1 · Receiving supplies"},{"id":"refrigeracao","name":"Cold room 2","short":"Cold room","type":"Storage","x":339,"y":92,"w":265,"h":178,"observation":"The display showed 10.5 °C at 17:10. Records are missing between 16:40 and 17:10; probe calibration was not verified on the day of the event.","clue":"The reading and gap warrant checking the temperature history and instrument calibration.","limitation":"An air reading does not establish food temperature or exposure duration; it is not proof of contamination.","related":"E3 · Temperature logger"},{"id":"preparo-frio","name":"Sauce workstation","short":"Cold preparation","type":"Preparation","x":631,"y":92,"w":461,"h":178,"observation":"Cold herb sauce (batch M-06) was prepared at 16:20. The sheet says '12' without a unit or thermometer identification.","clue":"Obtain the recipe, instrument information, preparation conditions and a representative batch sample through qualified investigators.","limitation":"The number '12' cannot be interpreted as a confirmed sauce temperature or used to infer a causative agent.","related":"E2 · M-06 sauce sheet"},{"id":"cozinha-quente","name":"Cooking line","short":"Cooking","type":"Hot preparation","x":42,"y":324,"w":270,"h":230,"observation":"The hot dish was served at several times. The preparation log records 71 °C at 18:35 without identifying the measurement location.","clue":"The document can guide batch reconstruction but needs the measurement method and food identification.","limitation":"One number does not establish adequate conditions for the entire batch or rule out subsequent failures.","related":"E4 · Hot dish sheet"},{"id":"sobremesas","name":"Dessert station","short":"Desserts","type":"Assembly and service","x":339,"y":324,"w":265,"h":230,"observation":"The cream dessert (batch D-04) was completed at 17:35 and an entry of 7 °C was made at 18:30 without identifying the stage.","clue":"Check whether the measurement concerned ambient air, the product or its packaging.","limitation":"The record alone establishes neither safety nor contamination; assembly and serving times differ.","related":"E5 · D-04 cream record"},{"id":"higiene","name":"Washing and utensils","short":"Hygiene","type":"Cleaning and sanitation","x":631,"y":324,"w":218,"h":230,"observation":"A checklist indicates cleaning at 18:45, but the line is unsigned. A utensil transfer between preparations was reported.","clue":"Cleaning, utensil handling and possible cross-contamination warrant reconstruction without blaming a worker.","limitation":"A missing signature does not establish absence of cleaning; a reported transfer does not prove transmission of an agent.","related":"E6 · Utensil checklist"},{"id":"expedicao","name":"Service pass","short":"Service pass","type":"Dispatch to dining room","x":877,"y":324,"w":215,"h":230,"observation":"Tables received different combinations of cold sauce, hot dish and dessert. The order chart was reconstructed after the initial report.","clue":"Comparing groups with and without recorded orders can suggest foods warranting further investigation.","limitation":"Orders do not establish actual consumption; symptom reports are not diagnoses and the customer sample is small.","related":"E7 · Order chart"}],"events":[{"id":"e1","time":"15:05","type":"Receiving","title":"Receiving supplies","record":"Vegetables and dairy products arrived with seals recorded as intact. The spreadsheet has a field completed later with a different pen.","reliability":"Contemporaneous record with an unexplained later alteration.","supports":"Supports the probable receipt time and existence of the spreadsheet.","limits":"Cannot establish microbiological quality or supplier responsibility."},{"id":"e2","time":"16:20","type":"Preparation","title":"M-06 herb sauce","record":"Cold preparation staff recorded '12' but did not record a unit, instrument type or measurement location.","reliability":"Incomplete record requiring independent verification.","supports":"Documents batch preparation and an entry that cannot be interpreted alone.","limits":"The number does not prove food temperature, a failure or an infectious agent."},{"id":"e3","time":"17:10","type":"Storage","title":"Cold room 2","record":"The display indicated 10.5 °C in one reading. There is a gap between 16:40 and 17:10 and no documented calibration that day.","reliability":"Single equipment reading without complete verification.","supports":"Documents a value displayed at that moment.","limits":"Does not establish product temperature, exposure duration or cause of complaints."},{"id":"e4","time":"18:35","type":"Cooking","title":"Hot dish record","record":"A sheet shows 71 °C without identifying the measurement location or all service times.","reliability":"Single reading with incomplete method description.","supports":"Indicates that a temperature measurement was recorded.","limits":"Does not establish conditions of every dish or the entire post-preparation chain."},{"id":"e5","time":"18:30","type":"Dessert","title":"D-04 cream","record":"The dessert sheet records 7 °C without specifying ambient air, food centre or packaging.","reliability":"Insufficient context for interpreting the measurement.","supports":"Shows an entry linked to the dessert batch.","limits":"Neither rules out dessert as a hypothesis nor establishes microbiological risk."},{"id":"e6","time":"18:45","type":"Hygiene","title":"Unsigned checklist","record":"The cleaning line has no signature. A worker recalls a utensil being removed from the workstation but cannot recall which preparation received it.","reliability":"Mixed source: incomplete document and retrospective recollection.","supports":"Identifies a traceability gap in utensil handling.","limits":"Does not prove absent cleaning or cross-contamination."},{"id":"e7","time":"19:00–20:15","type":"Service","title":"Orders from 12 customers","record":"A chart reconstructed after the event lists items ordered by 12 coded customers. Full consumption and foods outside the restaurant were not confirmed.","reliability":"Reconstructed record subject to recall and selection errors.","supports":"Allows educational comparison of food orders and subsequent reports.","limits":"Does not establish a single source or permit causal inference for the population."},{"id":"e8","time":"22:10–23:05","type":"Reports","title":"Six people report feeling unwell","record":"Six of 12 illustrative individuals reported discomfort. No tests, agent identification, clinical verification or investigation of earlier exposures are available.","reliability":"Self-reports without clinical verification.","supports":"Symptoms were reported after dinner in this simulation.","limits":"Cannot establish foodborne illness, aetiology, incubation period or a causal link to dinner."}],"witnesses":[{"id":"chefe","name":"Nina","role":"Head cook","initial":"The cold sauce was prepared in the afternoon, and I remember moving containers to clear the workstation.","questions":[{"id":"registro","label":"What does '12' mean on the sheet?","answer":"I am not sure; that field was sometimes used for a time and sometimes for an equipment reading.","lesson":"Without a unit and method, the entry is ambiguous."},{"id":"troca","label":"Were utensils shared?","answer":"Containers were moved, but I did not see a utensil pass directly from one preparation to another.","lesson":"Possible cross-contamination is not evidence that it occurred."}]},{"id":"estoque","name":"Caio","role":"Inventory supervisor","initial":"I saw the cold room display late in the afternoon but did not measure product temperatures.","questions":[{"id":"sonda","label":"Was the display calibrated?","answer":"I could not find a calibration record for that day; the sensor measures internal air, not the centre of foods.","lesson":"A device may display a number without its accuracy for the question being established."},{"id":"intervalo","label":"How long did the reading remain at that value?","answer":"I do not know. The record between 16:40 and 17:10 is incomplete.","lesson":"Exposure duration cannot be calculated from a single reading."}]},{"id":"servico","name":"Lia","role":"Dining room server","initial":"Some people had cold sauce with the hot dish and others chose dessert. I helped reconstruct the orders.","questions":[{"id":"consumo","label":"Do orders record actual consumption?","answer":"Not necessarily. Portions were shared and one table had food brought from elsewhere, but I did not record which items.","lesson":"Reported or ordered exposure may not correspond to consumption, introducing misclassification."},{"id":"grupos","label":"Did everyone who complained order the same item?","answer":"No. At least one report came from someone who did not order cold sauce.","lesson":"A food appearing in several orders does not imply a single source."}]},{"id":"cliente","name":"Rui","role":"Fictional customer","initial":"On the evening of dinner, I spoke with friends who also reported discomfort. We do not yet know whether it was related to the restaurant.","questions":[{"id":"inicio","label":"Did all reports begin at the same time?","answer":"No, and some were made much later. Times were recalled from memory.","lesson":"Self-reported chronology is insufficient to infer an agent, incubation period or source."},{"id":"outros","label":"Were there other meals or contacts?","answer":"Yes. This information was not collected completely for the entire group.","lesson":"Other exposures are possible confounding factors that need investigation."}]}],"people":[{"id":"A01","sauce":true,"dessert":true,"hot":true,"report":true},{"id":"A02","sauce":true,"dessert":false,"hot":true,"report":true},{"id":"A03","sauce":true,"dessert":true,"hot":false,"report":true},{"id":"A04","sauce":true,"dessert":false,"hot":true,"report":true},{"id":"A05","sauce":true,"dessert":true,"hot":true,"report":true},{"id":"A06","sauce":true,"dessert":false,"hot":true,"report":false},{"id":"A07","sauce":true,"dessert":true,"hot":false,"report":false},{"id":"A08","sauce":true,"dessert":false,"hot":true,"report":false},{"id":"A09","sauce":false,"dessert":true,"hot":true,"report":true},{"id":"A10","sauce":false,"dessert":true,"hot":true,"report":false},{"id":"A11","sauce":false,"dessert":false,"hot":true,"report":false},{"id":"A12","sauce":false,"dessert":false,"hot":false,"report":false}],"foods":[{"id":"sauce","name":"Cold sauce M-06","detail":"Prepared in the cold preparation area; preparation and storage records have gaps."},{"id":"dessert","name":"Dessert D-04","detail":"Cream assembled and stored separately; records do not establish the food's internal condition."},{"id":"hot","name":"Hot dish","detail":"Cooked preparation with a single recorded reading; distribution and later contact were not assessed."}],"hypotheses":[{"id":"cold","title":"Cold preparation warrants priority investigation, but the source and causal relationship remain unknown.","detail":"Recognises associations in orders, documentary gaps and competing hypotheses."},{"id":"sauce-proved","title":"Cold sauce has been proven to cause the reports.","detail":"Turns a descriptive association into nonexistent laboratory confirmation."},{"id":"dessert-proved","title":"Dessert was definitely the cause because it also appears in many orders.","detail":"Attributes causation without distinguishing concurrent exposures."},{"id":"staff-blame","title":"A worker caused the episode by not signing the checklist.","detail":"Turns a documentary gap into personal blame."}],"interpretations":[{"id":"association","title":"A difference in report proportions guides further collection but does not prove contamination or identify an agent.","detail":"Recognises a small sample, uncertain exposure, possible confounding and lack of tests."},{"id":"proof","title":"The largest percentage of reports among those ordering an item proves which food was contaminated.","detail":"Confuses numerical association with verified cause."},{"id":"temperature","title":"A single temperature reading confirms a violation and explains the symptoms.","detail":"Ignores units, instrumentation, duration and lack of microbiological analysis."}],"investigations":[{"id":"verify","title":"Preserve relevant batches and records under competent guidance; involve qualified professionals and authorities for standardised interviews, inspection and appropriate sampling.","detail":"Improves comparability, traceability and technical analysis without anticipating the result."},{"id":"selective","title":"Test only the sauce until a result confirms the initial hypothesis.","detail":"Selects evidence for a predetermined conclusion."},{"id":"discard","title":"Discard all data because no one had laboratory tests.","detail":"Wastes clues useful to a directed investigation."}],"safeguards":[{"id":"proportionate","title":"Communicate the reports and take proportionate preventive measures under competent authority guidance, without blaming workers or suppliers.","detail":"Prioritises health and data preservation while acknowledging uncertainty."},{"id":"publish","title":"Publicly blame the person associated with the incomplete checklist.","detail":"Assigns unproven responsibility."},{"id":"ignore","title":"Ignore reports until conclusive laboratory proof exists.","detail":"Delays follow-up and protective measures."}]}</script>
+<script>
+"use strict";
+const DATA=JSON.parse(document.getElementById("case-data").textContent);
+(function(){
+const $=id=>document.getElementById(id);
+const el=(tag,value,cls)=>{const x=document.createElement(tag);x.textContent=value??"";if(cls)x.className=cls;return x;};
+const svg=(tag,attrs,content)=>{const x=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))x.setAttribute(k,String(v));if(content!==undefined)x.textContent=content;return x;};
+const zones=Object.fromEntries(DATA.zones.map(x=>[x.id,x]));
+const inspected=new Set(),opened=new Set(),heard=new Set(),asked=new Set(),compared=new Set();
+let activeZone="recebimento",activeEvent=null,activeWitness=null,activeFood=null,currentStep=1,resetOpen=false,resetSource="restart-anytime",usedRefs=[];
+function assertData(){
+ const groups=[DATA.zones,DATA.events,DATA.witnesses,DATA.people,DATA.foods,DATA.hypotheses,DATA.interpretations,DATA.investigations,DATA.safeguards];
+ for(const group of groups)if(new Set(group.map(x=>x.id)).size!==group.length)throw Error("Duplicate case IDs");
+ if(DATA.zones.length!==7||DATA.events.length!==8||DATA.witnesses.length!==4||DATA.people.length!==12)throw Error("Incomplete scenario");
+ if(DATA.people.some(person=>DATA.foods.some(food=>typeof person[food.id]!=="boolean")||typeof person.report!=="boolean"))throw Error("Invalid exposure");
+}
+function focus(id){const x=$(id);x.focus({preventScroll:true});x.scrollIntoView({block:"start",behavior:"auto"});}
+function canAdvance(to){
+ if(to===2)return inspected.size>=4;
+ if(to===3)return inspected.size>=4&&opened.size>=4;
+ if(to===4)return opened.size>=4&&heard.size>=2&&asked.size>=2&&compared.size>=2;
+ return true;
+}
+function navigate(to){
+ if(to>1&&!canAdvance(to))return;
+ currentStep=to;
+ ["zones-panel","timeline-panel","interviews-panel","analysis-panel","report-panel"].forEach((name,i)=>{
+  $(name).hidden=i!==to-1;
+  const marker=$("step-"+(i+1));marker.className="step"+(i===to-1?" current":i<to-1?" done":"");if(i===to-1)marker.setAttribute("aria-current","step");else marker.removeAttribute("aria-current");
+ });
+ if(to===1){renderZones();focus("zones-heading");}
+ if(to===2){renderEvents();focus("timeline-heading");}
+ if(to===3){renderWitnesses();renderComparison();focus("interviews-heading");}
+ if(to===4){renderSources();focus("analysis-heading");}
+ if(to===5)focus("report-heading");
+}
+function selectZone(id,source){
+ if(!zones[id])return;
+ inspected.add(id);activeZone=id;
+ renderZones();
+ focus("zone-title");
+}
+function renderZones(){
+ const list=$("zone-buttons");list.replaceChildren();
+ for(const zone of DATA.zones){
+  const selected=zone.id===activeZone,visited=inspected.has(zone.id);
+  const pin=document.querySelector('[data-zone="'+zone.id+'"]');
+  pin.classList.toggle("visited",visited);pin.classList.toggle("selected",selected);
+  pin.setAttribute("aria-pressed",String(selected));
+  pin.setAttribute("aria-label",zone.name+"; "+(visited?"already examined":"not yet examined")+"; select area");
+  const btn=el("button","","zone-button");btn.type="button";btn.setAttribute("aria-pressed",String(selected));
+  btn.append(el("strong",zone.name),el("small",visited?"Examined":"Not examined"));
+  btn.addEventListener("click",()=>selectZone(zone.id,"list"));
+  list.append(btn);
+ }
+ const z=zones[activeZone];
+ $("zone-type").textContent=z.type;$("zone-title").textContent=z.name;
+ $("zone-observation").textContent="Observation: "+z.observation;
+ $("zone-clue").textContent="What to investigate: "+z.clue;
+ $("zone-limitation").textContent="Limitation: "+z.limitation;
+ $("zone-related").textContent="Related record: "+z.related;
+ $("zone-count").textContent=inspected.size+" of 7 areas examined";
+ $("zone-hint").textContent=inspected.size>=4?"You may proceed or examine the remaining areas.":"Examine "+(4-inspected.size)+" more area(s) to proceed.";
+ $("to-timeline").disabled=inspected.size<4;
+}
+function renderEvents(){
+ const list=$("event-list");list.replaceChildren();
+ for(const event of [...DATA.events].sort((a,b)=>a.time.localeCompare(b.time))){
+  const btn=el("button","","event-card");btn.type="button";btn.setAttribute("aria-pressed",String(activeEvent===event.id));
+  btn.append(el("small",event.time+" · "+event.type),el("strong",event.title),el("span",opened.has(event.id)?"Record examined":"Not examined"));
+  btn.addEventListener("click",()=>openEvent(event.id));list.append(btn);
+ }
+ $("event-count").textContent=opened.size+" of 8 records examined";
+ $("to-interviews").disabled=!canAdvance(3);
+}
+function openEvent(id){
+ const item=DATA.events.find(x=>x.id===id);if(!item)return;
+ activeEvent=id;opened.add(id);renderEvents();$("event-list").children[[...DATA.events].sort((a,b)=>a.time.localeCompare(b.time)).findIndex(x=>x.id===id)].focus();
+ $("event-detail").replaceChildren(el("h3",item.time+" · "+item.title),el("span",item.type,"source"),el("blockquote",item.record),el("p","Reliability: "+item.reliability),el("p","What it supports: "+item.supports),el("p","What it does NOT establish: "+item.limits));
+}
+function renderWitnesses(){
+ const list=$("witness-list");list.replaceChildren();
+ for(const witness of DATA.witnesses){
+  const btn=el("button","","witness-card");btn.type="button";btn.setAttribute("aria-pressed",String(activeWitness===witness.id));
+  btn.append(el("small",witness.role),el("strong",witness.name),el("span",heard.has(witness.id)?"Testimony read":"Not heard"));
+  btn.addEventListener("click",()=>openWitness(witness.id));list.append(btn);
+ }
+ $("interview-count").textContent=heard.size+" testimonies · "+asked.size+" questions";
+ renderAdvance();
+}
+function openWitness(id){
+ const item=DATA.witnesses.find(x=>x.id===id);if(!item)return;
+ activeWitness=id;heard.add(id);renderWitnesses();$("witness-list").children[DATA.witnesses.findIndex(x=>x.id===id)].focus();
+ $("witness-detail").replaceChildren(el("h3",item.name+" · "+item.role),el("blockquote",item.initial),el("p","Testimony guides investigation but needs comparison with independent records."));
+ renderQuestions();
+}
+function renderQuestions(){
+ const list=$("questions");list.replaceChildren();
+ const witness=DATA.witnesses.find(x=>x.id===activeWitness);
+ if(!witness)return;
+ for(const question of witness.questions){
+  const key=witness.id+":"+question.id,btn=el("button",question.label,"question");
+  btn.type="button";btn.setAttribute("aria-pressed",String(asked.has(key)));
+  btn.addEventListener("click",()=>ask(witness.id,question.id));list.append(btn);
+ }
+ for(const question of witness.questions){
+  if(!asked.has(witness.id+":"+question.id))continue;
+  const div=el("div","","answer");
+  div.append(el("strong","Question: "+question.label),el("p","Answer: "+question.answer),el("p","Critical interpretation: "+question.lesson));list.append(div);
+ }
+}
+function ask(witnessId,questionId){
+ if(currentStep!==3||activeWitness!==witnessId)return;
+ const person=DATA.witnesses.find(x=>x.id===witnessId);
+ if(!person?.questions.some(x=>x.id===questionId))return;
+ asked.add(witnessId+":"+questionId);
+ renderWitnesses();renderQuestions();$("questions").children[person.questions.findIndex(x=>x.id===questionId)].focus();
+}
+function rates(key){
+ const yes=DATA.people.filter(p=>p[key]),no=DATA.people.filter(p=>!p[key]);
+ const a=yes.filter(p=>p.report).length,b=no.filter(p=>p.report).length;
+ return {yesCount:yes.length,yesReported:a,noCount:no.length,noReported:b,yesRate:yes.length?a/yes.length*100:null,noRate:no.length?b/no.length*100:null};
+}
+function comparisonTable(){
+ const tbody=$("exposure-rows");tbody.replaceChildren();
+ for(const p of DATA.people){
+  const tr=document.createElement("tr");
+  for(const [i,value] of [p.id,p.sauce?"Yes":"No",p.dessert?"Yes":"No",p.hot?"Yes":"No",p.report?"Yes":"No"].entries()){
+   const cell=el(i===0?"th":"td",value);if(i===0)cell.scope="row";tr.append(cell);
+  }
+  tbody.append(tr);
+ }
+}
+function renderComparison(){
+ const root=$("compare-list");root.replaceChildren();
+ for(const food of DATA.foods){
+  const data=rates(food.id),btn=el("button","","compare");btn.type="button";
+  btn.setAttribute("aria-pressed",String(activeFood===food.id));
+  btn.append(el("strong",food.name),el("small",data.yesReported+"/"+data.yesCount+" with order and report; "+data.noReported+"/"+data.noCount+" without order and with report"),el("small",compared.has(food.id)?"Comparison examined":"Select to compare"));
+  btn.addEventListener("click",()=>selectFood(food.id));root.append(btn);
+ }
+ $("comparison-count").textContent=compared.size+" of 3 foods compared";
+ renderAdvance();
+ if(activeFood)drawComparison(activeFood);
+}
+function renderAdvance(){
+ $("to-analysis").disabled=!canAdvance(4);
+}
+function selectFood(id){
+ if(!DATA.foods.some(f=>f.id===id))return;
+ activeFood=id;compared.add(id);renderComparison();$("compare-list").children[DATA.foods.findIndex(x=>x.id===id)].focus();
+}
+function formatRate(rate){return rate===null?"not available":rate.toFixed(1)+"%";}
+function drawComparison(id){
+ const food=DATA.foods.find(x=>x.id===id),r=rates(id),root=$("comparison-detail");
+ root.replaceChildren(el("h3",food.name),el("p",food.detail),
+ el("p","Ordered: "+r.yesReported+" reports among "+r.yesCount+" orders ("+formatRate(r.yesRate)+")."),
+ el("p","Did not order: "+r.noReported+" reports among "+r.noCount+" orders ("+formatRate(r.noRate)+")."),
+ el("p","Descriptive difference: "+(r.yesRate===null||r.noRate===null?"not available":(r.yesRate-r.noRate).toFixed(1)+" percentage points")+". This is not a disease probability, causal risk or diagnostic measure."),
+ el("p","The groups are not compared under controlled conditions; concurrent orders and external exposures may confound the association."));
+ const plot=$("rates-plot");plot.replaceChildren();
+ for(let n=0;n<=4;n++){
+  const yy=222-n*48;
+  plot.append(svg("line",{x1:140,y1:yy,x2:470,y2:yy,stroke:"#9bbcb0","stroke-opacity":".5"}));
+  plot.append(svg("text",{x:124,y:yy+5,"text-anchor":"end",class:"rate-axis"},(n*25)+"%"));
+ }
+ for(const [i,arr] of [[0,{label:"Ordered",rate:r.yesRate,count:r.yesReported,total:r.yesCount,cls:"bar-exposed"}],[1,{label:"Did not order",rate:r.noRate,count:r.noReported,total:r.noCount,cls:"bar-control"}]]){
+  const x=210+i*150,height=arr.rate===null?0:arr.rate/100*192,y=222-height;
+  if(arr.rate!==null)plot.append(svg("rect",{x,y,width:72,height,rx:5,class:arr.cls}));
+  plot.append(svg("text",{x:x+36,y:242,"text-anchor":"middle",class:"rate-label"},arr.label));
+  plot.append(svg("text",{x:x+36,y:Math.max(19,y-7),"text-anchor":"middle",class:"rate-label"},arr.total?arr.count+"/"+arr.total:"N/A"));
+ }
+ $("rates-desc").textContent=food.name+": "+r.yesReported+" reports among "+r.yesCount+" orders; "+r.noReported+" reports among "+r.noCount+" without the order. The chart illustrates proportions in the fictional sample, without causal meaning.";
+}
+function formOptions(id,options,name){
+ const root=$(id);root.replaceChildren();
+ for(const item of options){
+  const label=el("label","","option"),input=document.createElement("input"),wrap=el("span");
+  input.type="radio";input.name=name;input.value=item.id;
+  wrap.append(el("strong",item.title),el("small",item.detail));label.append(input,wrap);root.append(label);
+ }
+}
+function listSources(){
+ const items=[];
+ for(const zone of DATA.zones.filter(z=>inspected.has(z.id)))items.push({id:"zone:"+zone.id,label:"Area · "+zone.name,detail:zone.observation,limit:zone.limitation});
+ for(const event of DATA.events.filter(e=>opened.has(e.id)))items.push({id:"event:"+event.id,label:"Record · "+event.title,detail:event.supports,limit:event.limits});
+ for(const witness of DATA.witnesses)for(const q of witness.questions.filter(q=>asked.has(witness.id+":"+q.id)))items.push({id:"question:"+witness.id+":"+q.id,label:"Testimony · "+witness.name+": "+q.label,detail:q.answer,limit:q.lesson});
+ if(compared.size>=2)items.push({id:"comparison",label:"Comparison · Food orders and reports",detail:"Descriptive proportions calculated for orders with and without food items.",limit:"An order does not confirm consumption; diagnoses and control of other factors are absent."});
+ return items;
+}
+function renderSources(){
+ const previous=Array.from(document.querySelectorAll('input[name="evidence"]:checked')).map(x=>x.value);
+ const root=$("evidence-options");root.replaceChildren();
+ const items=listSources(),validIds=new Set(items.map(x=>x.id));
+ usedRefs=previous.filter(x=>validIds.has(x));
+ for(const item of items){
+  const label=el("label","","option"),input=document.createElement("input"),body=el("span");
+  input.type="checkbox";input.name="evidence";input.value=item.id;input.checked=usedRefs.includes(item.id);
+  body.append(el("strong",item.label),el("small",item.detail));
+  label.append(input,body);root.append(label);
+ }
+}
+function radio(name){return document.querySelector('input[name="'+name+'"]:checked')?.value||null;}
+function evaluate(answer){
+ const crediblePair=answer.refs.includes("comparison")&&answer.refs.some(id=>["zone:refrigeracao","zone:preparo-frio","event:e2","event:e3"].includes(id));
+ const flags=[
+   answer.hypothesis==="cold",
+   answer.interpretation==="association",
+   answer.investigation==="verify",
+   answer.safeguard==="proportionate",
+   crediblePair
+ ];
+ const score=flags.filter(Boolean).length;
+ const tier=score>=4?"strong":score>=2?"partial":"review";
+ return {tier,score,flags,crediblePair};
+}
+function renderReport(answer){
+ const outcome=evaluate(answer),root=$("report-result");
+ root.className="report-result"+(outcome.tier==="strong"?"":outcome.tier==="partial"?" partial":" review");
+ root.replaceChildren(
+  el("p",outcome.tier==="strong"?"Careful and well-supported assessment":outcome.tier==="partial"?"Assessment with interpretation gaps":"Assessment requires review of inferences","kicker"),
+  el("h3",outcome.tier==="strong"?"You distinguished association, investigation and responsibility.":outcome.tier==="partial"?"Some reasoning is sound, but controls and justifications are missing.":"The case file establishes neither a proven cause nor a responsible person."),
+  el("p",outcome.flags[0]?"You treated cold preparation as an investigative priority, not an established source.":"Your hypothesis assigns certainty beyond what the documents and reports allow."),
+  el("p",outcome.flags[1]?"You recognised that report proportions in orders establish neither cause nor diagnosis.":"The figures and chronology are descriptive; they do not establish an agent, contamination or causal link."),
+  el("p",outcome.crediblePair?"Your two sources combine an order comparison with a preparation or storage gap; together they help formulate questions, not assign responsibility.":"Your evidence selection does not directly combine order comparison with a preparation or storage record. That comparison helps guide further data collection."),
+  el("p",outcome.flags[2]?"Your proposed investigation includes preservation and independent verification.":"The selected procedure lacks adequate controls or anticipates the conclusion."),
+  el("p",outcome.flags[3]?"Your response is proportionate and avoids premature attribution.":"Suspicion justifies neither public accusations nor inaction in response to reports."),
+  el("p","This report is formative and local; it is not a diagnosis, expert report, food safety determination or Moodle grade.")
+ );
+ const cards=$("report-grid");cards.replaceChildren();
+ function add(title,message){const div=el("section","","report-cell");div.append(el("h3",title),el("p",message));cards.append(div);}
+ const sources=Object.fromEntries(listSources().map(x=>[x.id,x]));
+ add("Sources actually cited",answer.refs.map(id=>{const source=sources[id];return source.label+". Limitation: "+source.limit;}).join(" "));
+ const sauce=rates("sauce"),dessert=rates("dessert"),hot=rates("hot");
+ add("Fictional food comparison","Sauce: "+sauce.yesReported+"/"+sauce.yesCount+" among orders with sauce versus "+sauce.noReported+"/"+sauce.noCount+" without; dessert: "+dessert.yesReported+"/"+dessert.yesCount+" versus "+dessert.noReported+"/"+dessert.noCount+"; hot dish: "+hot.yesReported+"/"+hot.yesCount+" versus "+hot.noReported+"/"+hot.noCount+". Order data, not confirmed exposures.");
+ add("Traceability and uncertainty","Records examined: "+opened.size+"/8; areas: "+inspected.size+"/7; witnesses: "+heard.size+"/4; questions: "+asked.size+"; foods compared: "+compared.size+"/3. Actual consumption, other contacts, measurement methods, storage duration and laboratory results are missing.");
+ add("Selected next step",DATA.investigations.find(x=>x.id===answer.investigation).title+" Agent identification, food safety decisions and clinical assessments belong to qualified professionals and competent authorities.");
+}
+function submit(e){
+ e.preventDefault();if(currentStep!==4)return;
+ const hypothesis=radio("hypothesis"),interpretation=radio("interpretation"),investigation=radio("investigation"),safeguard=radio("safeguard");
+ const refs=Array.from(document.querySelectorAll('input[name="evidence"]:checked')).map(x=>x.value);
+ const allowed=new Set(listSources().map(x=>x.id));
+ if(!DATA.hypotheses.some(x=>x.id===hypothesis)||!DATA.interpretations.some(x=>x.id===interpretation)||!DATA.investigations.some(x=>x.id===investigation)||!DATA.safeguards.some(x=>x.id===safeguard)||refs.length!==2||new Set(refs).size!==2||!refs.every(x=>allowed.has(x))){
+  $("analysis-error").textContent="Choose a hypothesis, exactly two examined sources, an interpretation, a next procedure and a preventive response.";return;
+ }
+ $("analysis-error").textContent="";usedRefs=refs;renderReport({hypothesis,refs,interpretation,investigation,safeguard});navigate(5);
+}
+function reset(){
+ inspected.clear();opened.clear();heard.clear();asked.clear();compared.clear();
+ activeZone="recebimento";activeEvent=null;activeWitness=null;activeFood=null;usedRefs=[];resetOpen=false;
+ $("analysis-form").reset();$("evidence-options").replaceChildren();$("report-result").replaceChildren();$("report-result").className="report-result";$("report-grid").replaceChildren();const resolution=$("report-panel").querySelector("details");if(resolution)resolution.open=false;
+ $("event-detail").replaceChildren(el("h3","Select a record"),el("p","Review the account, reliability and limitations."));
+ $("witness-detail").replaceChildren(el("h3","Choose a person"),el("p","The answers reveal limitations of records and memory."));
+ $("questions").replaceChildren();
+ $("comparison-detail").replaceChildren(el("h3","Choose a food"),el("p","Totals and percentages will be calculated from fictional records."));
+ $("rates-plot").replaceChildren();$("rates-desc").textContent="The chart will update after selecting a food.";
+ $("analysis-error").textContent="";$("reset-confirm").hidden=true;
+ renderZones();renderEvents();renderWitnesses();renderComparison();navigate(1);
+}
+function askReset(source){resetSource=source;$("reset-confirm").hidden=false;resetOpen=true;$("cancel-reset").focus();}
+function cancelReset(){$("reset-confirm").hidden=true;resetOpen=false;$(resetSource).focus();}
+assertData();
+formOptions("hypotheses",DATA.hypotheses,"hypothesis");
+formOptions("interpretations",DATA.interpretations,"interpretation");
+formOptions("investigations",DATA.investigations,"investigation");
+formOptions("safeguards",DATA.safeguards,"safeguard");
+document.querySelectorAll("[data-zone]").forEach(zone=>{
+ zone.addEventListener("click",()=>selectZone(zone.dataset.zone,"svg"));
+ zone.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectZone(zone.dataset.zone,"svg");}});
+});
+$("to-timeline").addEventListener("click",()=>navigate(2));
+$("timeline-back").addEventListener("click",()=>navigate(1));
+$("to-interviews").addEventListener("click",()=>navigate(3));
+$("interviews-back").addEventListener("click",()=>navigate(2));
+$("to-analysis").addEventListener("click",()=>navigate(4));
+$("analysis-back").addEventListener("click",()=>navigate(3));
+$("analysis-form").addEventListener("change",()=>{$("analysis-error").textContent="";});
+$("analysis-form").addEventListener("submit",submit);
+$("review-analysis").addEventListener("click",()=>navigate(4));
+$("review-kitchen").addEventListener("click",()=>navigate(1));
+$("restart").addEventListener("click",()=>askReset("restart"));
+$("restart-anytime").addEventListener("click",()=>askReset("restart-anytime"));
+$("cancel-reset").addEventListener("click",cancelReset);
+$("approve-reset").addEventListener("click",reset);
+comparisonTable();renderZones();renderEvents();renderWitnesses();renderComparison();
+})();
+</script>
+</body>
+</html>
