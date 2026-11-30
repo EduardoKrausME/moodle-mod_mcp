@@ -396,8 +396,8 @@ var questions=[
     ],
     "correct": "a",
     "hint": "Satellites transmit signals; the receiver compares measurements from several signals and calculates a solution.",
-    "explain": "GNSS receivers estimate position and time from signals from multiple satellites; networks, sensors and assisted techniques can improve solution availability or speed. Accuracy is affected by buildings, obstructions, multipath and other conditions.",
-    "caption": "Diagram with satellites transmitting signals to a terrestrial receiver; positions and distances are symbolic.",
+    "explain": "GNSS receivers estimate position and time from signals from multiple satellites. A typical standalone three-dimensional solution uses at least four satellites to solve for position and receiver clock offset; networks, sensors and assisted techniques can improve solution availability or speed. Accuracy is affected by buildings, obstructions, multipath and other conditions.",
+    "caption": "Diagram with four satellites transmitting signals to a terrestrial receiver for a typical three-dimensional position and clock solution; positions and distances are symbolic.",
     "figureTitle": "GNSS and positioning · Plate 07"
   },
   {
@@ -596,7 +596,7 @@ function art(k){var b='',mint='#b9f08a',lilac='#cdbbea',peach='#f7b68e';
 if(k==='exploded'){
  b=phone(53,103,120,221)+panel(216,105,133,206,"BOARD / SoC")+panel(383,102,145,217,"BATTERY")+
  '<path d="M174 218H207M350 218H375" stroke="'+mint+'" stroke-width="3" stroke-dasharray="7 8"/>'+
- chip(238,163,89,65,'SoC')+'<rect x="412" y="156" width="88" height="112" rx="8" fill="#686177" stroke="#c6addb" stroke-width="3"/>'+
+ chip(238,163,89,65,'SoC')+'<rect x="242" y="247" width="42" height="42" rx="5" fill="#282d32" stroke="#a6c5ae" stroke-width="2"/><circle cx="263" cy="268" r="12" fill="#181d22" stroke="#cdbbea" stroke-width="3"/>'+txt(289,274,"CAM",12)+'<rect x="412" y="156" width="88" height="112" rx="8" fill="#686177" stroke="#c6addb" stroke-width="3"/>'+
  txt(75,341,'DISPLAY',15)+txt(230,341,"CIRCUITS",15)+txt(399,341,"ENERGY",15);
 }
 if(k==='soc'){b=panel(27,97,538,227,"SYSTEM ON CHIP (SoC)")+panel(43,156,154,123,'CPU')+panel(215,156,153,123,'GPU')+panel(385,156,163,123,'NPU')+
@@ -615,16 +615,16 @@ if(k==='touch'){b=phone(43,107,155,226)+panel(252,121,133,95,"EVENT")+panel(427,
 if(k==='camera'){
  var names=["TAP","ACCESS","SENSOR",'ISP',"FILE",'FLASH'];
  for(var i=0;i<6;i++){var x=25+(i%3)*184,y=107+Math.floor(i/3)*111;b+=panel(x,y,168,87,(i+1)+'. '+names[i],i===3?'#423d5a':'#365248');}
- b+=arrow('M194 148H204')+arrow('M379 148H386')+arrow('M194 255H204')+arrow('M379 255H386')+txt(90,341,"EDUCATIONAL FLOW · STEPS MAY OVERLAP",13);
+ b+=arrow('M194 148H204')+arrow('M379 148H386')+arrow('M561 150H574V205H15V261H23')+arrow('M194 255H204')+arrow('M379 255H386')+txt(90,341,"EDUCATIONAL FLOW · STEPS MAY OVERLAP",13);
 }
 if(k==='wireless'){b=panel(27,107,162,210,'WI-FI')+panel(206,107,164,210,'BLUETOOTH')+panel(387,107,171,210,"CELLULAR")+
  '<g fill="none" stroke="'+mint+'" stroke-width="5"><path d="M66 234Q108 177 151 234M84 233Q109 203 131 234M108 246v3"/><path d="M259 188L325 256M259 256L325 188M293 177v90"/></g>'+
  '<rect x="447" y="187" width="47" height="78" fill="#9ccabb"/><path d="M470 174V150M470 185L421 230M470 185L521 230" fill="none" stroke="'+mint+'" stroke-width="5"/>'+
  txt(52,298,"ROUTER",13)+txt(225,298,"ACCESSORY",13)+txt(416,298,"MOBILE NETWORK",13);
 }
-if(k==='gnss'){b=phone(229,237,109,99)+'<g fill="#a58ed2" stroke="#e0d0f2" stroke-width="3"><path d="M82 109l31-19l30 19l-30 19Z"/><path d="M271 87l29-19l29 19l-29 19Z"/><path d="M443 107l31-19l30 19l-30 19Z"/></g>'+
- '<g fill="none" stroke="'+mint+'" stroke-width="3" stroke-dasharray="8 7"><path d="M113 135L279 253M300 115L279 253M474 135L279 253"/></g>'+
- txt(41,162,"SATELLITE A",13)+txt(263,59,"SATELLITE B",13)+txt(438,162,"SATELLITE C",13)+txt(214,356,"GNSS RECEIVER",14);
+if(k==='gnss'){b=phone(229,237,109,99)+'<g fill="#a58ed2" stroke="#e0d0f2" stroke-width="3"><path d="M59 109l31-19l30 19l-30 19Z"/><path d="M196 87l29-19l29 19l-29 19Z"/><path d="M336 87l29-19l29 19l-29 19Z"/><path d="M469 109l31-19l30 19l-30 19Z"/></g>'+
+ '<g fill="none" stroke="'+mint+'" stroke-width="3" stroke-dasharray="8 7"><path d="M90 135L279 253M225 115L279 253M365 115L279 253M500 135L279 253"/></g>'+
+ txt(44,162,"SATELLITE A",12)+txt(185,62,"SATELLITE B",12)+txt(325,62,"SATELLITE C",12)+txt(457,162,"SATELLITE D",12)+txt(214,356,"GNSS RECEIVER",14);
 }
 if(k==='sensors'){b=panel(27,111,246,94,"ACCELEROMETER")+panel(301,111,257,94,"GYROSCOPE")+panel(27,225,246,92,"AMBIENT LIGHT")+panel(301,225,257,92,"PROXIMITY")+
  '<path d="M104 174H181M144 139V193" stroke="'+mint+'" stroke-width="6"/><path d="M373 163a38 38 0 1 1 46 34" fill="none" stroke="'+lilac+'" stroke-width="6"/>'+
@@ -647,7 +647,7 @@ if(k==='security'){b=phone(31,101,158,229)+panel(237,102,154,220,"SYSTEM")+panel
  '<path d="M131 215H228M393 215H418" fill="none" stroke="'+mint+'" stroke-width="4" stroke-dasharray="7 8"/>'+
  txt(244,294,"POLICIES",14)+txt(430,294,"DECISION",14,lilac);
 }
-if(k==='lifecycle'){var stages=["PRODUCE","USE","REPAIR","REUSE","COLLECT"];for(var j=0;j<5;j++){var xx=29+(j%3)*177,yy=111+Math.floor(j/3)*111;b+=panel(xx,yy,160,89,(j+1)+'. '+stages[j],j===2?'#4c4567':'#395749');}b+=arrow('M199 153H204')+arrow('M376 153H383')+arrow('M199 261H204')+txt(373,303,"DISPOSAL",14,mint);}
+if(k==='lifecycle'){var stages=["PRODUCE","USE","REPAIR","REUSE","COLLECT"];for(var j=0;j<5;j++){var xx=29+(j%3)*177,yy=111+Math.floor(j/3)*111;b+=panel(xx,yy,160,89,(j+1)+'. '+stages[j],j===2?'#4c4567':'#395749');}b+=arrow('M190 153H204')+arrow('M367 153H381')+arrow('M545 155H562V210H16V266H27')+arrow('M190 261H204')+txt(373,303,"DISPOSAL",14,mint);}
 return svgFrame(questions[index].figureTitle,questions[index].caption,b);}
 function chosen(q){
  if(q.type==='sequence'){return (answer[index]||q.items.map(function(x){return x[0];})).slice();}
@@ -748,7 +748,11 @@ $('answerMount').addEventListener('click',function(e){
  var temp=current[pos];current[pos]=current[next];current[next]=temp;answer[index]=current;
  invalidate();render(false);
  var selector='button[data-position="'+next+'"][data-delta="'+b.dataset.delta+'"]';
- var focusButton=$('answerMount').querySelector(selector);if(focusButton&&!focusButton.disabled)focusButton.focus();
+ var focusButton=$('answerMount').querySelector(selector);
+ if(!focusButton||focusButton.disabled){
+  focusButton=$('answerMount').querySelector('button[data-position="'+next+'"][data-delta="'+(-Number(b.dataset.delta))+'"]');
+ }
+ if(focusButton&&!focusButton.disabled)focusButton.focus();
 });
 $('checkButton').addEventListener('click',function(){
  if(checked[index]){invalidate();$('questionTitle').focus();return;}
