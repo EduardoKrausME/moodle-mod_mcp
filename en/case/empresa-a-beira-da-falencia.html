@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>A Company on the Brink of Bankruptcy - Interactive case study</title>
+<style>
+:root{color-scheme:light;--bg:#eff1ef;--paper:#fffefa;--ink:#24343a;--muted:#53636b;--line:#d1dcd8;--deep:#193a48;--accent:#1b6960;--on-accent:#fff;--blue:#357b97;--gold:#b97c3b;--bad:#b14e46;--good:#2c806a;--focus:#1856c3;--shadow:0 13px 33px #152e2515}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer}button:disabled{opacity:.53;cursor:not-allowed}:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+[hidden]{display:none!important}
+.main{max-width:1260px;margin:auto;padding:clamp(12px,2.8vw,30px)}
+.hero{display:grid;grid-template-columns:1fr .88fr;border-radius:24px;overflow:hidden;background:var(--deep);color:#fdfcf6;box-shadow:var(--shadow)}
+.hero-copy{padding:clamp(24px,4.5vw,48px);align-self:center}
+.eyebrow{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;font-weight:850;color:#f1cb9a;margin:0 0 17px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.1;font-weight:500;letter-spacing:-.025em}
+h1{font-size:clamp(2.5rem,5.4vw,4.8rem);margin:0 0 20px}
+h2{font-size:clamp(1.8rem,3vw,2.42rem);margin:0 0 14px}
+h3{font-size:1.07rem;margin:0 0 10px}
+.hero p:not(.eyebrow){max-width:50ch;color:#d8e7e3;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:23px}
+.chips span{border:1px solid #8ca9ae;border-radius:22px;color:#f6dfbe;font-size:.79rem;font-weight:750;padding:6px 11px}
+.illustration{display:grid;place-items:center;background:#2a4551;min-height:240px}.illustration svg{display:block;width:100%;height:100%;max-height:440px}
+.notice,.fine,.footer-note{color:var(--muted);font-size:.83rem}.notice{margin:17px 2px 25px}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.8fr);gap:18px;align-items:start}
+.panel{padding:clamp(19px,2.8vw,30px);background:var(--paper);border:1px solid var(--line);border-radius:20px;min-width:0;box-shadow:var(--shadow)}
+.dashboard{position:sticky;top:14px}
+.topline{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}
+.kicker{color:var(--accent);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:850;margin:0 0 9px}
+.month-number{display:inline-block;padding:7px 12px;border-radius:12px;background:#e3f1eb;font-weight:800;color:#206655;font-variant-numeric:tabular-nums}
+.lead{color:var(--muted);max-width:72ch;margin:0 0 18px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;list-style:none;padding:0;margin:18px 0 25px}
+.steps li{height:8px;border-radius:10px;background:#d5e1da}
+.steps li.done{background:#58a18c}.steps li.current{background:#d19a58}
+.choices{display:grid;gap:11px;margin-top:20px}
+.choice{width:100%;text-align:left;border:1.5px solid var(--line);background:#f6f9f5;color:var(--ink);border-radius:15px;padding:17px;display:grid;gap:9px;min-height:124px}
+.choice:hover:not(:disabled){border-color:var(--accent);background:#edf5ef}
+.choice strong{font-size:1.02rem;line-height:1.3}.choice small{font-size:.86rem;color:var(--muted)}
+.choice-index{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);font-weight:850}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:19px;align-items:center}
+.primary,.secondary{min-height:46px;padding:10px 16px;border-radius:10px;font-weight:850}
+.primary{background:var(--accent);color:var(--on-accent);border:1px solid var(--accent)}
+.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.primary:not(:disabled):hover{filter:brightness(1.1)}
+.outcome{padding:20px;background:#e7f2e9;border:1px solid #a0c6ae;border-radius:14px}
+.outcome h3{margin-bottom:8px}
+.outcome p{margin:10px 0}
+.outcome .formula{font-variant-numeric:tabular-nums;font-size:.9rem;background:#f6faf4;border-radius:9px;padding:11px;line-height:1.7}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metric{padding:13px;border-radius:13px;border:1px solid var(--line);background:#f2f6f2}
+.metric label{display:block;color:var(--muted);font-size:.79rem}
+.metric strong{display:block;font-size:1.4rem;font-weight:850;font-variant-numeric:tabular-nums}
+.metric small{display:block;font-size:.75rem;color:var(--muted)}
+.metric.negative strong{color:var(--bad)}
+.asset{padding:13px 15px;border:1px solid var(--line);background:#f1f5f2;border-radius:12px;margin-top:14px;font-size:.82rem}
+.asset p{margin:3px 0}
+.asset strong{color:var(--ink)}
+.status{padding:13px 14px;background:#e6f0e8;border-left:4px solid var(--accent);border-radius:0 10px 10px 0;font-size:.88rem;margin-top:15px}
+.recap{display:grid;gap:7px;margin:13px 0 0;padding-left:21px}
+.recap li{font-size:.84rem;color:var(--muted)}
+.assumptions{padding:13px;border-radius:12px;border:1px solid var(--line);background:#f7f7ef;font-size:.81rem;color:var(--muted)}
+.assumptions p{margin:6px 0}.assumptions strong{color:var(--ink)}
+.confirm{border:1px solid #d1ac70;background:#fff3de;border-radius:12px;padding:14px;margin-top:12px}
+.confirm p{font-weight:800;margin:0 0 9px}
+.chart-panel{margin-top:18px}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.graph{border-radius:14px;border:1px solid var(--line);background:#f8faf6;padding:14px;min-width:0}
+.graph svg{width:100%;height:auto;display:block;overflow:visible}
+.graph h3{margin:0 0 7px}
+.graph .svg-grid{stroke:#c8d8d0;stroke-width:1}
+.graph .svg-zero{stroke:#b87865;stroke-width:2;stroke-dasharray:6 5}
+.graph .svg-axis-label{fill:#566a69;font:12px system-ui}
+.graph .cash-line{fill:none;stroke:#287f73;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.graph .cash-dot{fill:#287f73;stroke:#fff;stroke-width:2}
+.graph .preview-line{fill:none;stroke:#b07842;stroke-width:2.8;stroke-dasharray:8 6}
+.graph .revenue-bar{fill:#4b9c84}.graph .outflow-bar{fill:#d19b5b}
+.legend{font-size:.8rem;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:7px}.legend b{width:13px;height:7px;display:inline-block;background:#287f73}.legend b.alt{background:#b07842}.legend b.rev{background:#4b9c84}.legend b.out{background:#d19b5b}
+.table-scroll{overflow-x:auto;margin:20px 0 0}
+table{border-collapse:collapse;width:100%;min-width:1020px;font-size:.83rem}
+th,td{padding:11px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{background:#e3f1e8;color:#2b6053;font-weight:850}
+tbody tr:nth-child(even){background:#f1f5f2}
+td{font-variant-numeric:tabular-nums}
+.scenarios{margin-top:18px}
+.scenario-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.scenario{display:grid;gap:10px;text-align:left;background:#f5f7f2;border:1px solid var(--line);color:var(--ink);padding:17px;border-radius:14px;min-height:175px}
+.scenario[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:#e7f3eb}
+.scenario strong{font-size:.97rem}.scenario small{color:var(--muted);font-size:.82rem}
+.scenario .result-tag{font-size:.76rem;font-weight:850;color:var(--accent)}
+.scenario-feedback{margin-top:13px;border-left:4px solid #b48246;padding:12px 14px;background:#f6eee1;border-radius:0 10px 10px 0}
+.ending{padding:20px;background:#e4f2e8;border:1px solid #9dbba4;border-radius:14px}
+.ending.fragile{background:#fcf0d9;border-color:#d1b077}.ending.critical{background:#f8e2de;border-color:#c6938d}
+.ending h3{font:500 1.7rem Georgia,serif}
+.ending p{margin:8px 0}
+.report-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.report-cell{padding:12px;border:1px solid var(--line);border-radius:11px}
+.report-cell small,.report-cell strong{display:block}.report-cell small{color:var(--muted)}.report-cell strong{font-size:1.35rem;font-variant-numeric:tabular-nums}
+.ledger-list{padding-left:23px;margin:10px 0}
+.ledger-list li{margin-bottom:12px}
+@media(max-width:950px){.layout,.hero{grid-template-columns:1fr}.dashboard{position:static}.chart-grid{grid-template-columns:1fr}.illustration svg{max-height:275px}}
+@media(max-width:600px){.main{padding:11px}.panel,.hero{border-radius:14px}.scenario-grid,.report-grid{grid-template-columns:1fr}.actions>button{flex:1 1 auto}.metrics{grid-template-columns:1fr 1fr}.metric strong{font-size:1.2rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101e27;--paper:#22343d;--ink:#edf4ec;--muted:#c5d3d4;--line:#49616a;--accent:#95dfca;--on-accent:#11352c;--focus:#ffe29e;--shadow:none}.hero{background:#162f3b}.month-number{background:#274f42;color:#d0f3e4}.steps li{background:#47615b}.choice,.metric,.asset,.graph,.scenario{background:#2b4044}.choice:hover:not(:disabled),.scenario[aria-pressed="true"]{background:#304e44}.outcome{background:#244b3c;border-color:#568873}.outcome .formula{background:#2d5145}.status{background:#285044}.assumptions{background:#2c423e}.confirm{background:#4a3d2a}.graph .svg-grid{stroke:#4a6265}.graph .svg-axis-label{fill:#c6d5cf}.graph .cash-dot{stroke:#21333a}.graph .cash-line{stroke:#9be7cf}.graph .cash-dot{fill:#9be7cf}.graph .revenue-bar{fill:#83cdb4}.graph .outflow-bar{fill:#e8b277}.legend b{background:#9be7cf}.legend b.rev{background:#83cdb4}.legend b.out{background:#e8b277}thead th{background:#285346;color:#dcf5e8}tbody tr:nth-child(even){background:#2a4342}.scenario-feedback{background:#443d32}.ending{background:#244b3b}.ending.fragile{background:#4c3f2d}.ending.critical{background:#502f2e}}
+.panel a{color:var(--accent,currentColor);text-decoration:underline;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main class="main">
+<section class="hero" aria-labelledby="title">
+ <div class="hero-copy">
+  <p class="eyebrow">Business case file 006 · Nova Rota Bicycle Workshop</p>
+  <h1 id="title">A Company on the Brink of Bankruptcy</h1>
+  <p>A bicycle workshop has customers, equipment and employees, but monthly outflows threaten to exhaust its cash. How can the business recover without shifting every problem to the next half-year?</p>
+  <div class="chips"><span>6 months of decisions</span><span>18 alternatives</span><span>Verifiable cash flow</span></div>
+ </div>
+ <div class="illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 425" role="img" aria-labelledby="work-svg-title work-svg-desc">
+<title id="work-svg-title">Nova Rota bicycle workshop at closing time</title>
+<desc id="work-svg-desc">Original vector illustration of a fictional workshop with a bicycle on a maintenance stand, a counter with a cashbook, parts boxes and a window showing the city at dusk. The illustration contains no hidden financial figures.</desc>
+<defs><linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#344d5a"/><stop offset="1" stop-color="#182d39"/></linearGradient><linearGradient id="sunset" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#d6a369"/><stop offset="1" stop-color="#6c7774"/></linearGradient></defs>
+<rect width="690" height="425" fill="url(#wall)"/>
+<rect x="56" y="46" width="578" height="292" rx="13" fill="#264453" stroke="#7e9590" stroke-width="5"/>
+<rect x="75" y="64" width="181" height="170" rx="5" fill="url(#sunset)" stroke="#9bb2ab" stroke-width="6"/>
+<path d="M77 195h179v39H77Z" fill="#465b5c"/><path d="M78 194l33-49 22 22 27-57 39 48 22-31 35 47" fill="#58635f"/>
+<path d="M165 65v168M76 146h181" stroke="#c0c8b9" stroke-width="5"/>
+<path d="M0 331h690v94H0Z" fill="#1b2d32"/><path d="M25 339h637" stroke="#8c7358" stroke-width="9"/>
+<circle cx="259" cy="305" r="78" fill="none" stroke="#d1cdb6" stroke-width="11"/>
+<circle cx="495" cy="305" r="78" fill="none" stroke="#d1cdb6" stroke-width="11"/>
+<circle cx="259" cy="305" r="65" fill="none" stroke="#67797b" stroke-width="3"/>
+<circle cx="495" cy="305" r="65" fill="none" stroke="#67797b" stroke-width="3"/>
+<path d="M259 305L335 208L397 305H259L350 305L335 208L495 305L439 211" fill="none" stroke="#e9ae66" stroke-width="11" stroke-linejoin="round"/>
+<path d="M495 305l-30-96 40-9M321 208h34" stroke="#e6ebde" stroke-width="9" stroke-linecap="round"/>
+<path d="M420 196h44l12 14M296 197h35" fill="none" stroke="#2a2c35" stroke-width="13" stroke-linecap="round"/>
+<path d="M337 181v35M309 181h56" stroke="#c3d1c6" stroke-width="5"/>
+<circle cx="259" cy="305" r="7" fill="#eed8ac"/><circle cx="397" cy="305" r="7" fill="#eed8ac"/><circle cx="495" cy="305" r="7" fill="#eed8ac"/>
+<rect x="524" y="107" width="93" height="64" rx="7" fill="#ae9069" stroke="#f0d3a7" stroke-width="4"/>
+<rect x="530" y="128" width="81" height="37" fill="#614d40"/>
+<path d="M536 138h69M536 150h47" stroke="#ebcb91" stroke-width="4"/>
+<rect x="105" y="268" width="115" height="68" rx="6" fill="#ab845c" stroke="#d8b082" stroke-width="5"/>
+<path d="M106 293h113M161 270v64" stroke="#74573e" stroke-width="5"/>
+<text x="165" y="312" font-family="system-ui" text-anchor="middle" font-size="12" fill="#fff1d5" font-weight="750">PARTS</text>
+<path d="M600 226v110M581 243h39" stroke="#d8e6d7" stroke-width="7"/><path d="M586 225q14-25 28 0" fill="none" stroke="#f5d59c" stroke-width="5"/>
+</svg></div>
+</section>
+<p class="notice">Entirely fictional case study. Amounts, interest rates, confidence indices and sales responses are assumptions created for a formative activity, not market forecasts, accounting diagnoses, or financial, employment or legal recommendations. No official Moodle grade or personal data is transmitted.</p>
+<div class="layout">
+ <section class="panel" aria-labelledby="month-heading">
+  <div class="topline"><div><p class="kicker" id="month-kicker">Month 1 · Strategic decision</p><h2 id="month-heading" tabindex="-1">Cash runs out before month-end</h2></div><span class="month-number" id="month-marker" aria-live="polite">01 / 06</span></div>
+  <ol id="progress" class="steps" aria-label="Six months of the simulation"></ol>
+  <div id="decision-view">
+   <p class="lead" id="scene"></p>
+   <h3 id="question"></h3>
+   <div class="choices" id="choices" aria-label="Actions for the current month"></div>
+   <div class="outcome" id="consequence" hidden aria-live="polite">
+    <p class="kicker">Consequence of the choice</p>
+    <h3 id="choice-title" tabindex="-1"></h3>
+    <p id="effect"></p>
+    <p class="fine" id="learning"></p>
+    <p class="formula" id="month-formula"></p>
+   </div>
+   <div class="actions"><button type="button" class="secondary" id="undo" disabled>Undo one decision</button><button type="button" class="primary" id="continue" hidden>Next month</button></div>
+   <p class="fine">Going back discards the last choice, its entries and effects. History is recalculated from the remaining decisions.</p>
+  </div>
+  <section id="report" hidden aria-labelledby="report-heading">
+   <p class="kicker">Final report · End of the half-year</p><h2 id="report-heading" tabindex="-1">Can the business continue?</h2>
+   <div id="ending" class="ending" aria-live="polite"></div>
+   <div id="report-metrics" class="report-grid"></div>
+   <h3>Decisions and cash impacts</h3><ol id="report-ledger" class="ledger-list"></ol>
+   <div class="actions"><button type="button" class="secondary" id="report-undo">Redo the final month</button><button type="button" class="primary" id="report-reset">Try another strategy</button></div>
+  </section>
+ </section>
+ <aside class="panel dashboard" aria-labelledby="dashboard-heading">
+  <p class="kicker">Workshop financial dashboard</p><h2 id="dashboard-heading">Cumulative position</h2>
+  <p class="fine">Values at the end of the last completed decision month. Negative cash balances represent an unfunded shortfall, not automatic financing.</p>
+  <div class="metrics">
+   <div class="metric" id="cash-metric"><label>Available cash</label><strong id="cash-value">BRL 36,000</strong><small id="cash-sub">Start of the simulation</small></div>
+   <div class="metric"><label>Outstanding principal</label><strong id="debt-value">BRL 132,000</strong><small>Interest on debt before monthly principal repayment</small></div>
+   <div class="metric"><label>Last month's revenue</label><strong id="revenue-value">—</strong><small>Operating sales after demand adjustment</small></div>
+   <div class="metric"><label>Monthly fixed expenses</label><strong id="fixed-value">BRL 52,000</strong><small>Include wages; exclude variable costs and debt service</small></div>
+   <div class="metric"><label>Employees</label><strong id="people-value">14</strong><small>Fictional job count</small></div>
+   <div class="metric"><label>Commercial confidence</label><strong id="trust-value">60 / 100</strong><small>Educational index affecting sales</small></div>
+  </div>
+  <div class="asset" id="assets">
+   <p><strong>Receivables:</strong> <span id="receivable-value"></span> · <strong>Inventory:</strong> <span id="inventory-value"></span></p>
+   <p><strong>Variable costs:</strong> <span id="variable-rate"></span> of revenue · <strong>Interest rate:</strong> <span id="interest-rate"></span> per month</p>
+   <p><strong>Regular principal repayment:</strong> <span id="principal-value"></span> per month</p>
+  </div>
+  <div class="status" id="status" role="status" aria-live="polite">Awaiting the first decision.</div>
+  <h3 style="margin-top:22px">Decision history</h3><ol class="recap" id="recap"><li>No decisions recorded.</li></ol>
+  <div class="actions"><button type="button" class="secondary" id="restart">Restart simulation</button></div>
+  <div id="confirm" class="confirm" hidden role="group" aria-label="Confirm restart"><p>Discard all decisions on this path?</p><div class="actions"><button type="button" class="secondary" id="cancel-reset">Cancel</button><button type="button" class="primary" id="confirm-reset">Yes, restart</button></div></div>
+  <details class="assumptions" style="margin-top:18px" open>
+   <summary><strong>Model assumptions and formulas</strong></summary>
+   <p>Initial sales base: BRL 78,000/month. Fictional demand factor = 80% + confidence × 0.2 percentage points (confidence between 0 and 100). Revenue = (BRL 78,000 + cumulative sales adjustments) × factor, rounded to whole reais.</p>
+   <p>Variable cost = revenue × variable rate; fixed costs include staffing. Interest = outstanding debt after the one-off decision and before monthly principal repayment × interest rate. Regular principal repayment = the smaller of the scheduled principal amount and outstanding debt.</p>
+   <p>Monthly cash movement = revenue − variable costs − fixed costs − interest − principal repayment + one-off cash movement. Closing cash = opening cash + monthly movement; closing debt = debt before regular repayment − principal repayment.</p>
+   <p>Receivables collection, inventory liquidation, new borrowing and additional principal repayment are recorded separately from recurring sales revenue in this model. It simplifies these movements and does not calculate taxes, accrual accounting, depreciation, employment liabilities or a full balance sheet.</p>
+  </details>
+ </aside>
+</div>
+<section class="panel chart-panel" aria-labelledby="chart-heading">
+ <p class="kicker">Results over time</p><h2 id="chart-heading">What changed month by month?</h2>
+ <div class="chart-grid">
+  <div class="graph"><h3>Cash balance</h3>
+   <svg id="cash-chart" viewBox="0 0 720 270" role="img" aria-labelledby="cash-svg-title cash-svg-desc">
+    <title id="cash-svg-title">Cash evolution over the half-year</title>
+    <desc id="cash-svg-desc">Dynamic chart. The same figures for your own path appear in the ledger below.</desc>
+    <g id="cash-plot"></g></svg>
+   <div class="legend"><span><b></b> Your path</span><span><b class="alt"></b> Comparison strategy (dashed)</span></div>
+  </div>
+  <div class="graph"><h3>Revenue versus regular outflows</h3>
+   <svg id="flow-chart" viewBox="0 0 720 270" role="img" aria-labelledby="flow-svg-title flow-svg-desc">
+    <title id="flow-svg-title">Monthly revenue and regular financial outflows</title>
+    <desc id="flow-svg-desc">Bar chart comparing revenue with variable costs, fixed costs, interest and regular principal repayment. One-off movements appear only in the ledger.</desc>
+    <g id="flow-plot"></g></svg>
+   <div class="legend"><span><b class="rev"></b> Operating sales</span><span><b class="out"></b> Costs + interest + principal repayment</span></div>
+  </div>
+ </div>
+ <p class="fine">The charts are original SVG illustrations generated from calculated figures and do not replace the numerical ledger. When enabled, the dashed line represents a complete hypothetical strategy and does not alter your path.</p>
+ <div class="table-scroll">
+  <table aria-label="Verifiable monthly ledger"><thead><tr>
+   <th scope="col">Month / decision</th><th scope="col">Revenue</th><th scope="col">Variable costs</th><th scope="col">Fixed costs</th><th scope="col">Interest</th><th scope="col">Principal repayment</th><th scope="col">One-off movement</th><th scope="col">Cash movement</th><th scope="col">Closing cash</th><th scope="col">Closing debt</th>
+  </tr></thead><tbody id="ledger"><tr><td colspan="10">No month decided.</td></tr></tbody></table>
+ </div>
+</section>
+<section class="panel scenarios" aria-labelledby="scenarios-title">
+ <p class="kicker">Strategy laboratory</p><h2 id="scenarios-title">Three possible paths</h2>
+ <p class="lead">Each scenario starts with the same figures and chooses one action in each of six months. Compare projections calculated with the same model without replacing your decisions. Click again to remove a line from the chart.</p>
+ <div id="preset-list" class="scenario-grid"></div>
+ <div class="scenario-feedback" id="preset-feedback" role="status" aria-live="polite">Choose a strategy to overlay its projected balance on the cash chart.</div>
+</section>
+<p class="footer-note">Nova Rota Bicycle Workshop, its decisions, customers, staff and amounts are entirely fictional. The scenario uses verifiable arithmetic in whole Brazilian reais; it is not a balance sheet, complete financial statement, financial advice, economic forecast, employment analysis or promise of results. No personal data is collected; progress remains in memory until the activity is closed.</p>
+<section class="panel" aria-label="Financial and legal context"><h2>Financial and legal context</h2><p>Amounts remain in Brazilian reais (BRL); no exchange-rate conversion is made. Liquidity concerns meeting obligations when due, whereas solvency concerns the broader ability to meet liabilities over time. Cash, revenue and profit are distinct. The model assumes current sales and regular costs settle in cash within the month, rounds revenue, variable costs and interest to whole reais, and checks cash only at month-end. It omits a full balance sheet, accruals, taxes and intra-month timing. Its simplified operating surplus is revenue less variable and fixed costs, not a complete accounting profit or margin percentage. The one-off cash bucket is a teaching convention, not an IAS 7 classification: ordinary inventory sales and trade receivables collections generally relate to operating cash flows, while borrowings and principal repayments relate to financing. Interest classification depends on applicable reporting requirements. New loan terms are applied to the entire outstanding balance in this fictional model, not a loan-by-loan schedule.</p><p>Negative cash denotes a funding gap, not automatic borrowing or a judicial determination of insolvency; positive cash does not establish solvency or guarantee continuation. Reorganisation and bankruptcy are legal processes with jurisdiction-specific requirements. Actual accounting, tax, employment and restructuring decisions require qualified professional assessment. Further reading: <a href="https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/" target="_blank" rel="noopener noreferrer">IFRS Foundation: IAS 7</a> · <a href="https://www.sba.gov/counseling/manage-your-business/" target="_blank" rel="noopener noreferrer">US SBA: Business finances</a> · <a href="https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101compilado.htm" target="_blank" rel="noopener noreferrer">Brazil: Law 11,101/2005</a> · <a href="https://www.uscourts.gov/court-programs/bankruptcy/bankruptcy-basics/chapter-11-bankruptcy-basics" target="_blank" rel="noopener noreferrer">US Courts: Chapter 11</a>.</p></section>
+</main>
+<script type="application/json" id="business-data">{"title":"A Company on the Brink of Bankruptcy","company":"Nova Rota Bicycle Workshop","baseRevenue":78000,"initial":{"cash":36000,"debt":132000,"receivable":30000,"inventory":48000,"fixed":52000,"salesBoost":0,"variableBP":2800,"rateBP":120,"principal":4500,"employees":14,"trust":60},"labels":{"cash":"Cash","debt":"Debt","receivable":"Receivables","inventory":"Inventory","fixed":"Fixed costs","salesBoost":"Additional sales base","variableBP":"Variable cost","rateBP":"Interest","principal":"Monthly principal repayment","employees":"Workforce","trust":"Confidence"},"months":[{"id":"liquidity","label":"Month 1","title":"Cash runs out before month-end","scene":"Three customers have delayed payment, inventory is high and suppliers require predictability. The team must choose between immediate liquidity and lower recurring expenses.","question":"Which measure creates room for the coming months?","options":[{"id":"collect","title":"Accelerate collection of receivables","subtitle":"BRL 14,000 enters cash and BRL 15,000 leaves receivables; BRL 1,000 is an embedded financial discount.","change":{"cash":14000,"receivable":-15000},"effect":"Cash improves now, but future receivables decrease. BRL 14,000 is not new sales revenue.","lesson":"Collecting an existing receivable changes the timing of cash inflow, not the amount of new sales."},{"id":"stock","title":"Liquidate some inventory","subtitle":"Sell inventory for BRL 18,000; the same amount is removed from inventory in a simplified one-off transaction.","change":{"cash":18000,"inventory":-18000,"trust":-5},"effect":"Cash rises by converting inventory into money. Product availability and confidence decline slightly.","lesson":"This one-off inventory sale is separated from recurring sales in the model; real inventory sales may be operating revenue and operating cash flows."},{"id":"supplier","title":"Renegotiate service contracts","subtitle":"Pay BRL 3,500 for the transition to reduce fixed costs by BRL 4,500 per month.","change":{"cash":-3500,"fixed":-4500},"effect":"The transition requires cash now but improves fixed costs in the following months.","lesson":"Recurring savings may have upfront costs and must be assessed over time."}]},{"id":"market","label":"Month 2","title":"How can sales recover without destroying margins?","scene":"The company has lost contracts and must stimulate demand. Lower prices may increase volume but also increase relative variable costs.","question":"Which commercial strategy seems more sustainable?","options":[{"id":"price","title":"Reposition prices and product mix","subtitle":"Raises the sales base by BRL 6,000 per month and reduces confidence by 6 points.","change":{"salesBoost":6000,"trust":-6},"effect":"Average transaction value rises, but perceived prices put pressure on simulated demand.","lesson":"Nominal revenue and demand do not necessarily move together."},{"id":"loyalty","title":"Invest in customer relationships","subtitle":"Spend BRL 4,000 now; raise the sales base by BRL 10,000 per month and confidence by 8 points.","change":{"cash":-4000,"salesBoost":10000,"trust":8},"effect":"The relationship programme requires cash but improves confidence and recurring sales potential.","lesson":"Commercial investment should be compared with its effects on cash and margins after variable costs."},{"id":"promotion","title":"Offer aggressive discounts","subtitle":"BRL 6,500 campaign; sales base +BRL 17,000/month, confidence −7 and variable cost +2.5 percentage points.","change":{"cash":-6500,"salesBoost":17000,"trust":-7,"variableBP":250},"effect":"Gross sales rise, but variable costs take a larger share.","lesson":"Revenue growth without control of marginal costs does not guarantee cash generation."}]},{"id":"people","label":"Month 3","title":"What should happen to the workforce?","scene":"Service volume remains uneven. People, service quality and expenses must enter the same calculation, without treating workers as disposable numbers.","question":"Which operational measure would you apply?","options":[{"id":"training","title":"Train technicians and redesign service","subtitle":"Spend BRL 6,000; confidence +12 and sales base +BRL 4,000 per month.","change":{"cash":-6000,"trust":12,"salesBoost":4000},"effect":"The workforce keeps its size and improves its service capability through upfront investment.","lesson":"Quality gains do not eliminate the initial cost of training."},{"id":"layoffs","title":"Reduce three jobs with termination costs","subtitle":"One-off outflow of BRL 9,000; fixed costs −BRL 10,000/month; workforce −3; confidence −12; sales base −BRL 5,000/month.","change":{"cash":-9000,"fixed":-10000,"employees":-3,"trust":-12,"salesBoost":-5000},"effect":"Fixed expenses decline, but terminations consume cash, reduce capacity and harm commercial confidence.","lesson":"Staff reductions affect costs, demand and continuity; they are not automatically an improvement."},{"id":"shifts","title":"Reorganise shifts and overtime","subtitle":"Spend BRL 1,800; fixed costs −BRL 3,500/month; confidence +3; workforce retained.","change":{"cash":-1800,"fixed":-3500,"trust":3},"effect":"The company reduces overtime without eliminating jobs and slightly improves service.","lesson":"Redesigning processes can reduce waste without directly reducing staffing."}]},{"id":"finance","label":"Month 4","title":"Debt has come to dominate the budget","scene":"Monthly interest and principal repayments compete for cash with operations, suppliers and salaries. Renegotiation may provide breathing room but can introduce new charges.","question":"Which response to indebtedness makes sense now?","options":[{"id":"refinance","title":"Renegotiate debt terms","subtitle":"Monthly rate falls from 1.2% to 0.75%; monthly principal repayment from BRL 4,500 to BRL 2,100; one-off cost BRL 3,200.","change":{"cash":-3200},"set":{"rateBP":75,"principal":2100},"effect":"Monthly debt service falls, with an implied longer repayment period and renegotiation costs.","lesson":"A smaller repayment relieves cash pressure but does not mean the debt disappears."},{"id":"paydown","title":"Make an additional BRL 18,000 principal repayment","subtitle":"Debt −BRL 18,000 and cash −BRL 18,000; rate and regular principal repayment unchanged.","change":{"cash":-18000,"debt":-18000},"effect":"Outstanding principal falls and future interest is calculated on a smaller base, but immediate liquidity shrinks.","lesson":"Reducing principal lowers future interest, although it may compromise short-term obligations."},{"id":"borrow","title":"Obtain emergency financing","subtitle":"Debt +BRL 30,000; net inflow BRL 28,000 (BRL 2,000 in charges); monthly rate 1.5%; principal repayment BRL 5,000.","change":{"cash":28000,"debt":30000},"set":{"rateBP":150,"principal":5000},"effect":"The funds cover some immediate needs, but future charges and commitments grow.","lesson":"New borrowing is not operating revenue and can shift the problem to later periods."}]},{"id":"production","label":"Month 5","title":"The service bottleneck has returned","scene":"The workshop faces delays and complaints. Management can invest, strengthen customer relationships or save money at the expense of customer experience.","question":"How can productivity and quality be balanced?","options":[{"id":"automation","title":"Automate scheduling and inventory","subtitle":"Investment of BRL 9,500; fixed costs −BRL 7,000/month; workforce −1 job through reorganisation; confidence +3.","change":{"cash":-9500,"fixed":-7000,"employees":-1,"trust":3},"effect":"The operation reduces repetitive tasks but requires investment and changes staffing.","lesson":"Efficiency involves implementation costs, workforce impacts and execution risks."},{"id":"customer","title":"Create a quality and after-sales programme","subtitle":"Invest BRL 4,000; confidence +10 and sales base +BRL 6,500/month.","change":{"cash":-4000,"trust":10,"salesBoost":6500},"effect":"Customer retention improves demand and reputation but increases immediate cash requirements.","lesson":"Future revenue must be compared with investment and existing expenses."},{"id":"squeeze","title":"Cut inspections and customer support","subtitle":"Fixed costs −BRL 6,500/month; confidence −15 and sales base −BRL 4,500/month.","change":{"fixed":-6500,"trust":-15,"salesBoost":-4500},"effect":"Costs fall, but service problems discourage new sales.","lesson":"Quality cuts may create apparent savings while weakening competitiveness."}]},{"id":"closure","label":"Month 6","title":"The decision that shapes the next quarter","scene":"The company reaches the final month. In addition to cash, remaining debt, workforce size and confidence supporting operations after the exercise matter.","question":"How should the half-year end?","options":[{"id":"contract","title":"Seek a corporate contract with setup costs","subtitle":"Spend BRL 5,500; sales base +BRL 14,000/month and confidence +3.","change":{"cash":-5500,"salesBoost":14000,"trust":3},"effect":"The new customer increases revenue this month but requires setup capital and creates customer concentration not modelled here.","lesson":"Large contracts can restore revenue while increasing dependence on a few buyers."},{"id":"discipline","title":"Consolidate routines and reduce waste","subtitle":"Spend BRL 1,500; fixed costs −BRL 2,500/month and confidence +5.","change":{"cash":-1500,"fixed":-2500,"trust":5},"effect":"The company strengthens controls and saves money without reducing staffing, but commercial gains are gradual.","lesson":"Operational discipline often improves margins without explosive sales growth."},{"id":"slash","title":"Implement broad emergency cuts","subtitle":"Termination costs BRL 12,000; fixed costs −BRL 12,500/month; workforce −4, confidence −20 and sales base −BRL 7,000/month.","change":{"cash":-12000,"fixed":-12500,"employees":-4,"trust":-20,"salesBoost":-7000},"effect":"Fixed costs decline, but liquidity, staffing and customer loyalty come under severe pressure.","lesson":"Aggressive savings can undermine revenue generation and service capacity."}]}],"scenarios":[{"id":"balanced","name":"Efficiency with safeguards","summary":"Service contracts, customer retention, shifts, renegotiation, automation and discipline.","choices":["supplier","loyalty","shifts","refinance","automation","discipline"]},{"id":"expansion","name":"Growth without quality safeguards","summary":"Receivables collection, promotion, training and new borrowing, but support cuts before contract expansion.","choices":["collect","promotion","training","borrow","squeeze","contract"]},{"id":"cutting","name":"Concentrated cuts","summary":"Inventory liquidation, pricing, terminations, principal repayment, reduced support and further layoffs.","choices":["stock","price","layoffs","paydown","squeeze","slash"]}]}</script>
+<script>
+"use strict";
+const DATA=JSON.parse(document.getElementById("business-data").textContent);
+
+const moneyValue=n=>Math.round(n);
+function validData(d){
+ if(!d||d.months.length!==6||d.scenarios.length!==3)throw Error("Invalid case structure");
+ const seen=new Set();
+ for(const month of d.months){
+  if(month.options.length!==3)throw Error("Invalid number of choices");
+  for(const option of month.options){
+   if(seen.has(option.id))throw Error("Duplicate option ID");
+   seen.add(option.id);
+   for(const [key,val] of Object.entries(option.change||{})){
+    if(!["cash","debt","receivable","inventory","fixed","salesBoost","variableBP","employees","trust"].includes(key)||!Number.isInteger(val))throw Error("Invalid effect");
+   }
+   for(const [key,val] of Object.entries(option.set||{})){
+    if(!["rateBP","principal"].includes(key)||!Number.isInteger(val))throw Error("Invalid financial rule");
+   }
+  }
+ }
+ for(const preset of d.scenarios)if(preset.choices.length!==6||preset.choices.some((id,i)=>!d.months[i].options.some(o=>o.id===id)))throw Error("Invalid strategy");
+}
+function calculateMonth(state,month,option,d=DATA){
+ let s={...state};
+ for(const [key,value] of Object.entries(option.change||{}))s[key]+=value;
+ for(const [key,value] of Object.entries(option.set||{}))s[key]=value;
+ s.trust=Math.max(0,Math.min(100,s.trust));
+ if(s.receivable<0||s.inventory<0||s.debt<0||s.fixed<0||s.employees<1||s.variableBP<0||s.variableBP>10000||s.rateBP<0||s.principal<0)throw Error("Invalid financial state");
+ const factorBP=8000+s.trust*20;
+ const gross=moneyValue(Math.max(0,d.baseRevenue+s.salesBoost)*factorBP/10000);
+ const variable=moneyValue(gross*s.variableBP/10000);
+ const interest=moneyValue(s.debt*s.rateBP/10000);
+ const amortization=Math.min(s.debt,s.principal);
+ const cashAction=option.change?.cash||0;
+ const monthlyOperating=gross-variable-s.fixed;
+ const financeOut=interest+amortization;
+ const cashMovement=cashAction+monthlyOperating-financeOut;
+ const cashStart=state.cash;
+ s.cash=cashStart+cashMovement;
+ s.debt=s.debt-amortization;
+ return {state:s,month:month.label,monthId:month.id,choiceId:option.id,choice:option,openingCash:cashStart,actionCash:cashAction,revenue:gross,variable,fixed:s.fixed,interest,amortization,operating:monthlyOperating,financeOut,cashMovement,closingCash:s.cash,closingDebt:s.debt,trust:s.trust,employees:s.employees,factorBP,rateBP:s.rateBP,variableBP:s.variableBP};
+}
+function replay(path,d=DATA){
+ if(!Array.isArray(path)||path.length>d.months.length)throw Error("Invalid path");
+ let s={...d.initial},months=[],lowestCash=s.cash;
+ for(let i=0;i<path.length;i++){
+  const month=d.months[i],choice=month.options.find(x=>x.id===path[i]);
+  if(!choice)throw Error("Choice does not exist for this month");
+  const result=calculateMonth(s,month,choice,d);
+  s=result.state;months.push(result);
+  lowestCash=Math.min(lowestCash,s.cash);
+ }
+ return {state:s,months,lowestCash,path:[...path]};
+}
+function evaluate(result,d=DATA){
+ const s=result.state,months=result.months,last=months[months.length-1];
+ if(!last)return {kind:"pending",title:"Under review",description:"No month closed."};
+ if(result.lowestCash<0||s.cash<0||s.employees<7||s.trust<32){
+  return {kind:"critical",title:"Financial or operational breakdown",description:"The path has a negative month-end cash balance, severely reduced staffing or insufficient commercial confidence. Negative cash represents an unmodelled funding need, not an automatic loan.",recommendation:"Identify the first month with a shortfall and compare liquidity measures with preserving sales and service capability."};
+ }
+ const lastMonths=months.slice(-2);
+ if(s.cash>=26000&&s.debt<=142000&&s.employees>=10&&s.trust>=54&&lastMonths.every(m=>m.operating>0)){
+  return {kind:"stable",title:"Continuity with a safety margin",description:"The exercise ends with positive cash at or above the educational reserve, debt within the specified limit, confidence preserved and a positive simplified operating surplus in the last two months.",recommendation:"Even with this result, the business must consider taxes, collection schedules, investment and risks absent from the simulation."};
+ }
+ return {kind:"fragile",title:"Survival remains vulnerable",description:"The company maintains a non-negative balance but does not meet all the scenario's reserve, debt and commercial stability criteria for comfortable continuity.",recommendation:"Compare closing cash, the months with the largest outflows and the recent operating surplus; one favourable indicator does not guarantee resilience."};
+}
+function money(n){const value=Math.round(n),negative=value<0;return (negative?"−":"")+  "BRL "+Math.abs(value).toLocaleString("en-US");}
+
+(function(){
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const node=(tag,content,cls)=>{const el=document.createElement(tag);el.textContent=content??"";if(cls)el.className=cls;return el;};
+const svg=(tag,attrs={},content)=>{const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(content!==undefined)el.textContent=content;return el;};
+const moneyFmt=n=>money(n);
+const shortMoney=n=>{const v=Math.round(n);return (v<0?"−":"")+ "BRL "+(Math.abs(v)/1000).toLocaleString("en-US",{maximumFractionDigits:0})+"k";};
+let path=[],pending=false,previewId=null,resetOpen=false,resetSource="restart";
+function focus(id){const target=$(id);target.focus({preventScroll:true});target.scrollIntoView({block:"start",behavior:"auto"});}
+function validateChoice(id){
+ const i=path.length;
+ return i<DATA.months.length&&DATA.months[i].options.some(option=>option.id===id);
+}
+function choose(id){
+ if(pending||path.length>=6||resetOpen||!validateChoice(id))return;
+ path.push(id);pending=true;
+ render();
+ focus("choice-title");
+}
+function advance(){
+ if(!pending||resetOpen)return;
+ pending=false;render();
+ focus(path.length===6?"report-heading":"month-heading");
+}
+function back(){
+ if(resetOpen||!path.length)return;
+ path.pop();pending=false;render();focus("month-heading");
+}
+function requestReset(source){
+ resetSource=source;resetOpen=true;$("confirm").hidden=false;$("cancel-reset").focus();
+}
+function cancelReset(){resetOpen=false;$("confirm").hidden=true;$(resetSource).focus();}
+function restart(){
+ path=[];pending=false;previewId=null;resetOpen=false;render();focus("month-heading");
+}
+function renderProgress(){
+ const list=$("progress");list.replaceChildren();
+ const current=pending?path.length-1:path.length;
+ for(let i=0;i<DATA.months.length;i++){
+  const li=node("li");li.className=i<current?"done":i===current?"current":"";
+  li.setAttribute("aria-label","Month "+(i+1)+(i<current?" completed":i===current?" current":" future"));if(i===current)li.setAttribute("aria-current","step");
+  list.append(li);
+ }
+}
+function renderMonth(result){
+ const isReport=path.length===6&&!pending;
+ $("decision-view").hidden=isReport;$("report").hidden=!isReport;
+ if(isReport){$("month-kicker").textContent="Half-year completed";$("month-marker").textContent="06 / 06";$("month-heading").textContent="Simulation completed";renderFinal(result);return;}
+ const index=pending?path.length-1:path.length;
+ const month=DATA.months[index];
+ $("month-kicker").textContent=month.label+" · Strategic decision";
+ $("month-marker").textContent=String(index+1).padStart(2,"0")+" / 06";
+ $("month-heading").textContent=month.title;
+ $("scene").textContent=month.scene;
+ $("question").textContent=month.question;
+ $("continue").hidden=!pending;
+ $("continue").textContent=path.length===6?"View report":"Next month";
+ $("undo").disabled=!path.length;
+ $("undo").textContent=pending?"Redo this month's decision":"Return to the previous month";
+ const root=$("choices");root.replaceChildren();
+ if(!pending){
+  $("consequence").hidden=true;
+  for(const [j,choice] of month.options.entries()){
+   const btn=node("button","","choice");btn.type="button";
+   btn.append(node("span","Option "+(j+1),"choice-index"),node("strong",choice.title),node("small",choice.subtitle));
+   btn.addEventListener("click",()=>choose(choice.id));
+   root.append(btn);
+  }
+ }else{
+  $("consequence").hidden=false;
+  const row=result.months[result.months.length-1];
+  $("choice-title").textContent=row.choice.title;
+  $("effect").textContent=row.choice.effect;
+  $("learning").textContent="Reflection: "+row.choice.lesson;
+  $("month-formula").textContent=
+   "Revenue "+moneyFmt(row.revenue)+" − variable costs "+moneyFmt(row.variable)+" − fixed costs "+moneyFmt(row.fixed)+
+   " − interest "+moneyFmt(row.interest)+" − principal repayment "+moneyFmt(row.amortization)+
+   " + one-off movement "+moneyFmt(row.actionCash)+" = cash movement "+moneyFmt(row.cashMovement)+
+   ". Cash: "+moneyFmt(row.openingCash)+" → "+moneyFmt(row.closingCash)+".";
+ }
+}
+function renderDashboard(result){
+ const s=result.state,last=result.months[result.months.length-1];
+ $("cash-value").textContent=moneyFmt(s.cash);
+ $("cash-sub").textContent=result.months.length? "End of month "+result.months.length:"Opening balance";
+ $("cash-metric").classList.toggle("negative",s.cash<0);
+ $("debt-value").textContent=moneyFmt(s.debt);
+ $("revenue-value").textContent=last?moneyFmt(last.revenue):"—";
+ $("fixed-value").textContent=moneyFmt(s.fixed);
+ $("people-value").textContent=String(s.employees);
+ $("trust-value").textContent=s.trust+" / 100";
+ $("receivable-value").textContent=moneyFmt(s.receivable);
+ $("inventory-value").textContent=moneyFmt(s.inventory);
+ $("variable-rate").textContent=(s.variableBP/100).toLocaleString("en-US",{maximumFractionDigits:2})+"%";
+ $("interest-rate").textContent=(s.rateBP/100).toLocaleString("en-US",{maximumFractionDigits:2})+"%";
+ $("principal-value").textContent=moneyFmt(s.principal);
+ const status=result.months.length===0?"Awaiting the first decision. Opening cash is "+moneyFmt(s.cash)+" with debt of "+moneyFmt(s.debt)+".":
+    "After "+result.months.length+" month(s): "+(s.cash<0?"unfunded cash shortfall":"non-negative cash")+"; lowest observed balance "+moneyFmt(result.lowestCash)+
+    ". "+(last.operating>0?"Positive simplified operating surplus":"Non-positive simplified operating surplus")+" in the last month.";
+ $("status").textContent=status;
+ const recap=$("recap");recap.replaceChildren();
+ if(!result.months.length){recap.append(node("li","No decisions recorded."));return;}
+ for(const row of result.months){
+  recap.append(node("li",row.month+": "+row.choice.title+"; cash "+moneyFmt(row.closingCash)+", debt "+moneyFmt(row.closingDebt)+"."));
+ }
+}
+function renderLedger(result){
+ const body=$("ledger");body.replaceChildren();
+ if(!result.months.length){
+  const tr=node("tr"),td=node("td","No month decided.");td.colSpan=10;tr.append(td);body.append(tr);return;
+ }
+ for(const row of result.months){
+  const tr=node("tr");
+  for(const [column,label] of [row.month+": "+row.choice.title,moneyFmt(row.revenue),moneyFmt(row.variable),moneyFmt(row.fixed),moneyFmt(row.interest),moneyFmt(row.amortization),moneyFmt(row.actionCash),moneyFmt(row.cashMovement),moneyFmt(row.closingCash),moneyFmt(row.closingDebt)].entries()){
+   const cell=node(column===0?"th":"td",label);if(column===0)cell.scope="row";tr.append(cell);
+  }
+  body.append(tr);
+ }
+}
+function cashSeries(result){return [DATA.initial.cash,...result.months.map(row=>row.closingCash)];}
+function drawCash(result){
+ const svgRoot=$("cash-plot");svgRoot.replaceChildren();
+ const current=cashSeries(result);
+ const preset=DATA.scenarios.find(s=>s.id===previewId);
+ const other=preset?cashSeries(replay(preset.choices)):null;
+ const values=[0,...current,...(other||[])];
+ const min=Math.min(...values),max=Math.max(...values);
+ const lo=Math.floor(min/10000)*10000;
+ const hi=Math.ceil((max+5000)/10000)*10000;
+ const x=index=>69+(index/6)*618;
+ const y=value=>27+(hi-value)/(hi-lo)*201;
+ const ticks=4;
+ for(let j=0;j<=ticks;j++){
+  const v=lo+(hi-lo)*j/ticks,yy=y(v);
+  svgRoot.append(svg("line",{x1:69,y1:yy,x2:689,y2:yy,class:v===0?"svg-zero":"svg-grid"}));
+  svgRoot.append(svg("text",{x:62,y:yy+4,"text-anchor":"end",class:"svg-axis-label"},shortMoney(v)));
+ }
+ for(let i=0;i<=6;i++)svgRoot.append(svg("text",{x:x(i),y:255,"text-anchor":"middle",class:"svg-axis-label"},i===0?"Start":"M"+i));
+ const points=arr=>arr.map((value,i)=>x(i).toFixed(1)+","+y(value).toFixed(1));
+ if(other){
+  svgRoot.append(svg("polyline",{points:points(other).join(" "),class:"preview-line"}));
+ }
+ svgRoot.append(svg("polyline",{points:points(current).join(" "),class:"cash-line"}));
+ current.forEach((value,i)=>svgRoot.append(svg("circle",{cx:x(i),cy:y(value),r:4.8,class:"cash-dot"})));
+ $("cash-svg-desc").textContent="Your path: "+current.map((n,i)=>(i===0?"start":"month "+i)+" "+moneyFmt(n)).join("; ")+
+ (other?"; scenario "+preset.name+": "+other.map((n,i)=>(i===0?"start":"month "+i)+" "+moneyFmt(n)).join("; "):"")+". Own-path values are repeated in the ledger; comparison values are provided in this description.";
+}
+function drawFlows(result){
+ const svgRoot=$("flow-plot");svgRoot.replaceChildren();
+ const rows=result.months;
+ const max=Math.max(100000,...rows.flatMap(r=>[r.revenue,r.variable+r.fixed+r.interest+r.amortization]));
+ const ceiling=Math.ceil(max/20000)*20000;
+ const y=v=>227-v/ceiling*194;
+ for(let j=0;j<=4;j++){
+  const v=ceiling*j/4,yy=y(v);
+  svgRoot.append(svg("line",{x1:69,y1:yy,x2:689,y2:yy,class:"svg-grid"}));
+  svgRoot.append(svg("text",{x:62,y:yy+4,"text-anchor":"end",class:"svg-axis-label"},shortMoney(v)));
+ }
+ for(let i=0;i<6;i++){
+  const row=rows[i],x=96+i*98;
+  if(row){
+   svgRoot.append(svg("rect",{x:x,y:y(row.revenue),width:34,height:Math.max(0,227-y(row.revenue)),rx:3,class:"revenue-bar"}));
+   const out=row.variable+row.fixed+row.interest+row.amortization;
+   svgRoot.append(svg("rect",{x:x+37,y:y(out),width:34,height:Math.max(0,227-y(out)),rx:3,class:"outflow-bar"}));
+  }
+  svgRoot.append(svg("text",{x:x+33,y:255,"text-anchor":"middle",class:"svg-axis-label"},"M"+(i+1)));
+ }
+ $("flow-svg-desc").textContent=rows.length?rows.map(r=>r.month+": revenue "+moneyFmt(r.revenue)+", regular outflows "+moneyFmt(r.variable+r.fixed+r.interest+r.amortization)).join("; ")+". One-off movements are in the ledger.":"No month decided. Empty chart.";
+}
+function renderScenarios(){
+ const box=$("preset-list");box.replaceChildren();
+ for(const [presetIndex,preset] of DATA.scenarios.entries()){
+  const projection=replay(preset.choices),ending=evaluate(projection);
+  const btn=node("button","","scenario");btn.type="button";btn.setAttribute("aria-pressed",String(previewId===preset.id));
+  btn.append(node("strong",preset.name),node("small",preset.summary),node("span",ending.title,"result-tag"),node("small","Cash "+moneyFmt(projection.state.cash)+" · Debt "+moneyFmt(projection.state.debt)+" · "+projection.state.employees+" employees."));
+  btn.addEventListener("click",()=>{previewId=previewId===preset.id?null:preset.id;render();$("preset-list").children[presetIndex].focus();});
+  box.append(btn);
+ }
+ const selected=DATA.scenarios.find(p=>p.id===previewId);
+ if(!selected){$("preset-feedback").textContent="Select a strategy to overlay its full cash trajectory; your decisions will not change.";return;}
+ const projection=replay(selected.choices);
+ $("preset-feedback").textContent=selected.name+": "+evaluate(projection).title+". Closing cash "+moneyFmt(projection.state.cash)+", closing debt "+moneyFmt(projection.state.debt)+", confidence "+projection.state.trust+"/100 and workforce of "+projection.state.employees+". Lowest cash on the path: "+moneyFmt(projection.lowestCash)+".";
+}
+function renderFinal(result){
+ const info=evaluate(result),root=$("ending");
+ root.className="ending"+(info.kind==="stable"?"":info.kind==="fragile"?" fragile":" critical");
+ root.replaceChildren(node("h3",info.title),node("p",info.description),node("p","For analysis: "+info.recommendation));
+ const container=$("report-metrics");container.replaceChildren();
+ const s=result.state;
+ const rows=[["Closing cash",moneyFmt(s.cash)],["Remaining debt",moneyFmt(s.debt)],["Lowest cash",moneyFmt(result.lowestCash)],["Workforce",s.employees+" people"],["Confidence",s.trust+" / 100"],["Simplified operating surplus",moneyFmt(result.months[result.months.length-1].operating)]];
+ for(const [label,value] of rows){const div=node("div","","report-cell");div.append(node("small",label),node("strong",value));container.append(div);}
+ const list=$("report-ledger");list.replaceChildren();
+ for(const row of result.months){
+  const li=node("li");
+  li.append(node("strong",row.month+": "+row.choice.title),node("p",row.choice.effect),node("span","Sales "+moneyFmt(row.revenue)+"; regular outflows "+moneyFmt(row.variable+row.fixed+row.interest+row.amortization)+"; one-off movement "+moneyFmt(row.actionCash)+"; cash "+moneyFmt(row.closingCash)+"; debt "+moneyFmt(row.closingDebt)+"."));
+  list.append(li);
+ }
+}
+function render(){
+ const result=replay(path);
+ $("confirm").hidden=!resetOpen;
+ renderProgress();renderMonth(result);renderDashboard(result);renderLedger(result);renderScenarios();drawCash(result);drawFlows(result);
+}
+validData(DATA);
+$("continue").addEventListener("click",advance);
+$("undo").addEventListener("click",back);
+$("report-undo").addEventListener("click",back);
+$("restart").addEventListener("click",()=>requestReset("restart"));
+$("report-reset").addEventListener("click",()=>requestReset("report-reset"));
+$("cancel-reset").addEventListener("click",cancelReset);
+$("confirm-reset").addEventListener("click",restart);
+render();
+})();
+</script>
+</body>
+</html>
