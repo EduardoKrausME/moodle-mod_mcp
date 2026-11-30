@@ -27,7 +27,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
 .stop{display:flex;flex-direction:column;gap:4px;align-items:flex-start;border:1px solid #d6b99d;border-left:5px solid #b68e6d;background:#fffaf2;border-radius:9px;min-height:61px;text-align:left;padding:8px 11px;color:#4a332c}
 .stop[aria-current="true"]{background:#f0d4b4;border-color:#884e37;border-left-width:7px}
 .stop.visited:not([aria-current="true"]){background:#fbf1e0}
-.stop time{font:800 .71rem ui-monospace,Consolas,monospace;color:#805940}
+.stop .record-date{font:800 .71rem ui-monospace,Consolas,monospace;color:#805940}
 .stop b{font-size:.84rem;line-height:1.3}
 .progress{margin-top:14px;padding-top:13px;border-top:1px solid #c9ad91;font-size:.83rem;color:#5e4941;font-weight:800}
 .meter{height:9px;overflow:hidden;background:#e1c8ac;border-radius:99px;margin-top:9px}
@@ -152,18 +152,361 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
  <article class="lab-body" aria-labelledby="process-title"><div class="lab-top"><span id="process-index">STAGE 01 / 09</span><span>SCIENCE AND PROCESS</span></div><h2 id="process-title">Harvesting</h2><p id="process-subtitle" class="subtitle">Pod and cultivation</p>
  <div class="lab-art"><svg viewBox="0 0 400 260" role="img" aria-labelledby="process-art-title process-art-desc"><title id="process-art-title">Stage illustration</title><desc id="process-art-desc">Original illustration, not to scale.</desc><use id="process-use" href="#cacao-pod"></use></svg></div>
  <p class="lab-description" id="process-description"></p><div class="lab-facts"><div><b>What this stage achieves</b><p id="process-why"></p></div><div><b>Keep in mind</b><p id="process-caveat"></p></div></div>
- <p class="source">Further reading: <a href="https://www.icco.org/processing-cocoa/" target="_blank" rel="noopener noreferrer">International Cocoa Organization · Processing Cocoa</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34465789/" target="_blank" rel="noopener noreferrer">Food science research · Cocoa butter tempering</a></p>
+ <p class="source">Further reading: <a href="https://www.icco.org/processing-cocoa/" target="_blank" rel="noopener noreferrer">International Cocoa Organization · Processing Cocoa</a> · <a id="process-source" href="https://powo.science.kew.org/taxon/320783-2/general-information" target="_blank" rel="noopener noreferrer">Kew · Theobroma cacao</a></p>
  <div class="lab-actions"><button type="button" id="process-prev">← Previous stage</button><button type="button" id="process-next">Next stage →</button></div></article>
  </div>
 </section>
 <section class="quiz" aria-labelledby="quiz-title"><h2 id="quiz-title">Scientific tasting notebook</h2><p>Answer the three questions and receive explanations. Assessment is formative; no grades or data are recorded in Moodle.</p><div class="question-grid" id="questions"></div><button type="button" id="reset-questions" class="reset">Restart questions</button></section>
-<p class="disclaimer">This experience presents selected historical milestones and industrial stages schematically. Ancient dates are approximate (BCE means Before Common Era). Real recipes, times and temperatures depend on validated technical protocols and food safety controls. The original SVG illustrations are not exact depictions of equipment. Progress and answers remain in page memory only.</p>
+<p class="disclaimer">For additional historical context, see <a href="https://doi.org/10.1038/S41598-024-53010-6" target="_blank" rel="noopener noreferrer">Lanaud et al. (2024), cacao domestication and archaeogenomics</a>. This experience presents selected historical milestones and industrial stages schematically. Ancient dates are approximate (BCE means Before Common Era; CE means Common Era). The sequence represents one common processing route, not a universal manufacturing protocol. Real recipes, times and temperatures depend on validated technical protocols and food safety controls. The original SVG illustrations are not exact depictions of equipment. Progress and answers remain in page memory only.</p>
 <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
 </main>
 <script>
 "use strict";
-const records=[{"id":"equador","year":-3300,"date":"c. 3300 BCE","short":"Evidence in the upper Amazon","category":"origens","place":"Ecuador · Mayo-Chinchipe culture","title":"The seed already had a history","description":"At Santa Ana-La Florida in southeastern Ecuador, archaeological evidence from starch, theobromine residues and ancient DNA indicates cacao use about 5,300 years ago.","impact":"The discovery broadened understanding of early cacao use beyond Mesoamerica.","caveat":"Evidence of use does not by itself establish a recipe resembling modern chocolate or the absolute first domestication.","sourceLabel":"Nature Ecology & Evolution · Zarrillo et al. (2018)","sourceUrl":"https://www.nature.com/articles/s41559-018-0697-x","motif":"origin","artDescription":"A leafy plant and a ribbed pod stand beside abstract ground markings."},{"id":"meso","year":-1500,"date":"c. 1500 BCE (approximate)","short":"Cacao in Mesoamerica","category":"origens","place":"Mesoamerica","title":"Ancient drinks and traditions","description":"Different Mesoamerican populations used cacao in beverages and social practices over many centuries. At Puerto Escondido in present-day Honduras, vessels dated to about 1400–1100 BCE contain chemical evidence of cacao.","impact":"Cacao acquired meanings beyond its nutritional value.","caveat":"Dates and records vary among sites and communities. Early chemical residues do not necessarily distinguish drinks made from pulp from those made from seeds.","sourceLabel":"PNAS · Henderson et al. (2007)","sourceUrl":"https://pmc.ncbi.nlm.nih.gov/articles/PMC2141886/","motif":"cup","artDescription":"A stylised steaming cup represents a drink, not an archaeological vessel."},{"id":"maia","year":600,"date":"c. 3rd–9th centuries CE","short":"Uses among the Maya","category":"culturas","place":"Maya lands","title":"A drink with social significance","description":"In Maya societies, cacao was part of food traditions, ceremonies and objects documented in images and texts.","impact":"Chocolate history includes cultural relationships and local knowledge that predate industrialisation.","caveat":"Recipes and uses varied; ancient drinks were not necessarily sweet or equivalent to modern chocolate bars.","sourceLabel":"Smithsonian · The Power of Chocolate","sourceUrl":"https://www.si.edu/spotlight/chocolate","motif":"maya","artDescription":"A stepped architectural form symbolises Maya cultural contexts; it is not a specific monument."},{"id":"mexica","year":1450,"date":"15th century","short":"Cacao in Mesoamerican networks","category":"culturas","place":"Valley of Mexico and Mesoamerica","title":"Exchange, tribute and prestige","description":"Among Mesoamerican peoples, including in the Mexica Empire, cacao seeds circulated as commodities and in tribute systems; they also served as a means of exchange in some settings.","impact":"Their circulation shows how one plant could combine nutritional, cultural and economic value.","caveat":"Cacao was not universally used as currency by every community or in every period.","sourceLabel":"Smithsonian · The Power of Chocolate","sourceUrl":"https://www.si.edu/spotlight/chocolate","motif":"market","artDescription":"A schematic market stall with a circular object represents exchange."},{"id":"europa","year":1550,"date":"16th century","short":"Colonial crossings","category":"culturas","place":"Americas and Europe","title":"Cacao crosses the Atlantic","description":"Colonial exchanges brought cacao and preparation techniques to Europe, where the beverage was adapted with new ingredients and consumption habits.","impact":"The expansion connected markets and changed how the drink was prepared and distributed.","caveat":"These exchanges occurred amid conquest, exploitation and inequality; cacao history did not begin in Europe.","sourceLabel":"Royal Botanic Gardens, Kew · A brief history of chocolate","sourceUrl":"https://www.kew.org/read-and-watch/food-of-the-gods-a-brief-history-of-chocolate","motif":"ship","artDescription":"A sailing ship with triangular sails represents Atlantic crossings."},{"id":"casas","year":1650,"date":"Mid-17th century","short":"Chocolate in European houses","category":"culturas","place":"Europe","title":"Drinks, trade and gatherings","description":"Sweetened chocolate beverages gained popularity in European urban and commercial circles, including specialised chocolate houses and varied recipes.","impact":"Chocolate entered new settings of social life and consumption.","caveat":"Access was unequal, and sugar and cacao were connected to colonial labour systems, including enslaved labour.","sourceLabel":"Royal Botanic Gardens, Kew · A brief history of chocolate","sourceUrl":"https://www.kew.org/read-and-watch/food-of-the-gods-a-brief-history-of-chocolate","motif":"pot","artDescription":"A steaming handled vessel represents the serving of chocolate."},{"id":"nome","year":1753,"date":"1753","short":"The name Theobroma cacao","category":"culturas","place":"Botanical classification","title":"The plant receives a scientific name","description":"Carl Linnaeus published the binomial Theobroma cacao in Species Plantarum in 1753.","impact":"The nomenclature helped standardise scientific study and communication about the plant.","caveat":"Scientific naming is not the discovery of the plant: Indigenous peoples had known and used it for millennia.","sourceLabel":"Royal Botanic Gardens, Kew · A brief history of chocolate","sourceUrl":"https://www.kew.org/read-and-watch/food-of-the-gods-a-brief-history-of-chocolate","motif":"leaf","artDescription":"A leafy stem with four stylised leaves represents botanical classification."},{"id":"prensa","year":1828,"date":"1828","short":"Pressing expands possibilities","category":"industria","place":"Netherlands","title":"Separating components of cocoa mass","description":"Press innovations associated with the Van Houten family made it easier to remove some cocoa butter from cocoa mass, leaving press cake that could be ground into powder.","impact":"Separation opened new possibilities for powdered beverages, recipes and chocolate formulations.","caveat":"Attribution involves the contributions of Casparus and Coenraad van Houten; the press should not be confused with alkalisation, and neither marks the first use of cacao.","sourceLabel":"Royal Botanic Gardens, Kew · A brief history of chocolate","sourceUrl":"https://www.kew.org/read-and-watch/food-of-the-gods-a-brief-history-of-chocolate","motif":"press","artDescription":"A schematic press has a frame, central shaft, plates and a collecting vessel."},{"id":"barra","year":1847,"date":"1847","short":"Moulded solid chocolate","category":"industria","place":"United Kingdom","title":"A new way to eat chocolate","description":"J. S. Fry & Sons introduced a commercial eating chocolate formulation combining cocoa solids, sugar and cocoa butter.","impact":"Bars became an important commercial format, expanding ways to consume chocolate.","caveat":"This date does not imply that nobody had previously made solid foods containing cacao.","sourceLabel":"Academy of Natural Sciences · Chocolate History","sourceUrl":"https://ansp.org/about/press-room/releases/2014/chocolate-history/","motif":"bar","artDescription":"A rectangular chocolate bar is divided into nine pieces."},{"id":"leite","year":1875,"date":"1875","short":"Milk chocolate","category":"industria","place":"Switzerland","title":"New formulations","description":"Daniel Peter developed a landmark milk chocolate formulation, drawing on advances in milk processing and preservation.","impact":"Milk changed the flavour, texture and commercial reach of certain chocolates.","caveat":"There were earlier experiments and contributions by other people, including advances in dairy ingredients. Some histories date commercial introduction to 1876.","sourceLabel":"Swiss Confederation · Six reasons for Swiss chocolate's success","sourceUrl":"https://www.aboutswitzerland.eda.admin.ch/en/six-reasons-why-swiss-chocolate-is-such-a-success","motif":"milk","artDescription":"A milk carton stands beside a segmented chocolate bar."},{"id":"concha","year":1879,"date":"1879","short":"Chocolate conching","category":"industria","place":"Switzerland","title":"Refining aroma and texture","description":"Rodolphe Lindt is associated with the development of conching, in which chocolate mass is worked and mixed over an extended period to achieve desired sensory properties.","impact":"The process helped improve texture, flavour and consistency.","caveat":"Conching does not replace fermentation, drying, roasting or formulation control; particle-size reduction occurs primarily during refining.","sourceLabel":"Swiss Confederation · Six reasons for Swiss chocolate's success","sourceUrl":"https://www.aboutswitzerland.eda.admin.ch/en/six-reasons-why-swiss-chocolate-is-such-a-success","motif":"conche","artDescription":"A schematic mixing vessel with a vertical shaft and wavy contents represents a conche."},{"id":"africa","year":1900,"date":"Late 19th and early 20th centuries","short":"Cultivation and trade expand","category":"comercio","place":"West Africa and global markets","title":"From cacao tree to international supply chain","description":"Cacao cultivation expanded across tropical regions, including West Africa, as industry and transport networks grew. African farmers actively shaped this expansion.","impact":"Chocolate came to depend on a supply chain linking farmers, transporters and factories.","caveat":"Commercial expansion also involved colonial power, unequal incomes, labour conditions and environmental impacts.","sourceLabel":"International Cocoa Organization · FAQ and history","sourceUrl":"https://www.icco.org/faq/","motif":"farm","artDescription":"Two leafy crop plants stand on a ground line, representing farming."},{"id":"origem","year":2000,"date":"Early 21st century","short":"Interest in origin and traceability","category":"comercio","place":"Various producing regions","title":"Knowing where each batch comes from","description":"Traceability and origin-focused initiatives seek to connect quality, cultivars, farming practices and production conditions.","impact":"Consumers and manufacturers increasingly discuss ingredient origins and farmers' remuneration.","caveat":"Labels and certification alone cannot guarantee the absence of social or environmental problems.","sourceLabel":"European Cocoa Association · Cocoa Supply Chain","sourceUrl":"https://www.eurococoa.com/the-cocoa-supply-chain/","motif":"trace","artDescription":"A document with lines of text and a check mark symbolises traceability."},{"id":"desafios","year":2020,"date":"2020s","short":"Cacao and contemporary challenges","category":"comercio","place":"Global production","title":"Biodiversity, climate and labour","description":"Research and sector initiatives address climate change, diseases, genetic diversity, deforestation and farmers' livelihoods, including the prevention of hazardous child labour.","impact":"Sustainability requires a combination of policy, research, farming practices and responsible trade.","caveat":"There is no single solution applicable to every landscape, cultivar and community.","sourceLabel":"International Cocoa Organization · FAQ and sustainability","sourceUrl":"https://www.icco.org/faq/","motif":"forest","artDescription":"Two stylised leafy trees represent biodiversity and farming landscapes."}];
-const phases=[{"id":"colheita","n":"01","name":"Harvesting","subtitle":"Pod and cultivation","description":"Ripe cacao pods are harvested carefully. They contain seeds surrounded by white pulp, which are removed during the next stage.","why":"The pod contains seeds; cacao does not grow as ready-made sweet chocolate.","caveat":"Ripeness indicators vary by cultivar and growing conditions.","motif":"pod","artDescription":"A ribbed oval cacao pod with a short stem."},{"id":"abertura","n":"02","name":"Extraction","subtitle":"Seeds and pulp","description":"Opening the pod exposes seeds covered in sugary pulp, which are transferred to the next processing stages.","why":"The pulp supplies substrates for microorganisms involved in fermentation.","caveat":"Do not confuse the pale pulp with cocoa butter, a fat obtained later from the seeds.","motif":"seeds","artDescription":"Three oval seeds stand above an abstract pulp bed."},{"id":"fermentacao","n":"03","name":"Fermentation","subtitle":"Biochemical transformation","description":"Pulp-covered seeds undergo microbial activity involving yeasts, lactic acid bacteria and acetic acid bacteria. Changes in heat and acidity trigger reactions inside the beans.","why":"The stage generates flavour precursors and changes internal bean characteristics.","caveat":"There is no universal time and temperature recipe; inappropriate fermentation can reduce quality.","motif":"ferment","artDescription":"A container with wavy contents and rising lines symbolises fermentation."},{"id":"secagem","n":"04","name":"Drying","subtitle":"Moisture reduction","description":"After fermentation, controlled drying lowers bean moisture for storage and transport.","why":"Drying helps preserve the batch and enables subsequent processing.","caveat":"Insufficient drying increases spoilage risk; exposure and duration depend on weather and method.","motif":"sun","artDescription":"A sun shines above a raised drying tray."},{"id":"torra","n":"05","name":"Roasting","subtitle":"Aromas develop","description":"Roasting transforms compounds and develops characteristic chocolate aromas through reactions including the Maillard reaction.","why":"Heat develops flavours, building on the changes initiated during fermentation.","caveat":"No single time-temperature combination suits every batch. Food safety requires validated controls; roasting is not automatically a validated kill step.","motif":"roast","artDescription":"A schematic roasting chamber contains three beans."},{"id":"descasque","n":"06","name":"Breaking and winnowing","subtitle":"Cocoa nibs","description":"Roasted beans are broken and their shells separated from the edible cotyledon fragments called nibs. Some industrial processes roast after shell removal.","why":"Nibs provide the principal material for grinding and chocolate formulation.","caveat":"Cleaning and quality control are required throughout processing, not just when shells are removed.","motif":"nibs","artDescription":"Four irregular angular fragments represent broken cocoa nibs."},{"id":"moagem","n":"07","name":"Grinding","subtitle":"Cocoa mass","description":"Grinding nibs releases their natural fat and produces cocoa mass, also known as cocoa liquor or chocolate liquor.","why":"The mass can be used in formulations or pressed to separate cocoa butter and cocoa cake.","caveat":"Cocoa liquor is not an alcoholic beverage; it is a fluid or solidified cocoa mass depending on temperature.","motif":"grind","artDescription":"A circular grinding wheel and collecting vessel symbolise milling."},{"id":"formulacao","n":"08","name":"Formulation and refining","subtitle":"Mixing and texture","description":"Cocoa mass, cocoa butter, sugar and sometimes dairy ingredients are mixed, refined to reduce particle size, and conched according to the formulation.","why":"Ingredients, particle size and conching influence texture and flavour; conching can reduce unwanted volatile acidity.","caveat":"There is no universal recipe: different chocolates require different compositions and processes.","motif":"mix","artDescription":"A vertical mixer works the contents of a schematic vessel."},{"id":"temperagem","n":"09","name":"Tempering and moulding","subtitle":"A stable bar","description":"Tempering controls cocoa butter crystallisation, generally favouring the desirable Form V crystal structure. Moulding and cooling follow.","why":"Appropriate crystallisation helps achieve gloss, snap and physical stability.","caveat":"The process requires validated technical and food safety controls; this drawing is educational, not a manufacturing instruction.","motif":"mold","artDescription":"A rectangular mould divided into nine compartments represents a bar."}];
+const records=[
+  {
+    "id": "equador",
+    "year": -3300,
+    "date": "c. 3300 BCE",
+    "short": "Evidence in the upper Amazon",
+    "category": "origens",
+    "place": "Ecuador · Mayo-Chinchipe culture",
+    "title": "The seed already had a history",
+    "description": "At Santa Ana-La Florida in southeastern Ecuador, archaeological evidence from cacao starch grains, theobromine residues and ancient DNA indicates cacao use about 5,300 years ago. The study also contributes to evidence of early domestication in the upper Amazon.",
+    "impact": "The discovery broadened understanding of early cacao use beyond Mesoamerica.",
+    "caveat": "Evidence of early use and domestication does not establish a modern chocolate recipe or a single absolute first event. Later archaeogenomic research supports a complex history of dispersal and exchange.",
+    "sourceLabel": "Nature Ecology & Evolution · Zarrillo et al. (2018)",
+    "sourceUrl": "https://www.nature.com/articles/s41559-018-0697-x",
+    "motif": "origin",
+    "artDescription": "A leafy plant and a ribbed pod stand beside abstract ground markings."
+  },
+  {
+    "id": "meso",
+    "year": -1150,
+    "date": "c. 1150–900 BCE (Puerto Escondido)",
+    "short": "Cacao in Mesoamerica",
+    "category": "origens",
+    "place": "Mesoamerica",
+    "title": "Ancient drinks and traditions",
+    "description": "Different Mesoamerican populations used cacao in beverages and social practices over many centuries. At Puerto Escondido in present-day Honduras, the earliest positive vessel was assigned to the late Ocotillo phase, after about 1150 BCE; further positive vessels date to approximately 1100–900 BCE.",
+    "impact": "Cacao acquired meanings beyond its nutritional value.",
+    "caveat": "This marker represents evidence from one site, not the first use throughout Mesoamerica. The researchers proposed that early drinks may have used fermented pulp; chemical residues alone cannot distinguish pulp from seed preparations.",
+    "sourceLabel": "PNAS · Henderson et al. (2007)",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2141886/",
+    "motif": "cup",
+    "artDescription": "A stylised steaming cup represents a drink, not an archaeological vessel."
+  },
+  {
+    "id": "maia",
+    "year": 600,
+    "date": "c. 3rd–9th centuries CE",
+    "short": "Uses among the Maya",
+    "category": "culturas",
+    "place": "Maya lands",
+    "title": "A drink with social significance",
+    "description": "In Maya societies, cacao was part of food traditions, ceremonies and objects documented in images and texts.",
+    "impact": "Chocolate history includes cultural relationships and local knowledge that predate industrialisation.",
+    "caveat": "Recipes and uses varied; ancient drinks were not necessarily sweet or equivalent to modern chocolate bars.",
+    "sourceLabel": "Smithsonian Magazine · What We Know About the Earliest History of Chocolate",
+    "sourceUrl": "https://www.smithsonianmag.com/history/archaeology-chocolate-180954243/",
+    "motif": "maya",
+    "artDescription": "A stepped architectural form symbolises Maya cultural contexts; it is not a specific monument."
+  },
+  {
+    "id": "mexica",
+    "year": 1450,
+    "date": "15th century",
+    "short": "Cacao in Mesoamerican networks",
+    "category": "culturas",
+    "place": "Valley of Mexico and Mesoamerica",
+    "title": "Exchange, tribute and prestige",
+    "description": "Among Mesoamerican peoples, including in the Mexica Empire, cacao seeds circulated as commodities and in tribute systems; they also served as a means of exchange in some settings.",
+    "impact": "Their circulation shows how one plant could combine nutritional, cultural and economic value.",
+    "caveat": "Cacao was not universally used as currency by every community or in every period.",
+    "sourceLabel": "Smithsonian Magazine · What We Know About the Earliest History of Chocolate",
+    "sourceUrl": "https://www.smithsonianmag.com/history/archaeology-chocolate-180954243/",
+    "motif": "market",
+    "artDescription": "A schematic market stall with a circular object represents exchange."
+  },
+  {
+    "id": "europa",
+    "year": 1550,
+    "date": "16th century",
+    "short": "Colonial crossings",
+    "category": "culturas",
+    "place": "Americas and Europe",
+    "title": "Cacao crosses the Atlantic",
+    "description": "Colonial exchanges brought cacao and preparation techniques to Europe, where the beverage was adapted with new ingredients and consumption habits.",
+    "impact": "The expansion connected markets and changed how the drink was prepared and distributed.",
+    "caveat": "These exchanges occurred amid conquest, exploitation and inequality; cacao history did not begin in Europe.",
+    "sourceLabel": "Royal Botanic Gardens, Kew · A brief history of chocolate",
+    "sourceUrl": "https://www.kew.org/read-and-watch/food-of-the-gods-a-brief-history-of-chocolate",
+    "motif": "ship",
+    "artDescription": "A sailing ship with triangular sails represents Atlantic crossings."
+  },
+  {
+    "id": "casas",
+    "year": 1650,
+    "date": "Mid-17th century",
+    "short": "Chocolate in European houses",
+    "category": "culturas",
+    "place": "Europe",
+    "title": "Drinks, trade and gatherings",
+    "description": "Sweetened chocolate beverages gained popularity in European urban and commercial circles, including specialised chocolate houses and varied recipes.",
+    "impact": "Chocolate entered new settings of social life and consumption.",
+    "caveat": "Access was unequal, and sugar and cacao were connected to colonial labour systems, including enslaved labour.",
+    "sourceLabel": "Royal Botanic Gardens, Kew · A brief history of chocolate",
+    "sourceUrl": "https://www.kew.org/read-and-watch/food-of-the-gods-a-brief-history-of-chocolate",
+    "motif": "pot",
+    "artDescription": "A steaming handled vessel represents the serving of chocolate."
+  },
+  {
+    "id": "nome",
+    "year": 1753,
+    "date": "1753",
+    "short": "The name Theobroma cacao",
+    "category": "culturas",
+    "place": "Botanical classification",
+    "title": "The plant receives a scientific name",
+    "description": "Carl Linnaeus published the binomial Theobroma cacao in Species Plantarum in 1753. The accepted species belongs to the mallow family, Malvaceae.",
+    "impact": "The nomenclature helped standardise scientific study and communication about the plant.",
+    "caveat": "Scientific naming is not the discovery of the plant: Indigenous peoples had known and used it for millennia.",
+    "sourceLabel": "Royal Botanic Gardens, Kew · Plants of the World Online: Theobroma cacao L.",
+    "sourceUrl": "https://powo.science.kew.org/taxon/320783-2",
+    "motif": "leaf",
+    "artDescription": "A leafy stem with four stylised leaves represents botanical classification."
+  },
+  {
+    "id": "prensa",
+    "year": 1828,
+    "date": "1828",
+    "short": "Pressing expands possibilities",
+    "category": "industria",
+    "place": "Netherlands",
+    "title": "Separating components of cocoa mass",
+    "description": "Press innovations associated with the Van Houten family made it easier to remove some cocoa butter from cocoa mass, leaving press cake that could be ground into powder.",
+    "impact": "Separation opened new possibilities for powdered beverages, recipes and chocolate formulations.",
+    "caveat": "Attribution involves the contributions of Casparus and Coenraad van Houten; the press should not be confused with alkalisation, and neither marks the first use of cacao.",
+    "sourceLabel": "Royal Botanic Gardens, Kew · A brief history of chocolate",
+    "sourceUrl": "https://www.kew.org/read-and-watch/food-of-the-gods-a-brief-history-of-chocolate",
+    "motif": "press",
+    "artDescription": "A schematic press has a frame, central shaft, plates and a collecting vessel."
+  },
+  {
+    "id": "barra",
+    "year": 1847,
+    "date": "1847",
+    "short": "Moulded solid chocolate",
+    "category": "industria",
+    "place": "United Kingdom",
+    "title": "A new way to eat chocolate",
+    "description": "J. S. Fry & Sons introduced a commercial eating chocolate formulation combining cocoa solids, sugar and cocoa butter.",
+    "impact": "Bars became an important commercial format, expanding ways to consume chocolate.",
+    "caveat": "This date does not imply that nobody had previously made solid foods containing cacao.",
+    "sourceLabel": "Virginia Tech Special Collections and University Archives · Evolution of Early Chocolate",
+    "sourceUrl": "https://digitalsc.lib.vt.edu/exhibits/show/chocolate/history",
+    "motif": "bar",
+    "artDescription": "A rectangular chocolate bar is divided into nine pieces."
+  },
+  {
+    "id": "leite",
+    "year": 1875,
+    "date": "1875–1876 (historical accounts)",
+    "short": "Milk chocolate",
+    "category": "industria",
+    "place": "Switzerland",
+    "title": "New formulations",
+    "description": "Daniel Peter developed a landmark milk chocolate formulation in the 1870s, drawing on advances in milk processing and preservation.",
+    "impact": "Milk changed the flavour, texture and commercial reach of certain chocolates.",
+    "caveat": "The Swiss federal account highlights 1875, while other historical accounts give 1876. Earlier experiments and contributions by other people, including advances in dairy ingredients, should not be overlooked.",
+    "sourceLabel": "Swiss Confederation · Six reasons for Swiss chocolate's success",
+    "sourceUrl": "https://www.aboutswitzerland.eda.admin.ch/en/six-reasons-why-swiss-chocolate-is-such-a-success",
+    "motif": "milk",
+    "artDescription": "A milk carton stands beside a segmented chocolate bar."
+  },
+  {
+    "id": "concha",
+    "year": 1879,
+    "date": "1879",
+    "short": "Chocolate conching",
+    "category": "industria",
+    "place": "Switzerland",
+    "title": "Refining aroma and texture",
+    "description": "Rodolphe Lindt is associated with the development of conching, in which chocolate mass is worked and mixed over an extended period to achieve desired sensory properties.",
+    "impact": "The process helped improve texture, flavour and consistency.",
+    "caveat": "Conching does not replace fermentation, drying, roasting or formulation control; particle-size reduction occurs primarily during refining.",
+    "sourceLabel": "Swiss Confederation · Six reasons for Swiss chocolate's success",
+    "sourceUrl": "https://www.aboutswitzerland.eda.admin.ch/en/six-reasons-why-swiss-chocolate-is-such-a-success",
+    "motif": "conche",
+    "artDescription": "A schematic mixing vessel with a vertical shaft and wavy contents represents a conche."
+  },
+  {
+    "id": "africa",
+    "year": 1900,
+    "date": "Late 19th and early 20th centuries",
+    "short": "Cultivation and trade expand",
+    "category": "comercio",
+    "place": "West Africa and global markets",
+    "title": "From cacao tree to international supply chain",
+    "description": "Cacao cultivation expanded across tropical regions, including West Africa, as industry and transport networks grew. In what is now Ghana, Tetteh Quarshie and neighbouring farmers helped expand cultivation in the late nineteenth century.",
+    "impact": "Chocolate came to depend on a supply chain linking farmers, transporters and factories.",
+    "caveat": "This was a collective expansion, not the first arrival of cacao anywhere in Africa. Colonial power, unequal incomes, labour conditions and environmental impacts also shaped the trade.",
+    "sourceLabel": "American Phytopathological Society · Cacao Swollen Shoot Viruses in Ghana (historical context)",
+    "sourceUrl": "https://apsjournals.apsnet.org/doi/full/10.1094/PDIS-10-22-2412-FE",
+    "motif": "farm",
+    "artDescription": "Two leafy crop plants stand on a ground line, representing farming."
+  },
+  {
+    "id": "origem",
+    "year": 2000,
+    "date": "Early 21st century",
+    "short": "Interest in origin and traceability",
+    "category": "comercio",
+    "place": "Various producing regions",
+    "title": "Knowing where each batch comes from",
+    "description": "Traceability and origin-focused initiatives seek to connect quality, cultivars, farming practices and production conditions.",
+    "impact": "Consumers and manufacturers increasingly discuss ingredient origins and farmers' remuneration.",
+    "caveat": "Traceability can help identify origins and upstream actors, but labels and certification alone cannot guarantee the absence of social or environmental harm. Due diligence must also assess and address risks.",
+    "sourceLabel": "OECD · Business Handbook on Due Diligence in the Cocoa Sector (2023)",
+    "sourceUrl": "https://www.oecd.org/en/publications/2023/04/business-handbook-on-due-diligence-in-the-cocoa-sector_6f824824.html",
+    "motif": "trace",
+    "artDescription": "A document with lines of text and a check mark symbolises traceability."
+  },
+  {
+    "id": "desafios",
+    "year": 2020,
+    "date": "2020s",
+    "short": "Cacao and contemporary challenges",
+    "category": "comercio",
+    "place": "Global production",
+    "title": "Biodiversity, climate and labour",
+    "description": "Research and sector initiatives address climate change, diseases, genetic diversity, deforestation and farmers' livelihoods, including the prevention of hazardous child labour.",
+    "impact": "Sustainability requires a combination of policy, research, farming practices and responsible trade.",
+    "caveat": "There is no single solution applicable to every landscape, cultivar and community.",
+    "sourceLabel": "OECD · Business Handbook on Due Diligence in the Cocoa Sector (2023)",
+    "sourceUrl": "https://www.oecd.org/en/publications/2023/04/business-handbook-on-due-diligence-in-the-cocoa-sector_6f824824.html",
+    "motif": "forest",
+    "artDescription": "Two stylised leafy trees represent biodiversity and farming landscapes."
+  }
+];
+const phases=[
+  {
+    "id": "colheita",
+    "n": "01",
+    "name": "Harvesting",
+    "subtitle": "Pod and cultivation",
+    "description": "Ripe pods of Theobroma cacao grow on the trunk and larger branches (cauliflory). They are harvested carefully and contain seeds surrounded by white pulp, removed during the next stage.",
+    "why": "The pod contains seeds; cacao does not grow as ready-made sweet chocolate.",
+    "caveat": "Ripeness indicators vary by cultivar and growing conditions.",
+    "motif": "pod",
+    "artDescription": "A ribbed oval cacao pod with a short stem.",
+    "sourceLabel": "Kew · Theobroma cacao",
+    "sourceUrl": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A320783-2/general-information"
+  },
+  {
+    "id": "abertura",
+    "n": "02",
+    "name": "Extraction",
+    "subtitle": "Seeds and pulp",
+    "description": "Opening the pod exposes seeds covered in sugary pulp, which are transferred to the next processing stages.",
+    "why": "The pulp supplies substrates for microorganisms involved in fermentation.",
+    "caveat": "Do not confuse the pale pulp with cocoa butter, a fat obtained later from the seeds.",
+    "motif": "seeds",
+    "artDescription": "Three oval seeds stand above an abstract pulp bed.",
+    "sourceLabel": "De Vuyst & Leroy (2020) · Cocoa fermentation",
+    "sourceUrl": "https://doi.org/10.1093/femsre/fuaa014"
+  },
+  {
+    "id": "fermentacao",
+    "n": "03",
+    "name": "Fermentation",
+    "subtitle": "Biochemical transformation",
+    "description": "Yeasts, lactic acid bacteria and acetic acid bacteria transform the sugary pulp. As oxygen availability changes, microbial metabolites and heat alter the bean interior, contributing to biochemical reactions that generate flavour precursors.",
+    "why": "The stage generates flavour precursors and changes internal bean characteristics.",
+    "caveat": "There is no universal time and temperature recipe; inappropriate fermentation can reduce quality.",
+    "motif": "ferment",
+    "artDescription": "A container with wavy contents and rising lines symbolises fermentation.",
+    "sourceLabel": "De Vuyst & Leroy (2020) · Cocoa fermentation",
+    "sourceUrl": "https://doi.org/10.1093/femsre/fuaa014"
+  },
+  {
+    "id": "secagem",
+    "n": "04",
+    "name": "Drying",
+    "subtitle": "Moisture reduction",
+    "description": "After fermentation, controlled drying lowers bean moisture for storage and transport.",
+    "why": "Drying helps preserve the batch and enables subsequent processing.",
+    "caveat": "Insufficient drying increases spoilage risk, while excessively rapid drying can impair quality. Drying is not a substitute for validated microbial safety controls.",
+    "motif": "sun",
+    "artDescription": "A sun shines above a raised drying tray.",
+    "sourceLabel": "De Vuyst & Leroy (2020) · Cocoa fermentation and drying",
+    "sourceUrl": "https://doi.org/10.1093/femsre/fuaa014"
+  },
+  {
+    "id": "torra",
+    "n": "05",
+    "name": "Roasting",
+    "subtitle": "Aromas develop",
+    "description": "Roasting transforms compounds and develops characteristic chocolate aromas through reactions including the Maillard reaction.",
+    "why": "Heat develops flavours, building on the changes initiated during fermentation.",
+    "caveat": "No single time-temperature combination suits every batch. Salmonella can survive in low-moisture foods; roasting must be validated for the actual process when used as a pathogen control, and recontamination must be prevented.",
+    "motif": "roast",
+    "artDescription": "A schematic roasting chamber contains three beans.",
+    "sourceLabel": "Food microbiology · Salmonella during cocoa roasting and chocolate conching",
+    "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S0168160512004564"
+  },
+  {
+    "id": "descasque",
+    "n": "06",
+    "name": "Breaking and winnowing",
+    "subtitle": "Cocoa nibs",
+    "description": "Roasted beans are broken and their shells separated from the edible cotyledon fragments called nibs. Some industrial processes roast after shell removal.",
+    "why": "Nibs provide the principal material for grinding and chocolate formulation.",
+    "caveat": "Cleaning and quality control are required throughout processing, not just when shells are removed.",
+    "motif": "nibs",
+    "artDescription": "Four irregular angular fragments represent broken cocoa nibs.",
+    "sourceLabel": "ICCO · Processing Cocoa",
+    "sourceUrl": "https://www.icco.org/processing-cocoa/"
+  },
+  {
+    "id": "moagem",
+    "n": "07",
+    "name": "Grinding",
+    "subtitle": "Cocoa mass",
+    "description": "Grinding nibs releases their natural fat and produces cocoa mass, also known as cocoa liquor or chocolate liquor.",
+    "why": "The mass can be used in formulations or pressed to separate cocoa butter and cocoa cake.",
+    "caveat": "Cocoa liquor is not an alcoholic beverage; it is a fluid or solidified cocoa mass depending on temperature.",
+    "motif": "grind",
+    "artDescription": "A circular grinding wheel and collecting vessel symbolise milling.",
+    "sourceLabel": "Codex Alimentarius · CXS 141-1983, cocoa mass and cocoa cake",
+    "sourceUrl": "https://www.fao.org/input/download/standards/69/CXS_141e.pdf"
+  },
+  {
+    "id": "formulacao",
+    "n": "08",
+    "name": "Formulation and refining",
+    "subtitle": "Mixing and texture",
+    "description": "Cocoa mass, cocoa butter, sugar and sometimes dairy ingredients are mixed, refined to reduce particle size, and conched according to the formulation.",
+    "why": "Ingredients, particle size and conching influence texture and flavour; conching can reduce unwanted volatile acidity.",
+    "caveat": "There is no universal recipe: different chocolates require different compositions and processes.",
+    "motif": "mix",
+    "artDescription": "A vertical mixer works the contents of a schematic vessel.",
+    "sourceLabel": "ICCO · Processing Cocoa",
+    "sourceUrl": "https://www.icco.org/processing-cocoa/"
+  },
+  {
+    "id": "temperagem",
+    "n": "09",
+    "name": "Tempering and moulding",
+    "subtitle": "A stable bar",
+    "description": "Tempering controls cocoa butter crystallisation, generally favouring the desirable Form V crystal structure. Moulding and cooling follow.",
+    "why": "Controlled crystallisation helps achieve gloss, snap and physical stability. Form V is generally desirable, but crystal distribution, cooling and storage also affect fat bloom and texture.",
+    "caveat": "Form V alone does not guarantee stability or food safety. Actual processing requires validated technical controls; this drawing is educational, not a manufacturing instruction.",
+    "motif": "mold",
+    "artDescription": "A rectangular mould divided into nine compartments represents a bar.",
+    "sourceLabel": "Food science · Molecular origins of polymorphism in cocoa butter",
+    "sourceUrl": "https://doi.org/10.1146/annurev-food-070620-022551"
+  }
+];
 const filters=[["all","All"],["origens","Origins"],["culturas","Cultures"],["industria","Innovations"],["comercio","Production"]];
 const questions=[
   {
@@ -208,6 +551,7 @@ function showMode(name){
   get("mode-"+mode).setAttribute("aria-pressed",String(active));
   const region=get(mode+"-view");region.hidden=!active;region.classList.toggle("is-active",active);
  }
+ if(name==="history")chooseRecord(state.active);else choosePhase(state.phase);
  get("announcement").textContent=name==="history"?"Showing historical timeline.":"Showing the pod-to-bar laboratory.";
 }
 function renderFilters(){
@@ -224,7 +568,7 @@ function renderTimeline(){
   btn.setAttribute("aria-current",String(r.id===state.active));
   btn.setAttribute("aria-label",r.date+": "+r.short);
   btn.classList.toggle("visited",state.visited.has(r.id));
-  const date=document.createElement("time");date.textContent=r.date;
+  const date=document.createElement("span");date.className="record-date";date.textContent=r.date;
   const title=document.createElement("b");title.textContent=r.short;
   btn.append(date,title);
   btn.addEventListener("click",()=>chooseRecord(r.id));
@@ -263,7 +607,7 @@ function chooseRecord(id){
  if(existing.length!==list.length||Array.from(existing).some((b,i)=>b.dataset.recordId!==list[i].id))renderTimeline();
  else existing.forEach((b,i)=>{b.setAttribute("aria-current",String(list[i].id===r.id));b.classList.toggle("visited",state.visited.has(list[i].id));});
  const host=get("timeline"),btn=host.querySelectorAll(".stop")[index];
- if(btn){
+ if(btn&&!get("history-view").hidden){
   const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
   if(window.matchMedia("(max-width:920px)").matches)host.scrollTo({left:Math.max(0,btn.offsetLeft-host.offsetLeft-host.clientWidth/2+btn.clientWidth/2),behavior});
   else host.scrollTo({top:Math.max(0,btn.offsetTop-host.offsetTop-host.clientHeight/2+btn.clientHeight/2),behavior});
@@ -309,13 +653,15 @@ function choosePhase(i){
  "process-art-desc":p.artDescription+" Original schematic; not to scale."};
  for(const [key,value] of Object.entries(fields))get(key).textContent=value;
  get("process-use").setAttribute("href","#cacao-"+p.motif);
+ get("process-source").textContent=p.sourceLabel;
+ get("process-source").href=p.sourceUrl;
  get("process-prev").disabled=i===0;
  get("process-next").disabled=i===phases.length-1;
  const controls=get("process-steps").querySelectorAll(".step");
  if(controls.length!==phases.length)renderPhaseList();
  else controls.forEach((b,j)=>b.setAttribute("aria-current",String(i===j)));
  const host=get("process-steps"),target=host.querySelectorAll(".step")[i];
- if(target&&window.matchMedia("(max-width:920px)").matches)host.scrollTo({left:Math.max(0,target.offsetLeft-host.offsetLeft-host.clientWidth/2+target.clientWidth/2),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+ if(target&&!get("process-view").hidden&&window.matchMedia("(max-width:920px)").matches)host.scrollTo({left:Math.max(0,target.offsetLeft-host.offsetLeft-host.clientWidth/2+target.clientWidth/2),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
  get("announcement").textContent="Stage "+p.n+" of 09: "+p.name;
 }
 function drawQuestions(){
@@ -356,6 +702,6 @@ get("reset-history").addEventListener("click",()=>{
 });
 get("reset-process").addEventListener("click",()=>{choosePhase(0);get("announcement").textContent="Laboratory restarted.";});
 get("reset-questions").addEventListener("click",()=>{state.answers.clear();drawQuestions();get("announcement").textContent="Questions restarted.";});
-renderFilters();chooseRecord(records[0].id);choosePhase(0);drawQuestions();showMode("history");
+renderFilters();choosePhase(0);drawQuestions();showMode("history");
 </script>
 </body></html>
