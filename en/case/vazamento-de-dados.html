@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>The Data Breach - Interactive case study</title>
+<style>
+:root{color-scheme:light;--bg:#e9f0f0;--paper:#fdfcf8;--ink:#243d46;--muted:#536d75;--line:#c9d9dd;--dark:#163943;--accent:#216b70;--on-accent:#fff;--amber:#a77935;--red:#a44742;--blue:#2d7899;--focus:#1656ba;--shadow:0 12px 31px #10394617}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.53;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}[hidden]{display:none!important}
+main{max-width:1270px;margin:auto;padding:clamp(12px,2.9vw,31px)}
+.hero{display:grid;grid-template-columns:1.03fr .97fr;overflow:hidden;background:var(--dark);color:#fff;border-radius:23px;box-shadow:var(--shadow)}
+.hero-copy{padding:clamp(23px,4.4vw,49px);align-self:center}.hero-art{background:#244d59;display:grid;place-items:center;min-height:220px}.hero-art svg{width:100%;height:100%;display:block;max-height:400px}
+.eyebrow,.kicker{font-size:.76rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}.eyebrow{color:#e9ca93;margin-bottom:19px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.12;font-weight:500;letter-spacing:-.023em}h1{font-size:clamp(2.4rem,5vw,4.6rem);margin:0 0 18px}h2{font-size:clamp(1.8rem,3vw,2.5rem);margin:0 0 13px}h3{font-size:1.08rem;margin:0 0 9px}
+.hero-copy>p:not(.eyebrow){max-width:52ch;color:#dce9e9}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:21px}.chips span{font-size:.77rem;padding:6px 11px;border:1px solid #92b5b4;border-radius:23px;font-weight:800;color:#f6dfbc}
+.disclaimer,.fine,.footnote{color:var(--muted);font-size:.83rem}.disclaimer{margin:17px 3px 24px}
+.panel{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:clamp(18px,2.9vw,31px);box-shadow:var(--shadow)}
+.topline{display:flex;gap:13px;align-items:start;justify-content:space-between;flex-wrap:wrap}.count{background:#e1eff0;color:#28656a;font-size:.82rem;font-weight:850;border-radius:11px;padding:8px 12px}
+.lead{max-width:82ch;color:var(--muted);margin:0 0 19px}
+.steps{display:flex;flex-wrap:wrap;gap:7px;margin:19px 0}.steps span{font-size:.79rem;color:var(--muted);border:1px solid var(--line);border-radius:22px;padding:8px 12px;background:var(--paper);font-weight:800}.steps span.active{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}.steps span.done{color:var(--accent);border-color:var(--accent)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:19px 0 0}.primary,.secondary{border:1px solid var(--accent);border-radius:10px;padding:10px 16px;min-height:46px;font-weight:850}.primary{background:var(--accent);color:var(--on-accent)}.secondary{color:var(--accent);background:transparent}.primary:not(:disabled):hover{filter:brightness(1.12)}
+.reset-box{border:1px solid #cba76e;background:#fcf1de;border-radius:13px;padding:15px;margin:0 0 18px}.reset-box p{font-weight:850;margin:0}
+.grid-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.7fr);gap:15px}
+.map-scroll{overflow-x:auto;background:#d9e7e9;border:1px solid #bbd0d2;border-radius:13px}
+.map-scroll svg{min-width:930px;width:100%;height:auto;display:block}
+.map-scroll .wire{fill:none;stroke:#76a9af;stroke-width:11;stroke-linecap:round}
+.map-scroll .wire-dash{fill:none;stroke:#b78a51;stroke-width:5;stroke-dasharray:13 10}
+.map-scroll .sys{cursor:pointer}.map-scroll .sys-face{fill:#f5f8f0;stroke:#729ba0;stroke-width:4}.map-scroll .sys.visited .sys-face{fill:#e2f1e7}
+.map-scroll .sys.selected .sys-face,.map-scroll .sys:focus .sys-face{stroke:#1850b6;stroke-width:8}.map-scroll .sys:focus{outline:none}
+.map-scroll .sys-icon{fill:#bde3d4;stroke:#609985;stroke-width:2}.map-scroll .sys-no{font:900 17px system-ui;text-anchor:middle;fill:#235f5a}
+.map-scroll .sys-name{font:800 21px system-ui;fill:#2b5358;pointer-events:none}.map-scroll .sys-type{font:600 15px system-ui;fill:#5b7d79;pointer-events:none}
+.map-scroll .sys-visited{fill:#c6d5d2;stroke:#85a7a0}.map-scroll .sys.visited .sys-visited{fill:#428f79}
+.map-scroll .map-tag{font:850 18px system-ui;fill:#4d7b7d}
+.map-caption{color:var(--muted);font-size:.79rem;margin:10px 0 15px}
+.system-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.system-btn{border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:10px 12px;text-align:left;color:var(--ink)}
+.system-btn[aria-pressed="true"]{background:#e5f1e9;border-color:var(--accent)}
+.system-btn strong,.system-btn small{display:block}.system-btn strong{font-size:.88rem}.system-btn small{font-size:.77rem;color:var(--muted)}
+.detail{padding:16px;background:#e8f2ec;border:1px solid var(--line);border-radius:13px}
+.detail h3{font-family:Georgia,serif;font-size:1.38rem;font-weight:500}.detail p{margin:9px 0}
+.fact{border-left:4px solid var(--accent);background:#e1f1e8;padding:11px 13px;border-radius:0 9px 9px 0}
+.event-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:17px 0}
+.event-btn{display:grid;gap:6px;text-align:left;border:1px solid var(--line);background:#f5f8f5;color:var(--ink);border-radius:13px;padding:14px;min-height:124px}
+.event-btn[aria-pressed="true"]{border-color:var(--accent);background:#e3f2e8}
+.event-btn strong{font-size:.93rem}.event-btn small{font-size:.77rem;color:var(--muted)}.event-btn .clock{font-size:.75rem;color:var(--accent);font-weight:850}
+.record{background:#e5f1ea;border-left:4px solid var(--accent);padding:17px;border-radius:0 12px 12px 0;min-height:135px}
+.record h3{margin:0 0 8px}.record blockquote{background:#f6faf5;border-left:3px solid #8aafb1;padding:12px;margin:12px 0;font-family:Georgia,serif}.record p{margin:9px 0}
+.form-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:20px}fieldset{border:0;margin:0;padding:0}legend{font-weight:850;margin:0 0 10px}
+.radio-list,.source-list{display:grid;gap:9px}.option{border:1px solid var(--line);border-radius:12px;padding:12px 13px;display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.option:has(input:checked){background:#e3f1ea;border-color:var(--accent)}
+.option input{accent-color:var(--accent);width:19px;height:19px;margin:3px 0 0;flex:0 0 auto}
+.option strong,.option small{display:block}.option strong{font-size:.92rem}.option small{font-size:.79rem;color:var(--muted);margin-top:5px}
+.error{font-weight:800;color:var(--red);min-height:21px}
+.sim-layout{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(265px,.8fr);gap:16px;align-items:start}
+.progress{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:0;margin:17px 0 22px;list-style:none}.progress li{height:8px;border-radius:10px;background:#cfdfd9}.progress li.done{background:#4b9880}.progress li.current{background:#c39860}
+.weather{border-left:5px solid var(--amber);background:#f4efdd;border-radius:0 12px 12px 0;padding:13px;margin:15px 0}.weather strong{display:block}.weather p{margin:7px 0;color:var(--muted)}
+.choices{display:grid;gap:10px;margin-top:15px}
+.choice-btn{display:grid;gap:7px;text-align:left;padding:16px;border-radius:13px;border:1.5px solid var(--line);background:#f5f8f3;color:var(--ink)}
+.choice-btn[aria-pressed="true"]{border-color:var(--accent);background:#e5f2ec;box-shadow:inset 0 0 0 1px var(--accent)}
+.choice-btn strong{font-size:1.02rem}.choice-btn small{font-size:.84rem;color:var(--muted)}.choice-btn .choice-no{color:var(--accent);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;font-weight:850}
+.preview{border:1px solid var(--line);border-radius:14px;background:#e6f2ec;padding:16px;margin-top:17px}.preview p{margin:8px 0}.preview h3{margin:0 0 9px}.delta{font-variant-numeric:tabular-nums;font-weight:750}
+.justification{margin-top:20px}.justification label{display:block;font-weight:850;margin-bottom:9px}
+textarea{min-height:94px;resize:vertical;width:100%;padding:12px;background:var(--paper);border:1px solid var(--line);border-radius:11px;color:var(--ink)}
+.dashboard{position:sticky;top:12px}.resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.resource{padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#f0f5f1}.resource small,.resource strong{display:block}.resource small{font-size:.79rem;color:var(--muted)}.resource strong{font-size:1.36rem;font-variant-numeric:tabular-nums}.resource.low strong{color:var(--red)}
+.bar{height:7px;background:#d2e3da;border-radius:9px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;background:#5c9f91;border-radius:9px}
+.status{padding:12px 14px;border-left:4px solid var(--accent);background:#e5f0e8;border-radius:0 10px 10px 0;font-size:.86rem;margin-top:16px}
+.history{padding-left:21px;margin:14px 0}.history li{font-size:.85rem;color:var(--muted);margin-bottom:8px}
+.charts{margin-top:17px}.chart-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}
+.chart-box{border:1px solid var(--line);background:#f6faf6;border-radius:13px;padding:15px;min-width:0}
+.chart-box svg{display:block;width:100%;height:auto;overflow:visible}.chart-box .gridline{stroke:#d0dede;stroke-width:1}.chart-box .axis{font:12px system-ui;fill:#5c7479}
+.chart-box .line-cont{stroke:#327bba;fill:none;stroke-width:3.3}
+.chart-box .line-ev{stroke:#459878;fill:none;stroke-width:3.3}
+.chart-box .line-cnt{stroke:#ae8037;fill:none;stroke-width:3.3}
+.chart-box .line-clar{stroke:#8864aa;fill:none;stroke-width:3.3}
+.chart-box .line-trust{stroke:#b35c5d;fill:none;stroke-width:3.3}
+.chart-box .timebar{fill:#528f9a}.chart-box .timepreview{fill:#ba965d}
+.legend{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.77rem;margin-top:9px}
+.legend span{display:flex;gap:5px;align-items:center}.legend b{width:13px;height:7px;background:#327bba}.legend .ev{background:#459878}.legend .cnt{background:#ae8037}.legend .clar{background:#8864aa}.legend .trust{background:#b35c5d}
+.table-scroll{overflow-x:auto;margin-top:16px}table{border-collapse:collapse;width:100%;min-width:1120px;font-size:.82rem}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}thead th{background:#e2f0e9;color:#24574e}tbody tr:nth-child(even){background:#f1f6f2}
+.report-result{border-radius:14px;padding:19px;background:#e3f0e9;border:1px solid #94bca6}.report-result.partial{background:#f8eed9;border-color:#cfb27c}.report-result.critical{background:#f8e3df;border-color:#cb9c95}
+.report-result h3{font:500 1.64rem Georgia,serif;margin:0 0 11px}.report-result p{margin:8px 0}
+.report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:17px 0}.report-card{padding:15px;border:1px solid var(--line);border-radius:12px}.report-card h3{font-size:1.01rem}.report-card p{font-size:.87rem;color:var(--muted);margin:7px 0}
+.compare-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:16px 0}.compare{border:1px solid var(--line);border-radius:12px;padding:14px;background:#f4f7f3}.compare strong,.compare small{display:block}.compare small{font-size:.8rem;color:var(--muted);margin-top:8px}
+details{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:18px}summary{cursor:pointer;font-weight:850}
+@media(max-width:970px){.hero,.grid-layout,.sim-layout,.chart-grid{grid-template-columns:1fr}.hero-art svg{max-height:250px}.dashboard{position:static}.event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){main{padding:11px}.hero,.panel{border-radius:14px}.event-grid,.system-buttons,.form-fields,.resources,.report-grid,.compare-grid{grid-template-columns:1fr}.actions>button{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#13232c;--paper:#243840;--ink:#ecf6ed;--muted:#c0d2d2;--line:#4b626c;--accent:#9cded3;--on-accent:#12392f;--focus:#ffe19d;--red:#ffb9a9;--shadow:none}.hero{background:#153440}.count{background:#2c5149;color:#e2f4ed}.detail,.fact,.record,.preview,.status{background:#2d4b43}.system-btn[aria-pressed="true"],.event-btn[aria-pressed="true"],.choice-btn[aria-pressed="true"],.option:has(input:checked){background:#304d47}.event-btn,.choice-btn,.resource,.chart-box,.compare{background:#2c4248}.record blockquote{background:#35574f}.weather{background:#4a4030}.reset-box{background:#493e2d}.bar{background:#45605b}.bar i{background:#8dd0c0}thead th{background:#2d5345;color:#e2f8ef}tbody tr:nth-child(even){background:#2b4343}.chart-box .gridline{stroke:#4a6264}.chart-box .axis{fill:#c0d5d5}.report-result{background:#29493f}.report-result.partial{background:#4c3d2c}.report-result.critical{background:#503434}}
+.panel a{color:inherit;text-decoration:underline;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<section class="hero" aria-labelledby="case-title">
+ <div class="hero-copy">
+  <p class="eyebrow">Case file 010 · Horizonte Cooperative (fiction)</p><h1 id="case-title">The Data Breach</h1>
+  <p>An unexpected rise in report generation, a logging gap and a scheduled routine confront a security team with urgent decisions. Which hypotheses do the facts support, and how can the team respond without claiming a breach that has not been established?</p>
+  <div class="chips"><span>7 explorable systems</span><span>8 synthetic evidence records</span><span>6 decision stages</span><span>3 outcomes</span></div>
+ </div><div class="hero-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 410" role="img" aria-labelledby="hero-title hero-desc">
+<title id="hero-title">Investigation dashboard for a fictional digital event</title>
+<desc id="hero-desc">Original vector illustration of abstract servers, a dotted evidence trail and a magnifying glass over a document. No real person or system is depicted.</desc>
+<defs><linearGradient id="hero-back" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#264c69"/><stop offset="1" stop-color="#142e4b"/></linearGradient></defs>
+<rect width="700" height="410" fill="url(#hero-back)"/>
+<g opacity=".25" fill="none" stroke="#9ed7d1" stroke-width="3"><path d="M0 55H700M0 120H700M0 185H700M0 250H700M0 315H700M62 0V410M139 0V410M216 0V410M293 0V410M370 0V410M447 0V410M524 0V410M601 0V410"/></g>
+<g fill="#2c6475" stroke="#a9d3ce" stroke-width="4">
+<rect x="72" y="91" width="175" height="226" rx="17"/><rect x="90" y="112" width="139" height="43" rx="6"/><rect x="90" y="170" width="139" height="43" rx="6"/><rect x="90" y="228" width="139" height="43" rx="6"/>
+<rect x="452" y="128" width="170" height="183" rx="17"/></g>
+<g fill="#cce9df"><circle cx="113" cy="132" r="7"/><circle cx="113" cy="192" r="7"/><circle cx="113" cy="250" r="7"/></g>
+<g stroke="#c9e7db" stroke-width="6" stroke-linecap="round"><path d="M133 132h76M133 192h76M133 250h76"/></g>
+<path d="M250 182h90M396 182h56M336 182l-10-9m10 9-10 9" fill="none" stroke="#dbb97e" stroke-width="7" stroke-linecap="round"/>
+<rect x="482" y="155" width="112" height="128" rx="8" fill="#e3e4cf"/><path d="M499 182h74M499 205h61M499 227h73M499 250h46" stroke="#789e9d" stroke-width="6" stroke-linecap="round"/>
+<circle cx="405" cy="236" r="58" fill="none" stroke="#f1cb83" stroke-width="12"/><path d="m446 280 49 49" stroke="#f1cb83" stroke-width="16" stroke-linecap="round"/>
+<circle cx="405" cy="236" r="38" fill="#bde4da" fill-opacity=".24"/>
+<path d="M360 95q70-60 137-8" stroke="#e2bb7b" stroke-width="5" fill="none" stroke-dasharray="7 8"/>
+<circle cx="360" cy="95" r="9" fill="#e2bb7b"/><circle cx="497" cy="87" r="9" fill="#e2bb7b"/>
+</svg></div>
+</section>
+<p class="disclaimer">All systems, times, volumes, organisations and events are invented. There are no personal data, credentials, real addresses, exploitation instructions or actual traffic. Internally generated files, anomalies and logging failures do NOT confirm external copying, a privacy breach or attribution. Real incident response requires qualified teams and assessment of applicable legal obligations.</p>
+<nav class="steps" aria-label="Exercise stages">
+ <span class="active" id="step-0">00 · Investigate</span><span id="step-1">01 · Triage</span><span id="step-2">02 · Evidence</span><span id="step-3">03 · Containment</span><span id="step-4">04 · Continuity</span><span id="step-5">05 · Communication</span><span id="step-6">06 · Verification</span><span id="step-7">07 · Report</span>
+</nav>
+<div class="actions" style="margin:0 0 15px"><button type="button" class="secondary" id="restart-anytime">Restart investigation</button></div>
+<div class="reset-box" id="reset-confirm" hidden role="group" aria-label="Confirm restart">
+ <p>Discard examined systems, selected evidence, the hypothesis and all decisions in this simulation?</p>
+ <div class="actions"><button type="button" class="secondary" id="cancel-reset">Cancel</button><button type="button" class="primary" id="accept-reset">Yes, restart</button></div>
+</div>
+<section id="exploration" class="panel" aria-labelledby="explore-title">
+ <div class="topline"><div><p class="kicker">Stage 0 · Before decisions</p><h2 id="explore-title" tabindex="-1">Where are the facts and gaps?</h2></div><strong class="count" id="explore-count" aria-live="polite">0 systems · 0 records</strong></div>
+ <p class="lead">Examine at least three systems and four records, select a provisional hypothesis and cite exactly two records you have consulted. You may review your hypothesis after making decisions and continue where you left off.</p>
+ <div class="grid-layout">
+  <div>
+   <h3>Original diagram of the fictional environment</h3>
+   <div class="map-scroll">
+    <svg viewBox="0 0 1260 565" role="group" aria-labelledby="system-map-title system-map-desc" xmlns="http://www.w3.org/2000/svg">
+     <title id="system-map-title">Interactive diagram of seven fictional components</title>
+     <desc id="system-map-desc">Portal, services, repository, reporting engine, audit, recovery copy and communications, joined by schematic connections with no real protocols, addresses or access paths. Equivalent HTML buttons appear below.</desc>
+     <rect width="1260" height="565" fill="#dcebef"/>
+     <path class="wire" d="M280 188H355M590 188H670M170 250V360M475 250V360M792 250V360M295 429H355M590 429H670M915 190H1030V240M915 420H1040V370"/>
+     <path class="wire-dash" d="M280 188H355M590 188H670M590 430H670" />
+     <text x="50" y="45" class="map-tag">DEMONSTRATION ENVIRONMENT · ABSTRACT CONNECTIONS</text>
+     <text x="51" y="538" class="map-tag">A CONNECTION DOES NOT ESTABLISH DATA TRANSFER</text>
+     <g class="sys" data-sys="portal" role="button" tabindex="0" aria-label="Public portal, examine component" aria-pressed="false">
+  <rect class="sys-face" x="55" y="120" width="225" height="130" rx="15"/>
+  <circle class="sys-icon" cx="93" cy="160" r="22"/>
+  <text class="sys-no" x="93" y="166">1</text>
+  <text class="sys-name" x="71" y="207">Public portal</text>
+  <text class="sys-type" x="71" y="230">User entry point</text>
+  <circle class="sys-visited" cx="260" cy="137" r="7"/>
+ </g>
+<g class="sys" data-sys="gateway" role="button" tabindex="0" aria-label="Service layer, examine component" aria-pressed="false">
+  <rect class="sys-face" x="355" y="120" width="235" height="130" rx="15"/>
+  <circle class="sys-icon" cx="393" cy="160" r="22"/>
+  <text class="sys-no" x="393" y="166">2</text>
+  <text class="sys-name" x="371" y="207">Service layer</text>
+  <text class="sys-type" x="371" y="230">Processing</text>
+  <circle class="sys-visited" cx="570" cy="137" r="7"/>
+ </g>
+<g class="sys" data-sys="records" role="button" tabindex="0" aria-label="Synthetic repository, examine component" aria-pressed="false">
+  <rect class="sys-face" x="670" y="120" width="245" height="130" rx="15"/>
+  <circle class="sys-icon" cx="708" cy="160" r="22"/>
+  <text class="sys-no" x="708" y="166">3</text>
+  <text class="sys-name" x="686" y="207">Synthetic repository</text>
+  <text class="sys-type" x="686" y="230">Demonstration file</text>
+  <circle class="sys-visited" cx="895" cy="137" r="7"/>
+ </g>
+<g class="sys" data-sys="reports" role="button" tabindex="0" aria-label="Reporting engine, examine component" aria-pressed="false">
+  <rect class="sys-face" x="60" y="360" width="235" height="130" rx="15"/>
+  <circle class="sys-icon" cx="98" cy="400" r="22"/>
+  <text class="sys-no" x="98" y="406">4</text>
+  <text class="sys-name" x="76" y="447">Reporting engine</text>
+  <text class="sys-type" x="76" y="470">File generation</text>
+  <circle class="sys-visited" cx="275" cy="377" r="7"/>
+ </g>
+<g class="sys" data-sys="audit" role="button" tabindex="0" aria-label="Audit vault, examine component" aria-pressed="false">
+  <rect class="sys-face" x="355" y="360" width="235" height="130" rx="15"/>
+  <circle class="sys-icon" cx="393" cy="400" r="22"/>
+  <text class="sys-no" x="393" y="406">5</text>
+  <text class="sys-name" x="371" y="447">Audit vault</text>
+  <text class="sys-type" x="371" y="470">Event preservation</text>
+  <circle class="sys-visited" cx="570" cy="377" r="7"/>
+ </g>
+<g class="sys" data-sys="backup" role="button" tabindex="0" aria-label="Recovery copy, examine component" aria-pressed="false">
+  <rect class="sys-face" x="670" y="360" width="245" height="130" rx="15"/>
+  <circle class="sys-icon" cx="708" cy="400" r="22"/>
+  <text class="sys-no" x="708" y="406">6</text>
+  <text class="sys-name" x="686" y="447">Recovery copy</text>
+  <text class="sys-type" x="686" y="470">Continuity</text>
+  <circle class="sys-visited" cx="895" cy="377" r="7"/>
+ </g>
+<g class="sys" data-sys="notice" role="button" tabindex="0" aria-label="Communication channel, examine component" aria-pressed="false">
+  <rect class="sys-face" x="975" y="240" width="230" height="130" rx="15"/>
+  <circle class="sys-icon" cx="1013" cy="280" r="22"/>
+  <text class="sys-no" x="1013" y="286">7</text>
+  <text class="sys-name" x="991" y="327">Communication channel</text>
+  <text class="sys-type" x="991" y="350">Verified information</text>
+  <circle class="sys-visited" cx="1185" cy="257" r="7"/>
+ </g>
+    </svg>
+   </div>
+   <p class="map-caption">On mobile, scroll to examine the entire diagram. Select systems using touch, mouse, Enter or Space. The HTML options below provide equivalent content.</p>
+   <div class="system-buttons" id="system-buttons"></div>
+  </div>
+  <aside class="detail" role="region" aria-live="polite" aria-label="Component details">
+   <p class="kicker" id="system-kind">Fictional component</p>
+   <h3 id="system-title" tabindex="-1">Public portal</h3><p id="system-observed"></p>
+   <p class="fact" id="system-supports"></p><p id="system-limits" class="fine"></p>
+  </aside>
+ </div>
+ <h3 style="margin-top:25px">Timeline and synthetic audit records</h3>
+ <p class="fine">Times are fictional, without URLs, personal identifiers, credentials, network addresses or real content. Read what each record supports and what it cannot establish.</p>
+ <div id="event-list" class="event-grid"></div>
+ <div id="event-detail" class="record" tabindex="-1" role="region" aria-live="polite" aria-atomic="true" aria-label="Selected record">
+  <h3 id="event-placeholder">Select a record</h3><p>Examine the observed event, its reliability and supported inferences.</p>
+ </div>
+ <form id="initial-form" novalidate>
+  <div class="form-fields">
+   <fieldset><legend>Provisional hypothesis</legend><div id="hypothesis-options" class="radio-list"></div></fieldset>
+   <fieldset><legend>Cite exactly two examined records</legend><p class="fine">Where possible, include records that support and challenge the same hypothesis.</p><div id="citation-options" class="source-list"></div></fieldset>
+  </div>
+  <p class="error" id="initial-error" role="alert"></p>
+  <div class="actions"><button type="submit" class="primary" id="begin" disabled>Start simulated response</button><span class="fine" id="explore-hint">Examine 3 systems and 4 records before proceeding.</span></div>
+ </form>
+</section>
+<section id="simulator" class="sim-layout" hidden aria-label="Decision simulation">
+ <section class="panel" aria-labelledby="round-heading">
+  <div class="topline"><div><p class="kicker" id="round-label">Stage 1 of 6</p><h2 id="round-heading" tabindex="-1">Define what is happening</h2></div><strong class="count" id="round-status" aria-live="polite">0 of 6 decisions</strong></div>
+  <ol class="progress" id="progress" aria-label="Progress through six decisions"></ol>
+  <div class="weather"><strong id="time-context">Initial verification</strong><p id="round-scene"></p></div>
+  <p class="lead">Select an action, assess the impact preview and justify your decision. The choice is recorded only upon confirmation; going back recalculates all indicators from the initial state.</p>
+  <div id="choice-list" class="choices"></div>
+  <div class="preview" id="choice-preview" hidden aria-live="polite">
+   <h3 id="preview-title">Effect preview</h3><p id="preview-consequence"></p>
+   <p class="delta" id="preview-deltas"></p><p class="fine" id="preview-notes"></p>
+  </div>
+  <form id="decision-form" class="justification" novalidate>
+   <label for="reason">Explain your decision in at least 12 characters, considering evidence, continuity, privacy, impact or uncertainty.</label>
+   <textarea id="reason" rows="3" minlength="12" placeholder="Example: I prefer to preserve records before concluding the investigation." aria-describedby="reason-note"></textarea>
+   <p id="reason-note" class="fine">Reasons are used only in this page's report and are neither stored nor transmitted to other systems.</p>
+   <p id="reason-error" class="error" role="alert"></p>
+   <div class="actions"><button type="button" class="secondary" id="undo" disabled>Review previous decision</button><button type="submit" class="primary" id="confirm" disabled>Confirm and proceed</button></div>
+  </form>
+ </section>
+ <aside class="panel dashboard" aria-labelledby="dashboard-title">
+  <p class="kicker">Response indicators · Fictional indices</p><h2 id="dashboard-title">Cumulative consequences</h2>
+  <p class="fine">Each metric uses abstract integer units. Higher values are positive in this educational model and do not represent actual security, trust or compliance levels.</p>
+  <div class="resources" id="resource-list"></div>
+  <div class="status" id="resource-status" role="status" aria-live="polite"></div>
+  <h3 style="margin-top:21px">Response history</h3><ol class="history" id="decision-history"></ol>
+  <div class="actions"><button type="button" class="secondary" id="review-evidence">Review records and hypothesis</button></div>
+  <details>
+   <summary>Simulation rules and costs</summary>
+   <p class="fine">Each action changes continuity, evidence preservation, containment, clarity and trust; values are clamped to 0–100. Time accumulates in abstract blocks.</p>
+   <p class="fine">If containment falls below 40 at the end of a stage, the model subtracts 3 continuity and 2 trust points and adds one alert. If evidence falls below 30, it subtracts 4 clarity points and adds one alert. If time exceeds 16 blocks with containment below 55, it subtracts 3 trust points.</p>
+   <p class="fine">Outcomes depend on final indicators, accumulated alerts and time; minimum indicators are reported for context. A good outcome does NOT confirm absence of a breach, and a critical outcome does NOT prove a leak.</p>
+  </details>
+ </aside>
+</section>
+<section id="report" class="panel" hidden aria-labelledby="report-title">
+ <p class="kicker">Final report · Quality of the simulated response</p><h2 id="report-title" tabindex="-1">Which decisions were justified?</h2>
+ <div id="report-result" class="report-result" aria-live="polite"></div>
+ <div id="report-grid" class="report-grid"></div>
+ <h3>Decisions, reasons and consequences</h3><ol id="report-history" class="history"></ol>
+ <h3>Compare alternative strategies</h3><div id="comparisons" class="compare-grid"></div>
+ <details><summary>Reference interpretation: indicators, confirmation and communication</summary>
+  <p>The spike in file generation, synchronisation failure and slowdown are simulated observations. The scheduled routine is a documented alternative hypothesis; no record establishes external transmission or unauthorised access affecting real people. Conversely, lack of confirmation, especially given a gap, does not establish absence of risk. Investigation and communication must separate facts, hypotheses, limitations and actions, preserving evidence and respecting privacy and applicable obligations assessed by qualified specialists. The outcome measures decision quality in the exercise, not whether a breach actually occurred.</p>
+ </details>
+ <div class="actions"><button type="button" class="secondary" id="report-back">Review final decision</button><button type="button" class="secondary" id="report-investigation">Review hypothesis and records</button><button type="button" class="primary" id="report-reset">Restart case study</button></div>
+</section>
+<section id="charts-panel" class="panel charts" aria-labelledby="charts-title">
+ <p class="kicker">Simulation records</p><h2 id="charts-title">How did the indicators evolve?</h2>
+ <div class="chart-grid">
+  <div class="chart-box"><h3>Continuity, evidence, containment, clarity and trust</h3>
+   <svg viewBox="0 0 740 280" role="img" aria-labelledby="metrics-svg-title metrics-svg-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="metrics-svg-title">Evolution of five indicators across six decisions</title><desc id="metrics-svg-desc">Dynamic chart with equivalent values in the table below.</desc><g id="metrics-plot"></g>
+   </svg>
+   <div class="legend"><span><b></b>Continuity</span><span><b class="ev"></b>Evidence</span><span><b class="cnt"></b>Containment</span><span><b class="clar"></b>Clarity</span><span><b class="trust"></b>Trust</span></div>
+  </div>
+  <div class="chart-box"><h3>Cumulative time blocks</h3>
+   <svg viewBox="0 0 740 280" role="img" aria-labelledby="time-svg-title time-svg-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="time-svg-title">Cumulative abstract time by decision</title><desc id="time-svg-desc">Bars showing cumulative time per stage, including the selected preview.</desc><g id="time-plot"></g>
+   </svg><p class="fine">Blocks do not represent minutes, reporting deadlines or actual incident response times.</p>
+  </div>
+ </div>
+ <div class="table-scroll"><table aria-label="Verifiable indicators at each stage"><thead><tr>
+  <th scope="col">Stage</th><th scope="col">Continuity</th><th scope="col">Evidence</th><th scope="col">Containment</th><th scope="col">Clarity</th><th scope="col">Trust</th><th scope="col">Time</th><th scope="col">Alerts</th>
+ </tr></thead><tbody id="ledger"></tbody></table></div>
+ <p class="fine">A preview is not a confirmed decision. All calculations use the same engine and can be reconstructed from the described rules.</p>
+</section>
+<p class="footnote">Original, entirely fictional case study, without credentials, real identifiers, personal data, local or remote persistence, official grades or external calls. It is not an audit, legal advice, security assessment of real systems or operational incident guide.</p>
+<section class="panel" aria-label="Technical and legal context"><h2>Technical and legal context</h2><p>The fictional title is not a confirmed finding. A security incident and a personal data breach are distinct concepts. A breach of personal data may involve unauthorised disclosure or access, loss, destruction or alteration, even without external file transmission. Missing logs do not establish inactivity; an integrity digest verifies correspondence to a reference, not truth, completeness or attribution. Preserve relevant records with provenance, integrity and documented custody; assess scope, contain proportionately and verify recovery. NIST SP 800-61 Rev. 3 integrates incident response with CSF 2.0 risk management. CISA's federal playbooks are guidance for their stated scope, not universally binding procedures. Investigation, containment, recovery and communication can overlap; do not wait for the final simulated stage to assess notification duties.</p><p>Brazil: under LGPD Article 48 and ANPD Resolution 15/2024, the controller must notify ANPD and affected data subjects when a personal data security incident may cause relevant risk or harm, generally within three business days of learning that personal data were affected, subject to specific legislation and applicable differentiated rules. The processor must inform the controller without undue delay. EU GDPR Articles 4(12), 33 and 34: the controller notifies the competent supervisory authority without undue delay and, where feasible, within 72 hours of awareness unless risk to individuals is unlikely; communication to affected individuals is required without undue delay when high risk is likely, subject to statutory exceptions. Processors notify controllers without undue delay. Document breaches and assess applicable law, scope and risk with qualified personnel; do not equate the thresholds or clocks across jurisdictions. The synthetic exercise contains no real personal data and its scores and time blocks are not legal compliance tests.</p><p>References: <a href="https://doi.org/10.6028/NIST.SP.800-61r3" target="_blank" rel="noopener noreferrer">NIST SP 800-61 Rev. 3</a> · <a href="https://csrc.nist.gov/pubs/sp/800/86/final" target="_blank" rel="noopener noreferrer">NIST SP 800-86</a> · <a href="https://www.cisa.gov/sites/default/files/2024-08/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf" target="_blank" rel="noopener noreferrer">CISA federal response playbooks</a> · <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm" target="_blank" rel="noopener noreferrer">LGPD</a> · <a href="https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis" target="_blank" rel="noopener noreferrer">ANPD incident reporting</a> · <a href="https://eur-lex.europa.eu/eli/reg/2016/679" target="_blank" rel="noopener noreferrer">GDPR</a>.</p></section>
+</main>
+<script type="application/json" id="case-data">{"title":"The Data Breach","incident":"Hypothetical case DS-010","setting":"Demonstration environment of Horizonte Cooperative, an entirely invented organisation","systemUnits":"Educational indices from 0 to 100 and abstract time blocks; not real security or duration estimates.","initial":{"continuity":72,"evidence":62,"containment":25,"clarity":24,"trust":65,"time":0,"alerts":0},"systems":[{"id":"portal","name":"Public portal","category":"User entry point","x":55,"y":120,"w":225,"h":130,"observed":"The portal received complaints about slow performance but did not store copies of the fictional case file.","supports":"Indicates a perceived availability impact, not proof of unauthorised data access.","limits":"The origin of requests and whether information was transmitted cannot be established."},{"id":"gateway","name":"Service layer","category":"Processing","x":355,"y":120,"w":235,"h":130,"observed":"The counter recorded an unusual increase in requests to generate internal sample reports.","supports":"A review of report processes and permissions is warranted.","limits":"High volume may result from authorised routines or repeated processing errors; it does not establish exfiltration."},{"id":"records","name":"Synthetic repository","category":"Demonstration file","x":670,"y":120,"w":245,"h":130,"observed":"Contains only 220 fictional records and was accessed by reporting routines.","supports":"Identifies a resource potentially involved in the simulated event.","limits":"Internal reads are not equivalent to external copying and involve no real personal data."},{"id":"reports","name":"Reporting engine","category":"File generation","x":60,"y":360,"w":235,"h":130,"observed":"A queue of synthetic exports exceeded the usual aggregate size.","supports":"Compare the file queue with authorised schedules.","limits":"No record identifies a verified external recipient or transfer contents."},{"id":"audit","name":"Audit vault","category":"Event preservation","x":355,"y":360,"w":235,"h":130,"observed":"Some records were consolidated into a verified copy, but there is a ten-minute synchronisation gap.","supports":"Provides traceable fragments for analysis and identifies gaps.","limits":"A later copy cannot recreate events that were never recorded."},{"id":"backup","name":"Recovery copy","category":"Continuity","x":670,"y":360,"w":245,"h":130,"observed":"A test copy exists with an integrity manifest predating the fictional episode.","supports":"May support controlled recovery planning, subject to checks.","limits":"An intact manifest does not automatically validate current permissions or all service security."},{"id":"notice","name":"Communication channel","category":"Verified information","x":975,"y":240,"w":230,"h":130,"observed":"Notices remain in draft; external access, copying or identification of real data subjects has not been confirmed.","supports":"Supports proportionate communication of facts, uncertainties and the next update.","limits":"Do not present suspected leakage as proven or dismiss risk without investigation."}],"evidence":[{"id":"e1","clock":"14:02","kind":"Operation counter","title":"Report spike","excerpt":"The generator recorded 42 synthetic requests in ten minutes, versus a fictional average of 8 in the comparison window.","supports":"Shows a difference in observed volume in the simulation.","limits":"Does not identify human origin, intent or destination.","confidence":"Complete automated record for this window.","system":"gateway"},{"id":"e2","clock":"14:05","kind":"Processing queue","title":"Files in preparation","excerpt":"The queue shows 17 internal files generated for the exercise, totalling 48 fictional MB of demonstration content.","supports":"Confirms internal file generation in the test environment.","limits":"File generation does not establish that a file left the infrastructure.","confidence":"Local counted event, without confirmed external trace.","system":"reports"},{"id":"e3","clock":"14:08","kind":"Administrative schedule","title":"Authorised routine","excerpt":"The test schedule specified an extra reporting run at 14:00, with scope subject to verification.","supports":"Provides an alternative administrative explanation for part of the volume.","limits":"Does not confirm that all 42 requests came from that routine.","confidence":"Contemporaneous test schedule.","system":"reports"},{"id":"e4","clock":"14:10","kind":"Audit vault","title":"Synchronisation gap","excerpt":"Events between 14:06 and 14:16 were not mirrored to the vault; the reason is unknown.","supports":"There is a known gap in the evidence.","limits":"Missing logs prove neither inactivity nor sabotage.","confidence":"Verified gap; missing content cannot be recovered by inference.","system":"audit"},{"id":"e5","clock":"14:15","kind":"Operational monitor","title":"Performance degradation","excerpt":"Portal response time increased during queue processing. The indicator recorded no persistent impact after the fictional period.","supports":"Processing and slowdown coincided in time.","limits":"Temporal coincidence does not establish data copying or an attack.","confidence":"Test operational series without causal diagnosis.","system":"portal"},{"id":"e6","clock":"14:19","kind":"Restore record","title":"Copy manifest","excerpt":"The earlier copy's manifest matches the digest verified in the fictional staging environment.","supports":"A reference copy may support planned recovery.","limits":"Does not establish that all services are safe to reconnect immediately.","confidence":"Integrity record with stated scope.","system":"backup"},{"id":"e7","clock":"14:25","kind":"Egress check","title":"Transmission unconfirmed","excerpt":"The outbound dashboard contains insufficient aggregate data to link any external transmission to the sample files.","supports":"The presented records do not establish that files left the environment.","limits":"Absence of confirmation, especially given the gap, does not prove no transmission occurred.","confidence":"Partial record without content or reliable file association.","system":"records"},{"id":"e8","clock":"14:31","kind":"Internal communication","title":"Review alert","excerpt":"The fictional team opened an incident to investigate integrity, availability and possible exposure, without recording any affected real person or real personal content.","supports":"Investigation was initiated and responsible communication is needed.","limits":"Opening a ticket does not prove a data breach.","confidence":"Documented opening; conclusion pending.","system":"notice"}],"hypotheses":[{"id":"uncertain","title":"There is a processing anomaly and audit gaps; a data breach has not been confirmed.","detail":"Continues investigating possible exposure and considers the scheduled routine as an alternative explanation."},{"id":"confirmed","title":"The 48 MB generated prove an external data leak.","detail":"Confuses internal file creation with verified external transmission."},{"id":"none","title":"The test schedule proves no incident occurred.","detail":"A schedule may explain part of the event but does not resolve the gap or verify all access."},{"id":"person","title":"Someone on the team is responsible for a deliberate attack.","detail":"Turns technical suspicion into personal blame without identification or evidence."}],"stages":[{"id":"triage","label":"1 · Triage","title":"Define what is happening","weather":"14:35 · Initial verification","scene":"The dashboard shows a request spike, scheduled routine and audit gap. The team must distinguish observations from unresolved questions.","options":[{"id":"t1","title":"Correlate records and develop hypotheses","summary":"Start analysis with verified facts, assigned responsibilities and documented gaps.","effect":{"continuity":-3,"evidence":9,"containment":6,"clarity":15,"trust":3,"time":3},"consequence":"Investigation gains clarity without prematurely confirming a breach."},{"id":"t2","title":"Immediately announce that a breach occurred","summary":"Publish a conclusion not yet supported by records.","effect":{"continuity":1,"evidence":-3,"containment":0,"clarity":-15,"trust":-16,"time":1},"consequence":"Communication overstates observations and introduces misinformation risk."},{"id":"t3","title":"Dismiss the anomaly as noise and close","summary":"Do not preserve investigative questions or verify the scheduled routine.","effect":{"continuity":3,"evidence":-13,"containment":-7,"clarity":-8,"trust":-9,"time":1},"consequence":"Immediate continuity improves slightly, but clues go uninvestigated."}]},{"id":"preserve","label":"2 · Evidence","title":"Preserve what can be verified","weather":"15:00 · Record preservation","scene":"The vault contains partial records. The reference copy was verified, but a late export cannot eliminate the gap.","options":[{"id":"e1","title":"Create verifiable copies and document custody","summary":"Preserve evidence with identification, integrity checks and documented limitations.","effect":{"continuity":-3,"evidence":19,"containment":5,"clarity":7,"trust":2,"time":3},"consequence":"Traceability improves, but the historical gap remains known."},{"id":"e2","title":"Overwrite records to reduce volume","summary":"Erase partial data to simplify analysis.","effect":{"continuity":4,"evidence":-30,"containment":-3,"clarity":-12,"trust":-9,"time":1},"consequence":"Ability to verify hypotheses declines and incident reporting loses reliability."},{"id":"e3","title":"Preserve only an operational summary","summary":"Document a summary without verifying all available sources' integrity.","effect":{"continuity":0,"evidence":5,"containment":3,"clarity":5,"trust":0,"time":2},"consequence":"The summary helps but is inferior to preserving verifiable copies."}]},{"id":"contain","label":"3 · Containment","title":"Contain without losing essential evidence","weather":"15:35 · Operational scoping","scene":"The reporting process is involved in the anomaly while portal and communications remain operational. The issue is proportionate control of scope.","options":[{"id":"c1","title":"Selectively suspend report generation","summary":"Apply a reversible control and preserve existing records.","effect":{"continuity":-11,"evidence":5,"containment":30,"clarity":7,"trust":3,"time":4},"consequence":"Reduces simulated operational exposure with bounded continuity impact."},{"id":"c2","title":"Indiscriminately shut down all services","summary":"Interrupt the entire environment without assessing proportionality.","effect":{"continuity":-32,"evidence":-6,"containment":28,"clarity":1,"trust":-8,"time":2},"consequence":"Containment increases, but availability and evidence collection suffer."},{"id":"c3","title":"Delay measures until definitive proof","summary":"Keep processing without additional controls despite gaps.","effect":{"continuity":3,"evidence":-5,"containment":-12,"clarity":-4,"trust":-12,"time":1},"consequence":"The model penalises delay while exposure control remains low."}]},{"id":"recover","label":"4 · Continuity","title":"Restore services in a controlled way","weather":"16:15 · Planned recovery","scene":"A reference copy has a verifiable manifest, but restoration requires checks of functionality, dependencies and permissions.","options":[{"id":"r1","title":"Restore gradually with documented checks","summary":"Verify integrity and behaviour before expanding operations.","effect":{"continuity":24,"evidence":7,"containment":8,"clarity":6,"trust":6,"time":4},"consequence":"Progressively restores availability while keeping investigation separate from restoration."},{"id":"r2","title":"Reopen everything without checks","summary":"Restore availability immediately without confirming minimum control conditions.","effect":{"continuity":28,"evidence":-12,"containment":-23,"clarity":-8,"trust":-12,"time":1},"consequence":"Operations return faster in the simulation, but containment declines."},{"id":"r3","title":"Maintain the pause and plan additional tests","summary":"Prioritise extended analysis without defining a gradual return.","effect":{"continuity":-8,"evidence":8,"containment":10,"clarity":7,"trust":1,"time":3},"consequence":"Evidence improves, but continuity remains under pressure."}]},{"id":"communicate","label":"5 · Communication","title":"Communicate without overstating what is known","weather":"16:55 · Responsible update","scene":"Service status is partial and external transmission of files remains unconfirmed. Communications must distinguish facts, hypotheses and next steps.","options":[{"id":"m1","title":"Publish a factual update with uncertainties","summary":"Communicate known scope, investigation, completed measures and appropriate next steps.","effect":{"continuity":-1,"evidence":2,"containment":3,"clarity":12,"trust":17,"time":3},"consequence":"The notice protects trust without claiming a breach is confirmed or ruled out."},{"id":"m2","title":"Guarantee that no data could have left","summary":"Assert absence of risk despite incomplete evidence.","effect":{"continuity":2,"evidence":-2,"containment":0,"clarity":-13,"trust":-15,"time":1},"consequence":"Unsupported certainty weakens reporting and governance."},{"id":"m3","title":"Withhold relevant information without an update plan","summary":"Wait indefinitely without informing appropriate stakeholders of progress.","effect":{"continuity":2,"evidence":0,"containment":0,"clarity":-9,"trust":-16,"time":1},"consequence":"Lack of updates and decision records reduces transparency and trust."}]},{"id":"verify","label":"6 · Verification","title":"Close the stage without inventing certainty","weather":"17:30 · Educational conclusion","scene":"Final review must compare hypotheses and records, recognise what remains unproven and plan follow-up, without mistaking normal operation for proof that no incident occurred.","options":[{"id":"v1","title":"Independent review and monitoring plan","summary":"Reconcile records, document gaps, verify controls and escalate open issues.","effect":{"continuity":9,"evidence":11,"containment":11,"clarity":19,"trust":10,"time":4},"consequence":"The response ends with more consistent documentation and explicit uncertainties."},{"id":"v2","title":"Erase artefacts and close without review","summary":"Prioritise an appearance of resolution without preservation and validation.","effect":{"continuity":5,"evidence":-32,"containment":-11,"clarity":-20,"trust":-9,"time":1},"consequence":"Operations may appear restored, but the basis for verifying events disappears."},{"id":"v3","title":"Perform a limited review","summary":"Document service status and some indicators without a broader review.","effect":{"continuity":5,"evidence":5,"containment":6,"clarity":7,"trust":2,"time":2},"consequence":"A partial check supports a provisional conclusion and requires follow-up."}]}],"endings":[{"id":"controlled","title":"Organised response and controlled recovery","summary":"The simulation ends with continuity restored, records preserved, containment strengthened and proportionate communication. No breach is automatically confirmed."},{"id":"partial","title":"Partial control with documented open issues","summary":"The fictional situation retains some response capacity, but continuity, evidence, trust or time indicators reveal gaps requiring further analysis."},{"id":"critical","title":"Critical response: plan requires review","summary":"The model recorded significant evidence loss, continuity failure or accumulated alerts. The simulation does not represent real recovery or a real incident."}]}</script>
+<script>
+"use strict";
+const DATA=JSON.parse(document.getElementById("case-data").textContent);
+
+function clamp(x){return Math.max(0,Math.min(100,x));}
+function apply(state,stage,option){
+ if(!stage.options.some(o=>o.id===option.id))throw Error("Invalid decision");
+ let s={...state},notes=[];
+ for(const k of ["continuity","evidence","containment","clarity","trust"]){
+  if(!Number.isInteger(option.effect[k]))throw Error("Non-integer effect: "+k);
+  s[k]=clamp(s[k]+option.effect[k]);
+ }
+ if(!Number.isInteger(option.effect.time)||option.effect.time<1)throw Error("Invalid time");
+ s.time=state.time+option.effect.time;s.alerts=state.alerts;
+ if(s.containment<40){
+  s.continuity=clamp(s.continuity-3);s.trust=clamp(s.trust-2);
+  s.alerts+=1;notes.push("Containment below 40: −3 continuity, −2 trust and +1 alert.");
+ }
+ if(s.evidence<30){
+  s.clarity=clamp(s.clarity-4);
+  s.alerts+=1;notes.push("Evidence preservation below 30: −4 clarity and +1 alert.");
+ }
+ if(s.time>16&&s.containment<55){
+  s.trust=clamp(s.trust-3);
+  notes.push("Time above 16 blocks with containment below 55: −3 trust.");
+ }
+ const delta={};
+ for(const k of ["continuity","evidence","containment","clarity","trust","time","alerts"])delta[k]=s[k]-state[k];
+ return {before:{...state},after:s,delta,stageId:stage.id,decisionId:option.id,option,notes};
+}
+function replay(choices,DATA){
+ if(!Array.isArray(choices)||choices.length>DATA.stages.length)throw Error("Invalid history");
+ let s={...DATA.initial},history=[],low={continuity:s.continuity,evidence:s.evidence,containment:s.containment,clarity:s.clarity,trust:s.trust};
+ for(let i=0;i<choices.length;i++){
+  const ch=typeof choices[i]==="string"?{id:choices[i],reason:""}:choices[i];
+  const stage=DATA.stages[i],option=stage.options.find(o=>o.id===ch.id);
+  if(!option)throw Error("Unknown option for stage "+(i+1));
+  const record=apply(s,stage,option);record.reason=String(ch.reason||"");
+  s=record.after;history.push(record);
+  for(const key of Object.keys(low))low[key]=Math.min(low[key],s[key]);
+ }
+ return {state:s,low,history,completed:choices.length===DATA.stages.length};
+}
+function outcome(run,DATA){
+ if(!run.completed)return {id:"pending",title:"Investigation ongoing"};
+ const s=run.state;
+ if(s.alerts>=4||s.continuity<30||s.evidence<25||s.trust<25||s.time>26)return DATA.endings.find(e=>e.id==="critical");
+ if(s.continuity>=60&&s.evidence>=65&&s.containment>=72&&s.clarity>=65&&s.trust>=60&&s.time<=23&&s.alerts<=2)return DATA.endings.find(e=>e.id==="controlled");
+ return DATA.endings.find(e=>e.id==="partial");
+}
+function validScenario(DATA){
+ if(DATA.systems.length!==7||DATA.evidence.length!==8||DATA.stages.length!==6)throw Error("Incomplete scenario");
+ for(const field of ["systems","evidence","stages","hypotheses"]){
+  if(new Set(DATA[field].map(x=>x.id)).size!==DATA[field].length)throw Error("Duplicate IDs: "+field);
+ }
+ for(const stage of DATA.stages){
+  if(stage.options.length!==3||new Set(stage.options.map(o=>o.id)).size!==3)throw Error("Insufficient options");
+  for(const option of stage.options)if(["continuity","evidence","containment","clarity","trust","time"].some(k=>!Number.isInteger(option.effect[k])))throw Error("Invalid effects");
+ }
+ for(const e of DATA.evidence)if(!DATA.systems.some(s=>s.id===e.system))throw Error("Evidence without a system");
+}
+
+(function(){
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
+const item=(tag,value,cls)=>{const e=document.createElement(tag);e.textContent=value??"";if(cls)e.className=cls;return e};
+const svg=(tag,attrs={},value)=>{const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(value!==undefined)e.textContent=value;return e};
+const bySystem=Object.fromEntries(DATA.systems.map(s=>[s.id,s]));
+const metricNames={continuity:"Continuity",evidence:"Evidence",containment:"Containment",clarity:"Clarity",trust:"Trust"};
+const keys=Object.keys(metricNames);
+const visited=new Set(),opened=new Set();
+let selectedSystem="portal",selectedEvent=null,hypothesis=null,refs=[],responseStarted=false,
+ path=[],pending=null,reviewing=false,resetPending=false,resetSource="restart-anytime",initialHypothesis=null;
+function focus(id){const el=$(id);el.focus({preventScroll:true});el.scrollIntoView({block:"start",behavior:"auto"});}
+function signed(n){return n>0?"+"+n:String(n);}
+function inspectSystem(id,source){
+ if(!bySystem[id]||resetPending)return;
+ selectedSystem=id;visited.add(id);renderSystems();
+ focus("system-title");
+}
+function renderSystems(){
+ const root=$("system-buttons");root.replaceChildren();
+ for(const s of DATA.systems){
+  const button=item("button","","system-btn");button.type="button";
+  button.setAttribute("aria-pressed",String(s.id===selectedSystem));
+  button.append(item("strong",s.name),item("small",visited.has(s.id)?"Examined":"Not examined"));
+  button.addEventListener("click",()=>inspectSystem(s.id,"button"));root.append(button);
+ }
+ const s=bySystem[selectedSystem];
+ $("system-kind").textContent=s.category;$("system-title").textContent=s.name;
+ $("system-observed").textContent="Observed: "+s.observed;
+ $("system-supports").textContent="Supports investigation of: "+s.supports;
+ $("system-limits").textContent="Does not establish: "+s.limits;
+ document.querySelectorAll("[data-sys]").forEach(e=>{
+  const id=e.dataset.sys;e.classList.toggle("visited",visited.has(id));e.classList.toggle("selected",id===selectedSystem);
+  e.setAttribute("aria-pressed",String(id===selectedSystem));
+  e.setAttribute("aria-label",bySystem[id].name+(visited.has(id)?", already examined":", not yet examined")+", select");
+ });
+ renderGate();
+}
+function renderEvents(){
+ const root=$("event-list");root.replaceChildren();
+ for(const ev of DATA.evidence){
+  const button=item("button","","event-btn");button.type="button";
+  button.setAttribute("aria-pressed",String(selectedEvent===ev.id));
+  button.append(item("span",ev.clock+" · "+ev.kind,"clock"),item("strong",ev.title),item("small",opened.has(ev.id)?"Examined":"Not examined"));
+  button.addEventListener("click",()=>inspectEvent(ev.id));root.append(button);
+ }
+ renderGate();
+}
+function inspectEvent(id){
+ const ev=DATA.evidence.find(e=>e.id===id);if(!ev||resetPending)return;
+ opened.add(id);selectedEvent=id;
+ $("event-detail").replaceChildren(item("h3",ev.title),item("small",ev.clock+" · "+ev.kind),item("blockquote",ev.excerpt),
+ item("p","What it supports: "+ev.supports),item("p","Limitation: "+ev.limits),item("p","Source: "+ev.confidence));
+ renderEvents();renderCitations();
+ focus("event-detail");
+}
+function renderCitations(){
+ const before=Array.from(document.querySelectorAll('input[name="citation"]:checked')).map(x=>x.value);
+ const selected=new Set([...refs,...before]);
+ const root=$("citation-options");root.replaceChildren();
+ const available=DATA.evidence.filter(e=>opened.has(e.id));
+ refs=[...selected].filter(id=>opened.has(id));
+ for(const e of available){
+  const label=item("label","","option"),input=document.createElement("input"),body=item("span");
+  input.type="checkbox";input.name="citation";input.value=e.id;input.checked=refs.includes(e.id);
+  body.append(item("strong",e.id.toUpperCase()+" · "+e.title),item("small",e.supports+" Limitation: "+e.limits));
+  label.append(input,body);root.append(label);
+ }
+ renderGate();
+}
+function renderGate(){
+ $("explore-count").textContent=visited.size+" systems · "+opened.size+" records";
+ $("explore-hint").textContent="Examined "+visited.size+"/3 systems and "+opened.size+"/4 records; selected sources "+refs.length+"/2.";
+ $("begin").disabled=visited.size<3||opened.size<4||refs.length!==2||!hypothesis;
+ $("begin").textContent=path.length===DATA.stages.length?"Update report":"Continue to decisions";
+}
+function chooseHypotheses(){
+ const root=$("hypothesis-options");root.replaceChildren();
+ for(const h of DATA.hypotheses){
+  const label=item("label","","option"),input=document.createElement("input"),body=item("span");
+  input.type="radio";input.name="hypothesis";input.value=h.id;input.checked=h.id===hypothesis;
+  body.append(item("strong",h.title),item("small",h.detail));label.append(input,body);root.append(label);
+ }
+}
+function showSteps(){
+ for(let i=0;i<=7;i++){
+  const el=$("step-"+i);
+  el.className=(i===0?(reviewing||!responseStarted?"active":"done"):path.length===6&&!reviewing?(i===7?"active":"done"):reviewing?"":i<=path.length?"done":i===path.length+1?"active":"");if(el.className==="active")el.setAttribute("aria-current","step");else el.removeAttribute("aria-current");
+ }
+}
+function reviewInvestigation(){
+ if(resetPending)return;
+ reviewing=true;
+ $("exploration").hidden=false;$("simulator").hidden=true;$("report").hidden=true;
+ showSteps();renderSystems();renderEvents();renderCitations();focus("explore-title");
+}
+function startResponse(event){
+ event.preventDefault();
+ const selected=Array.from(document.querySelectorAll('input[name="citation"]:checked')).map(x=>x.value);
+ const h=document.querySelector('input[name="hypothesis"]:checked')?.value||null;
+ if(resetPending||visited.size<3||opened.size<4||!DATA.hypotheses.some(x=>x.id===h)||selected.length!==2||new Set(selected).size!==2||selected.some(id=>!opened.has(id))){
+  $("initial-error").textContent="Examine 3 systems and 4 records; choose a hypothesis and exactly 2 consulted records.";return;
+ }
+ if(!responseStarted)initialHypothesis=h;hypothesis=h;refs=selected;responseStarted=true;reviewing=false;$("initial-error").textContent="";
+ render();focus(path.length===6?"report-title":"round-heading");
+}
+function choose(id){
+ if(!responseStarted||reviewing||resetPending||path.length===DATA.stages.length)return;
+ const option=DATA.stages[path.length].options.find(x=>x.id===id);
+ if(!option)return;
+ pending={id,reason:pending?.reason||""};$("reason-error").textContent="";
+ render();focus("reason");
+}
+function currentRun(withPending){
+ const list=[...path];if(withPending&&pending)list.push(pending);
+ return replay(list,DATA);
+}
+function renderChoices(){
+ const stage=DATA.stages[path.length],root=$("choice-list");root.replaceChildren();
+ if(!stage)return;
+ for(const [i,o] of stage.options.entries()){
+  const b=item("button","","choice-btn");b.type="button";b.setAttribute("aria-pressed",String(pending?.id===o.id));
+  b.append(item("small","Option "+["A","B","C"][i],"choice-no"),item("strong",o.title),item("small",o.summary),
+  item("small","Changes: "+keys.map(k=>metricNames[k]+" "+signed(o.effect[k])).join("; ")+"; time +"+o.effect.time+"."));
+  b.addEventListener("click",()=>choose(o.id));root.append(b);
+ }
+}
+function renderDecision(run){
+ const complete=path.length===6&&!pending;
+ $("exploration").hidden=true;$("simulator").hidden=complete;$("report").hidden=!complete;
+ if(complete){renderReport(run);showSteps();return;}
+ const stage=DATA.stages[path.length],root=$("progress");root.replaceChildren();
+ for(let i=0;i<6;i++){
+  const el=item("li");el.className=i<path.length?"done":i===path.length?"current":"";
+  el.setAttribute("aria-label","Stage "+(i+1)+(i<path.length?" completed":i===path.length?" current":" future"));if(i===path.length)el.setAttribute("aria-current","step");root.append(el);
+ }
+ $("round-label").textContent=stage.label+" of 6";$("round-heading").textContent=stage.title;
+ $("time-context").textContent=stage.weather;$("round-scene").textContent=stage.scene;
+ $("round-status").textContent=path.length+" of 6 decisions confirmed";
+ renderChoices();
+ $("undo").disabled=!path.length&&!pending;
+ $("undo").textContent=pending?"Undo preview":"Review previous stage";
+ $("confirm").disabled=!pending;
+ $("confirm").textContent=path.length===5?"Confirm and generate report":"Confirm and proceed";
+ $("choice-preview").hidden=!pending;$("reason").disabled=!pending;
+ $("reason").value=pending?.reason||"";
+ if(pending){
+  const row=run.history[run.history.length-1];
+  $("preview-title").textContent="Preview: "+row.option.title;
+  $("preview-consequence").textContent=row.option.consequence;
+  $("preview-deltas").textContent=keys.map(k=>metricNames[k]+" "+signed(row.delta[k])+" → "+row.after[k]).join("; ")+". Time "+signed(row.delta.time)+" → "+row.after.time+".";
+  $("preview-notes").textContent=row.notes.length?row.notes.join(" "):"No additional penalty in this preview.";
+ }
+ showSteps();
+}
+function confirmDecision(event){
+ event.preventDefault();
+ if(!pending||!responseStarted||reviewing||resetPending)return;
+ const reason=$("reason").value.trim();
+ if(reason.length<12){
+  $("reason-error").textContent="Write a reason of at least 12 characters.";
+  focus("reason");return;
+ }
+ path.push({id:pending.id,reason});pending=null;$("reason-error").textContent="";
+ render();focus(path.length===6?"report-title":"round-heading");
+}
+function undo(){
+ if(resetPending||!responseStarted)return;
+ if(pending)pending=null;
+ else if(path.length)pending=path.pop();
+ else return;
+ reviewing=false;$("reason-error").textContent="";render();focus(pending?"reason":"round-heading");
+}
+function renderDashboard(run){
+ const state=run.state,root=$("resource-list");root.replaceChildren();
+ for(const k of keys){
+  const c=item("div","","resource");c.classList.toggle("low",state[k]<30);
+  c.append(item("small",metricNames[k]),item("strong",state[k]+" / 100"));
+  const bar=item("div","","bar"),fill=item("i");fill.style.width=state[k]+"%";bar.append(fill);c.append(bar);root.append(c);
+ }
+ for(const k of ["time","alerts"]){
+  const c=item("div","","resource");c.append(item("small",k==="time"?"Time blocks":"Alerts"),item("strong",String(state[k])));root.append(c);
+ }
+ $("resource-status").textContent=(pending?"Preview values (not yet confirmed). ":"Confirmed state. ")+
+  "Containment "+state.containment+"/100, preservation "+state.evidence+"/100, time "+state.time+" blocks and "+state.alerts+" cumulative alerts. These values do not prove a breach.";
+ const history=$("decision-history");history.replaceChildren();
+ if(!path.length)history.append(item("li","No confirmed decision."));
+ for(const [i,choice] of path.entries()){
+  const row=run.history[i];history.append(item("li",(i+1)+". "+row.option.title+"; continuity "+row.after.continuity+", containment "+row.after.containment+", evidence "+row.after.evidence+"."));
+ }
+ if(pending)history.append(item("li","Preview: "+run.history[run.history.length-1].option.title+"."));
+}
+function renderChart(run){
+ const root=$("metrics-plot");root.replaceChildren();
+ const values=[DATA.initial,...run.history.map(x=>x.after)],x=i=>66+i/6*651,y=v=>28+(100-v)/100*192;
+ for(let j=0;j<=4;j++){
+  const yy=y(j*25);root.append(svg("line",{x1:66,y1:yy,x2:720,y2:yy,class:"gridline"}),svg("text",{x:56,y:yy+4,"text-anchor":"end",class:"axis"},String(j*25)));
+ }
+ for(let i=0;i<=6;i++)root.append(svg("text",{x:x(i),y:252,"text-anchor":"middle",class:"axis"},i===0?"Start":"S"+i));
+ for(const [key,c] of [["continuity","cont"],["evidence","ev"],["containment","cnt"],["clarity","clar"],["trust","trust"]]){
+  root.append(svg("polyline",{points:values.map((v,i)=>x(i)+","+y(v[key])).join(" "),class:"line-"+c}));
+  values.forEach((v,i)=>root.append(svg("circle",{cx:x(i),cy:y(v[key]),r:3.2,fill:["continuity","evidence","containment","clarity","trust"].indexOf(key)%2?"#fff":"#d5efd9",stroke:"#5d8684","stroke-width":1.3})));
+ }
+ $("metrics-svg-desc").textContent=values.map((v,i)=>(i===0?"Initial":"Stage "+i)+": "+keys.map(k=>metricNames[k]+" "+v[k]).join(", ")).join("; ")+". These figures also appear in the table.";
+}
+function renderTime(run){
+ const root=$("time-plot");root.replaceChildren();
+ const top=Math.ceil(Math.max(24,...run.history.map(x=>x.after.time))/5)*5,y=v=>219-v/top*190;
+ for(let j=0;j<=4;j++){
+  const val=top*j/4,yy=y(val);root.append(svg("line",{x1:66,y1:yy,x2:720,y2:yy,class:"gridline"}),svg("text",{x:56,y:yy+4,"text-anchor":"end",class:"axis"},val.toFixed(0)));
+ }
+ for(let i=0;i<6;i++){
+  const row=run.history[i],px=90+i*103;
+  if(row)root.append(svg("rect",{x:px,y:y(row.after.time),width:57,height:Math.max(0,219-y(row.after.time)),rx:4,class:pending&&i===run.history.length-1?"timepreview":"timebar"}));
+  root.append(svg("text",{x:px+28.5,y:252,"text-anchor":"middle",class:"axis"},"S"+(i+1)));
+ }
+ $("time-svg-desc").textContent=run.history.length?run.history.map((x,i)=>"Stage "+(i+1)+" "+x.after.time+" blocks"+(pending&&i===run.history.length-1?" (preview)":"")).join("; "):"No confirmed decision; initial time is zero.";
+}
+function renderLedger(run){
+ const root=$("ledger");root.replaceChildren();
+ function row(title,s){
+  const tr=item("tr"),th=item("th",title);th.scope="row";tr.append(th);
+  for(const key of [...keys,"time","alerts"])tr.append(item("td",String(s[key])));
+  root.append(tr);
+ }
+ row("Start",DATA.initial);
+ run.history.forEach((r,i)=>row("Stage "+(i+1)+(pending&&i===run.history.length-1?" (preview)":"")+": "+r.option.title,r.after));
+}
+function reportCard(root,title,body){
+ const block=item("section","","report-card");block.append(item("h3",title),item("p",body));root.append(block);
+}
+function renderReport(run){
+ const result=outcome(run,DATA);
+ const root=$("report-result");root.className="report-result"+(result.id==="controlled"?"":result.id==="partial"?" partial":" critical");
+ root.replaceChildren(item("p",result.id==="controlled"?"Coordinated response":result.id==="partial"?"Response with open issues":"Critical response","kicker"),item("h3",result.title),
+  item("p",result.summary),
+  item("p","The outcome assesses only operational care in the model. The records do NOT confirm external transmission, attribution, affected personal data or absence of all risk."));
+ const cards=$("report-grid");cards.replaceChildren();
+ const h=DATA.hypotheses.find(x=>x.id===hypothesis),source=refs.map(id=>DATA.evidence.find(x=>x.id===id));
+ reportCard(cards,"Initial hypothesis",DATA.hypotheses.find(x=>x.id===initialHypothesis)?.title||h.title);
+ reportCard(cards,"Your hypothesis",h.title+" "+(h.id==="uncertain"?"Appropriately recognises the limitations of the case file.":"This formulation goes beyond or ignores some records; consider reviewing the hypothesis."));
+ reportCard(cards,"Cited sources",source.map(x=>x.id.toUpperCase()+" · "+x.title+": "+x.supports+" Limitation: "+x.limits).join(" "));
+ reportCard(cards,"Evidence quality",refs.includes("e1")&&(refs.includes("e3")||refs.includes("e7"))?
+   "The request spike was compared with an alternative hypothesis or lack of confirmed outbound transfer. This supports caution, not certainty.":"Comparing the volume anomaly, scheduled routine and limitations of outbound records may strengthen the reasoning.");
+ reportCard(cards,"Final indicators","Continuity "+run.state.continuity+", evidence "+run.state.evidence+", containment "+run.state.containment+
+   ", clarity "+run.state.clarity+", trust "+run.state.trust+", time "+run.state.time+" blocks and "+run.state.alerts+" alerts.");
+ reportCard(cards,"Lowest observed indicators",keys.map(k=>metricNames[k]+": "+run.low[k]).join("; ")+". The indices are artificial, not security measurements.");
+ reportCard(cards,"Open questions","Which requests were legitimate? What happened during the mirroring gap? Was there any external transmission? Independent records and assessments are needed.");
+ const list=$("report-history");list.replaceChildren();
+ for(const [i,r] of run.history.entries()){
+  const li=item("li");
+  li.append(item("strong",(i+1)+". "+r.option.title),item("p","Your reason: "+r.reason),
+   item("p",r.option.consequence),item("p","Consequences: "+keys.map(k=>metricNames[k]+" "+signed(r.delta[k])).join(", ")+"; time "+signed(r.delta.time)+"; alerts "+signed(r.delta.alerts)+"."),
+   item("p",r.notes.length?r.notes.join(" "):"No additional penalty recorded."));
+  list.append(li);
+ }
+ const other=$("comparisons");other.replaceChildren();
+ for(const [index,label] of ["Preserve, contain and verify","Act quickly without verification","Delay controls and document little"].entries()){
+  const sim=replay(DATA.stages.map(s=>s.options[index].id),DATA),o=outcome(sim,DATA);
+  const panel=item("section","","compare");
+  panel.append(item("strong",label),item("small",o.title),item("small","Continuity "+sim.state.continuity+", evidence "+sim.state.evidence+
+    ", containment "+sim.state.containment+", clarity "+sim.state.clarity+", trust "+sim.state.trust+", time "+sim.state.time+", alerts "+sim.state.alerts+"."));
+  other.append(panel);
+ }
+}
+function render(){
+ const run=currentRun(true);
+ $("exploration").hidden=responseStarted&&!reviewing;
+ $("simulator").hidden=!responseStarted||reviewing;
+ $("report").hidden=true;
+ if(!responseStarted||reviewing){showSteps();renderSystems();renderEvents();renderCitations();}
+ else renderDecision(run);
+ renderDashboard(run);renderChart(run);renderTime(run);renderLedger(run);
+}
+function requestReset(event){resetSource=event?.currentTarget?.id||"restart-anytime";resetPending=true;$("reset-confirm").hidden=false;$("cancel-reset").focus();}
+function cancelReset(){resetPending=false;$("reset-confirm").hidden=true;$(resetSource).focus();}
+function reset(){
+ visited.clear();opened.clear();selectedSystem="portal";selectedEvent=null;hypothesis=null;refs=[];
+ responseStarted=false;path=[];pending=null;reviewing=false;resetPending=false;initialHypothesis=null;$("citation-options").replaceChildren();$("reason").value="";$("report-result").replaceChildren();$("report-grid").replaceChildren();$("report-history").replaceChildren();$("comparisons").replaceChildren();const details=$("report").querySelector("details");if(details)details.open=false;
+ $("reset-confirm").hidden=true;$("reason-error").textContent="";$("initial-error").textContent="";
+ $("event-detail").replaceChildren(item("h3","Select a record"),item("p","Examine the observed event, its reliability and supported inferences."));
+ chooseHypotheses();render();focus("explore-title");
+}
+validScenario(DATA);
+chooseHypotheses();
+document.querySelectorAll("[data-sys]").forEach(el=>{
+ el.addEventListener("click",()=>inspectSystem(el.dataset.sys,"svg"));
+ el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();inspectSystem(el.dataset.sys,"svg");}});
+});
+$("hypothesis-options").addEventListener("change",()=>{
+ hypothesis=document.querySelector('input[name="hypothesis"]:checked')?.value||null;renderGate();
+});
+$("citation-options").addEventListener("change",()=>{
+ refs=Array.from(document.querySelectorAll('input[name="citation"]:checked')).map(x=>x.value);renderGate();
+});
+$("initial-form").addEventListener("submit",startResponse);
+$("choice-list").addEventListener("change",()=>{$("reason-error").textContent="";});
+$("reason").addEventListener("input",()=>{
+ if(pending){pending.reason=$("reason").value;$("reason-error").textContent="";}
+});
+$("decision-form").addEventListener("submit",confirmDecision);
+$("undo").addEventListener("click",undo);
+$("review-evidence").addEventListener("click",reviewInvestigation);
+$("report-investigation").addEventListener("click",reviewInvestigation);
+$("report-back").addEventListener("click",undo);
+$("restart-anytime").addEventListener("click",requestReset);
+$("report-reset").addEventListener("click",requestReset);
+$("cancel-reset").addEventListener("click",cancelReset);
+$("accept-reset").addEventListener("click",reset);
+render();
+})();
+</script>
+</body>
+</html>
