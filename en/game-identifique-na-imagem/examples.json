@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "category": "games",
+  "title": "Identify in the Image",
+  "description": "Self-contained examples of component identification by hotspots, with original images, zoom, labels and accessibility.",
+  "examples": [
+    {
+      "id": "identifique-na-imagem-placa-mae",
+      "title": "Identify in the Image - Motherboard Components",
+      "description": "Explore an original vector illustration and identify six hardware components using labels or questions about the numbered points.",
+      "howItWorks": "Select one of six labels and its corresponding numbered point, or use the component-finding mode. Answer using accessible textual buttons, zoom into the illustration and track attempts, feedback and progress.",
+      "subtype": "Visual identification",
+      "features": [
+        "Original embedded SVG",
+        "6 interactive points",
+        "Accurate zoom",
+        "Keyboard and screen reader"
+      ],
+      "minutes": 7,
+      "path": "game-identifique-na-imagem/componentes-da-placa-mae.html",
+      "prompt": "Create an \"Identify in the Image\" activity for the mod_mcp plugin, following `.chatgpt/games/10-identifique-na-imagem.md` and the mechanics of the motherboard components example. Its content is only a demonstration; never reuse it automatically.\n\nIn your FIRST response, before creating HTML, CSS, JavaScript, images, coordinates, JSON or calling write tools, ask the teacher exactly: \"What type of content would you like to cover in this activity? Tell me the subject or topic and, if you wish, specify the audience, learning objective and reference materials.\" Wait for the teacher's response and do not generate the activity beforehand.\n\nAfter receiving the response, adapt the topic, visual elements, hotspots, names and explanations to the chosen content. Ask only essential questions: whether the teacher has an image to use (request the file and permission) or wants an original SVG illustration, the number of regions and the learning level. Explicitly identify the images used and their sources in the result; do not invent URLs or usage rights.\n\nPreserve the `image_hotspots` mechanics: an image with clearly identifiable points or regions and normalized x/y coordinates between zero and one, each hotspot with a stable ID, label and explanation. Generate the JSON contract proposed in `.chatgpt/games/10-identifique-na-imagem.md` as authoring metadata, without claiming Moodle automatically interprets this type. Validate unique IDs, coordinate bounds, absence of overlap and visual consistency between every label and its hotspot. Keep the mapping correct when zooming or resizing the image. Match answers by ID rather than text or proximity alone.\n\nImplement \"Match labels\" mode, in which learners choose a label and numbered point, and \"Find the component\" mode, in which the game requests a component and learners select the correct point. Provide a complete textual alternative: a list of numbered points describing position and appearance, so learners can solve the activity with a keyboard or screen reader without requiring visual precision. Include explanatory feedback after correct answers, attempt and error counts, progress, restart, visible focus, touch and keyboard support, zoom preserving hotspot locations and reduced-motion support. Reject unknown or already solved IDs and preserve predictable focus when a correct answer disables controls.\n\nDeliver complete, self-contained, responsive, secure and accessible HTML with embedded CSS and JavaScript, containing only the activity, without menus, institutional headers, footers, CDNs or external dependencies. Do not include official grades or academic marking on the client. When available, use only `MoodleMCP.progress.load/save`, saving significant transitions with version control and conflict handling, respecting 12 KiB. Without an MCP connection, deliver HTML ready to copy and paste into the manager. With an MCP connection, use documented APIs and publish only after explicit teacher approval."
+    }
+  ]
+}
