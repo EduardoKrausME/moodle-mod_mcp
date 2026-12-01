@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personalized Study Path - My learning path</title>
+<style>
+:root{font:16px/1.52 system-ui,-apple-system,"Segoe UI",sans-serif;color:#27354d;background:#f5f7fc;--ink:#24334c;--muted:#596b82;--line:#dfe6f0;--purple:#6246b5;--purple-soft:#eee9fc;--mint:#167663;--mint-soft:#e8f6ef;--orange:#a95b2e;--orange-soft:#fff0e4}
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(16px,3.5vw,42px);background:radial-gradient(ellipse at 85% 0%,#eee8ff,transparent 43%),#f5f7fc}
+button,input{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.55}
+button:focus-visible,input:focus-visible{outline:3px solid #da8b36;outline-offset:4px}
+button[hidden],[hidden]{display:none!important}
+main{max-width:1170px;margin:auto}
+.eyebrow{font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--purple);font-weight:850}
+header{margin-bottom:25px}
+h1{font-size:clamp(30px,4vw,45px);line-height:1.14;letter-spacing:-.04em;margin:10px 0}
+header p{color:var(--muted);max-width:780px;margin:0;font-size:16px}
+.route-selection{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.8vw,26px);margin-bottom:20px;box-shadow:0 12px 35px #2d3d6410}
+.section-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:17px}
+.section-heading h2{margin:0;font-size:21px;letter-spacing:-.02em}
+.section-heading p{color:var(--muted);font-size:13px;margin:0}
+.route-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.route-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0;min-height:152px;padding:16px;text-align:left;background:#fbfcff;border:2px solid #e1e6f0;border-radius:16px;color:var(--ink);transition:transform .2s,box-shadow .2s,border-color .2s}
+.route-card:hover{transform:translateY(-2px);box-shadow:0 9px 19px #27334f12}
+.route-card[aria-pressed=true]{border-color:var(--purple);background:#f7f4ff;box-shadow:0 0 0 3px #6246b517}
+.route-glyph{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--purple-soft);color:var(--purple);font-size:21px;font-weight:900}
+.route-card:nth-child(2) .route-glyph{background:#e9f6f5;color:#126b68}
+.route-card:nth-child(3) .route-glyph{background:#fff0e4;color:#a95b2e}
+.route-card:nth-child(4) .route-glyph{background:#eaf0ff;color:#3158a8}
+.route-card strong{font-size:15px;line-height:1.24}
+.route-card small{font-size:12px;color:var(--muted);line-height:1.32}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.8fr);gap:18px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);box-shadow:0 12px 35px #2d3d6410;min-width:0}
+.hero{display:flex;justify-content:space-between;gap:18px;align-items:center;padding-bottom:24px;border-bottom:1px solid #e9edf4}
+.hero h2{font-size:clamp(24px,3.1vw,30px);letter-spacing:-.03em;line-height:1.18;margin:7px 0}
+.hero p{font-size:14px;color:var(--muted);max-width:590px;margin:0}
+.hero svg{width:140px;max-width:31%;flex:none;fill:none;stroke:#8b7bc9;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.hero svg circle{fill:#eee9fc;stroke:#9274d0}
+.hero svg .complete{fill:#96d6c0;stroke:#36a888}
+.steps{list-style:none;margin:26px 0 0;padding:0}
+.step{position:relative;display:grid;grid-template-columns:47px minmax(0,1fr);gap:14px;padding-bottom:26px}
+.step:not(:last-child)::before{content:"";position:absolute;left:22px;top:46px;bottom:0;width:3px;background:repeating-linear-gradient(to bottom,#c7d3e5 0 7px,transparent 7px 13px);z-index:0}
+.step[data-state=done]:not(:last-child)::before{background:#64bc9f}
+.step-number{position:relative;z-index:1;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:var(--purple-soft);color:var(--purple);font-size:15px;font-weight:900;border:2px solid #d7c8f5}
+.step[data-state=done] .step-number{background:var(--mint-soft);border-color:#9bd8c3;color:var(--mint)}
+.step[data-state=locked] .step-number{background:#f2f5f9;border-color:#e1e6ef;color:#8493a7}
+.step-card{border:1px solid #e2e7f0;border-radius:16px;background:#fff;overflow:hidden}
+.step[data-state=active] .step-card{border-color:#bdb2e7;box-shadow:0 4px 16px #6657ab13}
+.step[data-state=done] .step-card{border-color:#a9dac7;background:#fbfefc}
+.step[data-state=locked] .step-card{background:#f8f9fb;color:#78869a}
+.step-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:17px 18px 8px}
+.step-head h3{font-size:17px;line-height:1.25;margin:0 0 6px;letter-spacing:-.015em}
+.step-head p{font-size:13px;color:var(--muted);margin:0}
+.step-badge{font-size:11px;font-weight:800;padding:5px 8px;border-radius:20px;color:var(--purple);background:#f2effc;flex:none;white-space:nowrap}
+.step[data-state=done] .step-badge{background:var(--mint-soft);color:var(--mint)}
+.step[data-state=locked] .step-badge{background:#e9edf3;color:#65778e}
+.step-time{padding:0 18px 11px;color:#6e7990;font-size:12px}
+.tasks{padding:0 13px 14px;display:grid;gap:6px}
+.task{display:flex;align-items:flex-start;gap:11px;border-radius:10px;padding:10px 8px;min-height:46px;cursor:pointer}
+.task:hover{background:#f6f8fc}
+.task[data-checked=true]{background:#edf9f3}
+.task input{flex:none;width:19px;height:19px;accent-color:#16816b;margin:2px 0 0;cursor:pointer}
+.task input:disabled{cursor:not-allowed}
+.task span{font-size:14px;line-height:1.42}
+.task[data-checked=true] span{color:#276a56}
+.step[data-state=locked] .task{cursor:not-allowed;opacity:.55}
+.lock-reason{margin:0 18px 16px;color:#64768a;font-size:12px;border-top:1px dashed #dbe2e9;padding-top:12px}
+.sidebar{position:sticky;top:18px}
+.sidebar .eyebrow{color:#526cc1}
+.sidebar h2{font-size:23px;line-height:1.2;margin:8px 0}
+.sidebar .objective{font-size:14px;color:var(--muted);margin:0 0 21px}
+.progress-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:9px}
+.progress-row strong{font-size:32px;line-height:1;color:var(--purple)}
+.progress-row span{font-size:12px;color:var(--muted)}
+.progress-track{appearance:none;display:block;width:100%;height:12px;overflow:hidden;border-radius:20px;border:none;background:#e9edf5}
+.progress-track::-webkit-progress-bar{background:#e9edf5;border-radius:20px}
+.progress-track::-webkit-progress-value{background:linear-gradient(90deg,#7258c4,#40ad8e);border-radius:20px;transition:width .25s}
+.progress-track::-moz-progress-bar{background:#40ad8e;border-radius:20px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:17px 0}
+.metric{padding:13px 12px;background:#f5f7fb;border-radius:13px}
+.metric strong{display:block;font-size:21px;color:var(--ink)}
+.metric span{font-size:11px;color:var(--muted)}
+.outcome{padding:15px 16px;border-radius:14px;background:#f3f0ff;color:#3b3574;margin:18px 0}
+.outcome strong{display:block;font-size:12px;margin-bottom:5px}
+.outcome p{font-size:14px;line-height:1.45;margin:0}
+.action{border:1px solid var(--purple);border-radius:12px;min-height:46px;padding:11px 15px;font-weight:800;color:#fff;background:var(--purple)}
+.action:hover{filter:brightness(.96)}
+.action.outline{border-color:#d0d8e6;color:#42546b;background:white}
+.sidebar .action{width:100%}
+.sidebar .action+.action{margin-top:9px}
+.confirm{padding:14px;margin-top:12px;border:1px solid #edd0b6;border-radius:14px;background:#fff9f2}
+.confirm p{margin:0 0 12px;font-size:13px;color:#725234}
+.confirm-actions{display:flex;gap:7px}
+.confirm-actions .action{font-size:12px;min-height:40px;padding:7px 9px}
+.confirm-actions .action+.action{margin-top:0}
+.confirm-actions .danger{background:#a14b35;border-color:#a14b35}
+.completion{margin-top:24px;border:1px solid #b5ddc9;border-radius:17px;padding:21px;background:linear-gradient(130deg,#edf9f3,#f8fdfb)}
+.completion h3{font-size:23px;color:#1c6652;letter-spacing:-.02em;margin:7px 0}
+.completion p{color:#37695b;font-size:14px;margin:0 0 16px}
+.completion .action{background:#1d7660;border-color:#1d7660}
+.notice{padding-top:18px;margin-top:18px;border-top:1px solid var(--line);font-size:12px;line-height:1.5;color:var(--muted)}
+.live{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:940px){.route-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}.sidebar{position:static}.route-card{min-height:128px}}
+@media(max-width:500px){.route-selection,.panel{border-radius:16px;padding:17px}.route-grid{gap:9px}.route-card{padding:12px;min-height:160px}.hero svg{width:95px}.step{grid-template-columns:36px minmax(0,1fr);gap:9px}.step-number{width:35px;height:35px;border-radius:11px}.step:not(:last-child)::before{left:16px;top:35px}.step-head{padding:14px 13px 8px;flex-wrap:wrap}.step-time{padding:0 13px 11px}.tasks{padding:0 8px 11px}.step-head h3{font-size:16px}.task span{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<span class="eyebrow">I choose · Learning planning</span>
+<h1>Build your study path</h1>
+<p>Choose what you want to achieve, follow connected stages and check off completed tasks. Each goal opens a different path, with guidance to study at your own pace.</p>
+</header>
+<section class="route-selection" aria-labelledby="routeTitle">
+<div class="section-heading"><h2 id="routeTitle">1. What is your goal?</h2><p>You can switch between paths without losing your selections during this session.</p></div>
+<div class="route-grid" id="routeGrid" role="group" aria-label="Learning goals"></div>
+</section>
+<div class="layout">
+<section class="panel" aria-labelledby="pathTitle">
+<div class="hero">
+<div>
+<span class="eyebrow">2. Your path</span>
+<h2 id="pathTitle">Understand a concept</h2>
+<p id="pathDescription"></p>
+</div>
+<svg viewBox="0 0 150 130" aria-hidden="true" focusable="false">
+<path d="M25 20C85 20 52 54 112 54S86 107 120 107"></path>
+<circle cx="25" cy="20" r="13"></circle><circle cx="112" cy="54" r="13"></circle><circle cx="57" cy="84" r="13"></circle><circle class="complete" cx="120" cy="107" r="13"></circle>
+<path d="m18 20 5 5 10-12m72 41 5 5 10-12m-68 35 5 5 10-12m46 25 5 5 10-12" stroke="#fff" stroke-width="2.5"></path>
+</svg>
+</div>
+<ol class="steps" id="steps"></ol>
+<section class="completion" id="completion" aria-labelledby="completionTitle" hidden>
+<span class="eyebrow">Path completed</span>
+<h3 id="completionTitle" tabindex="-1">Path completed!</h3>
+<p id="completionMessage"></p>
+<button type="button" class="action" id="restartFromCompletion">Start this path again</button>
+</section>
+</section>
+<aside class="panel sidebar" aria-labelledby="progressTitle">
+<span class="eyebrow">Local progress tracking</span>
+<h2 id="progressTitle">Your progress</h2>
+<p class="objective" id="progressIntro"></p>
+<div class="progress-row"><strong id="percentage">0%</strong><span id="completedText">0 of 12 tasks</span></div>
+<progress class="progress-track" id="progress" max="12" value="0" aria-label="Completed tasks in the selected path"></progress>
+<div class="metrics">
+<div class="metric"><strong id="completedStages">0/4</strong><span>Completed stages</span></div>
+<div class="metric"><strong id="totalMinutes">14 min</strong><span>Suggested time</span></div>
+</div>
+<div class="outcome"><strong>By the end, you should be able to:</strong><p id="outcome"></p></div>
+<button type="button" class="action" id="nextTask">Go to the next task</button>
+<button type="button" class="action outline" id="resetRoute">Reset this path</button>
+<div class="confirm" id="confirmReset" hidden>
+<p>Resetting clears the checkmarks for this path. Other paths remain unchanged.</p>
+<div class="confirm-actions">
+<button class="action outline" type="button" id="cancelReset">Cancel</button>
+<button class="action danger" type="button" id="confirmResetButton">Clear and reset</button>
+</div>
+</div>
+<div class="notice">This demonstration uses only choices made on this page. It does not retrieve Moodle data, record grades or retain progress after the page is reloaded.</div>
+</aside>
+</div>
+<div class="live" role="status" aria-live="polite" aria-atomic="true" id="announcer"></div>
+</main>
+<script>
+(function () {
+  "use strict";
+  const routes = [
+    {
+      "id": "conceito",
+      "glyph": "◇",
+      "title": "Understand a concept",
+      "short": "Understand and explain ideas",
+      "description": "Start with the main ideas, establish relationships and use what you learned to explain a concrete situation.",
+      "goal": "Explain a concept in your own words and demonstrate how it works in an example.",
+      "steps": [
+        {
+          "id": "explorar",
+          "title": "Explore the idea",
+          "reason": "Start by gathering references and identifying the central meaning.",
+          "minutes": 3,
+          "tasks": [
+            "Write down the question you want to answer.",
+            "Read a short explanation from a reliable source.",
+            "Identify three essential terms and their meanings."
+          ]
+        },
+        {
+          "id": "relacionar",
+          "title": "Connect the concepts",
+          "reason": "Turn isolated information into meaningful relationships.",
+          "minutes": 3,
+          "tasks": [
+            "Summarize the concept in two sentences of your own.",
+            "Find a connection to something you already know.",
+            "Record a concrete example of its application."
+          ]
+        },
+        {
+          "id": "explicar",
+          "title": "Explain without looking",
+          "reason": "Try to recall what you learned before reviewing your notes.",
+          "minutes": 4,
+          "tasks": [
+            "Explain the concept aloud or in writing.",
+            "Compare your explanation with the source you consulted.",
+            "Correct a gap or inaccuracy you identified."
+          ]
+        },
+        {
+          "id": "aplicar",
+          "title": "Apply and review",
+          "reason": "Use your knowledge in a situation and identify the next step.",
+          "minutes": 4,
+          "tasks": [
+            "Choose a real situation in which the concept is useful.",
+            "Describe how the concept helps you understand it.",
+            "Note a question to explore later."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "habilidade",
+      "glyph": "↗",
+      "title": "Practice a skill",
+      "short": "Practice with increasing difficulty",
+      "description": "Practice with support first, then independently, and review the result before moving on.",
+      "goal": "Perform a simple skill without step-by-step guidance and explain how to improve your performance.",
+      "steps": [
+        {
+          "id": "preparar",
+          "title": "Define the challenge",
+          "reason": "An observable goal makes practice and verification easier.",
+          "minutes": 3,
+          "tasks": [
+            "Choose the specific skill to develop.",
+            "List the materials or knowledge you need.",
+            "Define how to recognize satisfactory performance."
+          ]
+        },
+        {
+          "id": "guiar",
+          "title": "Practice with support",
+          "reason": "Use a demonstration as a reference before trying independently.",
+          "minutes": 5,
+          "tasks": [
+            "Watch or read a worked example.",
+            "Repeat the sequence with help from the example.",
+            "Identify a step that is still difficult."
+          ]
+        },
+        {
+          "id": "executar",
+          "title": "Try it on your own",
+          "reason": "Test the skill without relying on instructions for every action.",
+          "minutes": 6,
+          "tasks": [
+            "Perform a similar task without consulting the example.",
+            "Check the result against the defined criteria.",
+            "Repeat the part you found most difficult."
+          ]
+        },
+        {
+          "id": "evoluir",
+          "title": "Increase the challenge",
+          "reason": "A small variation reveals what has been consolidated.",
+          "minutes": 4,
+          "tasks": [
+            "Try a slightly more difficult variation.",
+            "Compare your performance with the initial attempt.",
+            "Identify the next skill you need to practice."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "avaliacao",
+      "glyph": "✓",
+      "title": "Prepare for an assessment",
+      "short": "Review and test your memory",
+      "description": "Organize the topics, test what you can recall and focus future sessions on the points that need attention.",
+      "goal": "Identify the topics you know and produce a review plan based on your own difficulties.",
+      "steps": [
+        {
+          "id": "mapear",
+          "title": "Map the topics",
+          "reason": "An overview helps you allocate your study effort.",
+          "minutes": 3,
+          "tasks": [
+            "List the topics that will be assessed.",
+            "Flag the two topics you find most difficult.",
+            "Set aside reliable materials to check your answers."
+          ]
+        },
+        {
+          "id": "recordar",
+          "title": "Recall from memory",
+          "reason": "Remembering without looking gives clues about what needs review.",
+          "minutes": 4,
+          "tasks": [
+            "Write five relevant questions about the topics.",
+            "Try to answer without opening your notes.",
+            "Mark the questions that required consultation."
+          ]
+        },
+        {
+          "id": "corrigir",
+          "title": "Practice with feedback",
+          "reason": "Correction explains errors and guides the next attempt.",
+          "minutes": 5,
+          "tasks": [
+            "Work through related examples or exercises.",
+            "Check each answer and identify the reason for any error.",
+            "Redo at least one corrected exercise."
+          ]
+        },
+        {
+          "id": "planejar",
+          "title": "Plan the next review",
+          "reason": "A later review strengthens areas that remain weak.",
+          "minutes": 3,
+          "tasks": [
+            "Do a quick check of the difficult topics.",
+            "List what you still cannot explain clearly.",
+            "Schedule another review of the outstanding points."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projeto",
+      "glyph": "▦",
+      "title": "Apply it in a project",
+      "short": "Create a small solution",
+      "description": "Turn a real need into a small, testable deliverable that can be improved.",
+      "goal": "Plan, produce and validate a small solution to a concrete problem.",
+      "steps": [
+        {
+          "id": "problema",
+          "title": "Define the problem",
+          "reason": "A solution starts with understanding the needs involved.",
+          "minutes": 4,
+          "tasks": [
+            "Describe an observable problem you want to solve.",
+            "Identify who is affected by it.",
+            "Define what would count as a noticeable improvement."
+          ]
+        },
+        {
+          "id": "planejamento",
+          "title": "Organize the first version",
+          "reason": "Choose a small scope that can be tested quickly.",
+          "minutes": 5,
+          "tasks": [
+            "List three possible features or actions.",
+            "Choose only the essential deliverable to start.",
+            "Define success criteria for that deliverable."
+          ]
+        },
+        {
+          "id": "construcao",
+          "title": "Create and test",
+          "reason": "Test the solution using evidence rather than relying on intuition alone.",
+          "minutes": 8,
+          "tasks": [
+            "Produce a simple version of the deliverable.",
+            "Ask someone to test or review the result.",
+            "Record a difficulty identified during the test."
+          ]
+        },
+        {
+          "id": "melhoria",
+          "title": "Reflect and improve",
+          "reason": "Use the test to decide what to correct first.",
+          "minutes": 4,
+          "tasks": [
+            "Correct the most important problem identified.",
+            "Compare the result with the initial goal.",
+            "Describe an improvement for a future version."
+          ]
+        }
+      ]
+    }
+  ];
+  const byId = id => document.getElementById(id);
+  const routeById = new Map(routes.map(route => [route.id,route]));
+  const progressByRoute = new Map(routes.map(route => [route.id,new Set()]));
+  const routeButtons = new Map();
+  let selectedRoute = routes[0].id;
+  let stageViews = [];
+  let resetTrigger = null;
+  const taskKey = (stepIndex,taskIndex) => stepIndex + ":" + taskIndex;
+  const create = (tag,className,text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const currentRoute = () => routeById.get(selectedRoute);
+  const progressSet = () => progressByRoute.get(selectedRoute);
+  const taskTotal = route => route.steps.reduce((total,step) => total+step.tasks.length,0);
+  function announce(message) { byId("announcer").textContent = message; }
+  function stageIsComplete(index) {
+    const step = currentRoute().steps[index],done = progressSet();
+    return step.tasks.every((task,j) => done.has(taskKey(index,j)));
+  }
+  function stageIsUnlocked(index) {
+    if (index === 0) return true;
+    for (let i=0;i<index;i++) if (!stageIsComplete(i)) return false;
+    return true;
+  }
+  function makeRouteButtons() {
+    const grid = byId("routeGrid");
+    routes.forEach(route => {
+      const button = create("button","route-card");
+      button.type = "button";
+      button.setAttribute("aria-pressed","false");
+      button.setAttribute("aria-label","Select path: "+route.title);
+      const glyph = create("span","route-glyph",route.glyph);
+      glyph.setAttribute("aria-hidden","true");
+      button.append(glyph,create("strong","",route.title),create("small","",route.short));
+      button.addEventListener("click",() => chooseRoute(route.id));
+      routeButtons.set(route.id,button);
+      grid.appendChild(button);
+    });
+  }
+  function buildStages() {
+    stageViews = [];
+    const container = byId("steps");
+    container.replaceChildren();
+    currentRoute().steps.forEach((step,index) => {
+      const item = create("li","step");
+      const number = create("span","step-number",String(index+1));
+      number.setAttribute("aria-hidden","true");
+      const content = create("div","step-card");
+      const heading = create("div","step-head");
+      const text = create("div");
+      const title = create("h3","",step.title);
+      title.id = "stage-"+selectedRoute+"-"+index;
+      const subtitle = create("p","",step.reason);
+      text.append(title,subtitle);
+      const badge = create("span","step-badge","Available");
+      heading.append(text,badge);
+      const time = create("div","step-time",step.minutes+" min estimated");
+      const tasks = create("div","tasks");
+      tasks.setAttribute("role","group");
+      tasks.setAttribute("aria-label","Tasks: "+step.title);
+      const taskViews = [];
+      step.tasks.forEach((labelText,taskIndex) => {
+        const label = create("label","task");
+        const input = create("input");
+        input.type = "checkbox";
+        input.id = "task-"+selectedRoute+"-"+index+"-"+taskIndex;
+        const caption = create("span","",labelText);
+        label.append(input,caption);
+        tasks.appendChild(label);
+        input.addEventListener("change",() => toggleTask(index,taskIndex,input.checked));
+        taskViews.push({label,input});
+      });
+      const lockReason = create("p","lock-reason","Complete the tasks in the previous stage to unlock this stage.");
+      content.append(heading,time,tasks,lockReason);
+      item.append(number,content);
+      container.appendChild(item);
+      stageViews.push({item,number,badge,lockReason,taskViews});
+    });
+  }
+  function updateView() {
+    const route=currentRoute(),done=progressSet();
+    const total=taskTotal(route),completed=done.size;
+    let finishedStages=0;
+    stageViews.forEach((view,index) => {
+      const unlocked=stageIsUnlocked(index);
+      const finished=unlocked&&stageIsComplete(index);
+      if (finished) finishedStages++;
+      view.item.dataset.state=finished?"done":unlocked?"active":"locked";
+      view.badge.textContent=finished?"Completed":unlocked?"In progress":"Locked";
+      view.number.textContent=finished?"✓":String(index+1);
+      view.lockReason.hidden=unlocked;
+      view.taskViews.forEach(({input,label},taskIndex) => {
+        const checked=done.has(taskKey(index,taskIndex));
+        input.checked=checked;
+        input.disabled=!unlocked;
+        label.dataset.checked=String(checked);
+      });
+    });
+    const pct=Math.round(completed/total*100);
+    byId("percentage").textContent=pct+"%";
+    byId("completedText").textContent=completed+" of "+total+" tasks";
+    byId("progress").max=total;
+    byId("progress").value=completed;
+    byId("completedStages").textContent=finishedStages+"/"+route.steps.length;
+    byId("totalMinutes").textContent=route.steps.reduce((sum,step)=>sum+step.minutes,0)+" min";
+    const completedAll=completed===total;
+    byId("completion").hidden=!completedAll;
+    byId("completionMessage").textContent=completedAll
+      ? "You completed all "+route.steps.length+" stages of the path '"+route.title+"'. Review your notes and try to apply what you learned in a new situation. Checking off tasks records self-reported activity, not verified mastery."
+      : "";
+    byId("nextTask").disabled=completedAll;
+    byId("nextTask").textContent=completedAll?"All tasks completed":"Go to the next task";
+  }
+  function chooseRoute(id) {
+    const route=routeById.get(id);
+    if (!route) return;
+    selectedRoute=id;
+    resetTrigger=null;
+    byId("confirmReset").hidden=true;
+    routeButtons.forEach((button,key) => button.setAttribute("aria-pressed",String(key===id)));
+    byId("pathTitle").textContent=route.title;
+    byId("pathDescription").textContent=route.description;
+    byId("progressIntro").textContent="Check off completed tasks. The next stage unlocks when you finish the previous one.";
+    byId("outcome").textContent=route.goal;
+    buildStages();
+    updateView();
+    announce("Selected path: "+route.title+". "+progressSet().size+" tasks checked during this session.");
+  }
+  function toggleTask(stepIndex,taskIndex,checked) {
+    if (!stageIsUnlocked(stepIndex)) {
+      updateView();
+      return;
+    }
+    const beforeComplete=stageIsComplete(stepIndex);
+    const route=currentRoute(),done=progressSet(),key=taskKey(stepIndex,taskIndex);
+    const beforeAll=done.size===taskTotal(route);
+    if (checked) done.add(key);
+    else {
+      done.delete(key);
+      // Invalidates dependent stages so the progress never includes locked tasks.
+      for (let i=stepIndex+1;i<route.steps.length;i++)
+        for (let j=0;j<route.steps[i].tasks.length;j++) done.delete(taskKey(i,j));
+    }
+    updateView();
+    if (!beforeAll&&done.size===taskTotal(route)) announce("Path completed! All tasks have been checked off.");
+    else if (!beforeComplete&&stageIsComplete(stepIndex)) announce("Stage "+(stepIndex+1)+" completed. The next stage is unlocked.");
+    else if (!checked) announce("Task unchecked. Any completed tasks in subsequent stages have been cleared to preserve the sequence.");
+    else announce("Task marked as completed. "+done.size+" of "+taskTotal(route)+" completed.");
+  }
+  function focusNext() {
+    for (let i=0;i<stageViews.length;i++) {
+      if (!stageIsUnlocked(i)) continue;
+      for (const {input} of stageViews[i].taskViews) {
+        if (!input.checked&&!input.disabled) {
+          input.focus();
+          announce("Next available task in stage "+(i+1)+".");
+          return;
+        }
+      }
+    }
+    byId("completionTitle").focus();
+  }
+  function requestReset(event) {
+    resetTrigger = event?.currentTarget || byId("resetRoute");
+    byId("confirmReset").hidden=false;
+    byId("cancelReset").focus();
+    announce("Confirm or cancel the reset of this path.");
+  }
+  function cancelReset() {
+    byId("confirmReset").hidden=true;
+    (resetTrigger && !resetTrigger.closest("[hidden]") ? resetTrigger : byId("resetRoute")).focus();
+    resetTrigger = null;
+  }
+  function resetCurrentRoute() {
+    progressSet().clear();
+    resetTrigger = null;
+    byId("confirmReset").hidden=true;
+    updateView();
+    stageViews[0].taskViews[0].input.focus();
+    announce("Checkmarks for the path '"+currentRoute().title+"' have been reset.");
+  }
+  makeRouteButtons();
+  byId("nextTask").addEventListener("click",focusNext);
+  byId("resetRoute").addEventListener("click",requestReset);
+  byId("cancelReset").addEventListener("click",cancelReset);
+  byId("confirmResetButton").addEventListener("click",resetCurrentRoute);
+  byId("restartFromCompletion").addEventListener("click",requestReset);
+  chooseRoute(selectedRoute);
+})();
+</script>
+</body>
+</html>
