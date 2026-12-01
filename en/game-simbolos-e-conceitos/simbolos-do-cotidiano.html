@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Symbols and Concepts</title>
+<style>
+:root{font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:#263452;background:#f0faf8;--accent:#23706e}
+*{box-sizing:border-box}
+body{margin:0;padding:39px 36px 52px}main{max-width:875px;margin:auto}
+.eyebrow{font-size:11px;text-transform:uppercase;color:var(--accent);font-weight:820;letter-spacing:1.8px}
+h1{font-size:38px;line-height:1.12;margin:9px 0 13px;letter-spacing:-1px}h2{font-size:21px}
+header p{color:#52617c;max-width:650px;font-size:15px}
+.panel{background:white;border:1px solid #e0e4f1;border-radius:18px;padding:27px;margin-top:26px;box-shadow:0 10px 30px #2d39610a}
+.small{color:#52617c;font-size:13px}
+.btn{font:inherit;font-size:14px;font-weight:730;background:var(--accent);border:1px solid var(--accent);color:white;border-radius:10px;padding:11px 15px;min-height:44px;cursor:pointer}
+.btn.alt{color:var(--accent);background:#fff}
+.status{margin:17px 0 0;color:#52617c;font-weight:660;min-height:20px}
+.status.good{color:#176a52}.status.warn{color:#87501e}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.pair-row{display:flex;gap:15px;align-items:center;margin:10px 0;padding:9px;background:#f8f9fc;border-radius:11px}
+.pair-row b{font-size:27px;width:46px;text-align:center;flex:none}
+.pair-row label{flex:none}
+.pair-row select{flex:1;min-width:0;min-height:44px;padding:11px;border-radius:8px;border:1px solid #8b96ad;background:#fff;color:#263452;font:inherit;max-width:100%}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+button:focus-visible,select:focus-visible{outline:3px solid #705ac4;outline-offset:2px}
+@media(max-width:650px){body{padding:24px 16px}.panel{padding:18px}h1{font-size:29px}}
+@media(max-width:420px){.pair-row{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px}.pair-row select{grid-column:1/-1;width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="eyebrow">EDUCATIONAL GAME · Visual matching</span><h1>Symbols and Concepts</h1><p>Match symbolic images to their concepts.</p></header>
+<div id="game">
+<section class="panel" aria-labelledby="question">
+<h2 id="question">Match each symbol to its meaning</h2>
+<p class="small">Choose a concept for each symbol, then check your associations. You can change your choices and try again.</p>
+<div id="pairs"></div>
+<div class="actions"><button type="button" id="check" class="btn">Check associations</button><button type="button" id="reset" class="btn alt">Reset selections</button></div>
+<p id="game-status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+</section>
+</div>
+</main>
+<script>(function gameEngine(c){
+"use strict";
+const pairs=[
+ {symbol:"☀️",description:"A bright circle with rays extending outward.",answer:"Sun"},
+ {symbol:"💧",description:"A blue, teardrop-shaped droplet.",answer:"Water"},
+ {symbol:"🌱",description:"A small green shoot with two leaves.",answer:"Plant"},
+ {symbol:"📚",description:"A stack of bound volumes with visible pages.",answer:"Books"}
+];
+const options=[["","Choose a concept"],["Plant","Plant"],["Sun","Sun"],["Books","Books"],["Water","Water"]];
+const get=id=>document.getElementById(id);
+const rows=get("pairs"),status=get("game-status"),check=get("check"),reset=get("reset");
+const selects=[];
+function evaluate(values){
+ if(!Array.isArray(values)||values.length!==pairs.length)return null;
+ if(values.some(value=>!options.some(option=>option[0]===value)))return null;
+ const answered=values.filter(value=>value!=="").length;
+ const correct=pairs.filter((pair,i)=>values[i]===pair.answer).length;
+ return {answered,correct,complete:answered===pairs.length&&correct===pairs.length};
+}
+function announce(message,good=false){
+ status.textContent=message;status.className="status "+(good?"good":"warn");
+}
+function clearFeedback(){
+ status.textContent="";status.className="status";
+}
+function verify(){
+ const result=evaluate(selects.map(select=>select.value));
+ if(!result){announce("Invalid selection. Choose a concept from the available options.");return null;}
+ if(result.complete)announce("All four associations are correct!",true);
+ else if(result.answered<pairs.length)announce(result.correct+" of "+pairs.length+" associations correct. "+(pairs.length-result.answered)+" unanswered. Complete the remaining selections and check again.");
+ else announce(result.correct+" of "+pairs.length+" associations correct. Review your choices and try again.");
+ return result;
+}
+function restart(){
+ selects.forEach(select=>{select.value="";});
+ announce("Selections cleared. Choose a concept for each symbol.",true);
+ selects[0].focus();
+}
+pairs.forEach((pair,i)=>{
+ const row=document.createElement("div");row.className="pair-row";
+ const symbol=document.createElement("b");symbol.textContent=pair.symbol;symbol.setAttribute("aria-hidden","true");
+ const label=document.createElement("label");label.className="small";label.htmlFor="p"+i;label.textContent="Concept "+(i+1);
+ const description=document.createElement("span");description.id="description-"+i;description.className="sr-only";description.textContent=pair.description;
+ const select=document.createElement("select");select.id="p"+i;select.setAttribute("aria-describedby",description.id);
+ options.forEach(([value,text])=>{
+  const option=document.createElement("option");option.value=value;option.textContent=text;select.appendChild(option);
+ });
+ select.value="";select.addEventListener("change",clearFeedback);
+ row.append(symbol,label,description,select);rows.appendChild(row);selects.push(select);
+});
+check.addEventListener("click",verify);
+reset.addEventListener("click",restart);
+})({"title":"Symbols and Concepts","subtype":"Visual matching","kind":"Visual matching","subtitle":"Match symbolic images to their concepts.","mode":"iconmatch","accent":"#318c8a","background":"#f0faf8"});</script>
+</body>
+</html>
