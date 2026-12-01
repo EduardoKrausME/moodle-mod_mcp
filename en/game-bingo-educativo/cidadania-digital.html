@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Educational Bingo - Digital Citizenship</title>
+<style>
+:root{font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--bg:#f4f5fc;--ink:#27334d;--muted:#66738b;--border:#dee4f0;--panel:#fff;--violet:#5b49c7;--violet-dark:#4836ac;--soft:#eeebff;--green:#138463;--green-soft:#e2f6ed;--warn:#945c27;--warn-soft:#fff1df;background:var(--bg);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh}button{font:inherit}.btn{min-height:44px}
+:focus-visible{outline:3px solid #efaf44!important;outline-offset:3px!important}
+main{max-width:1160px;margin:auto;padding:32px 21px 45px}
+.eyebrow{font-size:11px;color:var(--violet);font-weight:850;letter-spacing:1.4px;text-transform:uppercase;margin:0 0 9px}
+h1{font-size:clamp(27px,3.9vw,39px);line-height:1.17;letter-spacing:-.8px;margin:0 0 11px}
+.intro{max-width:920px;font-size:14px;color:var(--muted);margin:0 0 20px}
+.stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.stat{padding:9px 14px;border:1px solid var(--border);background:var(--panel);border-radius:11px;min-width:110px}
+.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{font-size:19px;font-variant-numeric:tabular-nums}
+.stats .note{margin-left:auto;font-size:12px;color:var(--muted)}
+.progress{height:9px;background:#e1e6f3;border-radius:20px;overflow:hidden;margin-bottom:18px}
+.progress span{display:block;height:100%;width:0;background:#38b58e;transition:width .2s}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(285px,.85fr);gap:16px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:18px;min-width:0;box-shadow:0 8px 25px #2432550a}
+.panel h2{font-size:17px;margin:0 0 10px}
+.panel p{font-size:12px;color:var(--muted)}
+.panel-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.panel-top h2{margin:0}.tag{background:var(--soft);color:var(--violet);font-size:11px;font-weight:780;padding:7px 11px;border-radius:99px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.board button{border:1px solid #ced5e6;background:#fbfbff;color:#31405e;border-radius:11px;padding:9px 5px;min-height:91px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer;font-weight:760;font-size:clamp(11px,1.3vw,14px);line-height:1.3;text-align:center;overflow-wrap:anywhere;position:relative}
+.board button small{font-size:10px;display:block;color:#8691a8;font-weight:780}
+.board button:hover:not(:disabled){border-color:#8573d6;background:#f4efff}
+.board button.called:not(.marked){background:#f2efff;border-color:#8e80d7}
+.board button.marked{background:#dcf5e7;border-color:#5eb691;color:#116c51;box-shadow:inset 0 0 0 1px #62b793}
+.board button.winning{outline:3px solid #18a97f;outline-offset:-3px}
+.board button:disabled{opacity:1;cursor:default}
+.board button.marked small{color:#397c63}
+.underboard{margin-top:15px;display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--violet);background:var(--violet);color:white;border-radius:10px;padding:11px 15px;font-size:12px;font-weight:800;cursor:pointer}
+.btn:hover:not(:disabled){background:var(--violet-dark)}
+.btn.secondary{color:var(--violet);background:var(--panel)}
+.btn.secondary:hover:not(:disabled){background:#f2efff}
+.btn:disabled{opacity:.44;cursor:not-allowed}
+.clue{background:var(--soft);border-radius:12px;padding:18px;margin-bottom:12px}
+.clue small{color:var(--violet);text-transform:uppercase;letter-spacing:.5px;font-size:11px;font-weight:810}
+.clue strong{display:block;font-size:clamp(15px,1.8vw,19px);line-height:1.5;margin:8px 0 0}
+.clue.empty strong{color:#677290}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.guidance{padding:12px;background:#f9faff;border-radius:11px;border:1px solid var(--border);margin-top:16px}
+.guidance h3{font-size:13px;margin:0 0 7px}.guidance p{font-size:12px;line-height:1.6;margin:0}
+.history{border-top:1px solid var(--border);margin-top:18px;padding-top:15px}
+.history h3{font-size:14px;margin:0 0 8px}.history ol{margin:0;padding:0;list-style:none;display:grid;gap:7px;max-height:380px;overflow:auto}
+.history li{padding:11px 12px;background:#fafbff;border:1px solid var(--border);border-radius:10px}
+.history li strong{display:block;font-size:12px}.history li p{font-size:12px;margin:4px 0}.history li small{font-size:11px;color:var(--muted)}
+.history li.current{background:#f0ecff;border-color:#a39be3}
+.feedback{margin-top:16px;min-height:53px;background:#e9effc;color:#415478;border-radius:11px;padding:14px 16px;font-size:13px}
+.feedback.success{background:var(--green-soft);color:var(--green)}.feedback.warn{background:var(--warn-soft);color:var(--warn)}
+.victory{margin-top:15px;border:1px solid #9ccfb6;background:var(--green-soft);color:var(--green);border-radius:13px;padding:16px}
+.victory strong{display:block;font-size:19px}.victory p{font-size:12px;color:inherit;margin:5px 0 0}
+.smallnote{color:var(--muted);font-size:11px;margin:14px 0 0}
+[hidden]{display:none!important}
+@media(max-width:870px){.layout{grid-template-columns:minmax(0,1fr)}.board button{min-height:80px;font-size:clamp(12px,2.5vw,15px)}}
+@media(max-width:520px){main{padding:24px 12px 34px}.panel{padding:12px}.board{gap:5px}.board button{min-height:70px;padding:6px 3px;font-size:clamp(10px,2.7vw,12px)}.board button small{font-size:9px}.stats .note{margin:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#171c2e;--ink:#e8ecf8;--muted:#b9c4dc;--border:#3e4863;--panel:#262e43;--violet:#bbafff;--violet-dark:#9282ec;--soft:#373451;--green:#a2ecd0;--green-soft:#254637;--warn:#f2c49a;--warn-soft:#4e382d}.board button{background:#2d374f;color:#edf1fc;border-color:#56627b}.board button small{color:#b7c1d5}.board button.called:not(.marked){background:#3d3957;border-color:#8c79c2}.board button.marked{background:#295943;border-color:#60a781;color:#cefee8}.board button.marked small{color:#bce9cc}.board button.winning{outline-color:#a2ecd0}.btn.secondary{background:var(--panel)}.btn.secondary:hover:not(:disabled){background:#353451}.clue.empty strong{color:#c1c6da}.guidance,.history li{background:#2c354b}.history li.current{background:#3b3856}.feedback{background:#303c55;color:#d9e3f9}.feedback.success{background:var(--green-soft);color:var(--green)}.feedback.warn{background:var(--warn-soft);color:var(--warn)}.victory{border-color:#5f9378}}
+</style></head>
+<body>
+<main id="activity">
+ <p class="eyebrow">Game 11 · Concept recognition</p>
+ <h1>Digital Citizenship Bingo</h1>
+ <p class="intro">Your board has 16 concepts related to responsible and safe internet use. Draw a definition, find the matching answer on the board and mark it; if the term is absent, choose "Not on the board". Complete a row, column or diagonal to win.</p>
+ <div class="stats">
+  <div class="stat"><small>Clues drawn</small><strong id="called-count">0 / 22</strong></div>
+  <div class="stat"><small>Cells marked</small><strong id="marked-count">0 / 16</strong></div>
+  <div class="stat"><small>Errors</small><strong id="errors-count">0</strong></div>
+  <span class="note">No time limit. Each clue appears only once per game.</span>
+ </div>
+ <div id="progress" class="progress" role="progressbar" aria-label="Cells marked" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0"><span id="progress-fill"></span></div>
+ <div class="layout">
+  <section class="panel" aria-labelledby="board-title">
+   <div class="panel-top"><h2 id="board-title">Your board</h2><span class="tag" id="card-no">Board 1</span></div>
+   <div id="board" class="board" role="group" aria-label="Bingo board with four rows and four columns"></div>
+   <p class="smallnote">Tap the answer to the current clue, or use Tab and Enter/Space. Arrow keys move focus between cells. Answers that have not been drawn cannot be marked.</p>
+   <div class="underboard"><button class="btn secondary" type="button" id="restart" disabled>Restart same board</button><button class="btn secondary" type="button" id="new-card" disabled>Generate another board</button></div>
+  </section>
+  <section class="panel" aria-labelledby="draw-title">
+   <h2 id="draw-title">Draw definitions</h2>
+   <div class="clue">
+    <small id="clue-index">Next clue</small>
+    <strong id="clue-text" tabindex="-1" aria-live="polite">Preparing the game...</strong>
+   </div>
+   <div class="controls">
+    <button class="btn" id="draw" type="button" disabled>Draw next clue</button>
+    <button class="btn secondary" id="skip" type="button" disabled>Not on the board</button>
+   </div>
+   <div class="guidance"><h3>How it works</h3><p>For each definition, mark the exact concept that was called. If the answer is not among the 16 terms on your board, indicate that and continue. Errors do not end the game; an explanation follows each correct answer.</p></div>
+   <section class="history" aria-labelledby="history-title"><h3 id="history-title">Clue history</h3><ol id="history" aria-label="Drawn and answered clues"></ol></section>
+  </section>
+ </div>
+ <div class="feedback" id="feedback" role="status" aria-live="polite" aria-atomic="true">Preparing the board...</div>
+ <div id="finished" class="victory" role="status" tabindex="-1" hidden><strong>BINGO! You completed a winning pattern.</strong><p>Congratulations on recognizing the digital citizenship concepts. This achievement is for practice only and does not represent a Moodle grade or academic completion.</p></div>
+ <p class="smallnote">Definitions and terms are embedded in the HTML. No images, external services, official grades or Moodle question bank are used.</p>
+</main>
+<script>(function bingoApp(){
+"use strict";
+const CONFIG={"type":"bingo","title":"Digital Citizenship Bingo","settings":{"size":4,"win":"row_column_diagonal","seed":"cidadania-digital-2026","freeCenter":false},"entries":[{"id":"senha","label":"Strong password","clue":"A long, unique combination that is difficult to guess, used to protect an account.","explanation":"A strong, unique password makes unauthorized access harder; a password manager can help."},{"id":"mfa","label":"Two-factor authentication","clue":"An extra verification layer beyond a password when signing into an account.","explanation":"Additional verification reduces the risk of account compromise when a password is discovered."},{"id":"phishing","label":"Phishing","clue":"A scam using deceptive messages or pages to trick someone into providing data.","explanation":"Scammers impersonate legitimate senders and services; be wary of unexpected requests."},{"id":"backup","label":"Backup","clue":"An extra copy of files stored to enable recovery after loss or failure.","explanation":"Backups help recover data after deletion, damage or attacks."},{"id":"privacidade","label":"Privacy","clue":"The right and ability to control the exposure and use of personal information.","explanation":"Before sharing, consider who can access the data and for how long."},{"id":"antivirus","label":"Antivirus","clue":"Software that helps detect and block malicious programs.","explanation":"Antimalware tools reduce risks but do not replace updates and safe habits."},{"id":"navegador","label":"Web browser","clue":"An application used to open and interact with web pages.","explanation":"Browsers interpret web content and provide security and accessibility features."},{"id":"link","label":"Link","clue":"A clickable element that leads to another page, document or digital resource.","explanation":"Check the destination of suspicious links before opening them."},{"id":"https","label":"HTTPS","clue":"A protocol that protects communication between a browser and a website using encryption.","explanation":"HTTPS encrypts data in transit, but does not guarantee that a website is trustworthy."},{"id":"cookies","label":"Cookies","clue":"Small pieces of data stored by a browser to maintain preferences or sessions.","explanation":"Cookies can support authentication and personalization; some are used for tracking."},{"id":"licenca","label":"Usage license","clue":"A set of conditions defining how a work or program may be used.","explanation":"Check the license before copying, adapting or redistributing materials."},{"id":"fonte","label":"Reliable source","clue":"A source of information whose authorship, evidence and context can be verified.","explanation":"Checking the author, date, evidence and other sources helps assess reliability."},{"id":"desinformacao","label":"Disinformation","clue":"False or misleading information deliberately spread to deceive.","explanation":"Investigating its origin and comparing evidence helps counter disinformation."},{"id":"pegada","label":"Digital footprint","clue":"The records and traces left by a person's online activities.","explanation":"Posts, searches and interactions can leave lasting traces."},{"id":"nuvem","label":"Cloud storage","clue":"A service that stores files on servers accessible through a network connection.","explanation":"Cloud services allow file synchronization but require care with permissions and access."},{"id":"atualizacao","label":"Software update","clue":"Installation of a newer version that may fix vulnerabilities.","explanation":"Regular updates help fix known security flaws."},{"id":"ciberbullying","label":"Cyberbullying","clue":"Repeated intimidation or humiliation through digital media.","explanation":"Report abuse, preserve evidence and support the affected person."},{"id":"acessibilidade","label":"Digital accessibility","clue":"Practices that enable people with different abilities to use technology.","explanation":"Alternative text, contrast and keyboard navigation help remove barriers."},{"id":"criptografia","label":"Encryption","clue":"A technique that transforms data to protect it from unauthorized reading.","explanation":"Encryption protects data confidentiality when implemented correctly."},{"id":"permissao","label":"App permission","clue":"Authorization requested by an app to use resources such as the camera or location.","explanation":"Grant only necessary access and review permissions periodically."},{"id":"dominio","label":"Domain name","clue":"A human-readable name identifying a website, such as example.org.","explanation":"Domain names are associated with network resources; scammers may use similar spellings."},{"id":"download","label":"Download","clue":"Transfer of a file from a remote service to your device.","explanation":"Download files only from trusted sources and check any security warnings."}]};
+const root=document.getElementById("activity");
+const $=id=>document.getElementById(id);
+const controller=new AbortController();
+const sdk=window.MoodleMCP?.progress;
+const progress=sdk&&typeof sdk.load==="function"&&typeof sdk.save==="function"?sdk:null;
+const progressKey="bingoCidadaniaDigitalV1";
+let state=null,ready=false,disposed=false,modified=false,remote=null,saveQueue=Promise.resolve(),saveEpoch=0;
+
+// Pure game rules, also covered by node:test.
+function validate(data){
+ if(!data||data.type!=="bingo"||!data.settings||!Number.isInteger(data.settings.size)||data.settings.size<3||data.settings.size>5||!["row_column_diagonal","row","column","diagonal","full_card"].includes(data.settings.win)||typeof data.settings.seed!=="string"||!data.settings.seed.trim()||typeof data.settings.freeCenter!=="boolean"||!Array.isArray(data.entries))return false;
+ if(data.settings.freeCenter&&data.settings.size%2===0)return false;
+ const count=data.settings.size**2-(data.settings.freeCenter?1:0);
+ if(data.entries.length<count||data.entries.length>100)return false;
+ const ids=new Set(),labels=new Set();
+ for(const item of data.entries){
+  if(!item||typeof item.id!=="string"||!/^[a-z0-9-]+$/.test(item.id)||ids.has(item.id)||typeof item.label!=="string"||!item.label.trim()||labels.has(item.label.toLocaleLowerCase("en"))||typeof item.clue!=="string"||!item.clue.trim()||typeof item.explanation!=="string"||!item.explanation.trim())return false;
+  ids.add(item.id);labels.add(item.label.toLocaleLowerCase("en"));
+ }
+ return true;
+}
+function hashSeed(value){
+ let h=2166136261;for(let i=0;i<value.length;i++){h^=value.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;
+}
+function shuffled(values,seed){
+ let x=hashSeed(seed)||1;const result=[...values];
+ function rand(){x^=x<<13;x^=x>>>17;x^=x<<5;return(x>>>0)/4294967296;}
+ for(let i=result.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[result[i],result[j]]=[result[j],result[i]];}
+ return result;
+}
+function makeCard(data,cardNo){
+ const {size,seed,freeCenter}=data.settings,n=size*size,slots=n-(freeCenter?1:0);
+ const picked=shuffled(data.entries.map(x=>x.id),seed+"/card/"+cardNo).slice(0,slots),result=[];
+ let j=0;for(let i=0;i<n;i++)result.push(freeCenter&&size%2===1&&i===Math.floor(n/2)?null:picked[j++]);
+ return result;
+}
+function drawOrder(data,cardNo){return shuffled(data.entries.map(e=>e.id),data.settings.seed+"/calls/"+cardNo);}
+function winPatterns(size,rule){
+ const patterns=[];
+ if(["row","row_column_diagonal"].includes(rule))for(let r=0;r<size;r++)patterns.push(Array.from({length:size},(_,c)=>r*size+c));
+ if(["column","row_column_diagonal"].includes(rule))for(let c=0;c<size;c++)patterns.push(Array.from({length:size},(_,r)=>r*size+c));
+ if(["diagonal","row_column_diagonal"].includes(rule)){
+  patterns.push(Array.from({length:size},(_,i)=>i*size+i));
+  patterns.push(Array.from({length:size},(_,i)=>i*size+(size-i-1)));
+ }
+ if(rule==="full_card")patterns.push(Array.from({length:size*size},(_,i)=>i));
+ return patterns;
+}
+function completedLines(state,data){
+ const marked=new Set(state.marked);
+ return winPatterns(data.settings.size,data.settings.win).filter(indices=>indices.every(index=>state.card[index]===null||marked.has(state.card[index])));
+}
+function initialState(data,cardNo=0){
+ return {cardNo,card:makeCard(data,cardNo),order:drawOrder(data,cardNo),called:[],resolved:[],marked:[],errors:0,won:false};
+}
+function pendingClue(s){return s.called.length>s.resolved.length?s.called[s.resolved.length]:null;}
+function validState(s,data){
+ if(!s||!Number.isInteger(s.cardNo)||s.cardNo<0||s.cardNo>9999||!Array.isArray(s.card)||!Array.isArray(s.order)||!Array.isArray(s.called)||!Array.isArray(s.resolved)||!Array.isArray(s.marked)||!Number.isInteger(s.errors)||s.errors<0||s.errors>100000||typeof s.won!=="boolean")return false;
+ const {size,freeCenter}=data.settings,ids=new Set(data.entries.map(e=>e.id));
+ const expected=makeCard(data,s.cardNo),order=drawOrder(data,s.cardNo);
+ if(s.card.length!==size*size||s.card.some((id,i)=>id!==expected[i])||s.order.length!==order.length||s.order.some((id,i)=>id!==order[i]))return false;
+ if(s.called.length>order.length||s.called.some((id,i)=>id!==order[i]))return false;
+ if(s.resolved.length>s.called.length||s.resolved.length<s.called.length-1||s.resolved.some((id,i)=>id!==s.called[i]))return false;
+ if(s.marked.length>s.resolved.length||new Set(s.marked).size!==s.marked.length||s.marked.some(id=>!ids.has(id)||!s.card.includes(id)||!s.resolved.includes(id)))return false;
+ // A resolved clue on the card must always be marked; one outside the card is skipped.
+ const expectedMarks=s.resolved.filter(id=>s.card.includes(id));
+ if(s.marked.length!==expectedMarks.length||s.marked.some((id,i)=>id!==expectedMarks[i]))return false;
+ if(s.card.filter(id=>id===null).length!==(freeCenter?1:0))return false;
+ const hasWin=completedLines(s,data).length>0;
+ if(s.won!==hasWin||(s.won&&s.resolved.length!==s.called.length))return false;
+ if(s.won&&completedLines({...s,marked:expectedMarks.slice(0,-1)},data).length)return false;
+ return true;
+}
+function transition(s,action,data){
+ if(!validState(s,data))return {state:s,changed:false,type:"warn",message:"The board state is invalid."};
+ if(action?.type==="restart")return {state:initialState(data,s.cardNo),changed:true,type:"neutral",message:"Board restarted with the same draw order."};
+ if(action?.type==="newCard"){
+  const nextNo=(s.cardNo+1)%10000;
+  return {state:initialState(data,nextNo),changed:true,type:"neutral",message:"New board generated. The clue draw has been reset."};
+ }
+ if(s.won)return {state:s,changed:false,type:"neutral",message:"Bingo completed. Generate another board or restart."};
+ const current=pendingClue(s),entryById=new Map(data.entries.map(e=>[e.id,e]));
+ if(action?.type==="draw"){
+  if(current)return {state:s,changed:false,type:"warn",message:"Resolve the current clue before drawing another."};
+  if(s.called.length===s.order.length)return {state:s,changed:false,type:"warn",message:"All clues have been drawn."};
+  const id=s.order[s.called.length];
+  return {state:{...s,called:[...s.called,id]},changed:true,type:"neutral",message:"Clue "+(s.called.length+1)+": "+entryById.get(id).clue};
+ }
+ if(action?.type==="mark"){
+  const id=action.id;
+  if(!current)return {state:s,changed:false,type:"warn",message:"Draw a clue before marking a cell."};
+  if(typeof id!=="string"||!s.card.includes(id))return {state:s,changed:false,type:"warn",message:"This cell is not on the board."};
+  if(s.marked.includes(id))return {state:s,changed:false,type:"neutral",message:"This cell has already been marked."};
+  if(id!==current){
+   return {state:{...s,errors:Math.min(100000,s.errors+1)},changed:true,type:"warn",message:"That answer does not match the drawn clue. Read the definition and try again."};
+  }
+  const next={...s,resolved:[...s.resolved,current],marked:[...s.marked,id]};
+  next.won=completedLines(next,data).length>0;
+  const item=entryById.get(id);
+  return {state:next,changed:true,type:"success",message:"Correct: "+item.label+". "+item.explanation+(next.won?" BINGO! You completed a valid pattern.":"")};
+ }
+ if(action?.type==="skip"){
+  if(!current)return {state:s,changed:false,type:"warn",message:"There is no active clue to check."};
+  if(s.card.includes(current))return {state:{...s,errors:Math.min(100000,s.errors+1)},changed:true,type:"warn",message:"The answer is on your board. Find the matching concept and mark it."};
+  const item=entryById.get(current);
+  return {state:{...s,resolved:[...s.resolved,current]},changed:true,type:"success",message:"Correct! "+item.label+" is not on your board. "+item.explanation};
+ }
+ return {state:s,changed:false,type:"neutral",message:"Draw a clue to continue."};
+}
+// End pure game rules.
+
+function el(tag,cls,content){const node=document.createElement(tag);if(cls)node.className=cls;if(content!==undefined)node.textContent=content;return node;}
+function feedback(message,kind=""){const n=$("feedback");n.className="feedback"+(kind?" "+kind:"");n.textContent=message;}
+function getState(){return {...state,card:[...state.card],order:[...state.order],called:[...state.called],resolved:[...state.resolved],marked:[...state.marked]};}
+function restoreState(snapshot){if(!validState(snapshot,CONFIG))return false;state={...snapshot,card:[...snapshot.card],order:[...snapshot.order],called:[...snapshot.called],resolved:[...snapshot.resolved],marked:[...snapshot.marked]};render();return true;}
+function getEntry(id){return CONFIG.entries.find(e=>e.id===id);}
+function renderHistory(){
+ const ol=$("history");ol.replaceChildren();
+ if(!state.called.length){ol.append(el("li","", "No clues drawn yet."));return;}
+ for(let i=state.called.length-1;i>=0;i--){
+  const id=state.called[i],item=getEntry(id),isPending=i===state.resolved.length;
+  const li=el("li",isPending?"current":"");
+  li.append(el("strong","", "Clue "+(i+1)+(isPending?" · current":" · answered")));
+  li.append(el("p","",item.clue));
+  if(!isPending){const onCard=state.card.includes(id);li.append(el("small","",(onCard?"Marked on the board: ":"Not on the board: ")+item.label+". "+item.explanation));}
+  ol.append(li);
+ }
+}
+function render(){
+ if(disposed||!state)return;
+ const pending=pendingClue(state),called=new Set(state.resolved),marked=new Set(state.marked),lines=completedLines(state,CONFIG);
+ const winners=new Set(lines.flatMap(x=>x));
+ $("card-no").textContent="Board "+(state.cardNo+1);
+ $("called-count").textContent=state.called.length+" / "+CONFIG.entries.length;
+ $("marked-count").textContent=state.marked.length+" / "+state.card.filter(Boolean).length;
+ $("errors-count").textContent=String(state.errors);
+ $("progress").setAttribute("aria-valuenow",String(state.marked.length));
+ $("progress-fill").style.width=state.marked.length/state.card.filter(Boolean).length*100+"%";
+ $("clue-index").textContent=pending?"Clue "+state.called.length+" of "+CONFIG.entries.length:"Next clue";
+ $("clue-text").textContent=pending?getEntry(pending).clue:state.won?"You completed bingo!":"Draw a clue to start or continue.";
+ $("draw").disabled=!ready||!!pending||state.won||state.called.length===CONFIG.entries.length;
+ $("skip").disabled=!ready||!pending||state.won;
+ $("restart").disabled=!ready;
+ $("new-card").disabled=!ready;
+ $("finished").hidden=!state.won;
+ const board=$("board");
+ const focusElement=document.activeElement;
+ const focusIndex=focusElement&&board.contains(focusElement)?focusElement.dataset?.index:null;
+ board.replaceChildren();
+ const size=CONFIG.settings.size;
+ for(let i=0;i<state.card.length;i++){
+  const id=state.card[i],r=Math.floor(i/size),c=i%size;
+  const button=el("button","cell");button.type="button";button.dataset.index=i;
+  if(id===null){
+   button.classList.add("marked");button.textContent="Free cell";button.disabled=true;button.setAttribute("aria-label","Row "+(r+1)+", column "+(c+1)+", free cell.");
+  }else{
+   const item=getEntry(id);
+   button.dataset.id=id;
+   button.append(el("span","",item.label),el("small","",marked.has(id)?"✓ Marked":called.has(id)?"Clue drawn":"Waiting"));
+   button.setAttribute("aria-label","Row "+(r+1)+", column "+(c+1)+": "+item.label+". "+(marked.has(id)?"Marked":called.has(id)?"Already drawn":"Not yet drawn"));
+   button.setAttribute("aria-pressed",String(marked.has(id)));
+   if(called.has(id))button.classList.add("called");
+   if(marked.has(id))button.classList.add("marked");
+   if(winners.has(i))button.classList.add("winning");
+   button.disabled=!ready||state.won||marked.has(id);
+  }
+  board.append(button);
+ }
+ renderHistory();
+ if(focusIndex!==null&&focusIndex!==undefined){
+  const replacement=board.querySelector('[data-index="'+focusIndex+'"]');
+  if(replacement&&!replacement.disabled)replacement.focus({preventScroll:true});
+  else if(state.won)$("finished").focus({preventScroll:true});
+  else if(!$("draw").disabled)$("draw").focus({preventScroll:true});
+ }
+}
+function save(){
+ if(!progress||!remote||disposed)return;
+ const snapshot=getState(),epoch=saveEpoch;
+ saveQueue=saveQueue.then(async()=>{
+  if(disposed||!remote||epoch!==saveEpoch)return;
+  const other=remote.data&&typeof remote.data==="object"&&!Array.isArray(remote.data)?remote.data:{};
+  const data={...other,[progressKey]:snapshot};
+  if(new TextEncoder().encode(JSON.stringify(data)).length>12*1024){feedback("Progress exceeds the 12 KiB storage limit. Continue on this page.","warn");return;}
+  remote=await progress.save({version:remote.version,location:"games/bingo-cidadania-digital",data});
+ }).catch(async()=>{
+  if(disposed||epoch!==saveEpoch)return;
+  saveEpoch++;
+  try{
+   remote=await progress.load();
+   if(remote?.data?.[progressKey]&&restoreState(remote.data[progressKey]))feedback("Progress changed in another window. The latest saved version was restored.","warn");
+   else feedback("Progress could not be reconciled; continue on this page.","warn");
+  }catch(_){remote=null;feedback("Saving is unavailable. The board continues to work on this page.","warn");}
+ });
+}
+function handleAction(action){
+ if(!ready||disposed)return;
+ const outcome=transition(state,action,CONFIG);
+ if(!outcome.changed){feedback(outcome.message,outcome.type);return;}
+ state=outcome.state;modified=true;render();save();feedback(outcome.message,outcome.type);
+ if(action.type==="draw")$("clue-text").focus({preventScroll:true});
+ else if(state.won)$("finished").focus({preventScroll:true});
+ else if(!$("draw").disabled)$("draw").focus({preventScroll:true});
+}
+function destroy(){disposed=true;controller.abort();}
+async function init(root,data){
+ if(!root||!validate(data)){feedback("The bingo items or settings are invalid.","warn");return;}
+ state=initialState(data);render();
+ if(progress)try{
+  const current=await progress.load();if(disposed)return;remote=current;
+  if(!modified&&current?.data?.[progressKey]&&restoreState(current.data[progressKey]))feedback("Board and draw order restored. Continue where you left off.","success");
+  else feedback("Board ready. Draw the first definition to begin.");
+ }catch(_){feedback("Moodle progress is unavailable, but you can play normally.");}
+ if(disposed)return;ready=true;render();
+ if(!progress)feedback("Board ready. Draw the first definition to begin.");
+}
+root.addEventListener("click",event=>{
+ const button=event.target.closest("button");
+ if(!button||!root.contains(button))return;
+ if(button.dataset.id){handleAction({type:"mark",id:button.dataset.id});return;}
+ if(button.id==="draw")handleAction({type:"draw"});
+ if(button.id==="skip")handleAction({type:"skip"});
+ if(button.id==="restart")handleAction({type:"restart"});
+ if(button.id==="new-card")handleAction({type:"newCard"});
+},{signal:controller.signal});
+root.addEventListener("keydown",event=>{
+ const cell=event.target.closest("button.cell");
+ if(!cell||!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(event.key))return;
+ event.preventDefault();
+ const step=event.key==="ArrowLeft"?-1:event.key==="ArrowRight"?1:event.key==="ArrowUp"?-CONFIG.settings.size:CONFIG.settings.size;
+ const origin=Number(cell.dataset.index),size=CONFIG.settings.size;
+ for(let destination=origin+step;destination>=0&&destination<state.card.length;destination+=step){
+  if(Math.abs(step)===1&&Math.floor(destination/size)!==Math.floor(origin/size))break;
+  const next=$("board").querySelector('[data-index="'+destination+'"]');
+  if(next&&!next.disabled){next.focus({preventScroll:true});break;}
+ }
+},{signal:controller.signal});
+window.addEventListener("pagehide",destroy,{once:true,signal:controller.signal});
+init(root,CONFIG);
+})();</script>
+</body></html>
