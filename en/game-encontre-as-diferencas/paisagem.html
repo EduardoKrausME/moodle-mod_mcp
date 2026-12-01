@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spot the Differences</title>
+<style>
+:root{font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:#263452;background:#fff8ee;--accent:#98512a}
+*{box-sizing:border-box}body{margin:0;padding:39px 36px 52px}main{max-width:875px;margin:auto}
+.eyebrow{font-size:11px;text-transform:uppercase;color:var(--accent);font-weight:820;letter-spacing:1.8px}
+h1{font-size:38px;line-height:1.12;margin:9px 0 13px;letter-spacing:-1px}h2{font-size:21px}
+header p,.small{color:#52617c}header p{max-width:650px;font-size:15px}.small{font-size:13px}
+.panel{background:white;border:1px solid #e0e4f1;border-radius:18px;padding:27px;margin-top:26px;box-shadow:0 10px 30px #2d39610a}
+.scene-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+figure{margin:0;min-width:0}figcaption{font-weight:700;margin:0 0 8px}
+.scene{position:relative;border-radius:12px;outline:1px solid #dce3ee;overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}.comparison{cursor:crosshair}
+.hotspot{position:absolute;background:transparent;border:2px solid transparent;border-radius:8px;cursor:pointer;padding:0;touch-action:manipulation}
+.hotspot.found{border-color:#176a52;background:#21a57b22}
+.hotspot.found::after{content:"✓";position:absolute;right:2px;top:0;background:white;color:#176a52;border-radius:50%;width:20px;height:20px;font-weight:800;line-height:20px}
+.regions{display:flex;flex-wrap:wrap;gap:8px}.region-btn,.btn{font:inherit;font-size:14px;font-weight:730;border:1px solid var(--accent);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer;background:white;color:var(--accent)}
+.region-btn.found{border-color:#176a52;background:#e6f7ef;color:#176a52}.region-btn.found::after{content:" ✓"}
+.btn{background:var(--accent);color:white}.status{margin:17px 0 0;color:#52617c;font-weight:660;min-height:20px}.status.good{color:#176a52}.status.warn{color:#87501e}
+button:focus-visible{outline:3px solid #705ac4;outline-offset:2px}.hotspot:focus-visible{outline-offset:-3px;background:#ffffff55}
+@media(max-width:650px){body{padding:24px 16px}.panel{padding:18px}h1{font-size:29px}.scene-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="eyebrow">EDUCATIONAL GAME · Observation</span><h1>Spot the Differences</h1><p>Compare two landscapes and identify three differences.</p></header>
+<div id="game" class="panel">
+<section aria-labelledby="question">
+<h2 id="question">Find three differences</h2>
+<p class="small">Compare both landscapes and select areas that differ in the comparison image. Each changed region counts once. You can also use the region buttons below with a keyboard or touch.</p>
+<div class="scene-grid">
+<figure><figcaption>Reference image</figcaption><div class="scene"><svg viewBox="0 0 300 190" role="img" aria-label="Reference landscape: yellow sun near the upper-left corner, white cloud on the upper right, green tree with two red fruits, grass below." xmlns="http://www.w3.org/2000/svg"><rect width="300" height="190" fill="#c9e9fd"/><rect y="133" width="300" height="57" fill="#b0dba0"/><circle cx="59" cy="42" r="21" fill="#f8d65a"/><g fill="#fff"><ellipse cx="200" cy="39" rx="34" ry="13"/><ellipse cx="219" cy="29" rx="22" ry="14"/></g><path d="M145 145V81" stroke="#886649" stroke-width="11"/><circle cx="145" cy="78" r="38" fill="#5cae68"/><circle cx="129" cy="84" r="6" fill="#eb5e4b"/><circle cx="159" cy="70" r="6" fill="#eb5e4b"/><path d="M15 150Q38 136 58 150" fill="none" stroke="#639e64" stroke-width="4"/></svg></div></figure>
+<figure><figcaption>Comparison image</figcaption><div class="scene comparison" id="comparison"><svg viewBox="0 0 300 190" role="img" aria-label="Comparison landscape: orange sun centered farther right in the upper-left sky, pink cloud on the upper right, green tree with three red fruits, grass below." xmlns="http://www.w3.org/2000/svg"><rect width="300" height="190" fill="#c9e9fd"/><rect y="133" width="300" height="57" fill="#b0dba0"/><circle cx="79" cy="42" r="21" fill="#f4a35c"/><g fill="#f3cad7"><ellipse cx="200" cy="39" rx="34" ry="13"/><ellipse cx="219" cy="29" rx="22" ry="14"/></g><path d="M145 145V81" stroke="#886649" stroke-width="11"/><circle cx="145" cy="78" r="38" fill="#5cae68"/><circle cx="129" cy="84" r="6" fill="#eb5e4b"/><circle cx="159" cy="70" r="6" fill="#eb5e4b"/><circle cx="162" cy="95" r="6" fill="#eb5e4b"/><path d="M15 150Q38 136 58 150" fill="none" stroke="#639e64" stroke-width="4"/></svg></div></figure>
+</div>
+<p class="small" id="counter">0 of 3 differences found</p>
+<h3>Choose a region</h3><p class="small">Some regions are unchanged. Compare the images or their descriptions before selecting.</p>
+<div id="regions" class="regions" role="group" aria-label="Landscape regions"></div>
+<p id="game-status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+<button type="button" id="reset" class="btn">Restart</button>
+</section>
+</div>
+</main>
+<script>(function gameEngine(c){
+"use strict";
+// Coordinates are expressed in the common 300 x 190 SVG viewBox.
+// The sun's movement and color count together as one regional difference.
+const regions=[
+ {id:"sun",x:34,y:17,w:70,h:50,label:"Upper-left sky",feedback:"The sun moved to the right and changed from yellow to orange.",correct:true},
+ {id:"cloud",x:160,y:10,w:87,h:48,label:"Upper-right sky",feedback:"The cloud changed from white to pink.",correct:true},
+ {id:"fruit",x:134,y:78,w:56,h:50,label:"Lower tree canopy",feedback:"A third red fruit appeared on the tree.",correct:true},
+ {id:"grass",x:15,y:137,w:50,h:40,label:"Lower-left grass",feedback:"The grass is the same in both scenes.",correct:false},
+ {id:"trunk",x:124,y:130,w:42,h:32,label:"Tree trunk",feedback:"The tree trunk is the same in both scenes.",correct:false}
+];
+const get=id=>document.getElementById(id);
+const comparison=get("comparison"),choices=get("regions"),counter=get("counter"),status=get("game-status"),reset=get("reset");
+const total=regions.filter(r=>r.correct).length;
+const found=new Set(),controls=new Map();
+function hitTest(x,y){
+ if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>300||y<0||y>190)return null;
+ return regions.find(r=>x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h)?.id??null;
+}
+function announce(text,good=false){status.textContent=text;status.className="status "+(good?"good":"warn");}
+function render(){
+ counter.textContent=found.size+" of "+total+" differences found";
+ for(const [id,buttons] of controls){
+  const marked=found.has(id);
+  for(const button of buttons){button.setAttribute("aria-pressed",String(marked));button.classList.toggle("found",marked);}
+ }
+}
+function discover(id){
+ if(found.size===total)return false;
+ const region=regions.find(r=>r.id===id);
+ if(!region){announce("No difference found there. Compare the scenes and try another area.");return false;}
+ if(found.has(id)){announce("You already found this difference. Look for another one.");return false;}
+ if(!region.correct){announce(region.feedback+" Try another area.");return false;}
+ found.add(id);render();
+ announce(region.feedback+(found.size===total?" You found all three differences!":" Good observation!"),true);
+ return true;
+}
+function createControl(region,overlay){
+ const button=document.createElement("button");button.type="button";button.className=overlay?"hotspot":"region-btn";
+ button.setAttribute("aria-label","Check "+region.label.toLowerCase());button.setAttribute("aria-pressed","false");
+ if(overlay){
+  button.style.left=region.x/300*100+"%";button.style.top=region.y/190*100+"%";
+  button.style.width=region.w/300*100+"%";button.style.height=region.h/190*100+"%";
+ }else button.textContent=region.label;
+ button.addEventListener("click",event=>{event.stopPropagation();discover(region.id);});
+ return button;
+}
+for(const region of regions){
+ const overlay=createControl(region,true),choice=createControl(region,false);
+ comparison.appendChild(overlay);choices.appendChild(choice);controls.set(region.id,[overlay,choice]);
+}
+comparison.addEventListener("click",event=>{
+ const box=comparison.getBoundingClientRect();
+ if(!box.width||!box.height)return;
+ discover(hitTest((event.clientX-box.left)/box.width*300,(event.clientY-box.top)/box.height*190));
+});
+reset.addEventListener("click",()=>{
+ found.clear();render();announce("Discoveries cleared. Compare the two landscapes again.",true);
+ controls.get(regions[0].id)[1].focus();
+});
+render();
+})({"title":"Spot the Differences","subtype":"Observation","kind":"Observation","subtitle":"Compare two landscapes and identify three differences.","mode":"differences","accent":"#bb7143","background":"#fff8ee"});</script>
+</body>
+</html>
