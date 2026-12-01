@@ -25,6 +25,23 @@ This file documents verified published GitHub releases. The initial release is d
 - Keep tool discovery independent of stored material theme validity and allow authorized, confirmed replacement of malformed theme definitions.
 - Added regression coverage for read-only previews, hidden creation, template precedence, recovery and safe error mapping. Deploy with the updated local_mcp and refresh MCP tool discovery.
 
+## 1.2.4 - 2026-11-26
+
+- Create complete MCP activities with HTML and optional private assessment information in a single confirmed request. Replace active content directly while preserving native Moodle visibility, removing the separate publication workflow.
+- Retain immutable source revisions, preserve legacy unpublished revisions without activating them automatically, and protect concurrent content updates.
+- Preserve native completion settings and combine content and private assessment editing. Only record activity views when content exists.
+- Include configured branding colour and RGB fallbacks and saved material templates in authoring prompts, without blocking HTML on colour validation.
+- Reject empty HTML with a localized actionable error and remove the fixed HTML size limit.
+- Extend regression coverage for direct authoring, content updates and native completion.
+
+## 1.2.3 - 2026-11-25
+
+- Make reusable material themes optional and provide a template manager and authoring prompts.
+- Preserve exact authored HTML bytes, expose SHA and byte metadata, and return full source and plain text to authorized managers.
+- Support confirmed relative placement before or after another activity.
+- Support native HTML activity descriptions, description updates, visibility of descriptions by default and initial native completion settings.
+- Return recoverable authoring errors and expand regression coverage.
+
 ## 1.2.2 - 2026-11-24
 
 - Added reusable site and course material themes, with configuration tools and a management page; content authoring requires an effective material theme.
