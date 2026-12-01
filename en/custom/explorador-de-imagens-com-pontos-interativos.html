@@ -263,7 +263,7 @@ progress::-moz-progress-bar{background:#239581;border-radius:99px}
       insight:"Improper connections between sewage and stormwater systems can cause operational problems. Network coverage varies across municipalities and localities.",
       question:"Why do stormwater and sanitary sewage normally require different infrastructure considerations?"},
     {id:"ete",x:46,y:87,title:"Wastewater treatment plant",subtitle:"Stage 7 · Reduce pollution",tag:"WWTP",
-      explanation:"A wastewater treatment plant (WWTP) uses physical, biological and, in some cases, chemical processes to reduce pollutant loads before appropriate effluent disposal.",
+      explanation:"A wastewater treatment plant (WWTP) uses physical, biological and, in some cases, chemical processes to reduce pollutant loads before appropriate management of the effluent.",
       insight:"Treated wastewater is not synonymous with drinking water. Discharge standards and potential uses of effluent depend on treatment and applicable regulations.",
       question:"Why is it incorrect to use the terms 'treated wastewater' and 'drinking water' interchangeably?"},
     {id:"rio",x:21,y:94,title:"River and environmental protection",subtitle:"Stage 8 · Ongoing responsibility",tag:"Environmental quality",
@@ -285,14 +285,13 @@ progress::-moz-progress-bar{background:#239581;border-radius:99px}
   function available(index){return free||visited.has(index)||index===nextUnvisited();}
   function nextUnvisited(){return points.findIndex((point,index)=>!visited.has(index));}
   function selectPoint(index,origin){
-    if(index<0||index>=points.length||!available(index))return false;
+    if(!Number.isInteger(index)||index<0||index>=points.length||!available(index))return false;
     const wasNew=!visited.has(index);
     visited.add(index);
     current=index;
     render();
-    if(origin==="next"||origin==="review"){
-      hotspotButtons[index].focus();
-    }
+    if(origin==="next") hotspotButtons[index].focus();
+    else if(origin==="review") $("detailsTitle").focus();
     announce("Point "+(index+1)+": "+points[index].title+". "+(wasNew?"New discovery. ":"Review. ")+visited.size+" of "+points.length+" points visited.");
     return true;
   }
@@ -390,12 +389,12 @@ progress::-moz-progress-bar{background:#239581;border-radius:99px}
       button.dataset.visited=String(done);
       button.dataset.current=String(current===index);
       button.setAttribute("aria-pressed",String(current===index));
-      button.setAttribute("aria-label","Point "+(index+1)+": "+(enabled?point.title:"locked until previous points are explored")+(done?", already explored":""));
+      button.setAttribute("aria-label","Point "+(index+1)+": "+point.title+(enabled?"":", locked until previous points are explored")+(done?", already explored":""));
       button.title=enabled?point.title:"Explore previous points first";
       const row=stepButtons[index];
       row.disabled=!enabled;row.dataset.visited=String(done);row.dataset.current=String(current===index);
-      row.setAttribute("aria-current",String(current===index));
-      row.setAttribute("aria-label","Point "+(index+1)+": "+(enabled?point.title:"locked")+(done?", visited":""));
+      row.setAttribute("aria-current",current===index?"step":"false");
+      row.setAttribute("aria-label","Point "+(index+1)+": "+point.title+(enabled?"":", locked")+(done?", visited":""));
       row.children[2].textContent=done?"Visited":enabled?"Available":"Locked";
     });
     $("progress").value=visited.size;
@@ -425,6 +424,7 @@ progress::-moz-progress-bar{background:#239581;border-radius:99px}
     announce(review?"Review of visited points opened.":"Review closed.");
   }
   function restart(){
+    if($("resetConfirmation").hidden)return;
     visited.clear();current=null;free=false;review=false;
     render();hotspotButtons[0].focus();
     announce("Exploration reset. No points visited; start again at point 1.");
