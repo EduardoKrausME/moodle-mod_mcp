@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "category": "games",
+  "title": "Quick True or False",
+  "description": "True or false activities with explanatory feedback and formative review. Each example is self-contained HTML.",
+  "examples": [
+    {
+      "id": "verdadeiro-ou-falso-astronomia",
+      "title": "Quick True or False - Astronomy Myths and Facts",
+      "description": "Evaluate twelve statements about the Solar System, stars, eclipses and astronomical observation, with corrections and explanations after each answer.",
+      "howItWorks": "Choose True or False for one statement at a time, read the feedback and continue. Go back to review without repeating attempts, track progress and consult a final summary with explanations.",
+      "subtype": "True or false",
+      "features": [
+        "12 statements",
+        "Explanatory corrections",
+        "Review without repeated answers",
+        "Formative summary and restart"
+      ],
+      "minutes": 7,
+      "path": "game-verdadeiro-ou-falso/mitos-e-fatos-da-astronomia.html",
+      "prompt": "Create a \"Quick True or False\" educational activity for mod_mcp, following the specification `.chatgpt/games/12-verdadeiro-ou-falso.md` and the mechanics of this Astronomy example. Astronomy is only a demonstration topic; do not reuse it automatically.\n\nIn your FIRST response, before writing HTML, CSS, JavaScript, statements, answers, explanations, JSON or calling write tools, ask the teacher exactly: \"What type of content would you like to cover in this activity? Tell me the subject or topic and, if you wish, specify the audience, learning objective and reference materials.\" Wait for the teacher to respond; do not generate the activity before then.\n\nAfter receiving the response, adapt statements and explanations to the chosen content. Ask only essential details such as audience, learning level, question count and whether to shuffle. Avoid ambiguity and subjective statements. Each statement must have one factual answer and an educational explanation that clarifies the reasoning. Review false statements particularly carefully to avoid introducing misconceptions.\n\nDeliver semantically consistent data using the `true_false` contract described in `.chatgpt/games/12-verdadeiro-ou-falso.md`: `title`, `statements` with `id`, `text`, `correct` as a true or false boolean (never a string), and `explanation`, plus `settings.shuffle`. If using a seed, keep the shuffle reproducible. Treat JSON as a proposed authoring contract, not a format that Moodle already interprets automatically.\n\nBuild complete, functional, responsive and accessible HTML with embedded CSS and JavaScript, containing only the activity, without menus, institutional headers, footers, CDNs or external files. Present one statement at a time and large True/False buttons, block double clicks and repeated answers, announce feedback through `aria-live` with contextual explanations, manage focus predictably, allow advancing only after answering and reviewing previous statements without counting another attempt. At completion, show a formative summary with answers and explanations; offer restart and reduced motion. Do not require a timer.\n\nValidate unique IDs, actual booleans, mandatory explanations, long texts, previous answers, restored progress and offline operation without the SDK. Do not assign official grades on the client or treat a local result as Moodle completion. When `MoodleMCP.progress` is available, use only `load()` and `save()` with the returned version, conflict control and the 12 KiB limit. Without an MCP connection, provide HTML ready to copy and paste into the manager. With a connection, follow existing APIs and never publish without explicit teacher approval.\n\nImages are not necessary for this example format; if the teacher requests images, identify the materials used, their sources and alternative text."
+    }
+  ]
+}
