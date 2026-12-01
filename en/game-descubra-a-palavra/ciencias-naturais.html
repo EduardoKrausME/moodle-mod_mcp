@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guess the Word - Natural Sciences</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#29334d;background:#f4f6fc;--ink:#29334d;--muted:#68748e;--accent:#5548c9;--accent-dark:#463aab;--line:#e0e5ef;--panel:#fff;--mint:#13856c;--mint-bg:#e8f7f1;--warn:#98602c;--warn-bg:#fff3e6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;line-height:1.55}
+button,input{font:inherit}.btn{min-height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid #d09a3a;outline-offset:3px}
+main{max-width:970px;margin:auto;padding:34px 22px 50px}
+.eyebrow{font-size:11px;font-weight:850;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin:0 0 9px}
+h1{font-size:clamp(27px,4vw,39px);line-height:1.15;letter-spacing:-.9px;margin:0 0 12px}
+.intro{font-size:14px;color:var(--muted);margin:0 0 21px;max-width:780px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:11px}
+.topbar strong{font-size:14px}.topbar span{font-size:12px;color:var(--muted)}
+.progress{height:10px;border-radius:20px;background:#e4e8f3;overflow:hidden;margin-bottom:22px}
+.progress>span{display:block;width:0;height:100%;background:linear-gradient(90deg,#5b57d5,#2fb79c);transition:width .25s ease}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 10px 30px #2331540c}
+.section-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.section-top h2{font-size:17px;margin:0}
+.pill{font-size:11px;font-weight:820;background:#f0ecff;color:var(--accent);padding:7px 11px;border-radius:99px}
+.hint{background:#f4f3fd;border-radius:13px;padding:17px 19px;margin:17px 0 20px}
+.hint small{display:block;font-size:11px;color:#645a96;font-weight:830;text-transform:uppercase;letter-spacing:.5px}
+.hint p{font-size:16px;font-weight:710;line-height:1.5;margin:7px 0 0}
+.word{display:flex;align-items:end;justify-content:center;gap:5px 7px;flex-wrap:wrap;min-height:88px;padding:10px 2px 18px}
+.word-slot{min-width:clamp(19px,3.4vw,39px);height:50px;display:grid;place-items:center;border-bottom:3px solid #a9b5cf;font-weight:850;font-size:clamp(16px,2.65vw,25px);line-height:1}
+.word-slot.revealed{border-color:#27ac89;color:#13866a;background:#e4f7ee;border-radius:8px 8px 2px 2px}
+.word-slot.uncovered{border-color:var(--accent);color:var(--accent)}
+.word-space{width:17px}.word-separator{font-size:23px;font-weight:800;align-self:center;color:#7c86a1}
+.help-line{font-size:12px;color:var(--muted);text-align:center;margin:0 0 15px}
+.difficulty{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:17px;margin-bottom:18px}
+.difficulty span{font-size:13px;font-weight:700}.mistakes{display:flex;gap:7px}
+.dot{width:23px;height:12px;border-radius:6px;background:#dce2ef}.dot.used{background:#dc8260}
+.keyboard{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:8px}
+.letter{height:48px;border:1px solid #d6dcea;border-radius:10px;color:#394565;background:#fbfcff;cursor:pointer;font-weight:830;min-width:0}
+.letter:hover:not(:disabled){background:#f1eeff;border-color:#998fe7;color:#4c3ac1}
+.letter:disabled{cursor:default;opacity:1}
+.letter.right{background:#e1f5eb;color:#0c7a5f;border-color:#9cd5be}
+.letter.wrong{background:#ffede6;color:#a35e45;border-color:#efc5b4}
+.form-grid{margin-top:22px;padding-top:19px;border-top:1px solid var(--line)}
+.form-grid label{display:block;font-size:13px;font-weight:750;margin-bottom:8px}
+.form-controls{display:flex;gap:10px;flex-wrap:wrap}
+.form-controls input{flex:1 1 230px;min-width:0;padding:12px 14px;border:1px solid #ced6e5;border-radius:11px;color:var(--ink);background:var(--panel)}
+.btn{padding:11px 17px;border:1px solid var(--accent);border-radius:11px;background:var(--accent);color:#fff;font-weight:780;cursor:pointer;font-size:13px}
+.btn:hover:not(:disabled){background:var(--accent-dark)}
+.btn.secondary{background:var(--panel);color:var(--accent)}
+.btn.secondary:hover:not(:disabled){background:#f2efff}
+.btn:disabled{opacity:.48;cursor:not-allowed}
+.feedback{padding:15px 17px;border-radius:12px;margin:19px 0 0;min-height:54px;font-size:13px;background:#eaf0fc;color:#4b5c77}
+.feedback.success{background:var(--mint-bg);color:#126c57}.feedback.warn{background:var(--warn-bg);color:var(--warn)}
+.extra-hint{margin-top:11px;padding:13px 16px;background:#fff7df;border:1px solid #f2d99b;border-radius:12px;color:#71551d;font-size:13px}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.result{padding:19px;border-radius:13px;border:1px solid #c1dfd2;background:#eaf8f1;margin-top:17px}
+.result.missed{background:#fff1e8;border-color:#efc8b1}
+.result h3{margin:0 0 8px;font-size:19px}
+.result p{margin:0 0 6px;font-size:13px}
+.result p:last-child{margin-bottom:0}
+.summary{padding:9px 0}
+.summary h2{font-size:27px;letter-spacing:-.5px;margin:0 0 9px}
+.summary>p{color:var(--muted);font-size:14px;margin:0 0 17px}
+.summary-grid{display:grid;gap:9px;margin:0 0 23px}
+.summary-row{background:#f8f9fd;border:1px solid var(--line);padding:14px 16px;border-radius:11px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.summary-row strong{font-size:14px}.summary-row span{font-size:12px;color:var(--muted)}
+.summary-row .ok{color:#157d64;font-weight:800}.summary-row .miss{color:#ae6442;font-weight:800}
+.note{font-size:11px;color:var(--muted);margin:18px 0 0}
+.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+[hidden]{display:none!important}
+@media(max-width:650px){main{padding:23px 13px 33px}.panel{padding:17px}.keyboard{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.letter{height:45px;font-size:14px}.word{gap:4px;justify-content:center}.word-slot{height:43px;min-width:21px;font-size:17px}.hint{padding:14px}.hint p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#e5eaf7;--muted:#b1bdd5;--accent:#b4a7ff;--accent-dark:#8272e7;--line:#3a4760;--panel:#232d43;--mint:#89e0c2;--mint-bg:#214439;--warn:#ebc095;--warn-bg:#493626}body{background:#141c2b}.hint{background:#35324e}.hint small{color:#b4abe4}.pill{background:#36304e;color:#e0d8ff}.word-slot{border-color:#8291ae}.word-slot.revealed{background:#204b3e;color:#a3ead0}.word-slot.uncovered{color:#d9cfff}.dot{background:#45536d}.dot.used{background:#c37859}.letter{background:#2a354c;color:#f0f2f9;border-color:#45536b}.letter.right{background:#224837;color:#a6ebcf;border-color:#547e6c}.letter.wrong{background:#50362f;color:#ffcdba;border-color:#7e564c}.btn.secondary{background:var(--panel)}.btn.secondary:hover:not(:disabled){background:#383252}.feedback{background:#2d3d55;color:#d5dded}.feedback.success{background:var(--mint-bg);color:#a7ead2}.feedback.warn{background:var(--warn-bg);color:#f3d3b7}.extra-hint{background:#53472a;border-color:#7b6943;color:#f1dfb3}.result{background:#244438;border-color:#456e5b}.result.missed{background:#49352c;border-color:#7b594b}.summary-row{background:#2c3650}.summary-row .ok{color:#8be0bd}.summary-row .miss{color:#efc5a2}}
+</style>
+</head>
+<body>
+<main id="activity">
+ <p class="eyebrow">Word game · Natural Sciences</p>
+ <h1>Guess the Word</h1>
+ <p class="intro">Read the clue and choose letters to reveal the word. You can also type the complete answer, including accents, spaces or hyphens. Each round allows up to six mistakes; repeated letters do not cost another attempt.</p>
+ <div class="topbar">
+  <strong id="step-title">Round 1 of 4</strong>
+  <span id="overall-count">0 of 4 rounds finished</span>
+ </div>
+ <div class="progress" id="overall-progress" role="progressbar" aria-label="Rounds completed" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span id="overall-fill"></span></div>
+ <section class="panel" id="game-panel" aria-label="Current word">
+  <div class="section-top">
+   <h2>What is the word?</h2>
+   <span class="pill" id="round-position">Challenge 1 / 4</span>
+  </div>
+  <div class="hint"><small>Round clue</small><p id="round-hint">Loading...</p></div>
+  <div id="word" class="word" aria-hidden="true"></div>
+  <p id="word-voice" class="visually-hidden">Hidden word.</p>
+  <p class="help-line">Correct letters appear in every matching position; spaces and hyphens remain visible.</p>
+  <div class="difficulty">
+   <span id="remaining-errors">0 of 6 mistakes</span>
+   <div class="mistakes" id="mistake-dots" aria-hidden="true"></div>
+  </div>
+  <div id="keyboard" class="keyboard" role="group" aria-label="Choose a letter"></div>
+  <form id="answer-form" class="form-grid">
+   <label for="answer-input">Or type the complete answer</label>
+   <div class="form-controls">
+    <input id="answer-input" type="text" maxlength="80" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="answer-note" placeholder="Enter the word or phrase" disabled>
+    <button id="answer-button" class="btn" type="submit" disabled>Check answer</button>
+   </div>
+   <p id="answer-note" class="note">Accents are accepted, but matching is accent-insensitive. Repeated answers do not cost another attempt.</p>
+  </form>
+  <div class="toolbar">
+   <button id="hint-button" class="btn secondary" type="button" disabled>Show another clue</button>
+   <span class="note" id="hint-count">0 used</span>
+  </div>
+  <div id="extra-hint" class="extra-hint" hidden></div>
+  <div id="round-result" class="result" hidden>
+   <h3 id="result-title">Round completed</h3>
+   <p id="result-answer"></p>
+   <p id="result-explanation"></p>
+  </div>
+  <div class="toolbar"><button id="next-button" class="btn" type="button" hidden>Next word</button></div>
+ </section>
+ <section id="summary" class="panel summary" hidden aria-labelledby="summary-title">
+  <h2 id="summary-title">Challenge finished!</h2>
+  <p id="summary-score"></p>
+  <div class="summary-grid" id="summary-list"></div>
+  <button id="summary-restart" class="btn" type="button">Play again</button>
+ </section>
+ <div id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true">Preparing the game...</div>
+ <div class="toolbar"><button id="restart" class="btn secondary" type="button">Restart all rounds</button><span class="note">Words discovered: <strong id="score-count">0</strong></span></div>
+ <p class="note">This result is for practice only and does not represent an official Moodle grade or completion.</p>
+</main>
+<script>(function gameEngine(){
+"use strict";
+const gameData={
+ type:"word_guess",title:"Natural Sciences",
+ settings:{maxErrors:6,allowFullAnswer:true},
+ rounds:[
+  {id:"fotossintese",answer:"PHOTOSYNTHESIS",hint:"Process in which plants use light energy to produce organic matter.",extraHint:"It starts with P and contains fourteen letters.",explanation:"Photosynthesis converts light energy into chemical energy; in plants, it uses water and carbon dioxide and typically releases oxygen."},
+  {id:"agua-potavel",answer:"POTABLE WATER",hint:"A term for water that meets quality standards for human consumption.",extraHint:"There are two words. The first has seven letters and starts with P.",explanation:"Potable water is water that is safe to drink according to quality and public health standards."},
+  {id:"micro-organismo",answer:"MICRO-ORGANISM",hint:"A microscopic organism, such as a bacterium or a protozoan.",extraHint:"It is a compound word written with a hyphen in this activity.",explanation:"Micro-organisms include many microscopic living things that play important roles in health, ecosystems and decomposition."},
+  {id:"biodiversidade",answer:"BIODIVERSITY",hint:"The variety of living organisms, genes and ecosystems in a region.",extraHint:"It starts with B and ends in SITY.",explanation:"Biodiversity encompasses genetic, species and ecosystem diversity, as well as relationships among living organisms."}
+ ]
+};
+// BEGIN PURE GAME LOGIC
+function normalize(value){
+ return String(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleUpperCase("en");
+}
+function canonicalAnswer(value){
+ return normalize(value).trim().replace(/\s*-\s*/g,"-").replace(/\s+/g," ");
+}
+function letterKey(value){
+ if(typeof value!=="string")return null;
+ const normalized=normalize(value);
+ return /^[A-Z]$/.test(normalized)?normalized:null;
+}
+function validConfig(data){
+ if(!data||data.type!=="word_guess"||!data.settings||!Number.isInteger(data.settings.maxErrors)||data.settings.maxErrors<2||data.settings.maxErrors>12||data.settings.allowFullAnswer!==true||!Array.isArray(data.rounds)||data.rounds.length<1||data.rounds.length>20)return false;
+ const ids=new Set();
+ for(const round of data.rounds){
+  if(!round||typeof round.id!=="string"||!/^[a-z0-9-]+$/.test(round.id)||ids.has(round.id)||typeof round.answer!=="string"||round.answer.length>45||typeof round.hint!=="string"||!round.hint.trim()||typeof round.extraHint!=="string"||!round.extraHint.trim()||typeof round.explanation!=="string"||!round.explanation.trim())return false;
+  ids.add(round.id);
+  const cleaned=canonicalAnswer(round.answer);
+  if(!/^[A-Z]+(?:[ -][A-Z]+)*$/.test(cleaned)||cleaned.replace(/[^A-Z]/g,"").length<3)return false;
+ }
+ return true;
+}
+function blankState(){
+ return {round:0,guessed:[],errors:0,hintUsed:false,fullGuesses:[],resolved:[],status:"active"};
+}
+function isSolvedByLetters(answer,guessed){
+ return [...answer].every(char=>{
+  const key=letterKey(char);
+  return key===null||guessed.includes(key);
+ });
+}
+function isValidState(state,data){
+ if(!state||!Number.isInteger(state.round)||state.round<0||state.round>=data.rounds.length||!Array.isArray(state.guessed)||!Array.isArray(state.fullGuesses)||!Array.isArray(state.resolved)||!Number.isInteger(state.errors)||state.errors<0||state.errors>data.settings.maxErrors||typeof state.hintUsed!=="boolean"||!["active","solved","missed","summary"].includes(state.status))return false;
+ if(state.guessed.length>26||new Set(state.guessed).size!==state.guessed.length||state.guessed.some(char=>!letterKey(char)||char!==letterKey(char)))return false;
+ if(state.fullGuesses.length>data.settings.maxErrors||new Set(state.fullGuesses).size!==state.fullGuesses.length||state.fullGuesses.some(x=>typeof x!=="string"||x.length>90||!x||x!==canonicalAnswer(x)||!/^[A-Z]+(?:[ -][A-Z]+)*$/.test(x)))return false;
+ if(state.resolved.length>data.rounds.length)return false;
+ if(state.resolved.some((e,i)=>!e||e.id!==data.rounds[i].id||!["solved","missed"].includes(e.outcome)))return false;
+ const answer=data.rounds[state.round].answer;
+ if(state.fullGuesses.includes(canonicalAnswer(answer))||state.errors!==state.guessed.filter(x=>!normalize(answer).includes(x)).length+state.fullGuesses.length)return false;
+ if(state.status==="summary")return state.round===data.rounds.length-1&&state.resolved.length===data.rounds.length;
+ if(state.status==="active"&&isSolvedByLetters(answer,state.guessed))return false;
+ if(state.status==="solved"&&state.errors>=data.settings.maxErrors)return false;
+ if(state.resolved.length!==state.round)return false;
+ if(state.status==="active"&&state.errors>=data.settings.maxErrors)return false;
+ if(state.status==="missed"&&state.errors!==data.settings.maxErrors)return false;
+ return true;
+}
+function updateState(current,action,data){
+ if(action?.type==="restart")return {state:blankState(),changed:true,kind:"neutral",message:"Activity restarted. Choose a letter to begin."};
+ if(!isValidState(current,data))return {state:blankState(),changed:false,kind:"warn",message:"The previous state was invalid and the activity was restarted."};
+ const round=data.rounds[current.round],next={...current,guessed:[...current.guessed],fullGuesses:[...current.fullGuesses],resolved:[...current.resolved]};
+ if(action?.type==="next"){
+  if(!["solved","missed"].includes(current.status))return {state:current,changed:false,kind:"warn",message:"Finish the round before moving on."};
+  next.resolved.push({id:round.id,outcome:current.status});
+  if(current.round===data.rounds.length-1){next.status="summary";return {state:next,changed:true,kind:"success",message:"You finished all rounds."};}
+  next.round++;next.guessed=[];next.errors=0;next.fullGuesses=[];next.hintUsed=false;next.status="active";
+  return {state:next,changed:true,kind:"neutral",message:"New round! Read the clue and choose a letter."};
+ }
+ if(current.status!=="active")return {state:current,changed:false,kind:"warn",message:"This round is already finished. Move on to continue."};
+ if(action?.type==="hint"){
+  if(current.hintUsed)return {state:current,changed:false,kind:"neutral",message:"The additional clue is already visible."};
+  next.hintUsed=true;
+  return {state:next,changed:true,kind:"neutral",message:"Additional clue: "+round.extraHint};
+ }
+ if(action?.type==="letter"){
+  const key=letterKey(action.value);
+  if(!key)return {state:current,changed:false,kind:"warn",message:"Choose a letter from A to Z."};
+  if(next.guessed.includes(key))return {state:current,changed:false,kind:"neutral",message:"You already tried the letter "+key+". It does not count as another mistake."};
+  next.guessed.push(key);
+  if(normalize(round.answer).includes(key)){
+   if(isSolvedByLetters(round.answer,next.guessed)){next.status="solved";return {state:next,changed:true,kind:"success",message:"Word discovered! "+round.explanation};}
+   return {state:next,changed:true,kind:"success",message:"Good choice! Every occurrence of "+key+" has been revealed."};
+  }
+  next.errors++;
+  if(next.errors>=data.settings.maxErrors){next.status="missed";return {state:next,changed:true,kind:"warn",message:"You have run out of attempts. "+round.explanation};}
+  return {state:next,changed:true,kind:"warn",message:"The letter "+key+" is not in the word. You can make "+(data.settings.maxErrors-next.errors)+" more mistakes."};
+ }
+ if(action?.type==="answer"){
+  const attempt=typeof action.value==="string"?canonicalAnswer(action.value):"";
+  if(!attempt||attempt.length>90||!/^[A-Z]+(?:[ -][A-Z]+)*$/.test(attempt)){
+   return {state:current,changed:false,kind:"warn",message:"Enter a valid word or phrase using only letters, spaces and hyphens."};
+  }
+  if(next.fullGuesses.includes(attempt))return {state:current,changed:false,kind:"neutral",message:"You already tried that complete answer. It does not cost another attempt."};
+  if(attempt===canonicalAnswer(round.answer)){
+   next.status="solved";
+   return {state:next,changed:true,kind:"success",message:"Correct answer! "+round.explanation};
+  }
+  next.fullGuesses.push(attempt);
+  next.errors++;
+  if(next.errors>=data.settings.maxErrors){next.status="missed";return {state:next,changed:true,kind:"warn",message:"You have reached the mistake limit. "+round.explanation};}
+  return {state:next,changed:true,kind:"warn",message:"That is not the word yet. You can make "+(data.settings.maxErrors-next.errors)+" more mistakes."};
+ }
+ return {state:current,changed:false,kind:"neutral",message:"Choose a letter or type an answer."};
+}
+// END PURE GAME LOGIC
+const root=document.getElementById("activity");
+const $=id=>document.getElementById(id);
+const keyboard=$("keyboard"),word=$("word"),answerForm=$("answer-form"),answerInput=$("answer-input"),feedback=$("feedback");
+const candidate=window.MoodleMCP?.progress;
+const progress=typeof candidate?.load==="function"&&typeof candidate?.save==="function"?candidate:null;
+const persistenceKey="wordGuessNaturalSciencesV1";
+const controller=new AbortController();
+let current=blankState(),ready=false,disposed=false,versionSnapshot=null,queue=Promise.resolve();
+const abc="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+function element(tag,cls,label){
+ const node=document.createElement(tag);
+ if(cls)node.className=cls;
+ if(label!==undefined)node.textContent=label;
+ return node;
+}
+function announce(message,kind="neutral"){
+ feedback.className="feedback"+(kind==="neutral"?"":" "+kind);
+ feedback.textContent=message;
+}
+function getState(){return {round:current.round,guessed:[...current.guessed],errors:current.errors,hintUsed:current.hintUsed,fullGuesses:[...current.fullGuesses],resolved:current.resolved.map(x=>({...x})),status:current.status};}
+function restoreState(snapshot){
+ if(snapshot?.language!=="en"||!isValidState(snapshot,gameData))return false;
+ current={...snapshot,guessed:[...snapshot.guessed],fullGuesses:[...snapshot.fullGuesses],resolved:snapshot.resolved.map(e=>({...e}))};
+ render();return true;
+}
+function score(){
+ return current.resolved.filter(x=>x.outcome==="solved").length+(current.status==="solved"?1:0);
+}
+function render(){
+ if(disposed)return;
+ const total=gameData.rounds.length;
+ const summary=current.status==="summary";
+ $("game-panel").hidden=summary;
+ $("summary").hidden=!summary;
+ const finishedRounds=current.resolved.length;
+ const overall=summary?total:finishedRounds;
+ $("step-title").textContent=summary?"Activity finished":"Round "+(current.round+1)+" of "+total;
+ $("overall-count").textContent=overall+" of "+total+" rounds finished";
+ $("score-count").textContent=String(current.resolved.filter(x=>x.outcome==="solved").length+(current.status==="solved"?1:0));
+ $("overall-progress").setAttribute("aria-valuenow",String(overall));
+ $("overall-fill").style.width=overall/total*100+"%";
+ if(summary){renderSummary();return;}
+ const item=gameData.rounds[current.round],ended=current.status!=="active";
+ $("round-position").textContent="Challenge "+(current.round+1)+" / "+total;
+ $("round-hint").textContent=item.hint;
+ $("extra-hint").textContent=current.hintUsed?item.extraHint:"";
+ $("extra-hint").hidden=!current.hintUsed;
+ const hintButton=$("hint-button");hintButton.disabled=!ready||current.hintUsed||ended;
+ hintButton.textContent=current.hintUsed?"Additional clue used":"Show another clue";
+ word.replaceChildren();
+ for(const char of item.answer){
+  const key=letterKey(char);
+  if(!key){word.append(element("span",char===" "?"word-space":"word-separator",char===" "?"":char));continue;}
+  const show=ended||current.guessed.includes(key);
+  const slot=element("span","word-slot"+(show?" revealed":"")+(ended&&current.status==="missed"?" uncovered":""),show?char:"");
+  slot.setAttribute("aria-hidden","true");
+  word.append(slot);
+ }
+ const readable=[...item.answer].map(char=>{
+  if(char===" ")return "space";
+  if(char==="-")return "hyphen";
+  return ended||current.guessed.includes(letterKey(char))?char:"blank";
+ }).join(", ");
+ $("word-voice").textContent="Round word: "+readable+".";
+ $("remaining-errors").textContent=current.errors+" of "+gameData.settings.maxErrors+" mistakes";
+ const dots=$("mistake-dots");dots.replaceChildren();
+ for(let i=0;i<gameData.settings.maxErrors;i++){
+  const dot=element("span","dot"+(i<current.errors?" used":""));
+  dot.setAttribute("aria-hidden","true");dots.append(dot);
+ }
+ keyboard.replaceChildren();
+ for(const char of abc){
+  const button=element("button","letter",char);
+  button.type="button";button.dataset.letter=char;
+  const tried=current.guessed.includes(char);
+  if(tried)button.classList.add(normalize(item.answer).includes(char)?"right":"wrong");
+  button.disabled=!ready||tried||ended;
+  button.setAttribute("aria-label","Choose letter "+char+(tried?", already used":""));
+  keyboard.append(button);
+ }
+ answerInput.disabled=!ready||ended;
+ $("answer-button").disabled=!ready||ended;
+ $("round-result").hidden=!ended;
+ $("next-button").hidden=!ended;
+ $("next-button").textContent=current.round===total-1?"View final result":"Next word";
+ if(ended){
+  $("round-result").className="result"+(current.status==="missed"?" missed":"");
+  $("result-title").textContent=current.status==="solved"?"Word discovered!":"Attempts exhausted";
+  $("result-answer").textContent="Answer: "+item.answer;
+  $("result-explanation").textContent=item.explanation;
+ }
+ $("hint-count").textContent=current.hintUsed?"1 used":"0 used";
+}
+function renderSummary(){
+ const good=current.resolved.filter(x=>x.outcome==="solved").length;
+ $("summary-title").textContent="Challenge finished!";
+ $("summary-score").textContent="You discovered "+good+" of "+gameData.rounds.length+" words. Review the answers and try again whenever you like.";
+ const list=$("summary-list");list.replaceChildren();
+ for(const result of current.resolved){
+  const item=gameData.rounds.find(x=>x.id===result.id),row=element("div","summary-row");
+  row.append(element("strong","",item.answer),element("span",result.outcome==="solved"?"Discovered":"Review"));
+  row.lastChild.className=result.outcome==="solved"?"ok":"miss";
+  list.append(row);
+ }
+}
+function saveProgress(){
+ if(!progress||!versionSnapshot||disposed)return;
+ const state={...getState(),language:"en"};
+ queue=queue.then(async()=>{
+  if(disposed||!versionSnapshot)return;
+  const raw=versionSnapshot.data;
+  const others=raw&&typeof raw==="object"&&!Array.isArray(raw)?raw:{};
+  const latest=await progress.save({version:versionSnapshot.version,location:"games/word-guess-sciences",data:{...others,[persistenceKey]:state}});
+  versionSnapshot=latest;
+ }).catch(async()=>{
+  if(disposed)return;
+  try{
+   versionSnapshot=await progress.load();
+   if(versionSnapshot?.data?.[persistenceKey]&&restoreState(versionSnapshot.data[persistenceKey])){
+    announce("Progress changed in another window. The latest saved state was restored.","warn");
+   }else{
+    announce("Progress could not be reconciled; your answers are still available on this page.","warn");
+   }
+  }catch(_){
+   versionSnapshot=null;
+   announce("Progress could not be saved to Moodle. You can continue on this page.","warn");
+  }
+ });
+}
+function handleAction(action){
+ if(!ready||disposed)return;
+ const focused=document.activeElement?.dataset?.letter;
+ const result=updateState(current,action,gameData);
+ if(result.changed){
+  current=result.state;render();saveProgress();
+  if(action.type==="restart"||action.type==="next"){
+   answerInput.value="";
+   if(current.status==="summary")$("summary-restart").focus();
+   else keyboard.querySelector("button:not(:disabled)")?.focus();
+  }else if(current.status==="solved"||current.status==="missed")$("next-button").focus();
+  else if(focused||action.type==="hint")keyboard.querySelector("button:not(:disabled)")?.focus();
+ }
+ announce(result.message,result.kind);
+ if(action.type==="answer"&&result.changed)answerInput.value="";
+}
+function destroy(){
+ disposed=true;controller.abort();
+ keyboard.replaceChildren();
+ word.replaceChildren();
+}
+function init(root,data){
+ if(!root||!validConfig(data)){announce("The game could not start: invalid word data.","warn");return;}
+ render();
+ const begin=async()=>{
+  let message="Read the clue and choose a letter or type the complete answer.";
+  if(progress){
+   try{
+    versionSnapshot=await progress.load();
+    if(versionSnapshot?.data?.[persistenceKey]&&restoreState(versionSnapshot.data[persistenceKey])){
+     message="Your progress was restored. Continue from the saved round.";
+    }
+   }catch(_){message="Moodle synchronization is unavailable; this game works normally in the browser.";}
+  }
+  if(disposed)return;
+  ready=true;render();announce(message);
+ };
+ begin();
+}
+root.addEventListener("click",event=>{
+ const btn=event.target.closest("button");
+ if(!btn||!root.contains(btn))return;
+ if(btn.dataset.letter)handleAction({type:"letter",value:btn.dataset.letter});
+ else if(btn.id==="hint-button")handleAction({type:"hint"});
+ else if(btn.id==="next-button")handleAction({type:"next"});
+ else if(btn.id==="restart"||btn.id==="summary-restart")handleAction({type:"restart"});
+},{signal:controller.signal});
+answerForm.addEventListener("submit",event=>{
+ event.preventDefault();
+ handleAction({type:"answer",value:answerInput.value});
+},{signal:controller.signal});
+window.addEventListener("keydown",event=>{
+ if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||event.isComposing||event.repeat||!ready||current.status!=="active")return;
+ const target=event.target;
+ if(target?.closest?.('input,textarea,select,[contenteditable="true"]'))return;
+ if(event.key.length===1&&letterKey(event.key)){
+  event.preventDefault();
+  handleAction({type:"letter",value:event.key});
+ }
+},{signal:controller.signal});
+window.addEventListener("pagehide",destroy,{once:true,signal:controller.signal});
+init(root,gameData);
+})();</script>
+</body>
+</html>
