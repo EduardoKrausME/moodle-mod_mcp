@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Argument and Evidence Workshop - Horizon Library</title>
+<style>
+:root{color-scheme:light;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#29394f;background:#f4f5f9;--ink:#29394f;--muted:#64758a;--line:#dfe6ed;--violet:#6558a0;--teal:#277b79;--amber:#a56d34}
+*{box-sizing:border-box}body{margin:0;padding:clamp(15px,3vw,42px);background:radial-gradient(ellipse at 82% 0%,#e7e5f7,transparent 44%),#f4f5f9}
+button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,textarea:focus-visible,input:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #d18a37;outline-offset:3px}
+[hidden]{display:none!important}main{max-width:1320px;margin:0 auto}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:850;color:#6256a2}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}
+h1{font-size:clamp(29px,4.1vw,45px);line-height:1.12;letter-spacing:-.045em;margin:9px 0 11px}
+header p{max-width:900px;color:var(--muted);margin:0}
+header svg{width:146px;max-width:20%;flex:none}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:clamp(17px,2.4vw,25px);box-shadow:0 12px 33px #2b355a10;min-width:0}
+.panel h2{font-size:21px;letter-spacing:-.025em;line-height:1.25;margin:4px 0 11px}
+.panel h3{font-size:16px;margin:14px 0 9px}
+.lead{font-size:13px;color:var(--muted);margin:0 0 13px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.progress-group{flex:1 1 275px;max-width:520px}
+.progress-header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;margin-bottom:7px}
+.progress-header strong{color:#31766e;font-size:20px}
+progress{display:block;width:100%;height:11px;border:0;border-radius:99px;background:#e5eaf1}
+progress::-webkit-progress-bar{background:#e5eaf1;border-radius:99px}
+progress::-webkit-progress-value{background:linear-gradient(90deg,#7366b5,#3d9f8c);border-radius:99px;transition:width .25s}
+progress::-moz-progress-bar{background:#3d9f8c;border-radius:99px}
+.btn{min-height:42px;padding:9px 14px;border-radius:10px;border:1px solid #c6d0df;background:#fff;color:#425d8d;font-size:13px;font-weight:820}
+.btn:hover:not(:disabled){background:#f1f4fa}
+.btn.primary{background:#535e9d;border-color:#535e9d;color:#fff}
+.btn.primary:hover:not(:disabled){background:#424e89}
+.btn.danger{color:#98504c;border-color:#e6c0b8}
+.buttons{display:flex;gap:8px;flex-wrap:wrap}
+.overview{margin-bottom:16px}
+.overview h2{font-size:18px;margin-bottom:12px}
+.argument-map{display:block;width:100%;height:auto;border:1px solid #dfe3f3;background:#f9faff;border-radius:14px}
+.map-caption{font-size:12px;color:var(--muted);margin:11px 0 0}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.9fr);gap:16px;align-items:start}
+.work{display:grid;gap:16px;min-width:0}
+.sidebar{display:grid;gap:16px;position:sticky;top:15px}
+.prompt{font-size:14px;background:#f5f7fc;border-left:3px solid #93a0ce;color:#405777;padding:13px 15px;border-radius:0 10px 10px 0;margin:14px 0}
+.field{display:grid;gap:6px;margin:14px 0 0}
+.field label{font-size:12px;font-weight:850;color:#4c617f}
+.control{border:1px solid #bac8dc;border-radius:11px;min-height:44px;width:100%;padding:11px;background:#fff;color:var(--ink)}
+textarea.control{resize:vertical;min-height:95px}
+.field-hint{font-size:12px;color:#697d91;margin:6px 0 0}
+.source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:17px 0 0}
+.source-card{border:1px solid #dbe4ed;border-radius:13px;padding:15px;background:#fafcfe;min-width:0}
+.source-card[data-class=relevant]{border-color:#b6d7c7;background:#f7fcf9}
+.source-card[data-class=fragile]{border-color:#edccad;background:#fffbf4}
+.source-index{font-size:11px;font-weight:850;color:#6b7c92;letter-spacing:.07em;text-transform:uppercase}
+.source-card h3{font-size:15px;line-height:1.32;margin:8px 0}
+.source-card p{font-size:12px;color:#60728a;line-height:1.52;margin:8px 0}
+.source-card .source-origin{font-size:11px;color:#44678a;font-weight:850;margin:10px 0}
+.source-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px}
+.source-actions button{border:1px solid #c7d7db;border-radius:9px;background:#fff;color:#3d6880;min-height:39px;padding:7px 9px;font-size:12px;font-weight:800}
+.source-actions button[data-active=true]{background:#2f7b71;border-color:#2f7b71;color:#fff}
+.source-actions button[data-choice=fragile][data-active=true]{background:#9c6c3b;border-color:#9c6c3b}
+.source-actions button:hover:not(:disabled){filter:brightness(.97)}
+.source-feedback{font-size:12px;line-height:1.5;background:#eef6f5;border-radius:10px;color:#3c6766;padding:11px;margin-top:12px}
+.source-feedback[data-mismatch=true]{background:#fff4e9;color:#835c39}
+.source-feedback strong{display:block;margin-bottom:4px}
+.source-include{margin-top:10px;width:100%;border:1px solid #9fbbc5;border-radius:9px;padding:8px 10px;min-height:38px;background:#fff;color:#2f687e;font-size:12px;font-weight:850}
+.source-include[data-on=true]{background:#e4f2ed;color:#246b59;border-color:#99cbba}
+.class-progress{font-size:12px;color:#61758a;margin:13px 0 0}
+.selected-list{list-style:none;display:grid;gap:10px;padding:0;margin:12px 0}
+.selected-item{border:1px solid #dae6e8;border-radius:12px;padding:13px;background:#fafdfc}
+.selected-head{display:flex;gap:10px;align-items:start;justify-content:space-between}
+.selected-head strong{font-size:13px;line-height:1.35}
+.selected-head small{font-size:11px;color:#607b8c;white-space:nowrap}
+.selected-actions{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 0}
+.selected-actions button{border:1px solid #bfd0da;color:#3c6582;background:#fff;border-radius:8px;min-height:33px;padding:6px 9px;font-size:12px;font-weight:750}
+.selected-item label{display:block;margin:10px 0 5px;font-size:12px;color:#557085;font-weight:800}
+.selected-item input{width:100%;border:1px solid #c1cfdb;border-radius:9px;min-height:41px;padding:9px 10px;color:var(--ink);font-size:12px}
+.selected-item input:focus-visible{outline-offset:2px}
+.selected-empty{font-size:13px;padding:14px;background:#f5f8fa;border:1px dashed #bfcdd8;border-radius:10px;color:#63798c}
+.counter-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.counter-choice{display:block;width:100%;text-align:left;background:#fbfcff;border:1px solid #d9e1eb;border-radius:12px;padding:13px;color:var(--ink)}
+.counter-choice strong{display:block;font-size:13px;line-height:1.34}
+.counter-choice span{display:block;margin-top:6px;color:#64778a;font-size:12px;line-height:1.5}
+.counter-choice[data-selected=true]{background:#edf2fb;border-color:#839bc8;box-shadow:0 0 0 2px #a7bbe343}
+.counter-choice:hover{background:#f2f5fa}
+.feedback-note{background:#f3f6fa;border-radius:11px;color:#4c6880;padding:12px 13px;font-size:12px;margin-top:12px}
+.review-result{margin-top:14px;border:1px solid #d3e5df;border-radius:12px;background:#f4faf6;padding:15px}
+.review-result[data-state=incomplete]{background:#fff9ed;border-color:#e8d2ab}
+.review-result strong{display:block;font-size:15px;color:#2e6e5b}
+.review-result[data-state=incomplete] strong{color:#885d31}
+.review-result ul{padding-left:18px;margin:11px 0 0;color:#4b6976;font-size:12px}
+.review-result li{margin:8px 0;line-height:1.5}
+.checks{display:grid;gap:9px;margin:14px 0}
+.check-item{display:flex;align-items:start;gap:9px;padding:11px 12px;background:#f7f9fd;border:1px solid #e2e9f0;border-radius:10px;font-size:12px;color:#4f677f}
+.check-item input{width:17px;height:17px;accent-color:#2a8475;flex:none;margin:2px 0 0}
+.confirm{border:1px solid #e7c9a5;background:#fff9ee;border-radius:12px;padding:14px;margin-top:15px}
+.confirm p{font-size:13px;color:#805e37;margin:0 0 12px}
+.note{font-size:12px;color:#657689;background:#eef3f9;padding:13px 15px;border-left:3px solid #93a8c1;border-radius:0 9px 9px 0;margin:17px 0 0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;margin:-1px;padding:0;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.sidebar{grid-template-columns:repeat(2,minmax(0,1fr));position:static;align-items:start}}
+@media(max-width:750px){.sidebar{grid-template-columns:1fr}.source-list{grid-template-columns:1fr}.panel{border-radius:15px}}
+@media(max-width:480px){header svg{display:none}.source-actions button{font-size:11px}.buttons{width:100%}.buttons .btn{flex:1}.selected-head{display:block}.selected-head small{display:block;margin-top:5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><span class="eyebrow">Critical thinking lab · Sources and counterarguments</span>
+<h1>Argument and Evidence Workshop</h1>
+<p>A fictional school library is considering extending its opening hours. Develop a thesis, analyze eight records of varying quality, select evidence and respond to a counterargument. The aim is to defend an idea responsibly, not win a contest for points.</p></div>
+<svg viewBox="0 0 154 128" fill="none" role="img" aria-label="Book and three records connected by lines" focusable="false">
+<path d="M23 31q26-13 53 0 25-13 53 0v68q-28-12-53 1-27-13-53-1Z" fill="#e9f2f4" stroke="#829cb7" stroke-width="4"></path>
+<path d="M76 31v69M38 48h24M38 60h22M91 48h23M91 60h23" stroke="#a9bccf" stroke-width="3" stroke-linecap="round"></path>
+<circle cx="76" cy="17" r="9" fill="#d8bfec" stroke="#856fb8" stroke-width="3"></circle>
+<path d="M76 25v10m-28 72-15 11m82-11 15 11" stroke="#856fb8" stroke-width="3"></path>
+<circle cx="27" cy="119" r="6" fill="#83bfad"></circle><circle cx="135" cy="119" r="6" fill="#83bfad"></circle>
+</svg>
+</header>
+<section class="panel toolbar" aria-label="Argument development progress">
+<div class="progress-group">
+<div class="progress-header"><span id="progressLabel">0 of 5 components developed</span><strong id="progressPercent">0%</strong></div>
+<progress id="progress" max="5" value="0" aria-label="Argument components developed"></progress>
+</div>
+<div class="buttons"><button class="btn" type="button" id="reset">Reset workshop</button></div>
+</section>
+<section class="panel overview" aria-labelledby="diagramHeading">
+<div class="eyebrow">Structure in progress</div>
+<h2 id="diagramHeading">Your argument map</h2>
+<svg class="argument-map" id="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 174" role="img" aria-labelledby="diagramTitle diagramDesc" focusable="false">
+<title id="diagramTitle">Thesis, evidence, counterargument and response</title>
+<desc id="diagramDesc">Dynamic diagram with four components: written thesis, selected evidence, examined counterargument and reasoned response.</desc>
+<g id="diagramLayer"></g>
+</svg>
+<p class="map-caption">The diagram shows which parts of the argument have been developed; it does not certify the quality or truth of the ideas.</p>
+</section>
+<div class="layout">
+<div class="work">
+<section class="panel" aria-labelledby="thesisHeading">
+<div class="eyebrow">1 · Formulation</div>
+<h2 id="thesisHeading">What is your thesis?</h2>
+<p class="lead">A thesis is a position that can be debated. Define your proposal for the library's opening hours and provide a condition or initial justification.</p>
+<p class="prompt">Guiding question: should Horizon Library stay open later on some days of the week? Under what conditions?</p>
+<div class="field"><label for="thesis">Write your thesis in your own words</label><textarea id="thesis" class="control" maxlength="500" placeholder="I argue that the library should stay open later two days a week, provided that..."></textarea></div>
+<p class="field-hint">A clear formulation usually identifies the proposal, its conditions and the reason for it.</p>
+</section>
+<section class="panel" aria-labelledby="sourcesHeading">
+<div class="eyebrow">2 · Source investigation</div>
+<h2 id="sourcesHeading">What actually supports a claim?</h2>
+<p class="lead">Classify each card as a <strong>relevant source for analyzing the problem</strong> or a <strong>weak claim</strong>. A relevant source need not favor your thesis: costs and limitations also matter. Tap the selected classification again to clear it and reconsider your analysis. All data below are fictional.</p>
+<p id="classificationProgress" class="class-progress">0 of 8 cards classified</p>
+<ul id="sourceList" class="source-list"></ul>
+</section>
+<section class="panel" aria-labelledby="supportHeading">
+<div class="eyebrow">3 · Building your justification</div>
+<h2 id="supportHeading">Select and organize your evidence</h2>
+<p class="lead">Use up to four sources classified as relevant. Then rearrange them and explain how each relates to your thesis; quoting a number without explaining its limitations does not constitute a complete justification.</p>
+<ol id="selectedList" class="selected-list"></ol>
+<p class="selected-empty" id="selectedEmpty">No sources included yet. Classify a card and select “Use in argument”.</p>
+</section>
+</div>
+<div class="sidebar">
+<section class="panel" aria-labelledby="counterHeading">
+<div class="eyebrow">4 · Counterargument analysis</div>
+<h2 id="counterHeading">Which objection deserves a response?</h2>
+<p class="lead">Choose a counterargument someone might raise. A good response considers its strength and limitations. When you switch objections, the analysis and response are kept separately for each option; tap the selected option again to deselect it.</p>
+<div id="counterList" class="counter-list" role="group" aria-label="Three possible counterarguments"></div>
+<p id="counterAdvice" class="feedback-note">Select an objection to guide your analysis.</p>
+<div class="field"><label for="counterAnalysis">What makes this counterargument important?</label><textarea id="counterAnalysis" class="control" maxlength="400" aria-describedby="counterAdvice" placeholder="This objection needs to be considered because..."></textarea></div>
+</section>
+<section class="panel" aria-labelledby="replyHeading">
+<div class="eyebrow">5 · Reasoned response</div>
+<h2 id="replyHeading">How would you respond?</h2>
+<p class="lead">Respond to the counterargument, acknowledging uncertainty and relating your thesis to the selected sources. Avoid presenting synthetic data as real facts.</p>
+<div class="field"><label for="rebuttal">My response to the counterargument</label><textarea id="rebuttal" class="control" maxlength="950" placeholder="This problem is relevant, but the records suggest... It would still be necessary to verify..."></textarea></div>
+</section>
+<section class="panel" aria-labelledby="qualityHeading">
+<div class="eyebrow">Review your reasoning</div>
+<h2 id="qualityHeading">Check the limits of your argument</h2>
+<p class="lead">Mark the checks you have actually performed. Automated feedback checks whether components are present, how they are organized and whether sources match the classification key for this fictional case, but does not interpret the merits of your writing.</p>
+<div class="checks">
+<label class="check-item"><input id="checkScope" type="checkbox">My thesis defines what I propose and for whom.</label>
+<label class="check-item"><input id="checkLimits" type="checkbox">I acknowledged source limitations and avoided generalizations.</label>
+<label class="check-item"><input id="checkCounter" type="checkbox">I responded to the objection without misrepresenting the opposing position.</label>
+</div>
+<button class="btn primary" id="review" type="button">Review my argument</button>
+<div class="review-result" id="reviewResult" role="status" aria-live="polite" hidden>
+<strong id="reviewTitle" tabindex="-1"></strong>
+<ul id="reviewIssues"></ul>
+</div>
+</section>
+</div>
+</div>
+<div class="confirm" id="resetConfirmation" role="group" aria-label="Confirm reset" hidden>
+<p>Resetting will clear the thesis, classifications, selected sources, justifications and responses on this page. Do you want to continue?</p>
+<div class="buttons"><button class="btn" id="cancelReset" type="button">Cancel</button><button class="btn danger" id="confirmReset" type="button">Yes, reset</button></div>
+</div>
+<p class="note">All people, surveys, records, figures and situations are fictional. Well-documented sources may contain biases and limitations; there is no automatic verification of the truth of the thesis or written text. The activity does not save data or grades in Moodle, and changes disappear when the page is reloaded.</p>
+<div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+</main>
+<script>
+(function () {
+  "use strict";
+  const sources=[
+    {id:"survey",title:"Voluntary student survey",origin:"Fictional questionnaire · 42 of 60 responses",category:"relevant",direction:"support",
+      body:"Of 60 voluntary responses collected at the school, 42 participants expressed interest in extended opening hours.",
+      feedback:"This is an identifiable record with a calculable proportion, but the voluntary sample does not necessarily represent the entire school community."},
+    {id:"attendance",title:"Pilot project visit count",origin:"Fictional record · three sessions",category:"relevant",direction:"support",
+      body:"During three trial afternoons, staff recorded 27, 31 and 29 entries to the library after regular opening hours.",
+      feedback:"The series documents interest during the pilot, but three sessions do not establish stable demand or demonstrate improved learning."},
+    {id:"cost",title:"Estimated cost of extended hours",origin:"Fictional spreadsheet · administrative team",category:"relevant",direction:"caution",
+      body:"An internal estimate indicates an additional cost of 360 monetary units per week to keep the library open two evenings.",
+      feedback:"The estimate is relevant even if it contradicts part of the thesis. Assumptions, funding availability and unforeseen costs need to be checked."},
+    {id:"transport",title:"Interviews about travel",origin:"Fictional interviews · 18 of 30 people",category:"relevant",direction:"caution",
+      body:"In 30 interviews, 18 students reported relying on the last public transport service to leave school.",
+      feedback:"The record identifies an access and safety constraint that needs consideration; it does not automatically describe all students."},
+    {id:"anecdote",title:"An individual success story",origin:"Fictional testimony · one student",category:"fragile",direction:"support",
+      body:"One person claims that studying later helped improve their organization, without presenting other measurements.",
+      feedback:"The account may inspire questions, but one isolated case does not establish that extended hours will have the same effect across the community."},
+    {id:"everyone",title:"A claim of unanimity",origin:"Informal message · no survey",category:"fragile",direction:"support",
+      body:"A post says all students want longer opening hours without citing a survey, period or sample.",
+      feedback:"The term 'all' is a generalization without a verifiable record. It cannot be treated as community data."},
+    {id:"pattern",title:"Association between visits and assignment submissions",origin:"Fictional records · preliminary observation",category:"relevant",direction:"mixed",
+      body:"In a small group, more frequent library visits coincided with more frequent on-time assignment submissions.",
+      feedback:"The observed association can be studied, but it does not establish that visits caused the submissions; other factors may influence the outcome."},
+    {id:"promise",title:"A prediction without a method",origin:"Fictional poster · unidentified author",category:"fragile",direction:"support",
+      body:"A poster promises that opening 24 hours a day will increase grades by 40%, without presenting a method, data or source.",
+      feedback:"The numerical prediction provides no basis, population or procedure. It should be questioned before being included in any argument."}
+  ];
+  const objections=[
+    {id:"budget",title:"Cost and available staff",body:"Extended hours may divert resources from other needs and require additional staff.",
+      focus:"What estimates, limits and funding conditions should be presented?"},
+    {id:"access",title:"Transport, safety and inequality",body:"Some students may be unable to benefit from evening hours because of transport or safety constraints.",
+      focus:"How can the proposal avoid worsening inequality of access?"},
+    {id:"alternatives",title:"Less costly alternatives exist",body:"Digital libraries, extended lending or occasional sessions may achieve similar goals with a different structure.",
+      focus:"What concrete value do additional opening hours offer that other options cannot guarantee?"}
+  ];
+  const initial=()=>({thesis:"",classifications:{},selected:[],connections:{},counter:null,counterAnalysis:"",rebuttal:"",drafts:{},
+    checks:{scope:false,limits:false,counter:false}});
+  let state=initial();
+  const $=id=>document.getElementById(id);
+  const sourceById=new Map(sources.map(s=>[s.id,s]));
+  const objectionById=new Map(objections.map(o=>[o.id,o]));
+  const sourceButtons=new Map(),selectedButtons=new Map(),objectionButtons=new Map();
+  const clean=value=>String(value??"").trim().replace(/\s+/g," ");
+  function elem(tag,className,value){
+    const el=document.createElement(tag);
+    if(className)el.className=className;
+    if(value!==undefined)el.textContent=value;
+    return el;
+  }
+  function notify(message){$("announcer").textContent=message;}
+  function invalidateReview(){$("reviewResult").hidden=true;}
+  function requireRecheck(key){
+    if(!state.checks[key])return;
+    state.checks[key]=false;
+    const ids={scope:"checkScope",limits:"checkLimits",counter:"checkCounter"};
+    $(ids[key]).checked=false;
+  }
+  function classifiedCount(){return Object.keys(state.classifications).length;}
+  function qualityLinks(){return state.selected.filter(id=>clean(state.connections[id]).length>=18);}
+  function milestones(){
+    return [
+      clean(state.thesis).length>=25,
+      classifiedCount()>=5,
+      qualityLinks().length>=2,
+      !!state.counter&&clean(state.counterAnalysis).length>=20,
+      !!state.counter&&clean(state.counterAnalysis).length>=20&&clean(state.rebuttal).length>=60
+    ];
+  }
+  function overview(){
+    const achieved=milestones().filter(Boolean).length;
+    $("progress").value=achieved;
+    $("progressLabel").textContent=achieved+" de 5 components developed";
+    $("progressPercent").textContent=Math.round(achieved/5*100)+"%";
+    $("classificationProgress").textContent=classifiedCount()+" of "+sources.length+" cards classified. "+state.selected.length+" selected for the justification.";
+    drawDiagram();
+  }
+  function drawDiagram(){
+    const ns="http://www.w3.org/2000/svg",layer=$("diagramLayer");
+    const svg=(tag,attrs,label)=>{
+      const el=document.createElementNS(ns,tag);
+      for(const [k,v] of Object.entries(attrs||{}))el.setAttribute(k,String(v));
+      if(label!==undefined)el.textContent=label;
+      return el;
+    };
+    layer.replaceChildren();
+    const nodes=[
+      {title:"THESIS",sub:clean(state.thesis).length>=25?"Text drafted":"Awaiting your thesis",filled:clean(state.thesis).length>=25},
+      {title:"EVIDENCE",sub:state.selected.length+" selected",filled:qualityLinks().length>=2},
+      {title:"COUNTERARGUMENT",sub:state.counter?"Objection chosen":"No counterargument",filled:!!state.counter&&clean(state.counterAnalysis).length>=20},
+      {title:"RESPONSE",sub:clean(state.rebuttal).length>=60?"Response drafted":"Awaiting response",filled:clean(state.rebuttal).length>=60}
+    ];
+    for(let i=0;i<nodes.length;i++){
+      const x=14+i*232,y=31;
+      if(i>0){
+        layer.appendChild(svg("path",{d:"M "+(x-33)+" 84 H "+(x-10),stroke:"#a5b5d3","stroke-width":3,fill:"none","stroke-linecap":"round"}));
+        layer.appendChild(svg("path",{d:"m "+(x-17)+" 78 7 6 -7 6",stroke:"#a5b5d3","stroke-width":3,fill:"none","stroke-linecap":"round","stroke-linejoin":"round"}));
+      }
+      layer.appendChild(svg("rect",{x,y,width:203,height:110,rx:13,fill:nodes[i].filled?"#edf8f3":"#f0f3fa",stroke:nodes[i].filled?"#77b6a2":"#a9b5d6","stroke-width":2}));
+      layer.appendChild(svg("circle",{cx:x+24,cy:y+30,r:12,fill:nodes[i].filled?"#318b74":"#bdc8dc"}));
+      layer.appendChild(svg("text",{x:x+24,y:y+35,"text-anchor":"middle",fill:"#fff","font-size":13,"font-weight":800},nodes[i].filled?"✓":String(i+1)));
+      layer.appendChild(svg("text",{x:x+44,y:y+34,fill:"#3b5881","font-size":13,"font-weight":850},nodes[i].title));
+      layer.appendChild(svg("text",{x:x+15,y:y+77,fill:"#657b91","font-size":12},nodes[i].sub));
+    }
+    $("diagramDesc").textContent="Diagram with four components. "+nodes.map(n=>n.title+": "+n.sub).join("; ")+".";
+  }
+  function classify(id,category){
+    const card=sourceById.get(id);
+    if(!card||!["relevant","fragile"].includes(category))return;
+    const former=state.classifications[id];
+    const cleared=former===category;
+    if(cleared)delete state.classifications[id];
+    else state.classifications[id]=category;
+    if(cleared||category==="fragile")state.selected=state.selected.filter(key=>key!==id);
+    requireRecheck("limits");invalidateReview();renderSources();renderSelected();overview();
+    sourceButtons.get(id+"-"+category)?.focus();
+    notify(card.title+(cleared
+      ?": classification cleared. You can analyze the source again."
+      :": classification recorded. "+(card.category===category?"You identified the source's limitation. ":"Review the context and type of evidence. ")+card.feedback));
+  }
+  function toggleSelected(id){
+    if(state.classifications[id]!=="relevant"){notify("First classify the card as a relevant source.");return;}
+    const pos=state.selected.indexOf(id);
+    if(pos>=0)state.selected.splice(pos,1);
+    else{
+      if(state.selected.length>=4){notify("The limit of four selected sources has been reached. Remove one first.");return;}
+      state.selected.push(id);
+    }
+    requireRecheck("limits");invalidateReview();renderSources();renderSelected();overview();
+    sourceButtons.get(id+"-include")?.focus();
+    notify(sourceById.get(id).title+(pos>=0?" removed from the justification.":" included in the justification. Explain how it relates to the thesis."));
+  }
+  function renderSources(){
+    const list=$("sourceList");list.replaceChildren();sourceButtons.clear();
+    sources.forEach((source,index)=>{
+      const category=state.classifications[source.id]||"",li=elem("li","source-card");
+      li.dataset.class=category||"unclassified";
+      li.append(elem("span","source-index","Source "+String(index+1).padStart(2,"0")),elem("h3","",source.title),
+        elem("p","source-origin",source.origin),elem("p","",source.body));
+      const actions=elem("div","source-actions");
+      for(const choice of ["relevant","fragile"]){
+        const button=elem("button","",choice==="relevant"?"Relevant source":"Weak claim");
+        button.type="button";button.dataset.choice=choice;button.dataset.active=String(category===choice);
+        button.setAttribute("aria-pressed",String(category===choice));
+        button.setAttribute("aria-label",(choice==="relevant"?"Classify as a relevant source: ":"Classify as a weak claim: ")+source.title);
+        button.addEventListener("click",()=>classify(source.id,choice));
+        actions.appendChild(button);sourceButtons.set(source.id+"-"+choice,button);
+      }
+      li.appendChild(actions);
+      if(category){
+        const feedback=elem("div","source-feedback");
+        feedback.dataset.mismatch=String(category!==source.category);
+        feedback.append(elem("strong","",category===source.category?"Reading consistent with the record":"Consider reviewing your judgment"),elem("span","",source.feedback));
+        li.appendChild(feedback);
+      }
+      if(category==="relevant"){
+        const included=state.selected.includes(source.id);
+        const include=elem("button","source-include",included?"Remove from justification":"Use in argument");
+        include.type="button";include.dataset.on=String(included);
+        include.setAttribute("aria-pressed",String(included));
+        include.setAttribute("aria-label",(included?"Remove ":"Include ")+source.title+" in the justification");
+        include.addEventListener("click",()=>toggleSelected(source.id));
+        li.appendChild(include);sourceButtons.set(source.id+"-include",include);
+      }
+      list.appendChild(li);
+    });
+  }
+  function moveSelected(id,direction){
+    const old=state.selected.indexOf(id),next=old+direction;
+    if(old<0||next<0||next>=state.selected.length)return;
+    state.selected.splice(old,1);
+    state.selected.splice(next,0,id);
+    requireRecheck("limits");invalidateReview();renderSelected();overview();
+    selectedButtons.get(id)?.focus();
+    notify(sourceById.get(id).title+" moved to position "+(next+1)+" in the argument.");
+  }
+  function renderSelected(){
+    const list=$("selectedList");list.replaceChildren();selectedButtons.clear();
+    $("selectedEmpty").hidden=state.selected.length>0;
+    state.selected.forEach((id,index)=>{
+      const source=sourceById.get(id),li=elem("li","selected-item");
+      const head=elem("div","selected-head");
+      head.append(elem("strong","",source.title),elem("small","", "Evidence "+(index+1)+" of "+state.selected.length));
+      li.appendChild(head);
+      const controls=elem("div","selected-actions");
+      const up=elem("button","","↑ Up"),down=elem("button","","↓ Down"),remove=elem("button","","Remove");
+      up.type="button";down.type="button";remove.type="button";
+      up.disabled=index===0;down.disabled=index===state.selected.length-1;
+      up.setAttribute("aria-label","Move up: "+source.title);
+      down.setAttribute("aria-label","Move down: "+source.title);
+      remove.setAttribute("aria-label","Remove "+source.title);
+      up.addEventListener("click",()=>moveSelected(id,-1));
+      down.addEventListener("click",()=>moveSelected(id,1));
+      remove.addEventListener("click",()=>toggleSelected(id));
+      controls.append(up,down,remove);li.appendChild(controls);
+      const label=elem("label","", "Why does this source relate to your thesis?");
+      const input=elem("input");
+      input.type="text";input.maxLength=180;input.value=state.connections[id]||"";
+      input.setAttribute("aria-label","Relationship of source "+source.title+" to your thesis");
+      input.addEventListener("input",()=>{
+        state.connections[id]=input.value;
+        requireRecheck("limits");invalidateReview();overview();
+      });
+      label.appendChild(input);li.appendChild(label);
+      input.addEventListener("keydown",event=>{
+        if(!event.altKey||!["ArrowUp","ArrowDown"].includes(event.key))return;
+        event.preventDefault();moveSelected(id,event.key==="ArrowUp"?-1:1);
+      });
+      list.appendChild(li);selectedButtons.set(id,input);
+    });
+  }
+  function chooseCounter(id){
+    const old=state.counter;
+    const next=old===id?null:id;
+    const oldKey=old||"unassigned";
+    state.drafts[oldKey]={analysis:state.counterAnalysis,rebuttal:state.rebuttal};
+    state.counter=next;
+    const draft=state.drafts[next||"unassigned"]||{analysis:"",rebuttal:""};
+    state.counterAnalysis=draft.analysis;
+    state.rebuttal=draft.rebuttal;
+    requireRecheck("counter");
+    $("counterAnalysis").value=state.counterAnalysis;
+    $("rebuttal").value=state.rebuttal;
+    invalidateReview();renderCounter();overview();
+    objectionButtons.get(id)?.focus();
+    notify(next
+      ?"Counterargument selected: "+objectionById.get(next).title+". "+objectionById.get(next).focus
+        +" The analysis and response for this counterargument have been restored without reusing text from another objection."
+      :"Counterargument deselected. Drafts have been preserved for a future selection.");
+  }
+  function renderCounter(){
+    const root=$("counterList");root.replaceChildren();objectionButtons.clear();
+    for(const objection of objections){
+      const button=elem("button","counter-choice");
+      button.type="button";button.dataset.selected=String(state.counter===objection.id);
+      button.setAttribute("aria-pressed",String(state.counter===objection.id));
+      button.setAttribute("aria-label","Select counterargument: "+objection.title);
+      button.append(elem("strong","",objection.title),elem("span","",objection.body));
+      button.addEventListener("click",()=>chooseCounter(objection.id));
+      root.appendChild(button);objectionButtons.set(objection.id,button);
+    }
+    $("counterAdvice").textContent=state.counter?objectionById.get(state.counter).focus:"Select an objection to guide your analysis.";
+  }
+  function reviewArgument(){
+    const issues=[];
+    if(clean(state.thesis).length<25)issues.push("Thesis: formulate a more specific, contextualized position with at least 25 characters.");
+    if(classifiedCount()<5)issues.push("Sources: examine and classify at least five records before completing your investigation.");
+    for(const source of sources){
+      const category=state.classifications[source.id];
+      if(category&&category!==source.category){
+        issues.push("Classification: review '"+source.title+"'. "+source.feedback);
+      }
+    }
+    const strong=state.selected.filter(id=>sourceById.get(id).category==="relevant");
+    if(state.selected.length<2)issues.push("Selection: include at least two sources in the justification.");
+    if(strong.length<2)issues.push("Source quality: at least two selected pieces of evidence need an identifiable documentary basis.");
+    for(const id of state.selected){
+      const src=sourceById.get(id);
+      if(src.category==="fragile")issues.push("Review '"+src.title+"': "+src.feedback);
+      if(clean(state.connections[id]).length<18)issues.push("Connection: explain more precisely how '"+src.title+"' relates to the thesis.");
+      if(src.direction!=="support")issues.push("Caution: '"+src.title+"' presents constraints or ambiguous results; do not automatically treat it as support for the thesis.");
+    }
+    if(!state.counter)issues.push("Counterargument: choose an objection relevant to your proposal. The response can only be linked to a selected counterargument.");
+    if(clean(state.counterAnalysis).length<20)issues.push("Analysis: explain why the counterargument deserves consideration.");
+    if(clean(state.rebuttal).length<60)issues.push("Response: develop a response of at least 60 characters with reasons and limitations.");
+    if(!state.checks.scope)issues.push("Self-assessment: check whether your thesis is clearly defined.");
+    if(!state.checks.limits)issues.push("Self-assessment: check whether the sources were interpreted without undue generalization.");
+    if(!state.checks.counter)issues.push("Self-assessment: check whether you responded to the opposing position without misrepresenting it.");
+    const completed=milestones().every(Boolean);
+    const result=$("reviewResult"),list=$("reviewIssues");
+    list.replaceChildren();
+    if(issues.length===0&&completed){
+      result.dataset.state="complete";
+      $("reviewTitle").textContent="Argument structure complete for human review";
+      list.appendChild(elem("li","","You filled in the components, compared the sources with the classification key for this fictional case and marked the requested checks. Reread the content: this tool does not assess truth, semantic coherence or validity of conclusions."));
+    }else{
+      result.dataset.state="incomplete";
+      $("reviewTitle").textContent=issues.length+" item(s) to review";
+      issues.forEach(issue=>list.appendChild(elem("li","",issue)));
+    }
+    result.hidden=false;$("reviewTitle").focus();
+    notify("Review completed: "+(issues.length?issues.length+" recommendations for improvement.":"structure filled in; review the quality of the argument with a teacher or peers."));
+  }
+  function renderAll(){
+    $("thesis").value=state.thesis;$("counterAnalysis").value=state.counterAnalysis;$("rebuttal").value=state.rebuttal;
+    $("checkScope").checked=state.checks.scope;$("checkLimits").checked=state.checks.limits;$("checkCounter").checked=state.checks.counter;
+    renderSources();renderSelected();renderCounter();overview();invalidateReview();
+    $("resetConfirmation").hidden=true;
+  }
+  function reset(){
+    state=initial();renderAll();$("thesis").focus();
+    notify("Workshop reset. The thesis, sources, arguments and review have been cleared.");
+  }
+  $("thesis").addEventListener("input",()=>{state.thesis=$("thesis").value;requireRecheck("scope");invalidateReview();overview();});
+  $("counterAnalysis").addEventListener("input",()=>{state.counterAnalysis=$("counterAnalysis").value;requireRecheck("counter");invalidateReview();overview();});
+  $("rebuttal").addEventListener("input",()=>{state.rebuttal=$("rebuttal").value;requireRecheck("counter");invalidateReview();overview();});
+  [["checkScope","scope"],["checkLimits","limits"],["checkCounter","counter"]].forEach(([id,key])=>{
+    $(id).addEventListener("change",()=>{
+      state.checks[key]=$(id).checked;invalidateReview();overview();
+    });
+  });
+  $("review").addEventListener("click",reviewArgument);
+  $("reset").addEventListener("click",()=>{
+    $("resetConfirmation").hidden=false;$("cancelReset").focus();
+    notify("Confirm or cancel the workshop reset.");
+  });
+  $("cancelReset").addEventListener("click",()=>{
+    $("resetConfirmation").hidden=true;$("reset").focus();notify("Reset canceled.");
+  });
+  $("confirmReset").addEventListener("click",reset);
+  renderAll();
+})();
+</script>
+</body>
+</html>
