@@ -131,7 +131,7 @@ textarea.control{resize:vertical;min-height:95px}
 <desc id="diagramDesc">Dynamic diagram with four components: written thesis, selected evidence, examined counterargument and reasoned response.</desc>
 <g id="diagramLayer"></g>
 </svg>
-<p class="map-caption">The diagram shows which parts of the argument have been developed; it does not certify the quality or truth of the ideas.</p>
+<p class="map-caption">The diagram shows structural milestones: a thesis of at least 25 characters, at least two evidence links of 18 characters each, a selected objection with analysis of at least 20 characters, and a linked response of at least 60 characters. The fifth progress component requires at least five source classifications. These checks do not certify the quality or truth of the ideas.</p>
 </section>
 <div class="layout">
 <div class="work">
@@ -141,7 +141,7 @@ textarea.control{resize:vertical;min-height:95px}
 <p class="lead">A thesis is a position that can be debated. Define your proposal for the library's opening hours and provide a condition or initial justification.</p>
 <p class="prompt">Guiding question: should Horizon Library stay open later on some days of the week? Under what conditions?</p>
 <div class="field"><label for="thesis">Write your thesis in your own words</label><textarea id="thesis" class="control" maxlength="500" placeholder="I argue that the library should stay open later two days a week, provided that..."></textarea></div>
-<p class="field-hint">A clear formulation usually identifies the proposal, its conditions and the reason for it.</p>
+<p class="field-hint">A clear formulation usually identifies the proposal, its conditions and the reason for it. The progress indicator uses minimum text lengths as structural checks only, not as evidence of quality.</p>
 </section>
 <section class="panel" aria-labelledby="sourcesHeading">
 <div class="eyebrow">2 · Source investigation</div>
@@ -249,7 +249,7 @@ textarea.control{resize:vertical;min-height:95px}
     return el;
   }
   function notify(message){$("announcer").textContent=message;}
-  function invalidateReview(){$("reviewResult").hidden=true;}
+  function invalidateReview(){$("reviewResult").hidden=true;$("resetConfirmation").hidden=true;}
   function requireRecheck(key){
     if(!state.checks[key])return;
     state.checks[key]=false;
@@ -270,7 +270,7 @@ textarea.control{resize:vertical;min-height:95px}
   function overview(){
     const achieved=milestones().filter(Boolean).length;
     $("progress").value=achieved;
-    $("progressLabel").textContent=achieved+" de 5 components developed";
+    $("progressLabel").textContent=achieved+" of 5 components developed";
     $("progressPercent").textContent=Math.round(achieved/5*100)+"%";
     $("classificationProgress").textContent=classifiedCount()+" of "+sources.length+" cards classified. "+state.selected.length+" selected for the justification.";
     drawDiagram();
@@ -288,7 +288,7 @@ textarea.control{resize:vertical;min-height:95px}
       {title:"THESIS",sub:clean(state.thesis).length>=25?"Text drafted":"Awaiting your thesis",filled:clean(state.thesis).length>=25},
       {title:"EVIDENCE",sub:state.selected.length+" selected",filled:qualityLinks().length>=2},
       {title:"COUNTERARGUMENT",sub:state.counter?"Objection chosen":"No counterargument",filled:!!state.counter&&clean(state.counterAnalysis).length>=20},
-      {title:"RESPONSE",sub:clean(state.rebuttal).length>=60?"Response drafted":"Awaiting response",filled:clean(state.rebuttal).length>=60}
+      {title:"RESPONSE",sub:milestones()[4]?"Response drafted":"Awaiting linked response",filled:milestones()[4]}
     ];
     for(let i=0;i<nodes.length;i++){
       const x=14+i*232,y=31;
@@ -316,7 +316,7 @@ textarea.control{resize:vertical;min-height:95px}
     sourceButtons.get(id+"-"+category)?.focus();
     notify(card.title+(cleared
       ?": classification cleared. You can analyze the source again."
-      :": classification recorded. "+(card.category===category?"You identified the source's limitation. ":"Review the context and type of evidence. ")+card.feedback));
+      :": classification recorded. "+(card.category===category?"Your classification matches the key for this fictional case. ":"Review the context and type of evidence. ")+card.feedback));
   }
   function toggleSelected(id){
     if(state.classifications[id]!=="relevant"){notify("First classify the card as a relevant source.");return;}
@@ -366,6 +366,7 @@ textarea.control{resize:vertical;min-height:95px}
     });
   }
   function moveSelected(id,direction){
+    if(direction!==-1&&direction!==1)return;
     const old=state.selected.indexOf(id),next=old+direction;
     if(old<0||next<0||next>=state.selected.length)return;
     state.selected.splice(old,1);
@@ -410,6 +411,7 @@ textarea.control{resize:vertical;min-height:95px}
     });
   }
   function chooseCounter(id){
+    if(!objectionById.has(id))return;
     const old=state.counter;
     const next=old===id?null:id;
     const oldKey=old||"unassigned";
@@ -475,7 +477,7 @@ textarea.control{resize:vertical;min-height:95px}
       list.appendChild(elem("li","","You filled in the components, compared the sources with the classification key for this fictional case and marked the requested checks. Reread the content: this tool does not assess truth, semantic coherence or validity of conclusions."));
     }else{
       result.dataset.state="incomplete";
-      $("reviewTitle").textContent=issues.length+" item(s) to review";
+      $("reviewTitle").textContent=issues.length+(issues.length===1?" item to review":" items to review");
       issues.forEach(issue=>list.appendChild(elem("li","",issue)));
     }
     result.hidden=false;$("reviewTitle").focus();
@@ -488,10 +490,11 @@ textarea.control{resize:vertical;min-height:95px}
     $("resetConfirmation").hidden=true;
   }
   function reset(){
+    if($("resetConfirmation").hidden)return;
     state=initial();renderAll();$("thesis").focus();
     notify("Workshop reset. The thesis, sources, arguments and review have been cleared.");
   }
-  $("thesis").addEventListener("input",()=>{state.thesis=$("thesis").value;requireRecheck("scope");invalidateReview();overview();});
+  $("thesis").addEventListener("input",()=>{state.thesis=$("thesis").value;requireRecheck("scope");requireRecheck("limits");requireRecheck("counter");invalidateReview();overview();});
   $("counterAnalysis").addEventListener("input",()=>{state.counterAnalysis=$("counterAnalysis").value;requireRecheck("counter");invalidateReview();overview();});
   $("rebuttal").addEventListener("input",()=>{state.rebuttal=$("rebuttal").value;requireRecheck("counter");invalidateReview();overview();});
   [["checkScope","scope"],["checkLimits","limits"],["checkCounter","counter"]].forEach(([id,key])=>{
