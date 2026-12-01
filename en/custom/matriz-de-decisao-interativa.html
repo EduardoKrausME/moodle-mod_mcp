@@ -144,7 +144,7 @@ header svg{width:151px;max-width:22%;flex:none}
 <section class="panel" aria-labelledby="matrixTitle">
 <div class="eyebrow">2 · Define what matters</div>
 <h2 id="matrixTitle">Ratings, weights and justifications</h2>
-<p class="lead">Weight: 0 to 5 (zero disables the criterion). Rating: 1 to 5 (higher is more favorable). You can write a justification for each rating and edit it later.</p>
+<p class="lead">Weight: integers from 0 to 5 (zero disables the criterion). Rating: integers from 1 to 5 (higher is more favorable). You can write a justification for each rating and edit it later.</p>
 <div class="table-region" role="region" tabindex="0" aria-label="Decision matrix, scroll horizontally if necessary">
 <table class="matrix" id="matrix">
 <caption class="sr-only">Table of criterion weights, ratings and justifications for each alternative</caption>
@@ -256,17 +256,17 @@ header svg{width:151px;max-width:22%;flex:none}
     const totalWeight=state.criteria.reduce((sum,c)=>sum+weightOf(c),0);
     const entries=state.alternatives.map(a=>{
       const numerator=state.criteria.reduce((sum,c)=>sum+weightOf(c)*a.ratings[c.id].value,0);
-      return {id:a.id,name:a.name,score:totalWeight?numerator/totalWeight:null};
+      return {id:a.id,name:a.name,numerator,score:totalWeight?numerator/totalWeight:null};
     });
     if(!totalWeight)return {totalWeight,entries,leaders:[]};
-    entries.sort((a,b)=>b.score-a.score);
+    entries.sort((a,b)=>b.numerator-a.numerator);
     let rank=1;
     entries.forEach((entry,index)=>{
-      if(index>0&&Math.abs(entry.score-entries[index-1].score)>1e-10)rank=index+1;
+      if(index>0&&entry.numerator!==entries[index-1].numerator)rank=index+1;
       entry.rank=rank;
     });
-    const top=entries[0].score;
-    return {totalWeight,entries,leaders:entries.filter(e=>Math.abs(e.score-top)<1e-10)};
+    const top=entries[0].numerator;
+    return {totalWeight,entries,leaders:entries.filter(e=>e.numerator===top)};
   }
   function shortLeaders(result){
     if(!result.totalWeight)return "no ranking";
@@ -275,8 +275,10 @@ header svg{width:151px;max-width:22%;flex:none}
   function noteFor(alternative){
     const prioritized=state.criteria.filter(c=>c.weight>0).slice().sort((a,b)=>b.weight-a.weight);
     if(!prioritized.length)return "Set at least one positive weight to justify the ranking.";
-    const priority=prioritized[0],rating=alternative.ratings[priority.id];
-    return "Highest-weighted criterion: "+priority.name+" (weight "+priority.weight+", rating "+rating.value+"/5). "+(rating.reason||"No justification provided yet.");
+    return prioritized.filter(c=>c.weight===prioritized[0].weight).map(priority=>{
+      const rating=alternative.ratings[priority.id];
+      return "Highest-weighted criterion: "+priority.name+" (weight "+priority.weight+", rating "+rating.value+"/5). "+(rating.reason||"No justification provided yet.");
+    }).join(" ");
   }
   function renderManagement(){
     nameInputs.clear();
@@ -319,8 +321,12 @@ header svg{width:151px;max-width:22%;flex:none}
     }
     if(name===item.name)return;
     item.name=name;
-    renderAll();
-    nameInputs.get(id)?.focus();
+    input.value=name;
+    input.setAttribute("aria-label","Rename "+(kind==="alternative"?"alternative: ":"criterion: ")+name);
+    input.parentNode.parentNode.lastElementChild.setAttribute("aria-label","Delete "+(kind==="alternative"?"alternative ":"criterion ")+name);
+    updateMatrixNames();
+    Array.from($("scenarioCriterion").options).forEach(option=>{const c=findCriterion(option.value);if(c)option.textContent=c.name;});
+    renderRanking();renderSensitivity();
     announce("Name changed to "+name+".");
   }
   function removeItem(kind,id){
@@ -392,7 +398,7 @@ header svg{width:151px;max-width:22%;flex:none}
       weight.setAttribute("aria-label","Weight of criterion "+c.name);
       weight.addEventListener("change",()=>{
         const raw=Number(weight.value);
-        if(!Number.isInteger(raw)||raw<0||raw>5){
+        if(weight.value.trim()===""||!Number.isInteger(raw)||raw<0||raw>5){
           weight.value=String(c.weight);
           announce("Weight must be an integer between zero and five.");return;
         }
@@ -436,6 +442,21 @@ header svg{width:151px;max-width:22%;flex:none}
       }
       body.appendChild(tr);
     }
+  }
+  function updateMatrixNames(){
+    const header=$("matrixHead").children[0];
+    state.alternatives.forEach((a,i)=>{header.children[i+1].textContent=a.name;});
+    state.criteria.forEach((c,i)=>{
+      const row=$("matrixBody").children[i],th=row.children[0];
+      th.children[0].textContent=c.name;
+      th.children[1].children[1].setAttribute("aria-label","Weight of criterion "+c.name);
+      state.alternatives.forEach((a,k)=>{
+        const td=row.children[k+1];
+        td.children[0].children[0].textContent="Rating for "+a.name;
+        td.children[0].children[1].setAttribute("aria-label","Rating for "+a.name+" for "+c.name);
+        td.children[1].children[1].setAttribute("aria-label","Justification for the rating of "+a.name+" for "+c.name);
+      });
+    });
   }
   function renderRanking(){
     const result=calculate(),list=$("ranking");
@@ -532,6 +553,7 @@ header svg{width:151px;max-width:22%;flex:none}
     announce("Simulation canceled; the matrix has not changed.");
   }
   function reset(){
+    if($("resetConfirmation").hidden)return;
     const fresh=JSON.parse(JSON.stringify(seed));
     state.alternatives=fresh.alternatives;
     state.criteria=fresh.criteria;
@@ -555,7 +577,7 @@ header svg{width:151px;max-width:22%;flex:none}
   });
   $("scenarioWeight").addEventListener("input",()=>{
     const value=Number($("scenarioWeight").value);
-    if(!Number.isInteger(value)||value<0||value>5)return;
+    if($("scenarioWeight").value.trim()===""||!Number.isInteger(value)||value<0||value>5){$("scenarioWeight").value=String(scenarioWeight);return;}
     scenarioWeight=value;
     renderSensitivity();
   });
