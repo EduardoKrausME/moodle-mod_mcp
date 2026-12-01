@@ -70,14 +70,21 @@
         @media(max-width:780px){.layout{grid-template-columns:1fr}.presets{grid-template-columns:1fr 1fr}.settings,.results{padding:19px}.wrap{padding:10px 11px 43px}.hero{border-radius:18px;padding:28px 22px}}
         @media(max-width:420px){.presets{grid-template-columns:1fr}.preset{min-height:auto}.input-pair{grid-template-columns:minmax(0,1fr) 92px}.metric-grid{gap:7px}.metric{padding:13px 9px}.metric .label{min-height:48px}}
         @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+    
+        .field-error{font-size:.82rem;color:#8b2929;margin:6px 0 0}
+        .field .limits,.field .desc,.metric .unit{color:#4b656d}
+        input[type=range],input[type=number],.btn,.preset{min-height:44px}
+        button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline-color:#075e68}
+        .bar-fill.lost,.legend span.lost{background:repeating-linear-gradient(135deg,#e9ce8b 0 4px,#a77a28 4px 6px)}
+        .metric output{overflow-wrap:anywhere}
     </style>
 </head>
 <body>
 <main class="wrap" id="simulator36">
     <header class="hero">
-        <p class="eyebrow">Regenerative hematology · Quantitative model</p>
+        <p class="eyebrow">Platelet-rich plasma · Educational quantitative model</p>
         <h1>Platelet yield in platelet-rich plasma (PRP)</h1>
-        <p>Adjust four parameters to explore the relationship between the total number of recovered platelets, the concentration of the preparation and the enrichment factor. All values are part of an educational mathematical model.</p>
+        <p>Adjust four parameters to explore the relationship between the total number of recovered platelets, the concentration of the preparation and the enrichment factor. All values are hypothetical educational inputs, not clinical reference ranges or treatment targets.</p>
         <div class="chips"><span>4 adjustable parameters</span><span>Instant calculations</span><span>Not graded</span></div>
     </header>
     <section class="scenarios panel" aria-labelledby="scenarios-heading">
@@ -97,27 +104,27 @@
             <div class="fields">
                 <div class="field">
                     <label for="v-num">Processed blood volume (mL)</label>
-                    <p class="desc" id="v-desc">Total blood volume assumed in the model.</p>
-                    <div class="input-pair"><input type="range" id="v-range" min="10" max="120" step="1" value="40" aria-label="Adjust processed blood volume"><input type="number" id="v-num" min="10" max="120" step="1" value="40" inputmode="decimal" aria-describedby="v-desc"></div>
-                    <div class="limits">10 to 120 mL; step 1 mL</div>
+                    <p class="desc" id="v-desc">Whole-blood volume corresponding to the initial concentration, on the same measurement basis. Not a recommended collection volume.</p>
+                    <div class="input-pair"><input type="range" id="v-range" min="10" max="120" step="1" value="40" aria-label="Adjust processed blood volume" aria-describedby="v-desc v-limits"><input type="number" id="v-num" min="10" max="120" step="1" value="40" inputmode="decimal" aria-describedby="v-desc v-limits v-error"></div>
+                    <div class="limits" id="v-limits">10 to 120 mL; step 1 mL</div><p class="field-error" id="v-error" hidden></p>
                 </div>
                 <div class="field">
                     <label for="c-num">Initial blood platelet count (thousands/µL)</label>
                     <p class="desc" id="c-desc">Initial count in thousands of platelets per microliter: 240 means 240,000 platelets/µL, equivalent to 240 × 10⁹/L.</p>
-                    <div class="input-pair"><input type="range" id="c-range" min="100" max="450" step="5" value="240" aria-label="Adjust initial platelet count"><input type="number" id="c-num" min="100" max="450" step="5" value="240" inputmode="decimal" aria-describedby="c-desc"></div>
-                    <div class="limits">100 to 450 thousand/µL; step 5 thousand/µL</div>
+                    <div class="input-pair"><input type="range" id="c-range" min="100" max="450" step="5" value="240" aria-label="Adjust initial platelet count" aria-describedby="c-desc c-limits"><input type="number" id="c-num" min="100" max="450" step="5" value="240" inputmode="decimal" aria-describedby="c-desc c-limits c-error"></div>
+                    <div class="limits" id="c-limits">100 to 450 thousand/µL; step 5 thousand/µL</div><p class="field-error" id="c-error" hidden></p>
                 </div>
                 <div class="field">
                     <label for="f-num">Final PRP volume (mL)</label>
-                    <p class="desc" id="f-desc">Volume of the final preparation, without assuming that all plasma is recovered.</p>
-                    <div class="input-pair"><input type="range" id="f-range" min="1" max="20" step="0.5" value="6" aria-label="Adjust final PRP volume"><input type="number" id="f-num" min="1" max="20" step="0.5" value="6" inputmode="decimal" aria-describedby="f-desc"></div>
-                    <div class="limits">1 to 20 mL; step 0.5 mL; must not exceed the stated blood volume</div>
+                    <p class="desc" id="f-desc">Final modeled volume. The arithmetic upper bound does not establish the available plasma volume or laboratory feasibility.</p>
+                    <div class="input-pair"><input type="range" id="f-range" min="1" max="20" step="0.5" value="6" aria-label="Adjust final PRP volume" aria-describedby="f-desc f-limits"><input type="number" id="f-num" min="1" max="20" step="0.5" value="6" inputmode="decimal" aria-describedby="f-desc f-limits f-error"></div>
+                    <div class="limits" id="f-limits">1 to 20 mL; step 0.5 mL; must not exceed the stated blood volume</div><p class="field-error" id="f-error" hidden></p>
                 </div>
                 <div class="field">
                     <label for="r-num">Platelet recovery (%)</label>
                     <p class="desc" id="r-desc">Percentage of the initial platelets present in the final product; this is an assumed input, not a measurement from actual equipment.</p>
-                    <div class="input-pair"><input type="range" id="r-range" min="0" max="100" step="1" value="65" aria-label="Adjust recovery percentage"><input type="number" id="r-num" min="0" max="100" step="1" value="65" inputmode="decimal" aria-describedby="r-desc"></div>
-                    <div class="limits">0% to 100%; step 1 percentage point; not a performance guarantee</div>
+                    <div class="input-pair"><input type="range" id="r-range" min="0" max="100" step="1" value="65" aria-label="Adjust recovery percentage" aria-describedby="r-desc r-limits"><input type="number" id="r-num" min="0" max="100" step="1" value="65" inputmode="decimal" aria-describedby="r-desc r-limits r-error"></div>
+                    <div class="limits" id="r-limits">0% to 100%; step 1 percentage point; not a performance guarantee</div><p class="field-error" id="r-error" hidden></p>
                 </div>
             </div>
             <p id="error" class="error" role="alert" hidden>Enter valid values.</p>
@@ -148,7 +155,7 @@
                 <div class="bar-label"><span>Calculated PRP</span><strong id="final-label">1,040.0 thousand/µL</strong></div>
                 <div class="bar-track"><div class="bar-fill final" id="final-bar" style="width:100%"></div></div>
             </div>
-            <p class="note" id="interpretation">The concentration factor is not the recovery rate: reducing the final volume can increase concentration without increasing the total number recovered.</p>
+            <p class="note" id="interpretation" aria-live="polite">The concentration factor is not the recovery rate: reducing the final volume can increase concentration without increasing the total number recovered.</p>
         </section>
     </div>
     <section class="formulas panel">
@@ -160,17 +167,17 @@
             <div class="math">C final (thousand/µL) = N recovered (billions) × 1,000 ÷ Vₚ (mL)</div>
             <div class="math">Factor (×) = C final (thousand/µL) ÷ Cₛ (thousand/µL)</div>
             <div class="math">N not recovered (billions) = N initial − N recovered</div>
-            <p>Recovered and unrecovered platelets sum to the initial total before display rounding. A concentration of 1 thousand/µL is equivalent to 1 × 10⁹/L. At 0% recovery the calculated concentration and factor are zero; 100% is an ideal arithmetic boundary, not an achievable-performance claim. A recovered total is not an administered dose unless the entire preparation is administered; no administration is modeled here.</p>
-            <p>The model assumes a uniform platelet concentration throughout the processed blood volume and that R already accounts for losses. It does not predict leukocyte or red blood cell composition, platelet integrity or activation, anticoagulant effects, equipment variability, safety or clinical efficacy. At the extremes, mathematically possible values may not correspond to a viable product. The final-volume constraint is only a simplified mathematical boundary; it does not establish how much plasma can actually be recovered.</p>
+            <p>In the literature, platelet yield may refer to recovery efficiency rather than absolute quantity. Here, total recovered quantity is measured in billions (10⁹) of platelets, recovery efficiency in percent, and concentration in platelets per volume. Recovery (%) = 100 × N recovered ÷ N initial = 100 × (C final × Vₚ) ÷ (Cₛ × Vₛ). The dimensionless enrichment factor equals (R ÷ 100) × Vₛ ÷ Vₚ. Recovered and unrecovered platelets sum to the initial total before display rounding. Unrecovered does not necessarily mean destroyed; their location and condition are not modeled. A concentration of 1 thousand/µL is equivalent to 1 × 10⁹/L. At 0% recovery the calculated concentration and factor are zero; 100% is an ideal arithmetic boundary, not an achievable-performance claim. Recovered quantity is not necessarily the platelet dose actually delivered to a patient. No administration, clinical response or uncertainty estimate is modeled here.</p>
+            <p>The model assumes a uniform platelet concentration throughout the processed blood volume and that R already accounts for losses. It does not predict leukocyte or red blood cell composition, platelet integrity or activation, anticoagulant effects, equipment variability, safety or clinical efficacy. Input limits are arbitrary educational bounds, not normal reference intervals or clinical recommendations. At the extremes, mathematically possible values may not correspond to a viable product. A preparation at or below baseline concentration is not enriched and may not meet definitions of PRP. The final-volume constraint is only a simplified mathematical boundary; it does not establish how much plasma can actually be recovered.</p>
             <h3>Further reading</h3>
             <ol class="source-list">
-                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8664176/" target="_blank" rel="noopener noreferrer">Preparation of Platelet-Rich Plasma: National IADVL PRP Taskforce Recommendations</a> - definition of platelet recovery efficiency.</li>
-                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10016811/" target="_blank" rel="noopener noreferrer">PRPCalc2: An App for Platelet-Rich Plasma Preparation</a> - mathematical relationships between yield, volume and platelet quantity.</li>
-                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5117023/" target="_blank" rel="noopener noreferrer">DEPA classification: a proposal for standardising PRP use and a retrospective application of available devices</a> - distinguishes dose, efficiency, purity and activation.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8664176/" target="_blank" rel="noopener noreferrer">Preparation of Platelet-Rich Plasma: National IADVL PRP Taskforce Recommendations</a> - 2021 recommendations; cited only for the mathematical definition of recovery efficiency, not as preparation instructions.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10016811/" target="_blank" rel="noopener noreferrer">PRPCalc2: An App for Platelet-Rich Plasma Preparation</a> - 2023 article; cited for unit conversions and relationships among recovery, volume and platelet quantity.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5117023/" target="_blank" rel="noopener noreferrer">DEPA classification: a proposal for standardising PRP use and a retrospective application of available devices</a> - 2016 classification proposal; distinguishes administered dose, recovery efficiency, purity and activation. The latter two are not calculated here.</li>
             </ol>
         </details>
     </section>
-    <p class="warning"><strong>Educational notice:</strong> this is an arithmetic simulation, not a blood-processing protocol or clinical decision tool. Higher concentration or recovery alone does not imply greater benefit, safety or PRP quality. The parameters remain on this page only and do not affect grades or academic completion.</p>
+    <p class="warning"><strong>Educational notice:</strong> this is an arithmetic simulation, not a blood-processing protocol or clinical decision tool. Higher concentration or recovery alone does not establish clinical benefit, safety, product suitability or quality. No therapeutic threshold or DEPA grade is inferred. The parameters remain on this page only and do not affect grades or academic completion.</p>
     <p class="footer">Interactive activity · No external JavaScript dependencies. Parameters are not sent to Moodle or other services.</p>
 </main>
 <script>
@@ -184,19 +191,25 @@
         const format=(n,d=2)=>new Intl.NumberFormat("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
         let chosen="base";
         function get(){const out={};keys.forEach(k=>{const raw=$(k+"-num").value;out[k]=raw.trim()===""?NaN:Number(raw);});return out;}
-        function validField(k,n){const b=bounds[k],s=(n-b.min)/b.step;return Number.isFinite(n)&&n>=b.min&&n<=b.max&&Math.abs(s-Math.round(s))<1e-9;}
+        function validField(k,n){const b=bounds[k],s=(n-b.min)/b.step;return Number.isFinite(n)&&n>=b.min&&n<=b.max&&Number.isInteger(s);}
         function validValues(x){return keys.every(k=>validField(k,x[k]))&&x.f<=x.v;}
-        function calc(x){const initial=x.v*x.c/1000;const recovered=initial*x.r/100;const finalConcentration=recovered*1000/x.f;return {initial:initial,recovered:recovered,lost:initial-recovered,finalConcentration:finalConcentration,factor:finalConcentration/x.c};}
+        function calc(x){const initial=x.v*x.c/1000;const recovered=x.v*x.c*x.r/100000;const lost=x.v*x.c*(100-x.r)/100000;const finalConcentration=x.v*x.c*x.r/(100*x.f);return {initial,recovered,lost,finalConcentration,factor:x.v*x.r/(100*x.f)};}
         function setState(msg,type){const el=$("state");el.textContent=msg;el.className="status"+(type?" "+type:"");}
         function presetUI(){root.querySelectorAll("[data-preset]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.preset===chosen)));}
         function resetFields(values){keys.forEach(k=>{$(k+"-num").value=String(values[k]);$(k+"-range").value=String(values[k]);});}
         function render(){
             const x=get();const ok=validValues(x);
-            keys.forEach(k=>$(k+"-num").setAttribute("aria-invalid",String(!validField(k,x[k])||(k==="f"&&Number.isFinite(x.v)&&x.f>x.v))));
+            keys.forEach(k=>{
+                const b=bounds[k],fieldOk=validField(k,x[k]),crossInvalid=k==="f"&&validField("v",x.v)&&fieldOk&&x.f>x.v;
+                const invalid=!fieldOk||crossInvalid;
+                $(k+"-num").setAttribute("aria-invalid",String(invalid));
+                const msg=$(k+"-error");msg.hidden=!invalid;
+                msg.textContent=!fieldOk?"Enter a number from "+b.min+" to "+b.max+" in steps of "+b.step+".":crossInvalid?"Final volume cannot exceed the processed blood volume.":"";
+            });
             $("error").hidden=ok;
             $("error").textContent=ok?"":(!keys.every(k=>validField(k,x[k]))?"Check the limits and increments of all fields and enter valid numbers.":"Final PRP volume cannot exceed processed blood volume in this model.");
             presetUI();
-            if(!ok){["initial","recovered","final-count","factor","lost-count","base-label","final-label","recover-percent"].forEach(id=>$(id).textContent="-");["recover-bar","lost-bar","base-bar","final-bar"].forEach(id=>$(id).style.width="0%");$("interpretation").textContent="Correct the fields to see valid results.";$("recovery-chart").setAttribute("aria-label","Platelet recovery chart unavailable: invalid inputs.");$("concentration-chart").setAttribute("aria-label","Concentration chart unavailable: invalid inputs.");return;}
+            if(!ok){["initial","recovered","final-count","factor","lost-count","base-label","final-label","recover-percent"].forEach(id=>$(id).textContent="-");["recover-bar","lost-bar","base-bar","final-bar"].forEach(id=>$(id).style.width="0%");$("interpretation").textContent="Correct the fields to see valid results. For an invalid individual numeric value, its slider retains the last valid value.";$("recovery-chart").setAttribute("aria-label","Platelet recovery chart unavailable: invalid inputs.");$("concentration-chart").setAttribute("aria-label","Concentration chart unavailable: invalid inputs.");return;}
             const y=calc(x);
             $("initial").textContent=format(y.initial);
             $("recovered").textContent=format(y.recovered);
@@ -211,7 +224,7 @@
             $("final-bar").style.width=(y.finalConcentration/max*100)+"%";
             $("base-label").textContent=format(x.c,0)+" thousand/µL";
             $("final-label").textContent=format(y.finalConcentration,1)+" thousand/µL";
-            $("recovery-chart").setAttribute("aria-label",format(x.r,0)+" percent recovery; "+format(100-x.r,0)+" percent of platelets not recovered.");
+            $("recovery-chart").setAttribute("aria-label",format(x.r,0)+" percent recovery; "+format(100-x.r,0)+" percent of platelets not recovered. Recovered quantity "+format(y.recovered)+" billion; unrecovered quantity "+format(y.lost)+" billion.");
             $("concentration-chart").setAttribute("aria-label","Initial concentration "+format(x.c,0)+" thousand per microliter; final concentration "+format(y.finalConcentration,1)+" thousand per microliter; factor "+format(y.factor)+" times. Both bars use a shared scale based on the larger concentration.");
             $("interpretation").textContent=(x.v*x.r<100*x.f?"In this scenario, the calculated concentration is below the initial value; the resulting preparation is not enriched in platelets.":x.v*x.r===100*x.f?"In this scenario, the calculated concentration equals the initial value.":"A higher factor alone does not imply higher recovery or clinical benefit.")+" The total recovered depends on the initial blood volume, initial platelet concentration and recovery percentage, not the final volume.";
         }
@@ -220,7 +233,7 @@
             $(k+"-range").addEventListener("input",()=>{$(k+"-num").value=$(k+"-range").value;changed();});
             $(k+"-num").addEventListener("input",()=>{const val=Number($(k+"-num").value);if($(k+"-num").value.trim()!==""&&validField(k,val))$(k+"-range").value=String(val);changed();});
         });
-        root.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>{const p=presets.find(s=>s.id===b.dataset.preset);if(!p)return;chosen=p.id;resetFields(p);render();setState("Educational scenario selected. Values remain on this page only.");}));
+        root.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>{const p=presets.find(s=>s.id===b.dataset.preset);if(!p)return;chosen=p.id;resetFields(p);render();setState("Educational scenario selected: "+p.name+". Values remain on this page only.");}));
         $("restore").addEventListener("click",()=>{const p=presets[0];chosen=p.id;resetFields(p);render();setState("Initial values restored. No data was retrieved from or saved to Moodle.");});
         render();
     })();
