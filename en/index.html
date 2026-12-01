@@ -8,13 +8,26 @@
   <title>Example gallery | Mod MCP</title>
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
+  <style>
+    .header-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+    .language-switch{display:flex;align-items:center;gap:6px;color:#cdd5ef;font-size:13px;white-space:nowrap}
+    .language-switch a{padding:8px 6px;text-decoration:none;border-radius:6px}
+    .language-switch a[aria-current="page"]{color:#fff;font-weight:800;background:#ffffff20}
+    .language-switch a:hover{color:#fff;text-decoration:underline}
+    .language-notice{padding:12px 0;color:#fff;background:#263554;font-size:14px}
+    .language-notice[hidden]{display:none}
+    .language-notice .container{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .language-notice button{background:transparent;color:inherit;border:1px solid #ffffff70;border-radius:6px;padding:6px 10px}
+    @media(max-width:600px){.header-inner{height:auto;min-height:76px;gap:10px;padding-block:12px;flex-wrap:wrap}.header-actions{gap:8px}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#examples">Skip to examples</a>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="./" aria-label="Mod MCP gallery - Home"><span class="brand-symbol">M</span><span>mod<span class="brand-accent">MCP</span><small>Interactive examples</small></span></a>
-      <a class="header-link" href="https://github.com/EduardoKrausME/moodle-mod_mcp" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span></a>
+      <div class="header-actions"><nav class="language-switch" aria-label="Language"><a href="../en/" data-language="en" hreflang="en" lang="en" aria-current="page">En</a><span aria-hidden="true">|</span><a href="../pt_br/" data-language="pt_br" hreflang="pt-BR" lang="pt-BR">pt_br</a></nav>
+      <a class="header-link" href="https://github.com/EduardoKrausME/moodle-mod_mcp" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span></a></div>
     </div>
     <nav class="nav-shell" aria-label="Content types"><div class="container"><div class="nav-list" id="category-nav" role="group" aria-label="Select a content type"></div></div></nav>
   </header>
@@ -40,5 +53,40 @@
     <section class="bottom-note container"><div><h2>Want to create something similar in your Moodle site?</h2><p>These examples run in the browser and demonstrate what Mod MCP can do. To publish activities, manage permissions and record real learner data, use the plugin's official workflow and documented APIs.</p></div></section>
   </main>
   <dialog id="preview-dialog" class="preview-dialog" aria-labelledby="dialog-title"><div class="dialog-inner"><div class="dialog-bar"><div class="dialog-heading"><p class="eyebrow subdued">INTERACTIVE PREVIEW</p><h2 id="dialog-title"></h2><p id="dialog-description"></p></div><button id="close-dialog" class="icon-btn" type="button" aria-label="Close preview">×</button></div><div class="dialog-actions"><div id="dialog-tabs" class="dialog-tabs" role="tablist" aria-label="Example view"><button id="tab-preview" class="dialog-tab" type="button" role="tab" data-view="preview" aria-controls="dialog-preview" aria-selected="true" tabindex="0">View preview</button><button id="tab-html" class="dialog-tab" type="button" role="tab" data-view="html" aria-controls="code-view" aria-selected="false" tabindex="-1">View HTML</button><button id="tab-prompt" class="dialog-tab" type="button" role="tab" data-view="prompt" aria-controls="prompt-view" aria-selected="false" tabindex="-1">View prompt</button></div><button id="copy-code" class="btn btn-outline" type="button" hidden>Copy HTML</button><span id="copy-message" role="status" aria-live="polite"></span><a id="open-tab" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Open in a new tab ↗</a></div><div id="dialog-preview" class="dialog-preview" role="tabpanel" aria-labelledby="tab-preview" tabindex="0"><iframe id="large-frame" title="Full-size interactive example" sandbox="allow-scripts"></iframe></div><pre id="code-view" class="code-view" role="tabpanel" aria-labelledby="tab-html" tabindex="0" hidden><code id="source-code"></code></pre><pre id="prompt-view" class="code-view prompt-view" role="tabpanel" aria-labelledby="tab-prompt" tabindex="0" hidden><code id="prompt-text"></code></pre></div></dialog>
+  <script>
+    (() => {
+      const links = document.querySelectorAll('a[data-language]');
+      function syncLanguages() {
+        for (const link of links) {
+          const url = new URL('../' + link.dataset.language + '/', location.href);
+          url.search = location.search;
+          url.hash = location.hash;
+          link.href = url.href;
+        }
+      }
+      for (const method of ['pushState', 'replaceState']) {
+        const original = history[method];
+        history[method] = function (...args) {
+          const result = original.apply(this, args);
+          syncLanguages();
+          return result;
+        };
+      }
+      window.addEventListener('popstate', syncLanguages);
+      window.addEventListener('hashchange', syncLanguages);
+      window.addEventListener('pageshow', syncLanguages);
+      syncLanguages();
+      const notice = document.getElementById('language-notice');
+      if (notice && /^en(?:-|$)/i.test(navigator.language || '')) {
+        let dismissed = false;
+        try { dismissed = sessionStorage.getItem('mcp-language-notice') === 'dismissed'; } catch {}
+        notice.hidden = dismissed;
+        document.getElementById('dismiss-language-notice').addEventListener('click', () => {
+          notice.hidden = true;
+          try { sessionStorage.setItem('mcp-language-notice', 'dismissed'); } catch {}
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
