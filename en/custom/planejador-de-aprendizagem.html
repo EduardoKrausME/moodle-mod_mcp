@@ -272,7 +272,13 @@ progress::-moz-progress-bar{background:#39aa86;border-radius:99px}
   function announce(message){$("announcer").textContent=message;}
   function clean(value,max){return String(value??"").trim().replace(/\s+/g," ").slice(0,max);}
   function findTask(id){return state.tasks.find(t=>t.id===id);}
+  function dismissConfirmations(){
+    pendingGoal=null;
+    $("goalConfirmation").hidden=true;
+    $("resetConfirmation").hidden=true;
+  }
   function remember(){
+    dismissConfirmations();
     history.push(copy(state));
     if(history.length>40)history.shift();
     $("undo").disabled=false;
@@ -412,7 +418,7 @@ progress::-moz-progress-bar{background:#39aa86;border-radius:99px}
       root.appendChild(day);
     }
     $("overflow").hidden=data.overflowMinutes===0;
-    $("overflowTitle").textContent=data.overflowMinutes+" minutes beyond available time";
+    $("overflowTitle").textContent=data.overflowMinutes+(data.overflowMinutes===1?" minute":" minutes")+" beyond available time";
     const list=$("overflowList");list.replaceChildren();
     data.overflow.forEach(seg=>list.appendChild(make("li","",seg.title+" · "+minutesLabel(seg.minutes)+" remaining")));
     $("scheduleNote").textContent=data.overflowMinutes
@@ -462,6 +468,7 @@ progress::-moz-progress-bar{background:#39aa86;border-radius:99px}
     Array.from($("taskList").children).forEach(row=>row.dataset.selected="false");
   }
   function submitTask(){
+    if($("taskEditor").hidden)return;
     const title=clean($("taskTitle").value,75),details=clean($("taskDetails").value,240);
     const duration=Number($("taskMinutes").value);
     if(title.length<3){announce("Enter a title of at least three characters.");$("taskTitle").focus();return;}
@@ -496,6 +503,7 @@ progress::-moz-progress-bar{background:#39aa86;border-radius:99px}
     render();$("newTask").focus();announce(task.title+" deleted. Use Undo to restore it.");
   }
   function moveTask(id,direction){
+    if(direction!==-1&&direction!==1)return;
     const index=state.tasks.findIndex(t=>t.id===id);
     const next=index+direction;
     if(index<0||next<0||next>=state.tasks.length)return;
@@ -521,9 +529,10 @@ progress::-moz-progress-bar{background:#39aa86;border-radius:99px}
     }));
   }
   function applyGoal(){
-    if(!pendingGoal)return;
+    if(!pendingGoal||$("goalConfirmation").hidden)return;
+    const requested=pendingGoal;
     remember();
-    state.goal=pendingGoal.goal;state.customName=pendingGoal.title;
+    state.goal=requested.goal;state.customName=requested.title;
     state.tasks=newGoalTasks(state.goal);state.nextId=state.tasks.length+1;
     pendingGoal=null;editing=null;
     $("goalConfirmation").hidden=true;
@@ -541,28 +550,31 @@ progress::-moz-progress-bar{background:#39aa86;border-radius:99px}
     if(goal===state.goal&&title===state.customName){
       announce("This template is already active. Edit the tasks below without replacing them.");return;
     }
+    dismissConfirmations();
     pendingGoal={goal,title};
-    if(state.tasks.length){
-      $("goalConfirmation").hidden=false;$("cancelGoal").focus();
-      announce("Confirm task replacement before loading the new template.");
-    }else applyGoal();
+    $("goalConfirmation").hidden=false;$("cancelGoal").focus();
+    announce("Confirm task replacement before loading the new template.");
   }
   function undo(){
     if(!history.length)return;
     restore(history.pop());pendingGoal=null;editing=null;
     $("goalConfirmation").hidden=true;$("resetConfirmation").hidden=true;
-    closeEditor(false);render();$("undo").focus();
+    closeEditor(false);render();
+    ($("undo").disabled?$("newTask"):$("undo")).focus();
     announce("Last change undone. Schedule and progress recalculated.");
   }
   function reset(){
+    if($("resetConfirmation").hidden)return;
     remember();restore(copy(initial));editing=null;pendingGoal=null;
     $("resetConfirmation").hidden=true;$("goalConfirmation").hidden=true;
     closeEditor(false);render();$("reset").focus();
     announce("Initial plan restored. You can undo the reset.");
   }
   $("goalSelect").addEventListener("change",()=>{
+    dismissConfirmations();
     $("customGoalWrap").hidden=$("goalSelect").value!=="custom";
   });
+  $("customGoal").addEventListener("input",dismissConfirmations);
   $("loadGoal").addEventListener("click",requestGoal);
   $("cancelGoal").addEventListener("click",()=>{
     pendingGoal=null;$("goalConfirmation").hidden=true;
@@ -578,6 +590,7 @@ progress::-moz-progress-bar{background:#39aa86;border-radius:99px}
   $("cancelTask").addEventListener("click",()=>{closeEditor(true);announce("Editing canceled.");});
   $("undo").addEventListener("click",undo);
   $("reset").addEventListener("click",()=>{
+    dismissConfirmations();renderGoal();
     $("resetConfirmation").hidden=false;$("cancelReset").focus();
     announce("Confirm or cancel restoring the initial plan.");
   });
