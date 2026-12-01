@@ -12,10 +12,11 @@
 .search-page #word-instruction{color:#3e5474;font-size:14px;min-height:24px}
 .search-page #found-list{font-size:14px;font-weight:650;color:#52617c}
 @media(max-width:650px){.search-page .word-grid{gap:3px}.search-page .word-grid .letter{font-size:clamp(14px,4vw,19px)}}
+.search-page .word-grid .letter{font-size:clamp(10px,1.5vw,21px)}@media(max-width:650px){.search-page .word-grid .letter{font-size:clamp(10px,3vw,19px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style></head><body><main><header><span class="eyebrow">EDUCATIONAL GAME · Word Search</span><h1>Word Search</h1><p>Find hidden words in a grid of letters.</p></header><div id="game"></div></main><script>(function gameEngine(c){
-const root=document.getElementById("game");let state={};
-const escape=s=>{const a=document.createElement("div");a.textContent=String(s);return a.innerHTML;};
-const panel=markup=>{root.innerHTML=`<section class="panel">${markup}<p id="game-status" class="status" role="status" aria-live="polite"></p></section>`;};
+"use strict";
+const root=document.getElementById("game");
+const node=(tag,cls,content)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(content!==undefined)n.textContent=content;return n;};
 const status=(text,good=false)=>{const p=root.querySelector("#game-status");if(p){p.textContent=text;p.className="status "+(good?"good":"warn");}};
 const shuffle=a=>{const v=[...a];for(let i=v.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[v[i],v[j]]=[v[j],v[i]];}return v;};
 function search(){
@@ -30,15 +31,13 @@ function search(){
  const instructionInitial="Select the first letter of a word or drag across its letters.";
  const instructionLast="Now select the last letter of the word.";
  let cols=0,rows=0,matrix=[],positions=new Map(),found=new Set(),from=null,drag=null;
- panel('<h2>Find SUN, SEA and MOON</h2>'+
-  '<p class="small">Find the words horizontally, vertically or diagonally. Select the first and last letters, or drag across them with a mouse or finger.</p>'+
-  '<p class="small" id="word-instruction" aria-live="polite">'+instructionInitial+'</p>'+
-  '<div class="game-grid word-grid" id="word-grid" role="group" aria-label="Word search board" aria-describedby="word-instruction"></div>'+
-  '<p id="found-list" class="small"></p>'+
-  '<div class="actions"><button class="btn alt" id="reset">New board</button><button class="btn alt" id="cancel-selection">Cancel selection</button></div>');
- const grid=root.querySelector("#word-grid");
- const instruction=root.querySelector("#word-instruction");
- const foundList=root.querySelector("#found-list");
+ const panel=node("section","panel"),heading=node("h2","","Find SUN, SEA and MOON"),help=node("p","small","Find the words horizontally, vertically or diagonally, in either direction. Select the first and last letters, or drag with a mouse or finger. Use arrow keys to navigate, Enter or Space to select, and Escape to cancel.");
+ const grid=node("div","game-grid word-grid"),instruction=node("p","small",instructionInitial),foundList=node("p","small"),actions=node("div","actions"),reset=node("button","btn alt","New board"),cancelButton=node("button","btn alt","Cancel selection"),feedback=node("p","status");
+ grid.id="word-grid";grid.setAttribute("role","group");grid.setAttribute("aria-label","Word search board");grid.setAttribute("aria-describedby","word-instruction");
+ instruction.id="word-instruction";instruction.setAttribute("aria-live","polite");
+ foundList.id="found-list";reset.id="reset";cancelButton.id="cancel-selection";reset.type=cancelButton.type="button";
+ feedback.id="game-status";feedback.setAttribute("role","status");feedback.setAttribute("aria-live","polite");feedback.setAttribute("aria-atomic","true");
+ actions.append(reset,cancelButton);panel.append(heading,help,instruction,grid,foundList,actions,feedback);root.replaceChildren(panel);
  function sizes(){
   const width=grid.getBoundingClientRect().width;
   if(!width)return null;
@@ -50,32 +49,53 @@ function search(){
   const nextRows=Math.max(12,Math.min(22,Math.ceil(remaining/(cellSize+gap))));
   return {cols:nextCols,rows:nextRows};
  }
- function build(){
-  matrix=Array(rows*cols).fill("");
-  positions=new Map();
-  for(const word of words){
-   let placed=false;
-   for(const first of shuffle(Array.from({length:rows*cols},(_,i)=>i))){
-    const r=Math.floor(first/cols),c=first%cols;
-    if(r+(word.text.length-1)*word.dr>=rows||c+(word.text.length-1)*word.dc>=cols)continue;
-    const cells=Array.from({length:word.text.length},(_,i)=>(r+i*word.dr)*cols+c+i*word.dc);
-    if(cells.some((cell,i)=>matrix[cell]!==""&&matrix[cell]!==word.text[i]))continue;
-    cells.forEach((cell,i)=>{matrix[cell]=word.text[i];});
-    positions.set(word.id,cells);placed=true;break;
+ function occurrences(board,word){
+  const paths=[];
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+   if(board[r*cols+c]!==word.text[0])continue;
+   for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){
+    if(!dr&&!dc)continue;
+    const er=r+(word.text.length-1)*dr,ec=c+(word.text.length-1)*dc;
+    if(er<0||er>=rows||ec<0||ec>=cols)continue;
+    const cells=Array.from({length:word.text.length},(_,i)=>(r+i*dr)*cols+c+i*dc);
+    if(cells.every((cell,i)=>board[cell]===word.text[i]))paths.push(cells);
    }
-   if(!placed){status("Could not fit all the words. Select New board.");return;}
   }
-  matrix=matrix.map(letter=>letter||alphabet[Math.floor(Math.random()*alphabet.length)]);
+  return paths;
+ }
+ function unique(board,placed){return words.every(w=>{const paths=occurrences(board,w);return paths.length===1&&equalPath(paths[0],placed.get(w.id)||[]);});}
+ function generate(){
+  for(let attempt=0;attempt<32;attempt++){
+   const board=Array(rows*cols).fill(""),placed=new Map();
+   for(const word of words){
+    for(const first of shuffle(Array.from({length:rows*cols},(_,i)=>i))){
+     const r=Math.floor(first/cols),c=first%cols;
+     if(r+(word.text.length-1)*word.dr>=rows||c+(word.text.length-1)*word.dc>=cols)continue;
+     const cells=Array.from({length:word.text.length},(_,i)=>(r+i*word.dr)*cols+c+i*word.dc);
+     if(cells.some((cell,i)=>board[cell]!==""&&board[cell]!==word.text[i]))continue;
+     cells.forEach((cell,i)=>{board[cell]=word.text[i];});placed.set(word.id,cells);break;
+    }
+   }
+   if(placed.size!==words.length)continue;
+   const filled=board.map(l=>l||alphabet[Math.floor(Math.random()*alphabet.length)]);
+   if(unique(filled,placed))return {matrix:filled,positions:placed};
+  }
+  // Guaranteed nonoverlapping fallback with filler letters absent from all target words.
+  const safe=[...alphabet].filter(l=>!words.some(w=>w.text.includes(l))),board=Array.from({length:rows*cols},()=>safe[Math.floor(Math.random()*safe.length)]),placed=new Map(),starts=[[0,0],[2,0],[6,1]];
+  words.forEach((w,k)=>{const [r,c]=starts[k],cells=Array.from({length:w.text.length},(_,i)=>(r+i*w.dr)*cols+c+i*w.dc);cells.forEach((cell,i)=>board[cell]=w.text[i]);placed.set(w.id,cells);});
+  return {matrix:board,positions:placed};
+ }
+ function build(){
   const focused=grid.contains(document.activeElement)?Number(document.activeElement.dataset.i):-1;
-  grid.style.setProperty("--word-cols",String(cols));
-  grid.innerHTML=matrix.map((letter,i)=>{
-   const label="Row "+(Math.floor(i/cols)+1)+", column "+(i%cols+1)+", letter "+letter;
-   return '<button type="button" class="letter" data-i="'+i+'" data-label="'+label+'" aria-label="'+label+'" aria-pressed="false">'+letter+'</button>';
-  }).join("");
-  drawHighlights();
-  if(focused>=0){const button=grid.querySelector('[data-i="'+Math.min(focused,matrix.length-1)+'"]');if(button)button.focus({preventScroll:true});}
+  ({matrix,positions}=generate());grid.style.setProperty("--word-cols",String(cols));
+  const buttons=matrix.map((letter,i)=>{
+   const b=node("button","letter",letter);b.type="button";b.dataset.i=String(i);b.dataset.label="Row "+(Math.floor(i/cols)+1)+", column "+(i%cols+1)+", letter "+letter;return b;
+  });
+  grid.replaceChildren(...buttons);drawHighlights();
+  if(focused>=0)buttons[Math.min(focused,matrix.length-1)].focus({preventScroll:true});
  }
  function getPath(start,end){
+  if(!Number.isInteger(start)||!Number.isInteger(end)||start<0||end<0||start>=rows*cols||end>=rows*cols)return [];
   const r0=Math.floor(start/cols),c0=start%cols,r1=Math.floor(end/cols),c1=end%cols;
   const rd=r1-r0,cd=c1-c0;
   if(start===end||!(rd===0||cd===0||Math.abs(rd)===Math.abs(cd)))return [];
@@ -83,7 +103,7 @@ function search(){
   return Array.from({length:length+1},(_,i)=>(r0+i*dr)*cols+c0+i*dc);
  }
  function equalPath(a,b){
-  return a.length===b.length&&(a.every((v,i)=>v===b[i])||a.every((v,i)=>v===b[b.length-1-i]));
+  return a.length>0&&a.length===b.length&&(a.every((v,i)=>v===b[i])||a.every((v,i)=>v===b[b.length-1-i]));
  }
  function drawHighlights(preview=[]){
   const hits=new Set();
@@ -100,32 +120,35 @@ function search(){
   const foundNames=words.filter(w=>found.has(w.id)).map(w=>w.text);
   foundList.textContent="Found: "+(foundNames.join(", ")||"none")+" ("+found.size+" of "+words.length+").";
  }
+ function clearDrag(){
+  const previous=drag;drag=null;
+  if(previous&&grid.hasPointerCapture&&grid.hasPointerCapture(previous.pointerId))grid.releasePointerCapture(previous.pointerId);
+ }
  function cancel(){
-  from=null;drag=null;instruction.textContent=instructionInitial;drawHighlights();
+  from=null;clearDrag();instruction.textContent=instructionInitial;drawHighlights();
  }
  function check(start,end){
   const path=getPath(start,end);
   const match=words.find(w=>equalPath(path,positions.get(w.id)||[]));
   cancel();
   if(!match){status("This sequence does not match one of the words. Try another combination.");return;}
-  if(found.has(match.id)){status(match.text+" has already been found. Look for another word.",true);return;}
+  if(found.has(match.id)){status(match.text+" has already been found. "+(found.size===words.length?"All words found!":"Look for another word."),true);return;}
   found.add(match.id);drawHighlights();
   status(found.size===words.length?"Congratulations! You found SUN, SEA and MOON!":match.text+" found! Keep searching.",true);
  }
  function choose(i){
+  if(!Number.isInteger(i)||i<0||i>=matrix.length)return;
   if(from===null){from=i;instruction.textContent=instructionLast;drawHighlights();return;}
   if(from===i){instruction.textContent=instructionLast;return;}
   check(from,i);
  }
  function indexAt(x,y){
-  const rect=grid.getBoundingClientRect();
-  if(x<rect.left||x>=rect.right||y<rect.top||y>=rect.bottom)return null;
-  const col=Math.min(cols-1,Math.floor((x-rect.left)*cols/rect.width));
-  const row=Math.min(rows-1,Math.floor((y-rect.top)*rows/rect.height));
-  return row*cols+col;
+  if(!Number.isFinite(x)||!Number.isFinite(y))return null;
+  const b=document.elementFromPoint(x,y)?.closest(".letter");
+  return b&&grid.contains(b)?Number(b.dataset.i):null;
  }
  grid.addEventListener("pointerdown",e=>{
-  if(!e.isPrimary||e.button!==0)return;
+  if(drag||e.isPrimary===false||e.button!==0)return;
   const button=e.target.closest(".letter");
   if(!button||!grid.contains(button))return;
   const i=Number(button.dataset.i);
@@ -143,16 +166,14 @@ function search(){
  });
  grid.addEventListener("pointerup",e=>{
   if(!drag||drag.pointerId!==e.pointerId)return;
-  const current=drag;drag=null;
-  const end=indexAt(e.clientX,e.clientY);
-  if(grid.hasPointerCapture&&grid.hasPointerCapture(e.pointerId))grid.releasePointerCapture(e.pointerId);
+  const current=drag,end=indexAt(e.clientX,e.clientY);clearDrag();
   if(end===null){drawHighlights();return;}
-  if(current.moved&&end!==current.start){from=null;check(current.start,end);}
-  else choose(end);
+  if(end!==current.start){from=null;check(current.start,end);}
+  else if(!current.moved)choose(end);else drawHighlights();
  });
- grid.addEventListener("pointercancel",e=>{
-  if(drag&&drag.pointerId===e.pointerId){drag=null;drawHighlights();}
- });
+ function cancelPointer(e){if(drag&&drag.pointerId===e.pointerId){clearDrag();drawHighlights();}}
+ grid.addEventListener("pointercancel",cancelPointer);
+ grid.addEventListener("lostpointercapture",cancelPointer);
  // Click without Pointer Events: keyboard, assistive technologies and programmatic activation.
  // A synthesized mouse/touch click (detail > 0) does not select twice.
  grid.addEventListener("click",e=>{
@@ -163,9 +184,10 @@ function search(){
  grid.addEventListener("keydown",e=>{
   const button=e.target.closest(".letter");
   if(!button)return;
-  if(e.key==="Escape"){if(from!==null){e.preventDefault();cancel();status("Selection canceled.");}return;}
+  if(e.key==="Escape"){if(from!==null||drag){e.preventDefault();cancel();status("Selection canceled.");}return;}
   const step={"ArrowRight":1,"ArrowLeft":-1,"ArrowDown":cols,"ArrowUp":-cols}[e.key];
-  if(step===undefined)return;
+  if(!Number.isInteger(step))return;
+  e.preventDefault();
   const i=Number(button.dataset.i),next=i+step;
   if(next<0||next>=matrix.length)return;
   if(step===1&&i%cols===cols-1||step===-1&&i%cols===0)return;
@@ -174,7 +196,7 @@ function search(){
   if(target)target.focus();
  });
  root.querySelector("#cancel-selection").onclick=()=>{cancel();status("Selection canceled.");};
- root.querySelector("#reset").onclick=()=>{found.clear();cancel();build();status("New board. Find SUN, SEA and MOON.");};
+ root.querySelector("#reset").onclick=()=>{found.clear();cancel();build();reset.focus();status("New board. Find SUN, SEA and MOON.");};
  function fit(){
   const next=sizes();
   if(!next||next.cols===cols&&next.rows===rows)return;
