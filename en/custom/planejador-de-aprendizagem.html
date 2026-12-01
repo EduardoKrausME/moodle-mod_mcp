@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Planner - My Plan, My Pace</title>
+<style>
+:root{color-scheme:light;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#27374e;background:#f5f7fc;--ink:#27374e;--muted:#5b6e84;--line:#dfe6f0;--blue:#426aa6;--indigo:#6056a9;--green:#237f70}
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(15px,3.3vw,41px);background:radial-gradient(ellipse at 91% 1%,#e1e7f9,transparent 46%),#f5f7fc}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}button:disabled{opacity:.52;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d99028;outline-offset:3px}
+[hidden]{display:none!important}
+main{max-width:1280px;margin:auto}
+.eyebrow{font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:850;color:#5a60a9}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:23px}
+h1{font-size:clamp(29px,4vw,44px);letter-spacing:-.04em;line-height:1.13;margin:9px 0 11px}
+header p{color:var(--muted);max-width:780px;margin:0}
+header svg{width:165px;max-width:23%;flex:none}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(17px,2.4vw,25px);box-shadow:0 12px 34px #273e5a0e;min-width:0}
+.panel h2{font-size:21px;letter-spacing:-.025em;line-height:1.22;margin:4px 0 8px}
+.panel h3{font-size:15px;line-height:1.25;margin:12px 0 8px}
+.hint{font-size:13px;color:var(--muted);margin:0 0 14px}
+.setup{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;margin-bottom:16px}
+.field{display:grid;gap:6px;margin:9px 0 12px}
+.field label{font-size:12px;font-weight:850;color:#4a617c}
+.control{min-width:0;width:100%;border:1px solid #bdcbdd;border-radius:10px;background:#fff;color:var(--ink);min-height:43px;padding:9px 11px}
+.field textarea.control{min-height:92px;resize:vertical}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.btn{background:#fff;color:#365a87;border:1px solid #c2d0e2;border-radius:10px;min-height:42px;padding:9px 14px;font-size:13px;font-weight:800}
+.btn:hover:not(:disabled){background:#f0f5fb}
+.btn.primary{background:#435fa6;border-color:#435fa6;color:#fff}
+.btn.primary:hover:not(:disabled){background:#385397}
+.btn.danger{color:#984b4b;border-color:#e2b9b8}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.caution{font-size:12px;color:#6a637e;margin:12px 0 0}
+.confirm{background:#fff8ee;border:1px solid #ecd1ab;border-radius:12px;padding:14px;margin-top:15px}
+.confirm p{font-size:13px;margin:0 0 11px;color:#77552e}
+.statgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:16px 0 0}
+.stat{border-radius:12px;padding:13px 14px;background:#f3f6fc;border:1px solid #e2e9f4}
+.stat strong{font-size:23px;letter-spacing:-.04em;display:block;line-height:1.15;color:#365b91}
+.stat span{display:block;font-size:12px;color:#60718b;margin-top:3px}
+.stat.warning{background:#fff7ed;border-color:#edd8b8}
+.stat.warning strong{color:#99643b}
+.progressline{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:15px 0 7px;color:#556c83;font-size:13px}
+.progressline strong{font-size:20px;color:#237e67}
+progress{display:block;width:100%;height:11px;border:0;overflow:hidden;border-radius:99px;background:#e4eaf1}
+progress::-webkit-progress-bar{background:#e4eaf1;border-radius:99px}
+progress::-webkit-progress-value{background:linear-gradient(90deg,#5a75bf,#39aa86);border-radius:99px;transition:width .25s}
+progress::-moz-progress-bar{background:#39aa86;border-radius:99px}
+.work{display:grid;grid-template-columns:minmax(0,1.47fr) minmax(290px,.83fr);gap:16px;align-items:start}
+.left-col{display:grid;gap:16px;min-width:0}
+.sidebar{display:grid;gap:16px;position:sticky;top:15px}
+.section-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.section-top h2{margin:3px 0}
+.section-top .actions{gap:7px}
+.counter{font-size:12px;font-weight:750;color:#607286}
+.task-list{list-style:none;padding:0;margin:13px 0 0;display:grid;gap:10px}
+.task-item{border:1px solid #dde6ef;border-radius:14px;background:#fcfdff;padding:14px}
+.task-item[data-done=true]{background:#f5fbf8;border-color:#c5dfd5}
+.task-item[data-selected=true]{border-color:#759ed2;box-shadow:0 0 0 2px #8ba8d22c}
+.task-main{display:flex;align-items:flex-start;gap:12px}
+.task-check{width:20px;height:20px;margin:2px 0 0;accent-color:#23856e;flex:none;cursor:pointer}
+.task-copy{flex:1;min-width:0}
+.task-copy strong{display:block;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.task-item[data-done=true] .task-copy strong{text-decoration:line-through;color:#65867a}
+.task-copy p{font-size:12px;color:#60738b;margin:5px 0 0;overflow-wrap:anywhere;line-height:1.45}
+.task-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 0 32px;color:#667a91;font-size:11px}
+.pill{background:#e9eef9;color:#45649a;border-radius:99px;padding:4px 9px;font-weight:800}
+.task-item[data-done=true] .pill{background:#d9f0e5;color:#2e7e66}
+.task-actions{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0 32px}
+.task-actions button{padding:6px 10px;border-radius:8px;border:1px solid #d0dce9;color:#496b8c;background:#fff;font-size:12px;font-weight:750;min-height:34px}
+.task-actions button:hover:not(:disabled){background:#edf4fa}
+.task-actions button.remove{color:#9b5651;border-color:#e5c4bf}
+.task-empty{background:#f8fbfc;border:1px dashed #becedc;border-radius:13px;padding:19px;color:var(--muted);font-size:13px}
+.editor{background:#f8faff;border:1px solid #dde6f4;padding:15px;border-radius:14px;margin-top:16px}
+.editor h3{margin:0 0 10px}
+.editor .actions{margin-top:10px}
+.schedule{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:11px;margin-top:16px}
+.day{border:1px solid #dce5ef;border-radius:13px;background:#f9fbff;padding:14px;min-width:0}
+.day-head{display:flex;align-items:baseline;justify-content:space-between;gap:7px}
+.day-head strong{font-size:14px;color:#324d78}.day-head span{font-size:12px;font-weight:800;color:#597497}
+.day-track{height:9px;background:#e8edf5;border-radius:99px;overflow:hidden;margin:10px 0}
+.day-fill{height:100%;background:#688ac1;border-radius:99px;transition:width .2s}
+.day-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.segment{background:#fff;border:1px solid #e2e9f2;border-radius:10px;padding:10px;font-size:12px;line-height:1.4;color:#3c526f}
+.segment strong{display:block;font-size:12px;line-height:1.3}
+.segment small{display:block;font-size:11px;color:#697b8d;margin-top:5px}
+.day-empty{color:#75889b;font-size:12px;margin:10px 0 0}
+.overflow{margin-top:13px;border:1px solid #ead0aa;background:#fff9ee;border-radius:12px;padding:13px}
+.overflow strong{display:block;color:#895c31;font-size:13px;margin-bottom:5px}
+.overflow p{font-size:12px;color:#8a6b45;margin:0 0 7px}
+.overflow ul{padding-left:19px;margin:8px 0 0;font-size:12px;color:#775937}
+.status-note{margin:14px 0 0;font-size:12px;color:var(--muted)}
+.review-list{list-style:none;display:grid;gap:9px;padding:0;margin:13px 0 0}
+.review-item{background:#f1f8f5;border:1px solid #c9e2d6;border-radius:11px;padding:12px}
+.review-item strong{font-size:13px;display:block}
+.review-item p{font-size:12px;color:#56766d;margin:5px 0 10px;line-height:1.45}
+.review-item button{border:1px solid #a8cdbc;background:#fff;color:#26745c;border-radius:8px;font-size:12px;font-weight:800;padding:7px 10px}
+.review-empty{font-size:13px;color:var(--muted);margin:11px 0 0}
+.notice{margin:18px 0 0;font-size:12px;color:var(--muted);padding:13px 15px;background:#edf2fa;border-left:3px solid #8ca4ce;border-radius:0 10px 10px 0}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:1040px){.work{grid-template-columns:1fr}.sidebar{grid-template-columns:repeat(2,minmax(0,1fr));position:static}}
+@media(max-width:730px){.setup,.sidebar{grid-template-columns:1fr}.schedule{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{border-radius:16px}}
+@media(max-width:510px){header svg{display:none}.schedule,.dual{grid-template-columns:1fr}.task-actions{margin-left:0}.task-meta{margin-left:0}.section-top .actions{width:100%}.section-top .actions .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><span class="eyebrow">Planning workshop · Time and priorities</span><h1>My Plan, My Pace</h1>
+<p>Set your goal, adjust how much time you can study and build steps that fit your week. The planner automatically distributes the duration of pending tasks without clearing what you have already completed.</p></div>
+<svg viewBox="0 0 164 142" role="img" aria-label="Illustration of a planning notebook and clock" focusable="false" fill="none">
+<rect x="20" y="10" width="103" height="125" rx="12" fill="#fff" stroke="#8c9fc8" stroke-width="4"></rect>
+<path d="M36 12v122" stroke="#d2dbea" stroke-width="4"></path><path d="M52 37h49M52 59h35M52 82h49M52 105h37" stroke="#d2deed" stroke-width="5" stroke-linecap="round"></path>
+<path d="m53 59 7 7 11-13" stroke="#47a18a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="121" cy="100" r="33" fill="#e4f5ee" stroke="#60a791" stroke-width="4"></circle>
+<path d="M121 80v22l14 8" stroke="#358673" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</header>
+<div class="setup">
+<section class="panel" aria-labelledby="objectiveTitle">
+<div class="eyebrow">1 · What to learn</div>
+<h2 id="objectiveTitle">Learning goal</h2>
+<p class="hint">Choose a template as a starting point; you can then freely edit, remove or rearrange all activities.</p>
+<div class="field"><label for="goalSelect">Goal</label><select class="control" id="goalSelect">
+<option value="concept">Understand a concept</option>
+<option value="skill">Practice a skill</option>
+<option value="exam">Prepare for an assessment</option>
+<option value="project">Develop a project</option>
+<option value="custom">My own goal</option>
+</select></div>
+<div class="field" id="customGoalWrap" hidden><label for="customGoal">Describe your goal</label><input class="control" id="customGoal" maxlength="80" placeholder="E.g. Understand the main types of energy"></div>
+<div class="actions"><button class="btn primary" type="button" id="loadGoal">Load goal template</button><span id="activeGoal" class="counter">Current plan: Understand a concept</span></div>
+<div id="goalConfirmation" class="confirm" hidden>
+<p>Changing the template will replace the tasks and mark them all as pending. Your available time will remain unchanged. Confirm?</p>
+<div class="actions"><button class="btn" type="button" id="cancelGoal">Cancel</button><button class="btn danger" type="button" id="confirmGoal">Replace tasks</button></div>
+</div>
+</section>
+<section class="panel" aria-labelledby="timeTitle">
+<div class="eyebrow">2 · When to study</div>
+<h2 id="timeTitle">Availability</h2>
+<p class="hint">Time is divided into numbered sessions without assuming dates or times. Long activities may span more than one session.</p>
+<div class="dual">
+<div class="field"><label for="minutesDay">Minutes per session</label><input class="control" id="minutesDay" type="number" min="15" max="120" step="5" value="40" inputmode="numeric"></div>
+<div class="field"><label for="days">Number of sessions</label><input class="control" id="days" type="number" min="1" max="7" step="1" value="5" inputmode="numeric"></div>
+</div>
+<div class="statgrid" aria-label="Planning summary">
+<div class="stat"><strong id="capacity">200 min</strong><span>Available time</span></div>
+<div class="stat"><strong id="pendingMinutes">150 min</strong><span>Pending work</span></div>
+<div class="stat"><strong id="completedMinutes">0 min</strong><span>Estimated time completed</span></div>
+<div class="stat" id="balanceCard"><strong id="balance">50 min</strong><span id="balanceTitle">Unused capacity</span></div>
+</div>
+<div class="progressline"><span id="progressText">0 of 5 steps completed</span><strong id="progressPercent">0%</strong></div>
+<progress id="progress" max="5" value="0" aria-label="Completed learning steps"></progress>
+</section>
+</div>
+<div class="work">
+<div class="left-col">
+<section class="panel" aria-labelledby="tasksTitle">
+<div class="section-top">
+<div><div class="eyebrow">3 · Adjust the activities</div><h2 id="tasksTitle">My plan steps</h2></div>
+<div class="actions"><button class="btn" type="button" id="undo" disabled>Undo</button><button class="btn primary" type="button" id="newTask">+ New step</button></div>
+</div>
+<p class="hint">Mark each completed step, edit its estimated duration, change the order or delete anything unnecessary. Changing the available time recalculates the schedule, but completed steps stay checked.</p>
+<ol class="task-list" id="taskList"></ol>
+<p class="task-empty" id="emptyTasks" hidden>There are no steps in this plan. Use “New step” to get started.</p>
+<div class="editor" id="taskEditor" hidden>
+<h3 id="editorTitle">New step</h3>
+<form id="taskForm" novalidate>
+<div class="field"><label for="taskTitle">Activity title</label><input class="control" id="taskTitle" maxlength="75" placeholder="E.g. Solve three problems on the topic"></div>
+<div class="field"><label for="taskDetails">Description or guidance</label><textarea class="control" id="taskDetails" maxlength="240" placeholder="How should you carry out the activity? What should you review afterward?"></textarea></div>
+<div class="field"><label for="taskMinutes">Estimated duration (5 to 240 minutes)</label><input class="control" id="taskMinutes" type="number" min="5" max="240" step="5" value="25"></div>
+<div class="actions"><button class="btn primary" type="submit" id="saveTask">Add step</button><button class="btn" type="button" id="cancelTask">Cancel</button></div>
+</form>
+</div>
+</section>
+<section class="panel" aria-labelledby="calendarTitle">
+<div class="eyebrow">4 · View your time allocation</div>
+<h2 id="calendarTitle">Session plan</h2>
+<p class="hint">Pending activities are scheduled in the chosen order. When an activity cannot fit in one session, its duration is split across sessions; anything exceeding the available time remains pending and is never discarded.</p>
+<div class="schedule" id="schedule"></div>
+<div class="overflow" id="overflow" hidden>
+<strong id="overflowTitle">Activities beyond capacity</strong>
+<p>These minutes do not yet fit into the selected sessions. Increase the time, add sessions or adjust the estimates.</p>
+<ul id="overflowList"></ul>
+</div>
+<p class="status-note" id="scheduleNote"></p>
+</section>
+</div>
+<div class="sidebar">
+<section class="panel" aria-labelledby="reviewTitle">
+<div class="eyebrow">5 · Review your progress</div>
+<h2 id="reviewTitle">Completed activities</h2>
+<p class="hint">Review what you have completed and reopen an activity if you need to repeat it. The planner recalculates the schedule without clearing other completed activities.</p>
+<ul class="review-list" id="reviewList"></ul>
+<p class="review-empty" id="emptyReview">No activities have been completed yet.</p>
+</section>
+<section class="panel" aria-labelledby="resetTitle">
+<h2 id="resetTitle">Start over</h2>
+<p class="hint">Restore the example plan and initial availability. You can also undo the reset immediately.</p>
+<button class="btn" type="button" id="reset">Restore initial plan</button>
+<div class="confirm" id="resetConfirmation" hidden>
+<p>Restore the initial goal, tasks, times and checklists? Changes made during this session will be replaced.</p>
+<div class="actions"><button class="btn" type="button" id="cancelReset">Cancel</button><button class="btn danger" type="button" id="confirmReset">Yes, restore</button></div>
+</div>
+</section>
+</div>
+</div>
+<p class="notice">Durations are educational estimates, not timers or predictions of actual performance. The plan runs locally in the browser without saving data, grades or activities in Moodle; changes disappear when the page is reloaded.</p>
+<div class="sr-only" id="announcer" role="status" aria-live="polite" aria-atomic="true"></div>
+</main>
+<script>
+(function () {
+  "use strict";
+  const goals={
+    concept:{label:"Understand a concept",tasks:[
+      ["Identify what I already know","Record prior ideas and one question you want to clarify.",20],
+      ["Study basic references","Read or watch an explanation, noting key concepts.",35],
+      ["Build connections","Connect ideas in a diagram or explain them with examples.",40],
+      ["Apply and compare","Solve a problem that requires using the new concept.",35],
+      ["Review and explain","Explain the topic without consulting references and record remaining gaps.",20]
+    ]},
+    skill:{label:"Practice a skill",tasks:[
+      ["Observe a procedure","Identify steps, materials and important precautions.",20],
+      ["Practice with guidance","Follow an annotated example and note difficulties.",40],
+      ["Practice independently","Perform variations of the task without consulting the template.",50],
+      ["Check results","Compare your process against clear criteria and correct errors.",30],
+      ["Revisit weak areas","Practice again what still needs attention.",25]
+    ]},
+    exam:{label:"Prepare for an assessment",tasks:[
+      ["Map the content","List topics and identify the most difficult ones.",20],
+      ["Review key concepts","Organize main ideas and examples of application.",35],
+      ["Answer questions","Answer varied questions without consulting the answers.",55],
+      ["Analyze errors","Identify the causes of errors and study specific uncertainties.",40],
+      ["Simulate and review","Conduct a final review and assess what still needs improvement.",30]
+    ]},
+    project:{label:"Develop a project",tasks:[
+      ["Define the challenge","Write the project goal and its completion criteria.",25],
+      ["Research alternatives","Gather references, constraints and possible solutions.",45],
+      ["Plan implementation","Organize resources, responsibilities and small deliverables.",35],
+      ["Produce an initial version","Build and test an initial solution.",65],
+      ["Evaluate and present","Review the results and justify the decisions made.",35]
+    ]},
+    custom:{label:"My own goal",tasks:[
+      ["Define the expected outcome","Describe what you would like to learn or be able to do.",20],
+      ["Select references","Choose materials and identify essential concepts.",30],
+      ["Try it in practice","Carry out a task related to the defined goal.",45],
+      ["Identify difficulties","Check errors, questions and areas for improvement.",30],
+      ["Review what I learned","Explain the results and plan the next review.",20]
+    ]}
+  };
+  const initial={
+    goal:"concept",customName:"",dailyMinutes:40,days:5,
+    tasks:goals.concept.tasks.map((entry,index)=>({id:"t"+(index+1),title:entry[0],details:entry[1],minutes:entry[2],done:false})),
+    nextId:6
+  };
+  const $=id=>document.getElementById(id);
+  const copy=value=>JSON.parse(JSON.stringify(value));
+  const state=copy(initial),history=[],checks=new Map(),rowButtons=new Map();
+  const maxTasks=18;
+  let editing=null,pendingGoal=null;
+  const minutesLabel=n=>n+" min";
+  function make(tag,className,value){
+    const node=document.createElement(tag);
+    if(className)node.className=className;
+    if(value!==undefined)node.textContent=value;
+    return node;
+  }
+  function announce(message){$("announcer").textContent=message;}
+  function clean(value,max){return String(value??"").trim().replace(/\s+/g," ").slice(0,max);}
+  function findTask(id){return state.tasks.find(t=>t.id===id);}
+  function remember(){
+    history.push(copy(state));
+    if(history.length>40)history.shift();
+    $("undo").disabled=false;
+  }
+  function restore(snapshot){
+    state.goal=snapshot.goal;state.customName=snapshot.customName;
+    state.dailyMinutes=snapshot.dailyMinutes;state.days=snapshot.days;
+    state.tasks=snapshot.tasks;state.nextId=snapshot.nextId;
+  }
+  function goalTitle(){return state.goal==="custom"&&state.customName?state.customName:goals[state.goal].label;}
+  function pendingTasks(){return state.tasks.filter(t=>!t.done);}
+  function allocate(){
+    const sessions=Array.from({length:state.days},(_,i)=>({index:i+1,segments:[],used:0}));
+    const overflow=[];
+    let sessionIndex=0;
+    for(const task of pendingTasks()){
+      let remaining=task.minutes;
+      while(remaining>0&&sessionIndex<sessions.length){
+        const slot=sessions[sessionIndex],available=state.dailyMinutes-slot.used;
+        if(available<=0){sessionIndex++;continue;}
+        const taken=Math.min(available,remaining);
+        slot.segments.push({id:task.id,title:task.title,minutes:taken});
+        slot.used+=taken;remaining-=taken;
+        if(slot.used===state.dailyMinutes)sessionIndex++;
+      }
+      if(remaining>0)overflow.push({id:task.id,title:task.title,minutes:remaining});
+    }
+    const counts=new Map();
+    sessions.forEach(slot=>slot.segments.forEach(seg=>counts.set(seg.id,(counts.get(seg.id)||0)+1)));
+    sessions.forEach(slot=>{
+      const seen=new Map();
+      slot.segments.forEach(seg=>{
+        // Parts are counted across all sessions, not per day.
+        const preceding=sessions.slice(0,slot.index-1).reduce((n,s)=>n+s.segments.filter(x=>x.id===seg.id).length,0);
+        const inSlot=seen.get(seg.id)||0;
+        seg.part=preceding+inSlot+1;seen.set(seg.id,inSlot+1);
+        seg.parts=(counts.get(seg.id)||0)+(overflow.some(x=>x.id===seg.id)?1:0);
+      });
+    });
+    return {sessions,overflow,
+      overflowMinutes:overflow.reduce((sum,x)=>sum+x.minutes,0),
+      scheduledMinutes:sessions.reduce((sum,slot)=>sum+slot.used,0)};
+  }
+  function renderGoal(){
+    $("goalSelect").value=state.goal;
+    $("customGoalWrap").hidden=state.goal!=="custom";
+    $("customGoal").value=state.customName;
+    $("activeGoal").textContent="Current plan: "+goalTitle();
+  }
+  function renderSummary(){
+    $("minutesDay").value=String(state.dailyMinutes);
+    $("days").value=String(state.days);
+    const completed=state.tasks.filter(t=>t.done);
+    const doneMinutes=completed.reduce((sum,t)=>sum+t.minutes,0);
+    const pending=pendingTasks().reduce((sum,t)=>sum+t.minutes,0);
+    const capacity=state.days*state.dailyMinutes;
+    const balance=capacity-pending;
+    $("capacity").textContent=minutesLabel(capacity);
+    $("pendingMinutes").textContent=minutesLabel(pending);
+    $("completedMinutes").textContent=minutesLabel(doneMinutes);
+    $("balance").textContent=minutesLabel(Math.abs(balance));
+    $("balanceTitle").textContent=balance>=0?"Unused capacity":"Time beyond capacity";
+    $("balanceCard").className=balance<0?"stat warning":"stat";
+    const total=state.tasks.length;
+    $("progress").max=Math.max(1,total);
+    $("progress").value=completed.length;
+    $("progressText").textContent=completed.length+" of "+total+" steps completed";
+    $("progressPercent").textContent=total?Math.round(completed.length/total*100)+"%":"0%";
+  }
+  function renderTasks(){
+    const list=$("taskList");list.replaceChildren();checks.clear();rowButtons.clear();
+    $("emptyTasks").hidden=state.tasks.length>0;
+    state.tasks.forEach((task,index)=>{
+      const li=make("li","task-item");li.dataset.done=String(task.done);li.dataset.selected=String(task.id===editing);
+      const top=make("div","task-main");
+      const check=make("input","task-check");
+      check.type="checkbox";check.checked=task.done;
+      check.setAttribute("aria-label","Mark "+task.title+" as "+(task.done?"pending":"completed"));
+      check.addEventListener("change",()=>{
+        const next=!!check.checked;
+        if(task.done===next)return;
+        remember();task.done=next;
+        render();
+        checks.get(task.id)?.focus();
+        announce(task.title+(next?" completed.":" reopened.")+" Schedule reallocated.");
+      });
+      checks.set(task.id,check);
+      const copyBox=make("div","task-copy");
+      copyBox.append(make("strong","",task.title),make("p","",task.details||"No additional guidance."));
+      top.append(check,copyBox);li.appendChild(top);
+      const meta=make("div","task-meta");
+      meta.append(make("span","pill",minutesLabel(task.minutes)),make("span","",task.done?"Completed":"Pending"));
+      li.appendChild(meta);
+      const buttons=make("div","task-actions");
+      const edit=make("button","","Edit");
+      edit.type="button";edit.setAttribute("aria-label","Edit "+task.title);
+      edit.addEventListener("click",()=>openEditor(task.id));
+      const up=make("button","","↑ Up");
+      up.type="button";up.disabled=index===0;
+      up.setAttribute("aria-label","Move up: "+task.title+" in the order");
+      up.addEventListener("click",()=>moveTask(task.id,-1));
+      const down=make("button","","↓ Down");
+      down.type="button";down.disabled=index===state.tasks.length-1;
+      down.setAttribute("aria-label","Move down: "+task.title+" in the order");
+      down.addEventListener("click",()=>moveTask(task.id,1));
+      const remove=make("button","remove","Delete");
+      remove.type="button";remove.setAttribute("aria-label","Delete "+task.title);
+      remove.addEventListener("click",()=>removeTask(task.id));
+      buttons.append(edit,up,down,remove);
+      li.appendChild(buttons);list.appendChild(li);
+      rowButtons.set(task.id,edit);
+    });
+  }
+  function renderSchedule(){
+    const data=allocate(),root=$("schedule");
+    root.replaceChildren();
+    for(const slot of data.sessions){
+      const day=make("section","day");
+      day.setAttribute("aria-label","Session "+slot.index);
+      const head=make("div","day-head");
+      head.append(make("strong","","Session "+slot.index),make("span","",slot.used+" / "+state.dailyMinutes+" min"));
+      const bar=make("div","day-track");bar.setAttribute("aria-hidden","true");
+      const fill=make("div","day-fill");fill.style.width=slot.used/state.dailyMinutes*100+"%";bar.appendChild(fill);
+      day.append(head,bar);
+      if(!slot.segments.length)day.append(make("p","day-empty","Free time in this session."));
+      else{
+        const list=make("ul","day-list");
+        for(const seg of slot.segments){
+          const li=make("li","segment");
+          li.append(make("strong","",seg.title));
+          const part=seg.parts>1?" · part "+seg.part+"/"+seg.parts:"";
+          li.append(make("small","",minutesLabel(seg.minutes)+part));
+          list.appendChild(li);
+        }
+        day.appendChild(list);
+      }
+      root.appendChild(day);
+    }
+    $("overflow").hidden=data.overflowMinutes===0;
+    $("overflowTitle").textContent=data.overflowMinutes+" minutes beyond available time";
+    const list=$("overflowList");list.replaceChildren();
+    data.overflow.forEach(seg=>list.appendChild(make("li","",seg.title+" · "+minutesLabel(seg.minutes)+" remaining")));
+    $("scheduleNote").textContent=data.overflowMinutes
+      ?"You need "+data.overflowMinutes+" more minutes than currently available. No activity has been removed; increase time or sessions to fit everything."
+      :data.scheduledMinutes
+        ?data.scheduledMinutes+" minutes allocated across "+state.days+" sessions without exceeding the selected limits."
+        :"There is no pending work to schedule. You can add or reopen activities.";
+  }
+  function renderReview(){
+    const list=$("reviewList");list.replaceChildren();
+    const completed=state.tasks.filter(t=>t.done);
+    $("emptyReview").hidden=completed.length>0;
+    for(const task of completed){
+      const li=make("li","review-item");
+      li.append(make("strong","",task.title),make("p","",task.details||"No additional guidance."));
+      const reopen=make("button","","Reopen activity");
+      reopen.type="button";
+      reopen.setAttribute("aria-label","Reopen activity "+task.title);
+      reopen.addEventListener("click",()=>{
+        remember();task.done=false;render();checks.get(task.id)?.focus();
+        announce(task.title+" reopened and added to the schedule.");
+      });
+      li.appendChild(reopen);list.appendChild(li);
+    }
+  }
+  function render(){
+    renderGoal();renderSummary();renderTasks();renderSchedule();renderReview();
+    $("undo").disabled=history.length===0;
+  }
+  function openEditor(id){
+    const task=id?findTask(id):null;
+    editing=task?task.id:null;
+    $("taskEditor").hidden=false;
+    $("editorTitle").textContent=task?"Edit step":"New step";
+    $("saveTask").textContent=task?"Save step":"Add step";
+    $("taskTitle").value=task?task.title:"";
+    $("taskDetails").value=task?task.details:"";
+    $("taskMinutes").value=String(task?task.minutes:25);
+    $("taskTitle").focus();
+    // Mark the row without replacing focused controls.
+    Array.from($("taskList").children).forEach((row,index)=>{row.dataset.selected=String(state.tasks[index].id===editing);});
+    announce(task?"Editing: "+task.title+".":"Creating a new step.");
+  }
+  function closeEditor(focus){
+    editing=null;$("taskEditor").hidden=true;
+    if(focus)$("newTask").focus();
+    Array.from($("taskList").children).forEach(row=>row.dataset.selected="false");
+  }
+  function submitTask(){
+    const title=clean($("taskTitle").value,75),details=clean($("taskDetails").value,240);
+    const duration=Number($("taskMinutes").value);
+    if(title.length<3){announce("Enter a title of at least three characters.");$("taskTitle").focus();return;}
+    if(!Number.isInteger(duration)||duration<5||duration>240||duration%5!==0){
+      announce("Duration must be a multiple of five, between 5 and 240 minutes.");$("taskMinutes").focus();return;
+    }
+    if(state.tasks.some(t=>t.id!==editing&&t.title.toLocaleLowerCase("en")===title.toLocaleLowerCase("en"))){
+      announce("A step with this title already exists.");$("taskTitle").focus();return;
+    }
+    const existing=editing?findTask(editing):null;
+    if(editing&&!existing){announce("Step not found.");return;}
+    if(!existing&&state.tasks.length>=maxTasks){announce("The limit of 18 steps has been reached.");return;}
+    if(existing&&existing.title===title&&existing.details===details&&existing.minutes===duration){
+      closeEditor(true);announce("No changes to the step.");return;
+    }
+    remember();
+    let id;
+    if(existing){
+      existing.title=title;existing.details=details;existing.minutes=duration;id=existing.id;
+    }else{
+      id="t"+state.nextId++;
+      state.tasks.push({id,title,details,minutes:duration,done:false});
+    }
+    const updated=!!existing;
+    closeEditor(false);render();rowButtons.get(id)?.focus();
+    announce(updated?"Step updated. Time has been reallocated.":"Step added to the plan.");
+  }
+  function removeTask(id){
+    const task=findTask(id);if(!task)return;
+    remember();state.tasks=state.tasks.filter(t=>t.id!==id);
+    if(editing===id)closeEditor(false);
+    render();$("newTask").focus();announce(task.title+" deleted. Use Undo to restore it.");
+  }
+  function moveTask(id,direction){
+    const index=state.tasks.findIndex(t=>t.id===id);
+    const next=index+direction;
+    if(index<0||next<0||next>=state.tasks.length)return;
+    remember();
+    const [task]=state.tasks.splice(index,1);
+    state.tasks.splice(next,0,task);
+    render();rowButtons.get(id)?.focus();
+    announce(task.title+" moved in the order. The schedule has been reorganized.");
+  }
+  function changeTime(id,min,max,step,field){
+    const input=$(id),number=Number(input.value);
+    if(!Number.isInteger(number)||number<min||number>max||number%step!==0){
+      input.value=String(state[field]);
+      announce("Invalid value. Use numbers between "+min+" and "+max+(step>1?", in increments of "+step:"")+".");return;
+    }
+    if(number===state[field])return;
+    remember();state[field]=number;render();
+    input.focus();announce("Availability updated. Pending steps have been reallocated.");
+  }
+  function newGoalTasks(goal){
+    return goals[goal].tasks.map((entry,index)=>({
+      id:"t"+(index+1),title:entry[0],details:entry[1],minutes:entry[2],done:false
+    }));
+  }
+  function applyGoal(){
+    if(!pendingGoal)return;
+    remember();
+    state.goal=pendingGoal.goal;state.customName=pendingGoal.title;
+    state.tasks=newGoalTasks(state.goal);state.nextId=state.tasks.length+1;
+    pendingGoal=null;editing=null;
+    $("goalConfirmation").hidden=true;
+    closeEditor(false);render();
+    $("newTask").focus();
+    announce("New template loaded: "+goalTitle()+". Durations have been allocated according to your availability.");
+  }
+  function requestGoal(){
+    const goal=$("goalSelect").value;
+    if(!Object.hasOwn(goals,goal)){announce("Choose a valid goal.");return;}
+    const title=goal==="custom"?clean($("customGoal").value,80):"";
+    if(goal==="custom"&&title.length<3){
+      announce("Describe your goal in at least three characters.");$("customGoal").focus();return;
+    }
+    if(goal===state.goal&&title===state.customName){
+      announce("This template is already active. Edit the tasks below without replacing them.");return;
+    }
+    pendingGoal={goal,title};
+    if(state.tasks.length){
+      $("goalConfirmation").hidden=false;$("cancelGoal").focus();
+      announce("Confirm task replacement before loading the new template.");
+    }else applyGoal();
+  }
+  function undo(){
+    if(!history.length)return;
+    restore(history.pop());pendingGoal=null;editing=null;
+    $("goalConfirmation").hidden=true;$("resetConfirmation").hidden=true;
+    closeEditor(false);render();$("undo").focus();
+    announce("Last change undone. Schedule and progress recalculated.");
+  }
+  function reset(){
+    remember();restore(copy(initial));editing=null;pendingGoal=null;
+    $("resetConfirmation").hidden=true;$("goalConfirmation").hidden=true;
+    closeEditor(false);render();$("reset").focus();
+    announce("Initial plan restored. You can undo the reset.");
+  }
+  $("goalSelect").addEventListener("change",()=>{
+    $("customGoalWrap").hidden=$("goalSelect").value!=="custom";
+  });
+  $("loadGoal").addEventListener("click",requestGoal);
+  $("cancelGoal").addEventListener("click",()=>{
+    pendingGoal=null;$("goalConfirmation").hidden=true;
+    $("goalSelect").value=state.goal;$("customGoalWrap").hidden=state.goal!=="custom";
+    $("customGoal").value=state.customName;$("loadGoal").focus();
+    announce("Goal change canceled. Tasks have been preserved.");
+  });
+  $("confirmGoal").addEventListener("click",applyGoal);
+  $("minutesDay").addEventListener("change",()=>changeTime("minutesDay",15,120,5,"dailyMinutes"));
+  $("days").addEventListener("change",()=>changeTime("days",1,7,1,"days"));
+  $("taskForm").addEventListener("submit",event=>{event.preventDefault();submitTask();});
+  $("newTask").addEventListener("click",()=>openEditor(null));
+  $("cancelTask").addEventListener("click",()=>{closeEditor(true);announce("Editing canceled.");});
+  $("undo").addEventListener("click",undo);
+  $("reset").addEventListener("click",()=>{
+    $("resetConfirmation").hidden=false;$("cancelReset").focus();
+    announce("Confirm or cancel restoring the initial plan.");
+  });
+  $("cancelReset").addEventListener("click",()=>{
+    $("resetConfirmation").hidden=true;$("reset").focus();announce("Reset canceled.");
+  });
+  $("confirmReset").addEventListener("click",reset);
+  render();
+})();
+</script>
+</body>
+</html>
