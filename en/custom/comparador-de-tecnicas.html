@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Techniques Comparator - Study strategies</title>
+<style>
+:root{color-scheme:light;font:16px/1.52 system-ui,-apple-system,"Segoe UI",sans-serif;--ink:#24334f;--muted:#596985;--line:#dce5f1;--navy:#142f57;--accent:#486fbb;--teal:#237d79;--violet:#7753ac;--orange:#ad693d;color:var(--ink);background:#f3f7fd}
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(16px,3.3vw,42px);background:radial-gradient(ellipse at 82% 2%,#dfe9fc,transparent 48%),#f3f7fd}
+button,select,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid #d88429;outline-offset:4px}
+[hidden]{display:none!important}
+main{max-width:1180px;margin:auto}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:850}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px}
+h1{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.04em;line-height:1.12;margin:10px 0 10px}
+.intro p{margin:0;max-width:740px;color:var(--muted)}
+.intro-art{width:155px;max-width:24%;flex:none}
+.panel{border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 13px 38px #2d466c12;padding:clamp(18px,2.8vw,28px);min-width:0}
+.panel h2{font-size:22px;letter-spacing:-.025em;line-height:1.24;margin:6px 0 9px}
+.panel-lead{font-size:14px;color:var(--muted);margin:0 0 18px}
+.selector{margin-bottom:19px}
+.selector-head{display:flex;gap:14px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.selector-head h2{margin:0}
+.selection-count{font-weight:750;font-size:13px;color:#355e96}
+.select-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.select-option{display:flex;gap:11px;align-items:flex-start;border:2px solid #dce4ef;border-radius:15px;padding:16px 13px;cursor:pointer;min-height:132px;background:#fcfdff;transition:border-color .2s,background .2s,transform .2s}
+.select-option:hover{border-color:#9fb9e4;background:#f7faff;transform:translateY(-2px)}
+.select-option:has(input:checked){border-color:#577fc8;background:#eff5ff}
+.select-option:focus-within{outline:3px solid #d88429;outline-offset:2px}
+.select-option input{width:19px;height:19px;margin:3px 0 0;flex:none;accent-color:var(--accent)}
+.select-option strong{display:block;font-size:15px;line-height:1.3}
+.select-option small{font-size:12px;display:block;margin-top:5px;color:var(--muted);line-height:1.35}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:15px}
+.btn{min-height:43px;padding:9px 15px;border-radius:11px;border:1px solid #c7d6ea;background:#fff;color:#2f5179;font-size:13px;font-weight:800}
+.btn:hover{background:#f0f5fc}
+.btn.primary{background:#426cb8;color:white;border-color:#426cb8}
+.btn.primary:hover{background:#355da8}
+.selection-note{margin:0 0 0 auto;font-size:12px;color:var(--muted)}
+.dashboard{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:17px;align-items:start}
+.main-column{min-width:0;display:grid;gap:17px}
+.priority-field{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;background:#f1f6fd;border:1px solid #dbe6f6;border-radius:14px;padding:16px;margin-bottom:17px}
+.priority-field label{font-size:14px;font-weight:800;color:#2b4e80}
+.priority-field select{color:#284b79;background:white;border:1px solid #aebfd8;border-radius:10px;min-height:44px;padding:8px 38px 8px 12px;min-width:min(100%,235px)}
+.description{color:var(--muted);font-size:13px;margin:-5px 0 14px}
+.comparison-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.strategy-card{border:1px solid #dbe4f0;border-radius:15px;padding:18px;background:#fbfdff;min-width:0;position:relative}
+.strategy-card:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--tone,#4871bb);border-radius:15px 0 0 15px}
+.strategy-number{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:850;color:var(--tone,#4871bb)}
+.strategy-card h3{font-size:20px;margin:6px 0 8px;line-height:1.2;letter-spacing:-.025em}
+.strategy-card .tagline{font-size:13px;color:var(--muted);margin:0 0 15px}
+.strategy-card h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#43668b;margin:15px 0 5px}
+.strategy-card ul{margin:0;padding-left:19px;font-size:13px;line-height:1.5}
+.strategy-card li{margin:5px 0}
+.scenario{margin-top:15px;padding:12px;background:#f0f4fb;border-radius:11px;font-size:13px;line-height:1.45}
+.scenario strong{display:block;color:#35567e;margin-bottom:5px;font-size:12px}
+.table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;border:1px solid #e3e9f1;border-radius:15px;background:#fff}
+.matrix{border-collapse:collapse;width:100%;min-width:550px;table-layout:fixed}
+.matrix th,.matrix td{padding:15px 12px;border-bottom:1px solid #e8edf5;vertical-align:top}
+.matrix thead th{background:#eef3fa;font-size:13px;text-align:left;color:#2f4c70}
+.matrix thead th:first-child{width:165px}
+.matrix tbody th{width:165px;text-align:left;font-size:13px;color:#374d6c;background:#f8fafd}
+.matrix tr:last-child th,.matrix tr:last-child td{border-bottom:0}
+.matrix tr[data-active=true] th,.matrix tr[data-active=true] td{background:#f1f8fb}
+.matrix-row-note{display:block;font-weight:400;color:var(--muted);font-size:11px;margin-top:4px}
+.cell-score{display:flex;justify-content:space-between;align-items:center;gap:7px;font-size:12px;font-weight:800}
+.cell-score strong{font-size:17px;color:var(--ink)}
+.score-track{height:7px;background:#e5edf4;border-radius:100px;overflow:hidden;margin:8px 0}
+.score-fill{height:100%;border-radius:100px;background:var(--tone,#4871bb)}
+.cell-reason{font-size:11px;line-height:1.4;color:var(--muted)}
+.legend{margin:14px 0 0;color:#60718b;font-size:12px}
+.sidebar{position:sticky;top:17px}
+.sidebar h2{font-size:21px}
+.summary-label{font-size:12px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:#436ab0}
+.summary-name{font-size:21px;font-weight:850;letter-spacing:-.03em;margin:10px 0}
+.summary-score{font-size:13px;line-height:1.4;background:#eaf5f2;color:#246b60;padding:12px 13px;border-radius:11px;margin-bottom:15px}
+.summary-body{font-size:14px;color:#4d5c72;line-height:1.5}
+.summary-body p{margin:8px 0}
+.summary-help{border-top:1px solid #e6ebf2;margin-top:17px;padding-top:16px;color:var(--muted);font-size:13px}
+.sidebar .btn{width:100%;margin-top:13px}
+.caveat{display:flex;gap:10px;align-items:flex-start;margin-top:17px;background:#fff9ee;color:#75552c;border:1px solid #ead5ac;border-radius:13px;padding:15px;font-size:13px;line-height:1.4}
+.caveat strong{display:block;margin-bottom:3px}
+.empty{border:1px dashed #b8c9e4;border-radius:15px;padding:24px;color:#546882;background:#f8fbff;font-size:14px;text-align:center}
+.footnote{margin:18px 0 0;color:var(--muted);font-size:12px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:970px){.dashboard{grid-template-columns:1fr}.sidebar{position:static}.select-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.selection-note{margin:0}}
+@media(max-width:540px){.intro-art{display:none}.panel{border-radius:16px;padding:16px}.select-grid{grid-template-columns:1fr}.select-option{min-height:84px}.priority-field{align-items:stretch}.priority-field select{width:100%;min-width:0}.matrix{min-width:500px}.selection-count{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="intro">
+<div>
+<span class="eyebrow">I choose · Tools for learning</span>
+<h1>Study Techniques Comparator</h1>
+<p>Compare review strategies side by side, recognize their advantages and limitations, and discover how the best choice depends on what you want to learn.</p>
+</div>
+<svg class="intro-art" viewBox="0 0 170 145" aria-hidden="true" focusable="false" fill="none">
+<rect x="18" y="22" width="60" height="100" rx="11" fill="#e4edfe" stroke="#6384c2" stroke-width="3"></rect>
+<rect x="92" y="5" width="60" height="117" rx="11" fill="#e8f6f3" stroke="#72aca9" stroke-width="3"></rect>
+<path d="M30 45h38M30 58h30M30 76h38M30 88h23M104 31h38M104 49h30M104 67h38M104 85h24" stroke="#8aa9d1" stroke-width="4" stroke-linecap="round"></path>
+<circle cx="84" cy="120" r="18" fill="#395ea3"></circle><path d="m74 120 7 7 13-16" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</header>
+<section class="panel selector" aria-labelledby="selectorTitle">
+<div class="selector-head">
+<h2 id="selectorTitle">1. Choose the strategies</h2>
+<span class="selection-count" id="count">2 of 4 techniques selected</span>
+</div>
+<p class="panel-lead">Select two to four alternatives. Comparisons update immediately without losing keyboard focus.</p>
+<div class="select-grid" id="options" role="group" aria-label="Techniques to compare"></div>
+<div class="controls">
+<button type="button" class="btn" id="selectAll">Compare all</button>
+<button type="button" class="btn" id="reset">Reset</button>
+<p class="selection-note" id="selectionNote">At least two techniques must remain selected.</p>
+</div>
+</section>
+<div class="dashboard">
+<div class="main-column">
+<section class="panel" aria-labelledby="comparisonTitle">
+<h2 id="comparisonTitle">2. Side-by-side comparison</h2>
+<p class="panel-lead">Read about situations where each strategy helps and the precautions needed when using it.</p>
+<div class="comparison-cards" id="cards"></div>
+</section>
+<section class="panel" aria-labelledby="matrixTitle">
+<h2 id="matrixTitle">3. Criteria matrix</h2>
+<p class="panel-lead">The ratings are illustrative educational judgments on a scale of 1 to 5 and depend on the learning context.</p>
+<div class="priority-field">
+<label for="priority">Criterion you want to prioritize</label>
+<select id="priority">
+<option value="recall">Memory retrieval</option>
+<option value="organization">Organization of ideas</option>
+<option value="application">Practical application</option>
+<option value="continuity">Study continuity</option>
+</select>
+</div>
+<p class="description" id="criterionDescription"></p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Strategy comparison table; scroll horizontally if needed">
+<table class="matrix" id="matrix">
+<caption class="sr-only">Illustrative ratings by criterion for selected techniques only</caption>
+<thead id="matrixHead"></thead>
+<tbody id="matrixBody"></tbody>
+</table>
+</div>
+<p class="legend">Illustrative scale: 1–2 = low contribution, 3 = moderate contribution, 4–5 = high contribution. Each value has a textual explanation.</p>
+</section>
+</div>
+<aside class="panel sidebar" aria-labelledby="insightTitle">
+<span class="summary-label">Contextual interpretation</span>
+<h2 id="insightTitle">What changes with your criterion?</h2>
+<p class="panel-lead">The highlight considers only the selected techniques and the chosen criterion.</p>
+<div class="summary-name" id="topName"></div>
+<div class="summary-score" id="topScore"></div>
+<div class="summary-body" id="insight"></div>
+<div class="summary-help" id="tradeoff"></div>
+<button type="button" class="btn primary" id="showAll">View all four techniques</button>
+</aside>
+</div>
+<div class="caveat"><span aria-hidden="true">ⓘ</span><div><strong>About these ratings</strong>These ratings and comparisons are educational hypotheses for discussion, not measured research results, automatic individual recommendations or Moodle records. No selection or preference is transmitted or saved.</div></div>
+<p class="footnote">Tip: compare the same pair of techniques using different criteria; a strategy may be strong for organizing ideas but less suitable for practicing recall without looking at notes.</p>
+<div class="sr-only" role="status" aria-live="polite" aria-atomic="true" id="announcer"></div>
+</main>
+<script>
+(function () {
+  "use strict";
+  const criteria = [
+    {
+      "id": "recall",
+      "title": "Memory retrieval",
+      "subtitle": "Practice recalling without looking",
+      "explanation": "This criterion favors situations that require recalling information and recognizing what has not yet been remembered."
+    },
+    {
+      "id": "organization",
+      "title": "Organization of ideas",
+      "subtitle": "Connect and structure concepts",
+      "explanation": "This criterion values strategies that help structure content and identify relationships between concepts."
+    },
+    {
+      "id": "application",
+      "title": "Practical application",
+      "subtitle": "Use knowledge in situations",
+      "explanation": "This criterion highlights opportunities to apply, justify and verify knowledge in a concrete task."
+    },
+    {
+      "id": "continuity",
+      "title": "Study continuity",
+      "subtitle": "Revisit content over time",
+      "explanation": "This criterion considers how the technique can be used in recurring cycles of review and practice."
+    }
+  ];
+  const techniques = [
+    {
+      "id": "summary",
+      "title": "Written summary",
+      "tagline": "Organize content in your own words",
+      "tone": "#4875b7",
+      "strengths": [
+        "Helps identify main ideas and relationships.",
+        "Helps organize notes for later reference."
+      ],
+      "limits": [
+        "Rereading a summary does not guarantee that you can recall it.",
+        "Can take time if it becomes merely a copy of the text."
+      ],
+      "use": "After a complex lesson, summarize the concepts and sketch how they connect.",
+      "scores": {
+        "recall": [
+          2,
+          "Without attempting recall from memory, it may become passive rereading."
+        ],
+        "organization": [
+          5,
+          "Helps prioritize ideas and record relationships."
+        ],
+        "application": [
+          2,
+          "Requires an additional task to practice application."
+        ],
+        "continuity": [
+          3,
+          "Provides reference material for later reviews."
+        ]
+      }
+    },
+    {
+      "id": "practice",
+      "title": "Practice questions",
+      "tagline": "Test answers and receive feedback",
+      "tone": "#258579",
+      "strengths": [
+        "Require an attempt to recall or apply the content.",
+        "Reveal difficulties that can guide further attempts."
+      ],
+      "limits": [
+        "Poorly designed questions may encourage guessing alone.",
+        "Without explanatory correction, the error may be repeated."
+      ],
+      "use": "After studying a concept, answer varied questions and explain errors before trying again.",
+      "scores": {
+        "recall": [
+          5,
+          "Answering without looking practices active retrieval."
+        ],
+        "organization": [
+          2,
+          "Isolated questions may not reveal the overall structure."
+        ],
+        "application": [
+          5,
+          "Contextualized problems require applying knowledge."
+        ],
+        "continuity": [
+          4,
+          "Further attempts can be distributed across future sessions."
+        ]
+      }
+    },
+    {
+      "id": "explain",
+      "title": "Explain to a peer",
+      "tagline": "Articulate an idea and answer questions",
+      "tone": "#9b6a37",
+      "strengths": [
+        "Requires organizing an explanation in your own words.",
+        "Questions reveal gaps in understanding."
+      ],
+      "limits": [
+        "A convincing explanation can still contain errors.",
+        "Requires someone or a way to verify accuracy."
+      ],
+      "use": "Explain the topic to someone else, invite questions and check the explanation against a reference.",
+      "scores": {
+        "recall": [
+          4,
+          "Explaining without notes requires recalling information."
+        ],
+        "organization": [
+          4,
+          "Structuring an explanation helps organize concepts."
+        ],
+        "application": [
+          4,
+          "Examples and questions may require transferring knowledge."
+        ],
+        "continuity": [
+          2,
+          "Depends on scheduling new opportunities to explain."
+        ]
+      }
+    },
+    {
+      "id": "spaced",
+      "title": "Spaced review",
+      "tagline": "Distribute review sessions over time",
+      "tone": "#7b5bb5",
+      "strengths": [
+        "Avoids concentrating all practice in one session.",
+        "Helps plan when to revisit previously studied content."
+      ],
+      "limits": [
+        "Requires consistency and some organization of sessions.",
+        "Simply spacing rereading does not replace retrieval activities."
+      ],
+      "use": "Plan short sessions on different days, preferably trying to recall before looking at the material.",
+      "scores": {
+        "recall": [
+          4,
+          "Works better when sessions include active retrieval."
+        ],
+        "organization": [
+          3,
+          "A review plan can organize topics over time."
+        ],
+        "application": [
+          3,
+          "Requires practical exercises to emphasize transfer."
+        ],
+        "continuity": [
+          5,
+          "Focuses on revisiting content at spaced intervals."
+        ]
+      }
+    }
+  ];
+  const $ = id => document.getElementById(id);
+  const lookup = new Map(techniques.map(item => [item.id,item]));
+  const control = new Map();
+  const selected = new Set(["summary","practice"]);
+  let focusCriterion = "recall";
+  const scoreLabel = number => number <= 2 ? "Low contribution" : number === 3 ? "Moderate contribution" : "High contribution";
+  const node = (tag,className,content) => {
+    const el=document.createElement(tag);
+    if (className) el.className=className;
+    if (content!==undefined) el.textContent=content;
+    return el;
+  };
+  function announce(text){$("announcer").textContent=text;}
+  function createControls(){
+    const container=$("options");
+    techniques.forEach(item => {
+      const label=node("label","select-option");
+      const input=node("input");
+      input.type="checkbox";
+      input.checked=selected.has(item.id);
+      input.setAttribute("aria-label","Compare "+item.title);
+      const copy=node("span");
+      copy.append(node("strong","",item.title),node("small","",item.tagline));
+      label.append(input,copy);
+      container.appendChild(label);
+      input.addEventListener("change",()=>toggle(item.id,input.checked));
+      control.set(item.id,input);
+    });
+  }
+  function createCard(item,index){
+    const card=node("article","strategy-card");
+    card.style.setProperty("--tone",item.tone);
+    card.append(node("span","strategy-number","Technique "+String(index+1).padStart(2,"0")));
+    card.append(node("h3","",item.title),node("p","tagline",item.tagline));
+    const headings=[["Advantages",item.strengths],["Limitations",item.limits]];
+    headings.forEach(([title,values])=>{
+      card.appendChild(node("h4","",title));
+      const ul=node("ul");
+      values.forEach(value=>ul.appendChild(node("li","",value)));
+      card.appendChild(ul);
+    });
+    const scenario=node("div","scenario");
+    scenario.append(node("strong","","When to use"),node("span","",item.use));
+    card.appendChild(scenario);
+    return card;
+  }
+  function renderCards(){
+    const cards=$("cards");
+    cards.replaceChildren();
+    techniques.filter(item=>selected.has(item.id)).forEach((item,index)=>{
+      cards.appendChild(createCard(item,index));
+    });
+  }
+  function createCell(item,criterion){
+    const [rating,reason]=item.scores[criterion.id];
+    const td=node("td");
+    const score=node("div","cell-score");
+    score.append(node("strong","",rating+"/5"),node("span","",scoreLabel(rating)));
+    const track=node("div","score-track");
+    track.setAttribute("aria-hidden","true");
+    const fill=node("div","score-fill");
+    fill.style.width=(rating*20)+"%";
+    fill.style.setProperty("--tone",item.tone);
+    track.appendChild(fill);
+    td.append(score,track,node("div","cell-reason",reason));
+    td.setAttribute("aria-label",item.title+", "+criterion.title+": "+rating+" out of 5. "+scoreLabel(rating)+". "+reason);
+    return td;
+  }
+  function renderMatrix(){
+    const items=techniques.filter(item=>selected.has(item.id));
+    const head=$("matrixHead"),body=$("matrixBody");
+    head.replaceChildren();body.replaceChildren();
+    const heading=node("tr");
+    const corner=node("th","","Criterion");
+    corner.scope="col";
+    heading.appendChild(corner);
+    items.forEach(item=>{
+      const th=node("th","",item.title);
+      th.scope="col";
+      heading.appendChild(th);
+    });
+    head.appendChild(heading);
+    criteria.forEach(criterion=>{
+      const row=node("tr");
+      row.dataset.active=String(focusCriterion===criterion.id);
+      const th=node("th");
+      th.scope="row";
+      th.append(node("strong","",criterion.title),node("span","matrix-row-note",criterion.subtitle+(focusCriterion===criterion.id?" · Priority criterion":"")));
+      row.appendChild(th);
+      items.forEach(item=>row.appendChild(createCell(item,criterion)));
+      body.appendChild(row);
+    });
+    $("criterionDescription").textContent=criteria.find(item=>item.id===focusCriterion).explanation;
+  }
+  function renderInsight(){
+    const criterion=criteria.find(item=>item.id===focusCriterion);
+    const items=techniques.filter(item=>selected.has(item.id));
+    const highest=Math.max(...items.map(item=>item.scores[focusCriterion][0]));
+    const best=items.filter(item=>item.scores[focusCriterion][0]===highest);
+    const lowest=Math.min(...items.map(item=>item.scores[focusCriterion][0]));
+    const weaker=items.filter(item=>item.scores[focusCriterion][0]===lowest);
+    $("topName").textContent=best.map(item=>item.title).join(" + ");
+    $("topScore").textContent=criterion.title+": "+highest+"/5 ("+scoreLabel(highest).toLowerCase()+").";
+    const insight=$("insight");
+    insight.replaceChildren();
+    const intro=best.length>1
+      ?"There is an illustrative tie on this criterion between "+best.length+" selected techniques."
+      :"In this selection, "+best[0].title+" has the highest illustrative rating for this criterion.";
+    insight.appendChild(node("p","",intro));
+    insight.appendChild(node("p","",best.map(item=>item.title+": "+item.scores[focusCriterion][1]).join(" ")));
+    const weakerMessage=highest===lowest
+      ?"All selected techniques have the same illustrative rating on this criterion; consider their limitations and context."
+      :"By comparison, "+weaker.map(item=>item.title).join(" and ")+" scored "+lowest+"/5. A lower rating here does not mean a technique is less suitable for every goal.";
+    $("tradeoff").textContent=weakerMessage+" No technique is universally best.";
+  }
+  function render(){
+    const size=selected.size;
+    $("count").textContent=size+" of "+techniques.length+" techniques selected";
+    $("selectionNote").textContent="Keep at least two techniques selected for comparison.";
+    $("selectAll").disabled=size===techniques.length;
+    $("showAll").disabled=size===techniques.length;
+    control.forEach((input,id)=>input.checked=selected.has(id));
+    renderCards();renderMatrix();renderInsight();
+  }
+  function toggle(id,checked){
+    if(!lookup.has(id))return;
+    if(!checked&&selected.size<=2&&selected.has(id)){
+      control.get(id).checked=true;
+      $("selectionNote").textContent="Keep at least two techniques selected. Choose another before deselecting this one.";
+      announce("At least two techniques must remain in the comparison.");
+      return;
+    }
+    if(checked)selected.add(id);
+    else selected.delete(id);
+    render();
+    announce(selected.size+" techniques being compared. "+(checked?"Added: ":"Removed: ")+lookup.get(id).title+".");
+  }
+  function chooseAll(event){
+    techniques.forEach(item=>selected.add(item.id));
+    render();
+    if (event?.currentTarget?.disabled) control.get("summary").focus();
+    announce("All four techniques are selected.");
+  }
+  function reset(){
+    selected.clear();selected.add("summary");selected.add("practice");
+    focusCriterion="recall";
+    $("priority").value=focusCriterion;
+    render();
+    control.get("summary").focus();
+    announce("Comparison reset to Written summary and Practice questions.");
+  }
+  createControls();
+  $("selectAll").addEventListener("click",chooseAll);
+  $("showAll").addEventListener("click",chooseAll);
+  $("reset").addEventListener("click",reset);
+  $("priority").addEventListener("change",()=>{
+    const value=$("priority").value;
+    if(!criteria.some(item=>item.id===value))return;
+    focusCriterion=value;
+    renderMatrix();
+    renderInsight();
+    announce("New highlighted criterion: "+criteria.find(item=>item.id===value).title+".");
+  });
+  render();
+})();
+</script>
+</body>
+</html>
