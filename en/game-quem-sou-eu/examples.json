@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "category": "games",
+  "title": "Who Am I?",
+  "description": "Inference activities with progressive clues, aliases, limited guesses and explanations after each round.",
+  "examples": [
+    {
+      "id": "quem-sou-eu-fundamentos-computacao",
+      "title": "Who Am I? - Computing Fundamentals",
+      "description": "Discover six computing concepts through progressive inference, aliases, up to three guesses and increasingly specific clues.",
+      "howItWorks": "Read a clue, type a guess and reveal another clue if needed. When you guess correctly, run out of guesses, give up or reveal the last clue, read the explanation. Game points reward discoveries with fewer mistakes and clues, and a final summary presents the results.",
+      "subtype": "Progressive clues",
+      "features": [
+        "6 concepts and 4 clues per round",
+        "Up to 3 guesses",
+        "Aliases and accent normalization",
+        "Scoring, history and summary"
+      ],
+      "minutes": 8,
+      "path": "game-quem-sou-eu/fundamentos-da-computacao.html",
+      "prompt": "Create a \"Who Am I?\" activity for mod_mcp, following `.chatgpt/games/14-quem-sou-eu.md` and the mechanics of the Computing Fundamentals example. The example topic is for demonstration only and must not be reused automatically.\n\nIn your FIRST response, before generating statements, clues, answers, images, JSON, HTML, CSS, JavaScript or using write tools, ask the teacher exactly: \"What type of content would you like to cover in this activity? Tell me the subject or topic and, if you wish, specify the audience, learning objective and reference materials.\" Wait for the teacher to respond; do not build or publish the activity before then.\n\nAfter receiving the chosen topic, adapt the concepts, objects, phenomena or characters to discover. If essential, ask about the learning level, number of rounds and permitted guesses. Create clues in order from broadest to most specific for each round, without contradictions and with one solution; check facts and provide an explanation after the round. The last clue may explicitly reveal the answer, but in that case it must end the round as specified by the game, without automatically awarding a correct answer.\n\nOrganize metadata in the proposed `who_am_i` contract in `.chatgpt/games/14-quem-sou-eu.md`: `title`, `rounds` with `id`, `answer`, `aliases`, `clues` and explanation, plus `settings.maxGuesses`. Validate unique IDs, nonempty answers and clues, and aliases with no duplicates after normalizing accents, case, whitespace and punctuation. Do not offer an alias whose normalized spelling is identical to the original answer. JSON is a proposed authoring contract; do not claim that Moodle already interprets this type automatically.\n\nCreate self-contained, responsive and accessible HTML containing only the activity, without menus, institutional headers, footers, CDNs or external dependencies. Use embedded CSS and JavaScript, safe DOM APIs and a labeled text field, Submit guess, Reveal next clue, Give up, Next round and Restart controls, guess history, progress and a final summary with explanations. Show one initial clue and reveal the others on demand, with no time limit. Avoid substring matching; normalize the entire answer and accept only predefined aliases. Do not count the same guess twice or exceed the guess limit. Show the answer and explanation on a correct guess, exhausted guesses, giving up or revealing the last clue, making that consequence explicit on the button.\n\nImplement practice-only scoring that rewards fewer clues and mistakes, with consistent limits, and explain the formula to the learner. Use `aria-live`, visible focus, keyboard/Enter operation, touch-friendly buttons and `prefers-reduced-motion`. Test aliases, accents, punctuation, empty clues, double clicks, exhausted guesses, completion by revealing the last clue, giving up, summary and session recovery. Do not include official grades or academic completion based on the answer key available on the client.\n\nWhen `MoodleMCP.progress` is available, use only `progress.load/save` with the returned version, minimal state, 12 KiB limit and conflict handling; keep the activity functional offline and without the SDK. Without ChatGPT or Claude connected through MCP, deliver complete HTML ready to copy and paste into the manager; when connected, respect documented APIs and never publish without explicit teacher approval. Images are not needed for this example; if used for the chosen topic, identify them, their sources and alternative text."
+    }
+  ]
+}
