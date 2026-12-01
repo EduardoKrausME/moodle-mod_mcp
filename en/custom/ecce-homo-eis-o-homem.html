@@ -21,6 +21,7 @@ figure{margin:0;min-width:0}
 .handle{position:absolute;left:50%;top:clamp(23px,var(--position),calc(100% - 23px));width:44px;height:44px;border-radius:50%;background:#fff;color:#282820;box-shadow:0 2px 10px #0008;transform:translate(-50%,-50%);display:grid;place-items:center;pointer-events:none;font-size:24px;font-weight:800}
 .tag{position:absolute;left:10px;padding:4px 10px;border-radius:6px;background:#181813e8;color:#fff;font-weight:750;font-size:.8rem;pointer-events:none}
 .tag.before-tag{top:10px}.tag.after-tag{bottom:10px}
+.stage[data-view="full"] .tag,.stage[data-view="full"] .divider,.stage[data-view="full"] .handle{display:none}
 figcaption{color:var(--muted);font-size:.76rem;margin-top:9px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,24px)}
 h2{font-size:1.2rem;margin:0 0 8px}
@@ -56,18 +57,18 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 <span class="divider" aria-hidden="true"></span>
 <span class="handle" aria-hidden="true">↕</span>
 </div>
-<figcaption>Photographs: Associated Press (AP). All rights reserved, according to the original H5P example metadata.</figcaption>
+<figcaption>Photographs: Associated Press (AP), as credited in the source example. All rights reserved, as stated in the source metadata; permission to reuse the photographs has not been established here.</figcaption>
 </figure>
 <section class="panel" aria-labelledby="instructions">
 <h2 id="instructions">Explore the differences</h2>
-<p id="help">Drag the image divider up or down. You can also use the control below with a mouse, touch, or the arrow, Home and End keys.</p>
+<p id="help">Drag the image divider up or down. You can also use the control below with a mouse, touch, or the arrow, Home and End keys. At 0% or 100%, the divider and labels disappear to show the entire photograph. Drag again or use Reset to return to the comparison.</p>
 <label for="position">Visible proportion of the before image</label>
 <input id="position" type="range" min="0" max="100" step="1" value="50" aria-describedby="help">
 <div class="scale" aria-hidden="true"><span>After only</span><span>Before only</span></div>
 <output id="position-text" for="position" aria-live="off">Before: 50% | After: 50%</output>
 <div class="actions">
-<button id="show-before" type="button">Show before</button>
-<button id="show-after" type="button">Show after</button>
+<button id="show-before" type="button" aria-pressed="false">Show before</button>
+<button id="show-after" type="button" aria-pressed="false">Show after</button>
 <button id="reset" type="button">Reset</button>
 </div>
 <div class="reflect">
@@ -91,12 +92,19 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
   const stage = document.getElementById("comparison");
   const range = document.getElementById("position");
   const status = document.getElementById("position-text");
+  const beforeButton = document.getElementById("show-before");
+  const afterButton = document.getElementById("show-after");
   let pointer = null;
   function setPosition(value) {
-    const position = Math.max(0, Math.min(100, Math.round(Number(value))));
-    if (!Number.isFinite(position)) return;
+    if ((typeof value !== "number" && typeof value !== "string") || String(value).trim() === "") return;
+    const numeric = Number(value);
+    if (!Number.isFinite(numeric)) return;
+    const position = Math.max(0, Math.min(100, Math.round(numeric)));
     range.value = String(position);
     stage.style.setProperty("--position", position + "%");
+    stage.dataset.view = position === 0 || position === 100 ? "full" : "split";
+    beforeButton.setAttribute("aria-pressed", String(position === 100));
+    afterButton.setAttribute("aria-pressed", String(position === 0));
     status.textContent = "Before: " + position + "% | After: " + (100 - position) + "%";
     range.setAttribute("aria-valuetext", status.textContent);
   }
@@ -124,8 +132,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
   }
   stage.addEventListener("pointercancel", end);
   stage.addEventListener("lostpointercapture", end);
-  document.getElementById("show-before").addEventListener("click", () => setPosition(100));
-  document.getElementById("show-after").addEventListener("click", () => setPosition(0));
+  beforeButton.addEventListener("click", () => setPosition(100));
+  afterButton.addEventListener("click", () => setPosition(0));
   document.getElementById("reset").addEventListener("click", () => setPosition(50));
   setPosition(50);
 })();
