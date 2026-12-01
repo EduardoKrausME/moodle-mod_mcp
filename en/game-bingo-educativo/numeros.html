@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Educational Bingo</title>
+<style>
+:root{font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:#263452;background:#effaf6;--accent:#2c7067}
+*{box-sizing:border-box}body{margin:0;padding:39px 36px 52px}main{max-width:875px;margin:auto}
+.eyebrow{font-size:11px;text-transform:uppercase;color:var(--accent);font-weight:820;letter-spacing:1.8px}
+h1{font-size:38px;line-height:1.12;margin:9px 0 13px;letter-spacing:-1px}h2{font-size:21px}
+header p,.small{color:#52617c}header p{max-width:650px;font-size:15px}.small{font-size:13px}
+.panel{background:white;border:1px solid #e0e4f1;border-radius:18px;padding:27px;margin-top:26px;box-shadow:0 10px 30px #2d39610a}
+.btn{font:inherit;font-size:14px;font-weight:730;background:var(--accent);border:1px solid var(--accent);color:white;border-radius:10px;padding:11px 15px;min-height:44px;cursor:pointer}
+.btn.alt{color:var(--accent);background:#fff}.btn:disabled{opacity:.55;cursor:not-allowed}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.bingo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-width:280px;width:100%}
+.cell{border:1px solid #a0adbd;border-radius:9px;min-height:64px;background:#fff;color:#3e4a65;font:inherit;font-size:21px;font-weight:800;cursor:pointer;padding:4px}
+.cell.called{border:2px solid #43867d}.cell.marked{background:#d8f4e9;border-color:#277e63;color:#176a52}
+.cell.marked::after{content:" ✓";font-size:12px}.cell.winning{box-shadow:inset 0 0 0 2px #176a52}
+.status{margin:17px 0 0;color:#52617c;font-weight:660;min-height:20px}.status.good{color:#176a52}.status.warn{color:#87501e}
+button:focus-visible{outline:3px solid #705ac4;outline-offset:2px}
+#latest{font-size:19px;font-weight:750;color:var(--accent)}#called{overflow-wrap:anywhere}
+@media(max-width:650px){body{padding:24px 16px}.panel{padding:18px}h1{font-size:29px}.cell{min-height:52px;font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="eyebrow">EDUCATIONAL GAME · Bingo</span><h1>Educational Bingo</h1><p>Draw and mark numbers until you complete a line.</p></header>
+<section class="panel" aria-labelledby="question">
+<h2 id="question">Number Bingo</h2>
+<p class="small">Draw a number and mark it on the board. Complete a row, column or diagonal. Only drawn numbers can be marked; select a marked number again to unmark it.</p>
+<p class="small">Use Tab and Enter or Space to select a cell with the keyboard, or click or tap it.</p>
+<p id="latest">No number drawn yet</p>
+<div class="bingo" id="board" role="group" aria-label="Bingo board, four rows and four columns"></div>
+<div class="actions"><button type="button" id="draw" class="btn">Draw number</button><button type="button" id="reset" class="btn alt">New game</button></div>
+<p id="counter" class="small">0 of 16 numbers drawn · 0 marked</p>
+<p id="called" class="small">Drawn numbers: None</p>
+<p id="game-status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+<p class="small">This game is for practice only and does not assign an official Moodle grade.</p>
+</section>
+</main>
+<script>(function gameEngine(c){
+"use strict";
+const values=Array.from({length:16},(_,i)=>i+1);
+function shuffle(a,random=Math.random){
+ const v=[...a];for(let i=v.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[v[i],v[j]]=[v[j],v[i]];}return v;
+}
+function winningLines(marked){
+ const lines=[];
+ for(let r=0;r<4;r++)lines.push([0,1,2,3].map(k=>r*4+k));
+ for(let q=0;q<4;q++)lines.push([0,1,2,3].map(k=>k*4+q));
+ lines.push([0,5,10,15],[3,6,9,12]);
+ return lines.filter(line=>line.every(k=>marked.has(k)));
+}
+function newBoard(random=Math.random){return {numbers:shuffle(values,random),drawn:new Set(),marked:new Set()};}
+function drawNumber(state,random=Math.random){
+ const left=state.numbers.filter(n=>!state.drawn.has(n));
+ if(!left.length)return null;
+ const n=left[Math.floor(random()*left.length)];state.drawn.add(n);return n;
+}
+function toggleCell(state,i){
+ if(!Number.isInteger(i)||i<0||i>=state.numbers.length||!state.drawn.has(state.numbers[i]))return null;
+ if(state.marked.has(i)){state.marked.delete(i);return false;}
+ state.marked.add(i);return true;
+}
+const get=id=>document.getElementById(id);
+const board=get("board"),draw=get("draw"),reset=get("reset"),called=get("called"),latest=get("latest"),counter=get("counter"),status=get("game-status"),cells=[];
+let state=newBoard(),last=null;
+function announce(message,good=false){status.textContent=message;status.className="status "+(good?"good":"warn");}
+function render(){
+ const lines=winningLines(state.marked),wins=new Set(lines.flat());
+ cells.forEach((button,i)=>{
+  const n=state.numbers[i],marked=state.marked.has(i),available=state.drawn.has(n);
+  button.textContent=String(n);
+  button.className="cell"+(available?" called":"")+(marked?" marked":"")+(wins.has(i)?" winning":"");
+  button.setAttribute("aria-pressed",String(marked));
+  button.setAttribute("aria-label","Row "+(Math.floor(i/4)+1)+", column "+(i%4+1)+", number "+n+(available?", drawn":", not drawn")+(marked?", marked":"")+(wins.has(i)?", winning line":""));
+ });
+ called.textContent="Drawn numbers: "+([...state.drawn].join(", ")||"None");
+ latest.textContent=last===null?"No number drawn yet":"Latest number: "+last;
+ counter.textContent=state.drawn.size+" of 16 numbers drawn · "+state.marked.size+" marked";
+ draw.disabled=state.drawn.size===16;
+}
+function drawNext(){
+ const n=drawNumber(state);if(n===null)return false;
+ last=n;render();
+ announce("Number drawn: "+n+(state.drawn.size===16?". All numbers have now been drawn.":""),true);
+ if(draw.disabled&&document.activeElement===draw)cells[state.numbers.indexOf(n)].focus();
+ return true;
+}
+function selectCell(i){
+ const result=toggleCell(state,i);
+ if(result===null){announce("That number has not been drawn yet.");return false;}
+ render();
+ if(winningLines(state.marked).length)announce("BINGO! You completed a row, column or diagonal.",true);
+ else announce("Number "+state.numbers[i]+(result?" marked.":" unmarked."),true);
+ return true;
+}
+function restart(){
+ state=newBoard();last=null;render();announce("New game. Draw a number to begin.",true);draw.focus();
+}
+for(let i=0;i<16;i++){
+ const button=document.createElement("button");button.type="button";
+ button.addEventListener("click",()=>selectCell(i));
+ board.appendChild(button);cells.push(button);
+}
+draw.addEventListener("click",drawNext);reset.addEventListener("click",restart);
+render();
+})({"title":"Educational Bingo","subtype":"Bingo","kind":"Bingo","subtitle":"Draw and mark numbers until you complete a line.","mode":"bingo","accent":"#43867d","background":"#effaf6"});</script>
+</body>
+</html>
