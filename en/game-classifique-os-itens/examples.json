@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "category": "games",
+  "title": "Classify the Items",
+  "description": "Educational categorization examples with single or multiple destinations, pedagogical feedback and content independent of Moodle.",
+  "examples": [
+    {
+      "id": "classifique-os-itens-habitos-sustentaveis",
+      "title": "Classify the Items - Sustainable Habits",
+      "description": "Assign nine sustainable actions to water conservation, energy conservation and waste reduction; two actions belong to more than one category.",
+      "howItWorks": "Select an item and assign one or more categories using buttons, touch or dragging. Review assignments, remove destinations, undo the last change and check your choices with specific explanations and per-category results.",
+      "subtype": "Categorization",
+      "features": [
+        "9 items and 3 categories",
+        "2 multi-category items",
+        "Drag, touch and keyboard",
+        "Undo and check"
+      ],
+      "minutes": 7,
+      "path": "game-classifique-os-itens/habitos-sustentaveis.html",
+      "prompt": "Create a \"Classify the Items\" activity for the mod_mcp plugin, following `.chatgpt/games/09-classifique-os-itens.md` and the mechanics of the Sustainable Habits example. The example subject is only a demonstration and must not be reused automatically.\n\nIn your FIRST response, before writing HTML, CSS, JavaScript, JSON, questions or using write tools, ask the teacher exactly: \"What type of content would you like to cover in this activity? Tell me the subject or topic and, if you wish, specify the audience, learning objective and reference materials.\" Wait for the teacher's response and do not generate the activity beforehand.\n\nAfter receiving the topic, construct pedagogically coherent items and categories for the chosen content. If necessary, ask about the learning level, number of items and whether an item can belong to several categories. Avoid ambiguous categories: explain the characteristics that justify each correct assignment, particularly when multiple categories are allowed.\n\nPreserve the `categorize` mechanics of game 09: JSON with `type`, `title`, `categories` (id and label), `items` (id, label and categoryIds) and `settings.allowMultiCategory`, with specific descriptions and explanations. Validate unique IDs, existing categories, at least two categories with answers and no empty categories, sets without duplicate values and consistency between the multi-category rule and destinations. When allowMultiCategory is true, allow copying an item into several categories; when false, move it to a single destination, replacing the previous one. Compare sets independently of order. A repeated drop must not remove an existing assignment.\n\nDeliver complete, responsive HTML accessible by keyboard, mouse and touch, with embedded CSS and JavaScript, without remote libraries, menus, institutional headers, footers or elements outside the activity. Implement item and destination selection via large buttons, drag and drop as an alternative, assignment removal, undo, restart, pending item counts, correct assignments per category, explanatory feedback after checking, visible focus and reduced-motion support. Test empty categories, multi-category items, unknown IDs, duplicate assignments, undo, pointer cancellation, responsiveness and item ordering.\n\nThe proposed JSON is an authoring contract and does not mean the Moodle server already interprets this type automatically. Do not award grades or official completion in the browser; use `MoodleMCP.progress` only if the SDK is available, respecting save versions and the 12 KiB limit. Without an MCP connection, deliver HTML ready to copy and paste into the manager; with a connection, use existing APIs and do not publish without explicit approval. Images are not required; if used, identify the images and their sources."
+    }
+  ]
+}
