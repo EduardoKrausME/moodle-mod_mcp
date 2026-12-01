@@ -77,6 +77,10 @@ form{margin:0}fieldset{margin:0;padding:0;border:0;min-width:0}legend{font-size:
 @media(max-width:920px){.layout{grid-template-columns:1fr}.results{position:static}.empty-graphic{min-height:230px}}
 @media(max-width:520px){.panel{border-radius:17px;padding:17px}.illustration{padding:15px}.illustration svg{max-width:25%}.choice{padding:13px;gap:9px}.choice-icon{width:37px;height:37px}.choice-copy strong{font-size:14px}.choice-copy small{font-size:12px}.actions .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+#confirmedTitle:focus{outline:3px solid var(--deep);outline-offset:4px}
+button:focus-visible,input:focus-visible,.choice:focus-within{outline-color:var(--deep)}
+.chart-label .figure{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -99,7 +103,7 @@ form{margin:0}fieldset{margin:0;padding:0;border:0;min-width:0}legend{font-size:
 <form id="pollForm" novalidate>
 <fieldset id="pollFieldset">
 <legend id="pollTitle">What would you prefer for the next lesson?</legend>
-<p class="helper">Select only one option. Use Tab to enter the group and the arrow keys to change your selection.</p>
+<p class="helper" id="pollHelp">Select only one option. Use Tab to enter the group and the arrow keys to change your selection.</p>
 <div class="choices" id="choices"></div>
 </fieldset>
 <div class="preview" id="selectionPreview" hidden>
@@ -115,7 +119,7 @@ form{margin:0}fieldset{margin:0;padding:0;border:0;min-width:0}legend{font-size:
 <section id="confirmed" hidden aria-labelledby="confirmedTitle">
 <div class="voted-banner">
 <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11"></circle><path d="m8 14 4 4 8-9"></path></svg>
-<div><strong id="confirmedTitle" tabindex="-1">Choice confirmed on this page</strong><p id="confirmedCopy"></p></div>
+<div><strong id="confirmedTitle" role="heading" aria-level="2" tabindex="-1">Choice confirmed on this page</strong><p id="confirmedCopy"></p></div>
 </div>
 <div class="feedback" aria-labelledby="feedbackTitle">
 <h3 id="feedbackTitle">What can you explore with this choice?</h3>
@@ -123,14 +127,14 @@ form{margin:0}fieldset{margin:0;padding:0;border:0;min-width:0}legend{font-size:
 </div>
 <div class="actions">
 <button class="btn light" id="editVote" type="button">Change my choice</button>
-<button class="btn light" id="restart" type="button">Reset</button>
+<button class="btn light" id="restart" type="button" aria-expanded="false" aria-controls="resetConfirmation">Reset</button>
 </div>
 </section>
-<div class="confirm-reset" id="resetConfirmation" hidden>
-<p>Resetting clears only your choice in this demonstration. The illustrative chart stays the same.</p>
+<div class="confirm-reset" id="resetConfirmation" role="group" aria-labelledby="resetQuestion" hidden>
+<p id="resetQuestion">Resetting clears your local choice and hides the chart until you confirm again. The fictional numbers stay the same.</p>
 <div class="actions"><button type="button" class="btn light" id="cancelRestart">Cancel</button><button type="button" class="btn danger" id="confirmRestart">Yes, reset</button></div>
 </div>
-<div class="note">No vote is transmitted, permanently stored or added to the chart. Confirmation applies only while this page remains open.</div>
+<div class="note">No choice is transmitted, added to the chart or stored by this activity outside page memory. Reloading or resetting starts a new demonstration. This does not describe any separate logging by the host platform.</div>
 </section>
 <aside class="panel results" aria-labelledby="resultsTitle">
 <div class="kicker">Illustrative visualization</div>
@@ -155,14 +159,14 @@ form{margin:0}fieldset{margin:0;padding:0;border:0;min-width:0}legend{font-size:
 <script>
 (function () {
   "use strict";
-  const options = [
+  const options = Object.freeze([
     {
       "id": "simulacao",
       "title": "Simulation",
       "subtitle": "Experiment with variables and scenarios",
       "symbol": "◉",
       "sample": 37,
-      "feedback": "A simulation lets you adjust parameters, observe consequences and compare different scenarios without real-world risk.",
+      "feedback": "A simulation lets you adjust parameters, observe modeled consequences and compare scenarios without carrying out the real-world task. Its results depend on the model and assumptions.",
       "prompt": "Which variable would you change first to investigate a problem?"
     },
     {
@@ -192,7 +196,7 @@ form{margin:0}fieldset{margin:0;padding:0;border:0;min-width:0}legend{font-size:
       "feedback": "An interactive tutorial guides the learner through steps with checks and instructions for carrying out a task in practice.",
       "prompt": "Which procedure would be easier to learn by following illustrated steps?"
     }
-  ];
+  ].map(Object.freeze));
   const $ = id => document.getElementById(id);
   const optionById = new Map(options.map(item => [item.id,item]));
   let draft = null;
@@ -216,7 +220,7 @@ form{margin:0}fieldset{margin:0;padding:0;border:0;min-width:0}legend{font-size:
       radio.name="preferred-format";
       radio.value=option.id;
       radio.required=true;
-      radio.setAttribute("aria-describedby","pollTitle");
+      radio.setAttribute("aria-describedby","pollHelp");
       radio.addEventListener("change",() => select(option.id));
       const copy=create("span","choice-copy");
       copy.append(create("strong","",option.title),create("small","",option.subtitle));
@@ -267,16 +271,17 @@ form{margin:0}fieldset{margin:0;padding:0;border:0;min-width:0}legend{font-size:
     $("confirmVote").disabled=!draft;
     $("confirmVote").textContent=editing?"Confirm new choice":"Confirm my choice";
     $("cancelEdit").hidden=!editing;
-    $("selectionStatus").textContent=draft ? "Check your choice and confirm to view the illustrative chart." : "Select an option to continue.";
+    $("selectionStatus").textContent=editing ? "The chart still highlights your previous confirmed choice until you confirm a new one." : draft ? "Check your choice and confirm to view the illustrative chart." : "Select an option to continue.";
   }
   function select(id){
-    if (!optionById.has(id)) return;
+    if ($( "pollForm" ).hidden || !optionById.has(id)) return;
     draft=id;
     showChoices();
     radios.get(id).focus();
     announce("Selected: "+optionById.get(id).title+". Confirm to continue.");
   }
   function confirmChoice(){
+    if ($("pollForm").hidden) return;
     if (!draft || !optionById.has(draft)) {
       $("selectionStatus").textContent="Select an option before confirming.";
       radios.get(options[0].id).focus();
@@ -298,15 +303,15 @@ form{margin:0}fieldset{margin:0;padding:0;border:0;min-width:0}legend{font-size:
     announce("Choice confirmed: "+chosen.title+". The chart contains only fictional data and does not include your vote.");
   }
   function beginEdit(){
-    if (!confirmed) return;
-    $("resetConfirmation").hidden=true;
+    if (!confirmed || editing || !$("resetConfirmation").hidden) return;
     editing=true;
     draft=confirmed;
     showChoices();
-    $("cancelEdit").focus();
-    announce("You can change your choice or cancel to keep the previous one.");
+    radios.get(draft).focus();
+    announce("You can change your choice or cancel to keep the previous one. The chart still highlights the previous confirmed choice.");
   }
   function cancelEdit(){
+    if (!editing || !confirmed) return;
     editing=false;
     draft=confirmed;
     showConfirmed();
@@ -320,14 +325,21 @@ form{margin:0}fieldset{margin:0;padding:0;border:0;min-width:0}legend{font-size:
     $("stepText").textContent="Choice confirmed";
     showResults();
   }
+  function setResetPending(pending){
+    $("resetConfirmation").hidden=!pending;
+    $("restart").setAttribute("aria-expanded",String(pending));
+    $("restart").disabled=pending;
+    $("editVote").disabled=pending;
+  }
   function requestReset(){
-    if (!confirmed || editing) return;
-    $("resetConfirmation").hidden=false;
+    if (!confirmed || editing || !$("resetConfirmation").hidden) return;
+    setResetPending(true);
     $("cancelRestart").focus();
     announce("Confirm or cancel resetting the demonstration.");
   }
   function cancelReset(){
-    $("resetConfirmation").hidden=true;
+    if ($("resetConfirmation").hidden) return;
+    setResetPending(false);
     $("restart").focus();
     announce("Reset canceled.");
   }
@@ -336,7 +348,8 @@ form{margin:0}fieldset{margin:0;padding:0;border:0;min-width:0}legend{font-size:
     draft=null;
     confirmed=null;
     editing=false;
-    $("resetConfirmation").hidden=true;
+    setResetPending(false);
+    ["confirmedCopy","feedbackCopy","reflectionPrompt"].forEach(id=>$(id).textContent="");
     $("resultContent").hidden=true;
     $("emptyResults").hidden=false;
     bars.forEach((row,id)=>{
@@ -360,6 +373,7 @@ form{margin:0}fieldset{margin:0;padding:0;border:0;min-width:0}legend{font-size:
   $("restart").addEventListener("click",requestReset);
   $("cancelRestart").addEventListener("click",cancelReset);
   $("confirmRestart").addEventListener("click",reset);
+  $("resetConfirmation").addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();cancelReset();}});
   showChoices();
 })();
 </script>
