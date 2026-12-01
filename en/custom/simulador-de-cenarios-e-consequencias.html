@@ -372,7 +372,8 @@ progress::-moz-progress-bar{background:#3aa58d;border-radius:99px}
       $("outcomeText").textContent=outcome(currentState);
       return;
     }
-    const stage=stages[choices.length];
+    const stageIndex=choices.length;
+    const stage=stages[stageIndex];
     $("stageLabel").textContent="Stage "+(choices.length+1)+" of "+stages.length;
     $("decisionTitle").textContent=stage.title;
     $("stageStory").textContent=narrative(stage,currentState);
@@ -384,7 +385,7 @@ progress::-moz-progress-bar{background:#3aa58d;border-radius:99px}
       const deltaText=indicators.map(i=>i.title+" "+signed(option.delta[i.key])).join(" · ");
       button.append(node("small","", "Expected effects: "+deltaText));
       button.setAttribute("aria-label",option.title+". "+option.detail+". Expected effects: "+deltaText);
-      button.addEventListener("click",()=>choose(option.id));
+      button.addEventListener("click",()=>{if(choices.length===stageIndex&&li.parentNode===list&&Array.from(list.children).includes(li))choose(option.id);});
       li.appendChild(button);list.appendChild(li);
     }
   }
@@ -424,9 +425,11 @@ progress::-moz-progress-bar{background:#3aa58d;border-radius:99px}
       const impacts=node("div","history-deltas");
       for(const i of indicators)impacts.appendChild(deltaChip(i.key,entry.actual[i.key]));
       li.appendChild(impacts);
+      const adjusted=limitAdjustments(entry);
+      if(adjusted.length)li.appendChild(node("p","warning","Effect adjusted by the 0-to-100 limits: "+adjusted.join("; ")+"."));
       const review=node("button","btn small","Revisit this decision");
       review.type="button";
-      review.setAttribute("aria-label","Revisit stage "+(index+1)+": "+entry.stage.title+"; subsequent choices will be removed");
+      review.setAttribute("aria-label","Revisit stage "+(index+1)+": "+entry.stage.title+"; this choice and subsequent choices will be removed");
       review.addEventListener("click",()=>revise(index));
       li.appendChild(review);list.appendChild(li);
     });
@@ -440,7 +443,7 @@ progress::-moz-progress-bar{background:#3aa58d;border-radius:99px}
     $("saveBaseline").textContent=baseline?"Replace reference path":"Save reference path";
     const results=$("compareResults"),info=$("compareInfo");
     results.hidden=!baseline||!full;
-    if(!baseline||!full)$("comparisonBody").replaceChildren();
+    if(!baseline||!full){$("comparisonBody").replaceChildren();$("baselineRoute").textContent="";$("currentRoute").textContent="";$("comparisonSummary").textContent="";}
     if(!baseline){
       info.textContent=full
         ?"Path completed. Save it and revisit a decision to compare other consequences."
@@ -454,7 +457,7 @@ progress::-moz-progress-bar{background:#3aa58d;border-radius:99px}
     const a=simulate(baseline),b=simulate(choices);
     const changed=choices.filter((id,index)=>id!==baseline[index]).length;
     info.textContent=changed
-      ?"Two complete paths: "+changed+" different choice(s)."
+      ?"Two complete paths: "+changed+(changed===1?" different choice.":" different choices.")
       :"The two paths are identical. Revisit a decision to try another path.";
     $("baselineRoute").textContent=routeDescription(baseline);
     $("currentRoute").textContent=routeDescription(choices);
@@ -498,7 +501,7 @@ progress::-moz-progress-bar{background:#3aa58d;border-radius:99px}
     const lost=choices.length-index;
     choices.splice(index);
     render();$("decisionTitle").focus();
-    announce("Returned to stage "+(index+1)+". "+lost+" choice(s) removed because they depended on the revised decisions. Reference path preserved.");
+    announce("Returned to stage "+(index+1)+". "+lost+(lost===1?" choice removed":" choices removed")+", including the revised decision and any dependent choices. "+(baseline?"Reference path preserved.":"No reference path has been saved."));
   }
   function undo(){
     if(!choices.length)return;
@@ -511,6 +514,7 @@ progress::-moz-progress-bar{background:#3aa58d;border-radius:99px}
     announce("Complete path saved. Revisit a decision and complete another journey to compare.");
   }
   function reset(){
+    if($("resetConfirmation").hidden)return;
     choices.splice(0);baseline=null;
     render();$("reset").focus();
     announce("Simulation reset. Four decisions available; indicators and comparison restored.");
