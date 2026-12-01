@@ -54,7 +54,7 @@ h1{font-size:clamp(26px,3.6vw,38px);line-height:1.15;letter-spacing:-1px;margin:
 .details{font-size:12px;color:var(--muted);margin:11px 0 0}
 button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b6a7ff;outline-offset:3px}
 @media(max-width:790px){.layout{grid-template-columns:1fr}.reference{max-width:630px}.activity{padding:24px 15px 36px}.panel{padding:14px}.board{gap:2px;border-width:2px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#e6e9f6;--muted:#abb6d0;--line:#39435b;--panel:#242c3d;--primary:#b1a2ff;--soft:#332e4b;--success:#9cdbc0;--success-bg:#204337}body{background:#151c2b}.metric,.level select{background:var(--panel)}.feedback{background:#2a3450;color:#c9d1e5}.feedback.warn{background:#4a3825;color:#efd09e}.completed{border-color:#3f7963}.board{border-color:#38445b;background:#38445b}.action.secondary{background:#222b3e}.progress-bar{background:#3a4158}}
 </style>
 </head>
@@ -110,7 +110,7 @@ button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px soli
 <main id="activity" class="activity">
  <p class="eyebrow">Visual perception challenge</p>
  <h1>Observe the landscape and assemble the pieces</h1>
- <p class="intro">The picture has been divided into shuffled pieces. Select two to swap their positions or drag one onto another. Use the reference image whenever you need it.</p>
+ <p class="intro">The picture has been divided into shuffled pieces. Select two to swap their positions or drag one onto another. Use the reference image whenever you need it. With the keyboard, use the arrow keys or Home/End to move focus, Enter or Space to select, and Escape to cancel a selection.</p>
  <div class="toolbar">
   <label class="level" for="level">Number of pieces
    <select id="level">
@@ -152,8 +152,10 @@ button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px soli
 const config={type:"jigsaw",image:{alt:"Illustration of a landscape with sun, mountains, river, trees and flowers",width:601,height:599},settings:{rows:3,cols:3,mode:"swap",preview:true,availableSizes:[2,3,4,5]}};
 const $=id=>document.getElementById(id);
 const root=$("activity"),board=$("board"),levelControl=$("level"),reference=$("reference-image"),feedback=$("feedback"),correctLabel=$("correct"),movesLabel=$("moves"),bar=$("progress"),fill=$("progress-fill"),undoButton=$("undo"),resetButton=$("restart"),complete=$("complete");
-let imageURL="",game=null,selected=null,history=[],pointer=null,ghost=null,skipClick=false,revision=null,writeQueue=Promise.resolve(),disposed=false;
-const service=window.MoodleMCP&&window.MoodleMCP.progress?window.MoodleMCP.progress:null;
+let imageURL="",game=null,selected=null,history=[],pointer=null,ghost=null,skipClick=false,clickTimer=null,revision=null,writeQueue=Promise.resolve(),disposed=false,localRevision=0;
+levelControl.disabled=resetButton.disabled=$("show-numbers").disabled=true;
+const candidate=window.MoodleMCP?.progress;
+const service=candidate&&typeof candidate.load==="function"&&typeof candidate.save==="function"?candidate:null;
 function validate(data){
  return data&&data.type==="jigsaw"&&Number.isInteger(data.image.width)&&Number.isInteger(data.image.height)&&data.image.width>0&&data.image.height>0&&
  data.settings.mode==="swap"&&data.settings.rows===data.settings.cols&&Array.isArray(data.settings.availableSizes)&&data.settings.availableSizes.every(n=>Number.isInteger(n)&&n>=2&&n<=5)&&
@@ -165,7 +167,12 @@ function correctCount(){return game.positions.reduce((sum,value,index)=>sum+(val
 function announce(message,kind=""){feedback.className="feedback"+(kind?" "+kind:"");feedback.textContent=message;}
 function shuffleIndexes(count){
  const values=Array.from({length:count},(_,i)=>i);
- do{for(let i=values.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[values[i],values[j]]=[values[j],values[i]];}}while(values.every((x,i)=>x===i));
+ for(let attempt=0;attempt<16;attempt++){
+  for(let i=values.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[values[i],values[j]]=[values[j],values[i]];}
+  if(values.some((x,i)=>x!==i))return values;
+ }
+ // A bounded fallback ensures even an identity shuffle cannot hang or start solved.
+ [values[0],values[1]]=[values[1],values[0]];
  return values;
 }
 function background(element,pieceId,size){
@@ -179,7 +186,7 @@ function restoreState(incoming){
  if(!incoming||!config.settings.availableSizes.includes(incoming.level)||!Number.isInteger(incoming.moves)||incoming.moves<0||incoming.moves>1000000||!isPermutation(incoming.positions,incoming.level*incoming.level)){return false;}
  game={level:incoming.level,positions:[...incoming.positions],moves:incoming.moves};
  levelControl.value=String(game.level);
- selected=null;history=[];render();
+ cancelPointer();selected=null;history=[];render();
  return true;
 }
 function render(){
@@ -187,20 +194,31 @@ function render(){
  const size=game.level,count=size*size;
  board.style.gridTemplateColumns=`repeat(${size},minmax(0,1fr))`;
  board.style.gridTemplateRows=`repeat(${size},minmax(0,1fr))`;
- board.replaceChildren();
+ const focused=board.contains(document.activeElement)?Number(document.activeElement.closest(".piece")?.dataset.slot):-1;
+ if(board.children.length!==count){
+  board.replaceChildren();
+  for(let slot=0;slot<count;slot++){
+   const button=document.createElement("button");
+   button.type="button";button.className="piece";button.dataset.slot=String(slot);
+   const number=document.createElement("span");number.className="piece-num";number.setAttribute("aria-hidden","true");
+   button.append(number);board.append(button);
+  }
+  if(focused>=0)board.children[Math.min(focused,count-1)].focus();
+ }
+ const solved=isSolved();
  game.positions.forEach((pieceId,slot)=>{
-  const button=document.createElement("button");
-  button.type="button";button.className="piece";button.dataset.slot=String(slot);button.setAttribute("aria-pressed",String(selected===slot));
-  button.setAttribute("aria-label",`Piece ${pieceId+1} of ${count} at position ${slot+1}. Select to swap.`);
+  const button=board.children[slot],number=button.children[0];
+  button.setAttribute("aria-pressed",String(selected===slot));
+  button.setAttribute("aria-disabled",String(solved));
+  button.setAttribute("aria-label",`Piece ${pieceId+1} of ${count} at position ${slot+1}, row ${Math.floor(slot/size)+1}, column ${slot%size+1}.`+(solved?" Puzzle completed.":" Select to swap."));
   background(button,pieceId,size);
-  const number=document.createElement("span");number.className="piece-num";number.textContent=String(pieceId+1);number.setAttribute("aria-hidden","true");
-  number.hidden=!$("show-numbers").checked;
-  button.append(number);board.append(button);
+  number.textContent=String(pieceId+1);number.hidden= !$("show-numbers").checked;
  });
  movesLabel.textContent=String(game.moves);
  correctLabel.textContent=correctCount()+" of "+count;
  bar.setAttribute("aria-valuemax",String(count));bar.setAttribute("aria-valuenow",String(correctCount()));
  fill.style.width=correctCount()/count*100+"%";
+ $("progress-percent-label").textContent=Math.round(correctCount()/count*100)+"%";
  undoButton.disabled=history.length===0;
  complete.hidden=!isSolved();
  if(isSolved()){
@@ -209,34 +227,40 @@ function render(){
    board.setAttribute("aria-label","Puzzle with "+count+" pieces. Select two pieces to swap.");
  }
 }
+function validSlot(slot){return !!game&&Number.isInteger(slot)&&slot>=0&&slot<game.positions.length;}
 function swap(first,second){
- if(!game||isSolved()||first===second||first<0||second<0||first>=game.positions.length||second>=game.positions.length)return;
+ if(!validSlot(first)||!validSlot(second)||isSolved()||first===second)return false;
+ cancelPointer();
  history.push({positions:[...game.positions],moves:game.moves});
  [game.positions[first],game.positions[second]]=[game.positions[second],game.positions[first]];
- game.moves++;selected=null;render();persist();
- if(isSolved())announce("Well done! You rebuilt the landscape in "+game.moves+" moves. This score is only for the game.","success");
+ game.moves++;localRevision++;selected=null;render();board.children[second].focus();persist();
+ if(isSolved())announce("Well done! You rebuilt the landscape in "+game.moves+(game.moves===1?" move.":" moves.")+" This is only a game result.","success");
  else announce("Pieces swapped. Keep observing the details of the landscape.");
+ return true;
 }
 function handleAction(type,slot){
- if(type!=="select"||!game||isSolved())return;
+ if(type!=="select"||!validSlot(slot)||isSolved()||pointer)return;
  if(selected===null){selected=slot;render();announce("Piece selected. Choose another piece to swap positions.");}
  else if(selected===slot){selected=null;render();announce("Selection canceled.");}
  else swap(selected,slot);
 }
 function reset(level){
- cancelPointer();selected=null;history=[];
+ if(!imageURL||!config.settings.availableSizes.includes(level))return false;
+ cancelPointer();clearClickSuppression();selected=null;history=[];localRevision++;
  game={level,positions:shuffleIndexes(level*level),moves:0};
  levelControl.value=String(level);complete.hidden=true;
- render();announce("Pieces shuffled. Select two pieces or drag one piece onto another.");persist();
+ render();announce("Pieces shuffled. Select two pieces or drag one piece onto another.");persist();return true;
 }
 function destroy(){disposed=true;cancelPointer();board.replaceChildren();game=null;}
-function cancelPointer(){
+function clearClickSuppression(){if(clickTimer!==null)clearTimeout(clickTimer);clickTimer=null;skipClick=false;}
+function cancelPointer(event){
+ if(event&&event.type==="pointercancel"&&(!pointer||event.pointerId!==pointer.id))return;
  if(ghost)ghost.remove();ghost=null;pointer=null;
  for(const button of board.querySelectorAll(".drop-target"))button.classList.remove("drop-target");
 }
 function startPointer(event){
  const tile=event.target.closest(".piece");
- if(!tile||!board.contains(tile)||event.isPrimary===false||event.button!==0||!game||isSolved())return;
+ if(pointer||!tile||!board.contains(tile)||event.isPrimary===false||event.button!==0||!game||isSolved()||!validSlot(Number(tile.dataset.slot)))return;
  pointer={id:event.pointerId,slot:Number(tile.dataset.slot),x:event.clientX,y:event.clientY,moved:false};
  // Native taps keep their click target; document-level listeners track drag and release.
 }
@@ -258,11 +282,11 @@ function movePointer(event){
 }
 function endPointer(event){
  if(!pointer||event.pointerId!==pointer.id)return;
- const from=pointer.slot,moved=pointer.moved;
+ const from=pointer.slot,moved=pointer.moved||Math.hypot(event.clientX-pointer.x,event.clientY-pointer.y)>=9;
  const target=moved?document.elementFromPoint(event.clientX,event.clientY)?.closest(".piece"):null;
  cancelPointer();
  if(!moved)return;
- skipClick=true;setTimeout(()=>skipClick=false,0);
+ clearClickSuppression();skipClick=true;clickTimer=setTimeout(()=>{skipClick=false;clickTimer=null;},0);
  if(target&&board.contains(target)){
   const to=Number(target.dataset.slot);
   if(to!==from)swap(from,to);else announce("Choose another position to swap the piece.");
@@ -302,34 +326,45 @@ async function init(){
   }
   reference.src=imageURL;
   reset(config.settings.rows);
+  levelControl.disabled=resetButton.disabled=$("show-numbers").disabled=false;
+  const loadRevision=localRevision;
   if(service){service.load().then(saved=>{
     if(disposed)return;revision=saved;
     const restored=saved.data?.jigsawImageExample;
-    if(restored&&game.moves===0&&restoreState(restored))announce("Your previous puzzle has been restored. Continue where you left off.");
+    if(restored&&localRevision===loadRevision&&selected===null&&!pointer&&restoreState(restored))announce("Your previous puzzle has been restored. Continue where you left off.");
    }).catch(()=>announce("Progress could not be loaded from Moodle; you can continue the activity.","warn"));}
  };
  check.onerror=()=>announce("Could not load the illustration. Reopen the activity to try again.","warn");
  check.src=imageURL;
 }
 board.addEventListener("click",event=>{
- if(skipClick)return;
+ if(skipClick&&event.detail!==0){clearClickSuppression();return;}
  const tile=event.target.closest(".piece");
  if(tile&&board.contains(tile))handleAction("select",Number(tile.dataset.slot));
+});
+board.addEventListener("keydown",event=>{
+ const tile=event.target.closest(".piece");if(!tile||!board.contains(tile)||!game)return;
+ const i=Number(tile.dataset.slot),size=game.level,row=Math.floor(i/size),col=i%size;
+ if(event.key==="Escape"){if(selected!==null||pointer){event.preventDefault();cancelPointer();selected=null;render();announce("Selection canceled.");}return;}
+ const target={"ArrowLeft":col>0?i-1:-1,"ArrowRight":col<size-1?i+1:-1,"ArrowUp":row>0?i-size:-1,"ArrowDown":row<size-1?i+size:-1,"Home":0,"End":size*size-1}[event.key];
+ if(!Number.isInteger(target))return;
+ event.preventDefault();if(target>=0)board.children[target].focus();
 });
 board.addEventListener("pointerdown",startPointer);
 document.addEventListener("pointermove",movePointer);
 document.addEventListener("pointerup",endPointer);
 document.addEventListener("pointercancel",cancelPointer);
-levelControl.addEventListener("change",()=>reset(Number(levelControl.value)));
+levelControl.addEventListener("change",()=>{if(game&&!reset(Number(levelControl.value)))levelControl.value=String(game.level);});
 $("show-numbers").addEventListener("change",render);
-resetButton.addEventListener("click",()=>reset(game.level));
+resetButton.addEventListener("click",()=>{if(game&&reset(game.level))resetButton.focus();});
 undoButton.addEventListener("click",()=>{
  if(!history.length)return;
- const previous=history.pop();
- game.positions=previous.positions;game.moves=previous.moves;selected=null;
- render();persist();announce("Last swap undone. You can try another combination.");
+ cancelPointer();clearClickSuppression();const previous=history.pop();
+ game.positions=previous.positions;game.moves=previous.moves;selected=null;localRevision++;
+ render();if(undoButton.disabled)resetButton.focus();persist();announce("Last swap undone. You can try another combination.");
 });
-window.addEventListener("pagehide",cancelPointer);
+window.addEventListener("pagehide",()=>{cancelPointer();clearClickSuppression();});
+window.addEventListener("blur",()=>{cancelPointer();clearClickSuppression();});
 init();
 })();</script>
 </body>
