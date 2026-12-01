@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crossword</title><style>
+:root{font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:#263452;background:#fff6ed;--accent:#bb6b38}*{box-sizing:border-box}body{margin:0;padding:39px 36px 52px}main{max-width:875px;margin:auto}.eyebrow{font-size:11px;text-transform:uppercase;color:var(--accent);font-weight:820;letter-spacing:1.8px}h1{font-size:38px;line-height:1.12;margin:9px 0 13px;letter-spacing:-1px}h2{font-size:21px}header p{color:#67748d;max-width:650px;font-size:15px}.panel{background:white;border:1px solid #e0e4f1;border-radius:18px;padding:27px;margin-top:26px;box-shadow:0 10px 30px #2d39610a}.small{color:#78839a;font-size:13px}.btn{font:inherit;font-size:14px;font-weight:730;background:var(--accent);border:1px solid var(--accent);color:white;border-radius:10px;padding:11px 15px;cursor:pointer}.btn.alt{color:var(--accent);background:#fff}.btn:disabled{opacity:.4;cursor:not-allowed}.status{margin:17px 0 0;color:#52617c;font-weight:660;min-height:20px}.status.good{color:#1b8565}.status.warn{color:#a56326}.grid{display:grid;gap:12px}.twocol{grid-template-columns:repeat(2,minmax(0,1fr))}.threecol{grid-template-columns:repeat(3,minmax(0,1fr))}.card-btn{background:#fff;border:1px solid #dce1ee;border-radius:12px;min-height:70px;padding:16px;font:inherit;font-size:16px;font-weight:740;color:#384765;cursor:pointer}.card-btn:hover,.card-btn.selected{border-color:var(--accent);background:#f0effe}.card-btn.matched{background:#e6f7ef;border-color:#85c8ac;color:#26795b}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.smallbtn{border:1px solid #dbe0eb;background:white;border-radius:7px;color:var(--accent);padding:6px 11px;font:inherit;cursor:pointer}.game-grid{display:grid;gap:5px;width:max-content;max-width:100%}.word-grid{grid-template-columns:repeat(8,40px)}.letter{border:1px solid #d7ddeb;width:40px;height:40px;border-radius:7px;background:#fff;font:inherit;font-weight:780;color:#384662;cursor:pointer}.letter.selected{background:#e4dfff;border-color:var(--accent)}.letter.found{background:#d3f4e4;border-color:#39aa82}.tiles{grid-template-columns:repeat(3,90px);background:#e5e5f4;padding:8px;border-radius:12px}.tile{width:90px;height:90px;border:0;background:var(--accent);color:white;font-size:25px;font-weight:800;border-radius:9px;cursor:pointer}.tile.empty{background:transparent}.bucket{min-height:95px;border:2px dashed #bfc5de;padding:13px;border-radius:11px}.bucket h3{margin:0 0 8px;font-size:14px}.terms{display:flex;flex-wrap:wrap;gap:8px}.term{border:1px solid #d6dbea;background:#fff;padding:10px 13px;border-radius:8px;cursor:grab;font:inherit;font-weight:670}.term.selected{outline:2px solid var(--accent)}.term.placed{background:#e0f7ed;border-color:#6ac09d}.crossword{display:grid;grid-template-columns:repeat(5,46px);gap:3px;width:max-content;background:#1d2741;padding:6px;border-radius:10px}.crossword input{width:46px;height:46px;border:0;border-radius:4px;text-align:center;font-size:20px;font-weight:800;text-transform:uppercase;color:#26344e}.crossword .empty{background:#26324f}.kbd{display:flex;gap:7px;flex-wrap:wrap;max-width:520px}.kbd button{width:43px;height:42px;border:1px solid #dce1ed;border-radius:8px;background:#fff;font:inherit;font-weight:700;color:#394865;cursor:pointer}.kbd button:disabled{background:#edf0f7;opacity:.45}.blank{font-size:31px;letter-spacing:10px;font-weight:800;overflow-wrap:anywhere}.pair-row{display:flex;gap:15px;align-items:center;margin:10px 0;padding:9px;background:#f8f9fc;border-radius:11px}.pair-row b{font-size:27px;width:46px;text-align:center}.pair-row select{flex:1;padding:11px;border-radius:8px;border:1px solid #d8ddeb;background:#fff;font:inherit;max-width:90%}.ordered{display:grid;gap:9px}.ordered-row{display:flex;align-items:center;gap:12px;border:1px solid #dfe3ee;border-radius:11px;padding:12px 14px}.ordered-row span{flex:1}.scene-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.scene{position:relative;border:1px solid #dce3ee;border-radius:12px;overflow:hidden}.scene svg{width:100%;height:auto;display:block}.hotspot{position:absolute;background:transparent;border:2px solid transparent;border-radius:50%;width:19%;height:24%;transform:translate(-50%,-50%);cursor:pointer}.hotspot.found{border-color:#2fa87f;background:#21a57b33}.bingo{display:grid;grid-template-columns:repeat(4,64px);gap:5px}.bingo button{border:1px solid #dce0ed;border-radius:9px;width:64px;height:64px;background:#fff;color:#3e4a65;font:inherit;font-size:21px;font-weight:800;cursor:pointer}.bingo button.marked{background:#d8f4e9;border-color:#58ba93;color:#1e7a59}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9d8df0;outline-offset:2px}@media(max-width:650px){body{padding:24px 16px}.panel{padding:18px}h1{font-size:29px}.twocol,.scene-grid{grid-template-columns:1fr}.word-grid{grid-template-columns:repeat(8,31px)}.letter{width:31px;height:31px}.tiles{grid-template-columns:repeat(3,72px)}.tile{width:72px;height:72px}.crossword{grid-template-columns:repeat(5,39px)}.crossword input{width:39px;height:39px}.bingo{grid-template-columns:repeat(4,52px)}.bingo button{width:52px;height:52px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Crossword: 26 words, numbered clues and accessible mobile navigation. */
+.crossword-page main{max-width:1120px}
+.crossword-page .crossword-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.crossword-page .crossword-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;padding:3px 3px 12px}
+.crossword-page .crossword{width:max-content;max-width:none;display:grid;grid-template-columns:repeat(var(--cw-cols),var(--cw-cell));gap:2px;background:#26324f;border-radius:9px;padding:5px}
+.crossword-page .cw-square{position:relative;width:var(--cw-cell);height:var(--cw-cell);background:#fff;border-radius:3px}
+.crossword-page .cw-square.empty{background:#26324f}
+.crossword-page .cw-square input{width:100%;height:100%;border:0;border-radius:3px;background:transparent;padding:10px 1px 1px;text-align:center;color:#24344c;font-size:clamp(15px,1.6vw,22px);font-weight:800;text-transform:uppercase}
+.crossword-page .cw-square .cw-number{position:absolute;top:1px;left:3px;color:#54617b;font-size:10px;font-weight:750;line-height:1;pointer-events:none}
+.crossword-page .cw-square.active-word{background:#fff3d9}
+.crossword-page .cw-square.active-word:focus-within{background:#ffdfa1}
+.crossword-page .cw-square.correct-word{background:#e1f6e9}
+.crossword-page .cw-square input:focus-visible{outline:2px solid #bb6b38;outline-offset:-2px}
+.crossword-page .cw-clues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.crossword-page .cw-clues h3{font-size:16px;color:#3b4b69;margin:0 0 12px}
+.crossword-page .cw-clues ol{padding:0;list-style:none;display:grid;gap:5px;margin:0}
+.crossword-page .cw-clues li{margin:0}
+.crossword-page .cw-clue{display:block;width:100%;text-align:left;border:1px solid transparent;border-radius:8px;background:transparent;color:#374862;font:inherit;font-size:14px;line-height:1.45;padding:8px;cursor:pointer}
+.crossword-page .cw-clue:hover,.crossword-page .cw-clue.selected{background:#fff0df;border-color:#e7bd99}
+.crossword-page .cw-clue.correct{color:#267451;background:#e5f8ed}
+.crossword-page #cw-counter{margin:8px 0;color:#52617c;font-weight:650}
+@media(max-width:650px){.crossword-page .cw-clues{grid-template-columns:1fr}.crossword-page .crossword{--cw-cell:34px!important}.crossword-page .cw-square input{font-size:17px}.crossword-page .cw-clue{font-size:14px}}
+.crossword-page .crossword-scroll:focus-visible{outline:3px solid #9d8df0;outline-offset:2px}.crossword-page .cw-clue{min-height:44px}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}</style></head><body class="crossword-page"><main><header><span class="eyebrow">EDUCATIONAL GAME · Crossword</span><h1>Crossword</h1><p>Solve 26 interconnected words with clues about nature and everyday life.</p></header><div id="game"></div></main><script>(function crossword(){
+"use strict";
+const rows=22,cols=17,entries=[{"answer":"RAIN","row":7,"col":11,"direction":"V","clue":"Precipitation consisting of drops of water from clouds."},{"answer":"CITY","row":5,"col":0,"direction":"H","clue":"Urban area with streets, neighborhoods and services."},{"answer":"LAKE","row":14,"col":3,"direction":"V","clue":"Body of water surrounded by land."},{"answer":"TREE","row":4,"col":10,"direction":"V","clue":"Plant with a woody trunk and a crown of branches."},{"answer":"STAR","row":9,"col":8,"direction":"V","clue":"Celestial body that produces its own light, like the Sun."},{"answer":"ANIMAL","row":4,"col":3,"direction":"H","clue":"Living organism that feeds on other organisms."},{"answer":"FOREST","row":17,"col":0,"direction":"H","clue":"Area with a large concentration of trees."},{"answer":"EARTH","row":12,"col":12,"direction":"V","clue":"Planet on which we live."},{"answer":"WIND","row":3,"col":5,"direction":"V","clue":"Air in motion."},{"answer":"SAND","row":20,"col":8,"direction":"H","clue":"Small grains that make up much of many beaches."},{"answer":"WATER","row":3,"col":7,"direction":"V","clue":"Substance essential to life, found in rivers and seas."},{"answer":"CLOUD","row":16,"col":11,"direction":"V","clue":"Visible collection of droplets or crystals in the atmosphere."},{"answer":"MOUNTAIN","row":10,"col":4,"direction":"H","clue":"Large natural elevation of the land."},{"answer":"OCEAN","row":10,"col":5,"direction":"V","clue":"Vast expanse of salt water."},{"answer":"GARDEN","row":12,"col":9,"direction":"V","clue":"Space with plants cultivated for recreation or decoration."},{"answer":"DAY","row":3,"col":3,"direction":"V","clue":"Period of daylight, as opposed to night."},{"answer":"PLANT","row":14,"col":2,"direction":"H","clue":"Living organism that generally performs photosynthesis."},{"answer":"NIGHT","row":4,"col":1,"direction":"V","clue":"Period when the Sun is below the local horizon."},{"answer":"ENERGY","row":12,"col":5,"direction":"H","clue":"Capacity to do work or cause changes."},{"answer":"SUN","row":17,"col":4,"direction":"V","clue":"Central star of the Solar System."},{"answer":"RIVER","row":7,"col":7,"direction":"H","clue":"Natural stream of water flowing along a channel."},{"answer":"MOON","row":18,"col":10,"direction":"H","clue":"Earth's natural satellite."},{"answer":"SEA","row":7,"col":3,"direction":"V","clue":"Part of an ocean near or partly enclosed by land."},{"answer":"NATURE","row":13,"col":11,"direction":"H","clue":"Living beings and elements of the physical world collectively."},{"answer":"STREET","row":8,"col":0,"direction":"H","clue":"Urban road used by pedestrians and vehicles."},{"answer":"BEACH","row":16,"col":8,"direction":"H","clue":"Strip of sand or stones beside a body of water."}];
+const root=document.getElementById("game");
+const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+const normalize=value=>String(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z]/g,"");
+const correct=new Map(),starts=new Map(),members=new Map();
+const words=entries.map((entry,id)=>{
+ const keys=[...entry.answer].map((letter,i)=>{
+  const r=entry.row+(entry.direction==="V"?i:0),c=entry.col+(entry.direction==="H"?i:0),key=r+"-"+c;
+  if(r<0||c<0||r>=rows||c>=cols||(correct.has(key)&&correct.get(key)!==letter))throw Error("Invalid crossword position: "+entry.answer);
+  correct.set(key,letter);return key;
+ });
+ return {...entry,id,keys,direction:entry.direction==="H"?"horizontal":"vertical"};
+});
+let num=0;
+words.slice().sort((a,b)=>a.row-b.row||a.col-b.col).forEach(w=>{if(!starts.has(w.keys[0]))starts.set(w.keys[0],++num);w.number=starts.get(w.keys[0]);for(const k of w.keys){if(!members.has(k))members.set(k,[]);const list=members.get(k);if(list.some(x=>x.direction===w.direction))throw Error("Overlapping words");list.push(w);}});
+const panel=node("section","panel"),heading=node("h2","","26 words to discover"),help=node("p","small","Use the clues to complete the words. Select a clue, type a letter to advance, or paste letters into the selected word. Use arrow keys to move or change direction at crossings, Backspace to erase, and Tab to leave the grid. Click a crossing again to change direction. Accents are ignored.");
+help.id="cw-help";
+const counter=node("p","","0 of "+words.length+" words correct.");counter.id="cw-counter";counter.setAttribute("aria-live","polite");
+const layout=node("div","crossword-layout"),scroll=node("div","crossword-scroll"),grid=node("div","crossword");grid.id="cw-grid";grid.style.setProperty("--cw-cols",String(cols));grid.style.setProperty("--cw-cell","40px");
+scroll.tabIndex=0;scroll.setAttribute("role","region");scroll.setAttribute("aria-label","Crossword board; scroll horizontally on small screens");grid.setAttribute("role","group");grid.setAttribute("aria-label","Crossword cells");grid.setAttribute("aria-describedby",help.id);
+const byKey=new Map(),squares=new Map(),clueButtons=new Map(),inputs=[];
+let activeWord=null,checked=new Set();
+for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+ const key=r+"-"+c,square=node("span","cw-square"+(correct.has(key)?"":" empty"));
+ if(!correct.has(key)){square.setAttribute("aria-hidden","true");grid.append(square);continue;}
+ square.dataset.cell=key;squares.set(key,square);
+ const number=starts.get(key);
+ if(number){const label=node("span","cw-number",String(number));label.setAttribute("aria-hidden","true");square.append(label);}
+ const input=node("input");input.type="text";input.maxLength=1;input.inputMode="text";input.autocomplete="off";input.autocapitalize="characters";input.spellcheck=false;input.dataset.key=key;
+ input.setAttribute("aria-label","Row "+(r+1)+", column "+(c+1)+(number?", start "+number:""));square.append(input);grid.append(square);byKey.set(key,input);inputs.push(input);
+}
+const clues=node("div","cw-clues");for(const direction of ["horizontal","vertical"]){
+ const section=node("section"),title=direction==="horizontal"?"Across":"Down";section.setAttribute("aria-label",title+" clues");const ol=node("ol");
+ words.filter(w=>w.direction===direction).sort((a,b)=>a.number-b.number).forEach(w=>{const li=node("li"),button=node("button","cw-clue",w.number+". "+w.clue+" ("+w.answer.length+")");button.type="button";button.dataset.word=String(w.id);clueButtons.set(w.id,button);li.append(button);ol.append(li);button.addEventListener("click",()=>{activeWord=w;highlight();focusCell(w.keys.map(k=>byKey.get(k)).find(n=>!n.value)||byKey.get(w.keys[0]));});});
+ section.append(node("h3","",title),ol);clues.append(section);
+}
+scroll.append(grid);layout.append(scroll,clues);
+const actions=node("div","actions"),checkButton=node("button","btn","Check words"),cleanButton=node("button","btn alt","Clear answers");checkButton.type=cleanButton.type="button";checkButton.id="check";cleanButton.id="clean";actions.append(checkButton,cleanButton);
+const feedback=node("p","status");feedback.id="game-status";feedback.setAttribute("role","status");feedback.setAttribute("aria-live","polite");
+panel.append(heading,help,counter,layout,actions,feedback);root.replaceChildren(panel);
+function status(text,good=false){feedback.textContent=text;feedback.className="status "+(good?"good":"warn");}
+function highlight(){
+ for(const [k,s] of squares)s.classList.toggle("active-word",!!activeWord&&activeWord.keys.includes(k));
+ for(const [id,b] of clueButtons){const active=activeWord?.id===id;b.classList.toggle("selected",active);b.setAttribute("aria-pressed",String(active));}
+}
+function selectWord(input,preferred){const list=members.get(input.dataset.key);if(preferred&&list.includes(preferred))activeWord=preferred;else if(!list.includes(activeWord))activeWord=list.find(w=>w.direction==="horizontal")||list[0];highlight();}
+function focusCell(input){if(!input)return;input.focus({preventScroll:true});input.select();input.scrollIntoView({block:"nearest",inline:"nearest"});}
+function paintChecked(){
+ for(const [k,s] of squares)s.classList.toggle("correct-word",members.get(k).some(w=>checked.has(w.id)));
+ for(const [id,b] of clueButtons){b.classList.toggle("correct",checked.has(id));b.setAttribute("aria-label",b.textContent+(checked.has(id)?", correct":""));}
+ counter.textContent=checked.size+" of "+words.length+" words correct.";
+}
+function invalidate(){checked.clear();paintChecked();status("Answers changed. Check the words again when ready.");}
+function enterLetters(input,value){
+ const letters=normalize(value);if(!letters){input.value="";invalidate();return;}
+ selectWord(input);const start=activeWord.keys.indexOf(input.dataset.key),cells=activeWord.keys.slice(start,start+letters.length);
+ cells.forEach((k,i)=>byKey.get(k).value=letters[i]);invalidate();
+ focusCell(byKey.get(activeWord.keys[start+cells.length])||byKey.get(cells.at(-1)));
+}
+inputs.forEach(input=>{
+ input.addEventListener("focus",()=>{selectWord(input);input.select();});
+ let crossingClick=false;
+ input.addEventListener("pointerdown",()=>{crossingClick=document.activeElement===input;});
+ input.addEventListener("click",()=>{const list=members.get(input.dataset.key);if(crossingClick&&list.length===2){activeWord=list.find(w=>w!==activeWord)||list[0];highlight();}crossingClick=false;input.select();});
+ input.addEventListener("keydown",e=>{
+  if(e.isComposing)return;
+  const step={ArrowRight:[0,1,"horizontal"],ArrowLeft:[0,-1,"horizontal"],ArrowDown:[1,0,"vertical"],ArrowUp:[-1,0,"vertical"]}[e.key];
+  if(step){e.preventDefault();const [r,c]=input.dataset.key.split("-").map(Number),target=byKey.get((r+step[0])+"-"+(c+step[1]));
+   const word=members.get(input.dataset.key).find(w=>w.direction===step[2]);if(word){activeWord=word;highlight();if(target&&word.keys.includes(target.dataset.key))focusCell(target);}return;}
+  if(e.key==="Backspace"||e.key==="Delete"){e.preventDefault();selectWord(input);if(e.key==="Backspace"&&!input.value){const prev=byKey.get(activeWord.keys[activeWord.keys.indexOf(input.dataset.key)-1]);if(prev){prev.value="";focusCell(prev);}}else input.value="";invalidate();return;}
+  if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key.length===1&&normalize(e.key)){e.preventDefault();enterLetters(input,e.key);}
+ });
+ input.addEventListener("beforeinput",e=>{if(!e.isComposing&&typeof e.data==="string"&&(e.inputType==="insertText"||e.inputType==="insertReplacementText")){e.preventDefault();if(normalize(e.data))enterLetters(input,e.data);}});
+ input.addEventListener("input",e=>{if(!e.isComposing)enterLetters(input,input.value);});
+ input.addEventListener("compositionend",()=>enterLetters(input,input.value));
+ input.addEventListener("paste",e=>{const text=e.clipboardData?.getData("text");if(typeof text==="string"){e.preventDefault();if(normalize(text))enterLetters(input,text);}});
+});
+function verify(){
+ checked=new Set(words.filter(w=>w.keys.every((k,i)=>normalize(byKey.get(k).value)===w.answer[i])).map(w=>w.id));paintChecked();
+ status(checked.size===words.length?"Congratulations! You completed all 26 crossword words!":checked.size+" of "+words.length+" words correct. Review the remaining clues.",checked.size===words.length);
+ return checked.size;
+}
+function clear(){inputs.forEach(n=>n.value="");checked.clear();paintChecked();status("Answers cleared. You can start again.");if(activeWord)focusCell(byKey.get(activeWord.keys[0]));else focusCell(inputs[0]);}
+checkButton.addEventListener("click",verify);cleanButton.addEventListener("click",clear);paintChecked();highlight();
+})();</script></body></html>
