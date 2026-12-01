@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scenario and Consequence Simulator - Science Fair</title>
+<style>
+:root{color-scheme:light;font:16px/1.53 system-ui,-apple-system,"Segoe UI",sans-serif;color:#25394b;background:#f3f7f6;--ink:#25394b;--muted:#617587;--line:#dbe9e8;--teal:#237d79;--navy:#365c91;--gold:#bd7738;--purple:#8068ac}
+*{box-sizing:border-box}body{margin:0;padding:clamp(15px,3vw,40px);background:radial-gradient(ellipse at 90% 0%,#dfecef,transparent 46%),#f3f7f6}
+button{font:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #d59539;outline-offset:3px}[hidden]{display:none!important}
+main{max-width:1320px;margin:auto}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:#257b7b}
+header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:19px}
+header h1{font-size:clamp(30px,4.2vw,45px);letter-spacing:-.045em;line-height:1.12;margin:8px 0 11px}
+header p{margin:0;color:var(--muted);max-width:830px}
+header svg{width:133px;max-width:19%;flex:none}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.2vw,24px);box-shadow:0 12px 34px #23495511;min-width:0}
+.panel h2{font-size:21px;letter-spacing:-.02em;line-height:1.24;margin:4px 0 10px}
+.panel h3{font-size:15px;line-height:1.3;margin:13px 0 8px}
+.lead{font-size:13px;color:var(--muted);line-height:1.55;margin:0 0 15px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:16px}
+.progress-group{flex:1 1 290px;max-width:560px}
+.progress-label{display:flex;gap:8px;align-items:baseline;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:6px}
+.progress-label strong{font-size:20px;color:#247a71}
+progress{display:block;width:100%;height:10px;background:#e3ebed;border:0;border-radius:99px;overflow:hidden}
+progress::-webkit-progress-bar{background:#e3ebed;border-radius:99px}
+progress::-webkit-progress-value{background:linear-gradient(90deg,#5e85be,#3aa58d);border-radius:99px;transition:width .2s}
+progress::-moz-progress-bar{background:#3aa58d;border-radius:99px}
+.btn{border:1px solid #bcd2d7;border-radius:10px;background:#fff;color:#315e78;min-height:42px;padding:9px 14px;font-size:13px;font-weight:820}
+.btn:hover:not(:disabled){background:#eef7f7}
+.btn.primary{background:#226d80;color:#fff;border-color:#226d80}
+.btn.primary:hover:not(:disabled){background:#1c5e70}
+.btn.danger{color:#985348;border-color:#e2bab3}
+.btn.small{min-height:35px;padding:6px 11px;font-size:12px}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.scene-panel{margin-bottom:16px}
+.scene-panel h2{font-size:17px;margin-bottom:12px}
+.scene-svg{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #c9e4de;background:#d9eeec}
+.scene-svg .milestone .marker{fill:#f6fbfa;stroke:#7ca9ad;stroke-width:4}
+.scene-svg .milestone .mark-label{fill:#486d7a;font:800 18px system-ui;text-anchor:middle;dominant-baseline:middle}
+.scene-svg .milestone[data-phase=done] .marker{fill:#3a9d86;stroke:#19765f}
+.scene-svg .milestone[data-phase=done] .mark-label{fill:#fff}
+.scene-svg .milestone[data-phase=active] .marker{fill:#efb465;stroke:#aa702d;stroke-width:5}
+.scene-svg .milestone[data-phase=active] .mark-label{fill:#56371b}
+.scene-svg .milestone[data-phase=pending]{opacity:.58}
+.scene-caption{font-size:12px;color:#5f7885;margin:10px 0 0}
+.content{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.86fr);gap:16px;align-items:start}
+.left{display:grid;gap:16px;min-width:0}
+.right{display:grid;gap:16px;position:sticky;top:16px}
+.stage-number{display:inline-flex;background:#e8f4f2;color:#237569;font-size:11px;font-weight:900;letter-spacing:.08em;border-radius:99px;padding:5px 10px;text-transform:uppercase}
+.stage-story{color:#4d677a;font-size:14px;line-height:1.55;margin:12px 0}
+.stage-question{font-size:18px;line-height:1.35;font-weight:850;margin:15px 0;color:#294864}
+.choice-list{list-style:none;display:grid;grid-template-columns:1fr;gap:10px;margin:15px 0 0;padding:0}
+.choice{width:100%;display:block;text-align:left;border:1px solid #cddedf;border-radius:14px;background:#fcfefe;color:var(--ink);padding:15px 16px;min-height:105px}
+.choice:hover:not(:disabled){border-color:#8abcb5;background:#f0faf7}
+.choice strong{display:block;font-size:15px;line-height:1.3}
+.choice span{display:block;font-size:13px;color:#5b7080;margin-top:7px}
+.choice small{display:block;font-size:11px;color:#57768a;font-weight:850;margin-top:10px;line-height:1.4}
+.choice:focus-visible{outline:3px solid #d59539}
+.last-feedback{background:#f1f7f9;border-left:3px solid #6f9cbb;border-radius:0 12px 12px 0;margin-top:16px;padding:13px 15px}
+.last-feedback strong{font-size:14px;color:#305b78;display:block}
+.last-feedback p{font-size:13px;color:#526c7c;margin:6px 0 0}
+.last-feedback .warning{color:#97612c;font-weight:800}
+.complete{background:#f1faf6;border:1px solid #b9dacc;padding:16px;border-radius:14px}
+.complete strong{font-size:17px;color:#276a57}
+.complete p{font-size:13px;color:#456c5c;margin:8px 0 0}
+.metrics{display:grid;gap:13px;margin-top:15px}
+.metric{border:1px solid #e1e9ef;border-radius:12px;padding:12px;background:#fafcfe}
+.metric-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13px}
+.metric-head strong{color:#405c79}
+.metric-head b{font-size:19px;letter-spacing:-.025em;color:#345f91}
+.metric p{font-size:11px;color:#738398;margin:7px 0 0}
+.metric progress{height:9px;margin-top:7px}
+.metric[data-low=true]{background:#fff8f0;border-color:#ecd0b1}
+.metric[data-low=true] .metric-head b{color:#9c6b32}
+.metric[data-low=true] progress::-webkit-progress-value{background:#bf8746}
+.metric[data-low=true] progress::-moz-progress-bar{background:#bf8746}
+.history{list-style:none;display:grid;gap:9px;margin:15px 0 0;padding:0}
+.history li{border:1px solid #e2e9eb;border-radius:12px;padding:13px 14px;background:#fafcfc}
+.history-head{display:flex;align-items:baseline;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.history-head strong{font-size:13px;color:#315f73}
+.history-head small{font-size:11px;color:#688091}
+.history-choice{font-size:14px;font-weight:800;color:#354a62;margin:6px 0}
+.history-note{font-size:12px;color:#5c7283;margin:6px 0 10px;line-height:1.5}
+.history-deltas{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.delta{font-size:11px;background:#e8eef7;color:#496987;padding:4px 7px;border-radius:99px;font-weight:800}
+.delta[data-negative=true]{background:#fff0e1;color:#986032}
+.history-empty{padding:12px;border-radius:11px;background:#f6f9fa;color:var(--muted);font-size:13px}
+.compare-info{font-size:13px;color:#5f7284;margin:13px 0}
+.compare-route{display:grid;gap:10px;margin:12px 0}
+.route{padding:11px 13px;background:#f5f8fc;border-radius:12px;border:1px solid #e1e9f0}
+.route strong{display:block;font-size:12px;color:#345878}
+.route p{font-size:12px;color:#5c7284;line-height:1.5;margin:7px 0 0}
+.compare-table-wrap{overflow-x:auto;border:1px solid #dce7ea;border-radius:11px}
+.compare-table{border-collapse:collapse;width:100%;min-width:390px;font-size:12px}
+.compare-table th,.compare-table td{padding:10px;border-bottom:1px solid #e1e9ea;text-align:left}
+.compare-table tr:last-child td{border-bottom:0}
+.compare-table th{background:#eaf2f5;color:#345d72}
+.compare-table td:last-child{font-weight:900}
+.compare-table td[data-trend=up]{color:#237761}
+.compare-table td[data-trend=down]{color:#9e6033}
+.compare-caption{font-size:12px;color:#526e7e;margin:12px 0 0}
+.confirm{border:1px solid #e8c6a1;background:#fff8ee;border-radius:12px;padding:14px;margin-top:15px}
+.confirm p{font-size:13px;color:#7c5b36;margin:0 0 10px}
+.method{font-size:12px;color:#647887;background:#edf4f7;border-left:3px solid #82aeb9;padding:13px 15px;margin:16px 0 0;border-radius:0 11px 11px 0}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:1050px){.content{grid-template-columns:1fr}.right{position:static;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+@media(max-width:740px){.right{grid-template-columns:1fr}.scene-svg{min-width:0}.panel{border-radius:16px}.scene-panel{padding:14px}}
+@media(max-width:470px){header svg{display:none}.buttons{width:100%}.buttons .btn{flex:1}.choice{padding:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><span class="eyebrow">Decision lab · Entirely fictional case</span><h1>Science Fair: a chain of choices</h1>
+<p>You coordinate an imaginary school fair and need to balance resources, participation, sustainability and trust. Each choice changes the state of the initiative and affects subsequent decisions; there is no single score that identifies the correct answer.</p></div>
+<svg viewBox="0 0 140 126" role="img" aria-label="Illustration of a school with two choices and arrows" fill="none" focusable="false">
+<rect x="27" y="19" width="86" height="79" rx="9" fill="#f9fdfb" stroke="#73a6a7" stroke-width="4"></rect><path d="M22 20 70 4l47 16" stroke="#6c9da5" stroke-width="5" stroke-linecap="round"></path>
+<path d="M38 37h24v26H38zM77 37h24v26H77z" fill="#b9dfe5"></path><rect x="57" y="70" width="26" height="28" rx="3" fill="#9dbcb4"></rect>
+<path d="M70 98v17m0 0-24 10m24-10 24 10" stroke="#70a99d" stroke-width="4" stroke-linecap="round"></path>
+</svg>
+</header>
+<section class="panel toolbar" aria-label="Progress and actions">
+<div class="progress-group">
+<div class="progress-label"><span id="stageProgressLabel">0 of 4 decisions made</span><strong id="stagePercent">0%</strong></div>
+<progress id="stageProgress" max="4" value="0" aria-label="Decisions made in the simulation"></progress>
+</div>
+<div class="buttons">
+<button class="btn" id="undo" type="button" disabled>Undo last choice</button>
+<button class="btn" id="reset" type="button">Reset simulation</button>
+</div>
+</section>
+<section class="panel scene-panel" aria-labelledby="sceneTitle">
+<h2 id="sceneTitle">The fair's journey</h2>
+<svg class="scene-svg" viewBox="0 0 1000 250" role="img" aria-labelledby="sceneSvgTitle sceneSvgDesc" focusable="false">
+<title id="sceneSvgTitle">Illustration of a school science fair</title>
+<desc id="sceneSvgDesc">School and presentation booths with four decision milestones about invitations, materials, an unexpected event and sharing results. Completion of each milestone is also indicated by the progress text below.</desc>
+<defs><linearGradient id="sceneSky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#d5e9f1"/><stop offset="1" stop-color="#f0f8f3"/></linearGradient></defs>
+<rect width="1000" height="250" fill="url(#sceneSky)"></rect>
+<path d="M0 184q100-23 200-3 140 25 256-5 107-24 204 7t340-8v75H0Z" fill="#b5dec7"></path>
+<path d="M0 216h1000" stroke="#e0d9bf" stroke-width="24"></path><path d="M0 216h1000" stroke="#b9c9c0" stroke-width="3" stroke-dasharray="18 15"></path>
+<rect x="45" y="83" width="178" height="101" rx="6" fill="#f8f4e9" stroke="#749baa" stroke-width="4"></rect>
+<path d="m37 84 96-49 99 49Z" fill="#6b9ba9"></path>
+<rect x="66" y="103" width="41" height="42" rx="3" fill="#c3e0e6"></rect><rect x="158" y="103" width="41" height="42" rx="3" fill="#c3e0e6"></rect>
+<rect x="120" y="132" width="28" height="52" fill="#a9bbc2"></rect>
+<path d="M332 117h125M332 117l19-32h88l18 32" stroke="#8a819b" stroke-width="5" fill="none"></path><path d="M341 121v58m110-58v58" stroke="#8a819b" stroke-width="5"></path>
+<path d="M332 115h125l-25 31h-75Z" fill="#ead6ad"></path>
+<path d="M527 125h124l-20-34h-83Z" fill="#8dc8ba" stroke="#59968a" stroke-width="4"></path><path d="M540 125v55m100-55v55" stroke="#639e91" stroke-width="5"></path>
+<rect x="550" y="139" width="75" height="32" rx="5" fill="#f8fffb" stroke="#88b0a6" stroke-width="3"></rect>
+<path d="m575 157 12-15 13 15" stroke="#68a79e" stroke-width="4" fill="none"></path>
+<g fill="#4d9b79"><circle cx="727" cy="116" r="35"></circle><circle cx="770" cy="136" r="29"></circle><circle cx="930" cy="119" r="39"></circle></g>
+<g stroke="#897559" stroke-width="9" stroke-linecap="round"><path d="M735 141v47M929 148v44"></path></g>
+<path d="M287 197c130-12 305-6 442 0" stroke="#558d9c" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 9"></path>
+<g id="sceneNode0" class="milestone" data-phase="active"><circle class="marker" cx="286" cy="197" r="22"></circle><text class="mark-label" x="286" y="197">1</text></g>
+<g id="sceneNode1" class="milestone" data-phase="pending"><circle class="marker" cx="420" cy="197" r="22"></circle><text class="mark-label" x="420" y="197">2</text></g>
+<g id="sceneNode2" class="milestone" data-phase="pending"><circle class="marker" cx="572" cy="197" r="22"></circle><text class="mark-label" x="572" y="197">3</text></g>
+<g id="sceneNode3" class="milestone" data-phase="pending"><circle class="marker" cx="726" cy="197" r="22"></circle><text class="mark-label" x="726" y="197">4</text></g>
+<g font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13" font-weight="750" fill="#3c6c76" text-anchor="middle">
+<text x="286" y="235">Invitation</text><text x="420" y="235">Materials</text><text x="572" y="235">Rain</text><text x="726" y="235">Results</text>
+</g>
+</svg>
+<p class="scene-caption">The milestones indicate decisions already made and the next stage. The indicators represent invented educational values, not data from a real school.</p>
+</section>
+<div class="content">
+<div class="left">
+<section class="panel" aria-labelledby="decisionTitle">
+<div class="eyebrow">Choices with consequences</div>
+<div id="choicePanel">
+<span class="stage-number" id="stageLabel">Stage 1 of 4</span>
+<h2 id="decisionTitle" tabindex="-1">How should we invite the community?</h2>
+<p class="stage-story" id="stageStory"></p>
+<p class="stage-question" id="stageQuestion"></p>
+<ul id="choiceList" class="choice-list"></ul>
+</div>
+<div id="completePanel" class="complete" hidden>
+<strong id="outcomeTitle" tabindex="-1">Journey completed</strong>
+<p id="outcomeText"></p>
+</div>
+<div id="lastFeedback" class="last-feedback" hidden>
+<strong id="lastFeedbackTitle"></strong>
+<p id="lastFeedbackText"></p>
+<p id="lastFeedbackWarning" class="warning" hidden></p>
+<p id="lastFeedbackAdjustment" class="warning" hidden></p>
+</div>
+</section>
+<section class="panel" aria-labelledby="historyTitle">
+<div class="eyebrow">Review and causality</div>
+<h2 id="historyTitle">How did we get here?</h2>
+<p class="lead">Effects accumulate and are applied within limits of 0 to 100. Revisit a stage to try another path; subsequent decisions are removed because they depend on the new context.</p>
+<ol id="history" class="history"></ol>
+<p id="historyEmpty" class="history-empty">No decisions made yet. Choose an option in the first stage.</p>
+</section>
+</div>
+<div class="right">
+<section class="panel" aria-labelledby="metricsTitle">
+<div class="eyebrow">Accumulated state</div>
+<h2 id="metricsTitle">Fair indicators</h2>
+<p class="lead">Illustrative scale from 0 to 100. A high value may represent an advantage in one aspect, but does not eliminate trade-offs with the others.</p>
+<div id="metrics" class="metrics"></div>
+</section>
+<section class="panel" aria-labelledby="compareTitle">
+<div class="eyebrow">Try other paths</div>
+<h2 id="compareTitle">Compare journeys</h2>
+<p class="lead">Complete all four decisions and save this path as a reference. Then revisit a choice, complete the new journey and compare results after the same number of stages.</p>
+<button id="saveBaseline" class="btn primary" type="button" disabled>Save reference path</button>
+<p id="compareInfo" class="compare-info">Complete all four stages to save a reference.</p>
+<div id="compareResults" hidden>
+<div class="compare-route">
+<div class="route"><strong>Reference path</strong><p id="baselineRoute"></p></div>
+<div class="route"><strong>Current path</strong><p id="currentRoute"></p></div>
+</div>
+<div class="compare-table-wrap">
+<table class="compare-table">
+<caption class="sr-only">Numerical comparison of four indicators after four decisions in each journey</caption>
+<thead><tr><th scope="col">Indicator</th><th scope="col">Reference</th><th scope="col">Current</th><th scope="col">Difference</th></tr></thead>
+<tbody id="comparisonBody"></tbody>
+</table>
+</div>
+<p id="comparisonSummary" class="compare-caption"></p>
+</div>
+</section>
+</div>
+</div>
+<div id="resetConfirmation" class="confirm" hidden role="group" aria-label="Confirm simulation reset">
+<p>Resetting will clear your choices, accumulated indicators and reference path. Do you want to start again?</p>
+<div class="buttons"><button class="btn" type="button" id="cancelReset">Cancel</button><button class="btn danger" type="button" id="confirmReset">Yes, reset</button></div>
+</div>
+<p class="method">The four indicators start at arbitrary values and each choice applies fictional effects bounded by the 0-to-100 scale. The simulator is designed to discuss cause, consequence, priorities and uncertainty; it is not a scientific forecast, a real management tool or an assessment recorded in Moodle. Everything remains on this page only.</p>
+<div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+</main>
+<script>
+(function () {
+  "use strict";
+  const indicators=[
+    {key:"resources",title:"Resources",description:"Simulated margin for materials and budget"},
+    {key:"participation",title:"Participation",description:"Audience reach and engagement"},
+    {key:"sustainability",title:"Sustainability",description:"Responsible use of materials and energy"},
+    {key:"trust",title:"Trust",description:"Perceived transparency and commitment"}
+  ];
+  const seed={resources:70,participation:45,sustainability:55,trust:50};
+  const stages=[
+    {id:"invitation",title:"How should we invite the community?",question:"Which invitation format should we choose for the fair?",
+      story:"The fair is still being planned. The team needs to publicize the event, but budget and participation are limited.",
+      contextKey:null,threshold:0,high:"",low:"",
+      options:[
+        {id:"open",title:"Open invitation to the entire community",detail:"Wider reach, with extra organizational effort.",delta:{resources:-16,participation:19,sustainability:-1,trust:10},
+          feedback:"Opening the event increases participation and trust, but uses resources to accommodate more visitors."},
+        {id:"limited",title:"Reserve invitations for a few groups",detail:"Lower cost, but part of the audience is left out.",delta:{resources:9,participation:-14,sustainability:4,trust:-13},
+          feedback:"Restricting invitations saves resources, but reduced access may harm engagement and trust."},
+        {id:"hybrid",title:"Hybrid outreach and accessible registration",detail:"Combines in-person invitations with digital communication.",delta:{resources:-9,participation:12,sustainability:5,trust:6},
+          feedback:"Hybrid invitations diversify reach, but care is needed not to exclude people with less digital access."}
+      ]},
+    {id:"materials",title:"How should we organize the materials?",question:"Which resources will be used at the demonstration tables?",
+      story:"The team needs to prepare the experiments. The materials chosen will affect cost, the experience and the waste generated.",
+      contextKey:"participation",threshold:58,
+      high:"Outreach attracted considerable interest; the facilities will need to accommodate a larger audience.",
+      low:"Interest is still limited; carefully chosen materials may help make the activities more engaging.",
+      options:[
+        {id:"reuse",title:"Reuse available materials",detail:"Prioritizes reuse and adapts the experiments.",delta:{resources:10,participation:-4,sustainability:20,trust:7},
+          feedback:"Reuse reduces purchasing needs and waste, but may limit some experiments."},
+        {id:"purchase",title:"Buy new kits for every table",detail:"Expands demonstration options, with costs and disposal needs.",delta:{resources:-23,participation:8,sustainability:-15,trust:3},
+          feedback:"Kits simplify preparation, but strain the budget and increase the fair's material impact."},
+        {id:"partners",title:"Borrow materials and seek partner support",detail:"Combines shared equipment and collaboration.",delta:{resources:3,participation:10,sustainability:12,trust:7},
+          feedback:"Borrowing can expand activities and reduce waste, but depends on agreements and organized returns."}
+      ]},
+    {id:"rain",title:"What if it rains on the day of the event?",question:"How should we respond to the unexpected event without ignoring consequences?",
+      story:"A fictional heavy rain forecast calls for a new choice. Safety and participation must be considered.",
+      contextKey:"resources",threshold:50,
+      high:"The team still has some resources available to adapt the facilities.",
+      low:"Resources have become scarce; changing the plan will require prioritizing what can be maintained.",
+      options:[
+        {id:"covered",title:"Move the fair to covered spaces",detail:"Rearranges the tables and keeps the in-person event.",delta:{resources:-14,participation:11,sustainability:-3,trust:9},
+          feedback:"Covered spaces preserve the gathering, but require logistics, resources and attention to accessibility."},
+        {id:"postpone",title:"Postpone the fair and communicate the decision",detail:"Saves some immediate preparation effort, but loses attendees.",delta:{resources:8,participation:-15,sustainability:2,trust:-9},
+          feedback:"Postponement reduces immediate pressure, but disrupts continuity and requires advance communication."},
+        {id:"remote",title:"Create accessible remote presentations",detail:"Reduces travel and requires digital support.",delta:{resources:-7,participation:3,sustainability:6,trust:2},
+          feedback:"Remote delivery preserves part of the program, but must offer alternatives to people without internet access."}
+      ]},
+    {id:"share",title:"How should we share the results?",question:"Which closing format should we choose for the community?",
+      story:"The fair is ending and the team must decide how to report on its work and share what was learned.",
+      contextKey:"trust",threshold:50,
+      high:"The community shows trust; the closing event can deepen knowledge sharing.",
+      low:"Some people want more explanations about the decisions; transparency may be essential at this stage.",
+      options:[
+        {id:"inclusive",title:"Public exhibition with accessible accounts",detail:"Presents projects, challenges and results in diverse formats.",delta:{resources:-9,participation:12,sustainability:4,trust:14},
+          feedback:"Accessible reporting strengthens trust, but requires additional preparation."},
+        {id:"compact",title:"Produce a simple public report",detail:"Collects basic information, with less interaction.",delta:{resources:5,participation:-3,sustainability:-4,trust:4},
+          feedback:"The report provides a record at lower cost, but reduces opportunities for listening and participation."},
+        {id:"silent",title:"Close without sharing results",detail:"Saves immediate resources and limits feedback to the community.",delta:{resources:12,participation:-9,sustainability:0,trust:-15},
+          feedback:"Closing without communication preserves resources in the short term, but reduces transparency and engagement."}
+      ]}
+  ];
+  const $=id=>document.getElementById(id);
+  const choices=[];
+  let baseline=null;
+  const clamp=(value)=>Math.max(0,Math.min(100,value));
+  const findOption=(stageIndex,id)=>stages[stageIndex]?.options.find(option=>option.id===id);
+  const signed=value=>(value>0?"+":"")+String(value);
+  function node(tag,className,value){
+    const el=document.createElement(tag);
+    if(className)el.className=className;
+    if(value!==undefined)el.textContent=value;
+    return el;
+  }
+  function announce(message){$("announcer").textContent=message;}
+  function simulate(path){
+    const state={...seed},steps=[];
+    for(let i=0;i<path.length;i++){
+      const stage=stages[i],option=findOption(i,path[i]);
+      if(!stage||!option)throw Error("Invalid path at stage "+(i+1));
+      const before={...state},actual={};
+      for(const indicator of indicators){
+        const key=indicator.key;
+        state[key]=clamp(state[key]+option.delta[key]);
+        actual[key]=state[key]-before[key];
+      }
+      steps.push({stage,option,before,after:{...state},actual});
+    }
+    return {state,steps};
+  }
+  function narrative(stage,state){
+    if(!stage.contextKey)return stage.story;
+    return stage.story+" "+(state[stage.contextKey]>=stage.threshold?stage.high:stage.low);
+  }
+  function concern(state){
+    const low=indicators.filter(i=>state[i.key]<30);
+    if(!low.length)return "";
+    return "Warning: "+low.map(i=>i.title.toLocaleLowerCase("en")).join(", ")+" fell below 30 in this fictional scenario.";
+  }
+  function outcome(state){
+    const strong=indicators.filter(i=>state[i.key]>=75).map(i=>i.title.toLocaleLowerCase("en"));
+    const weak=indicators.filter(i=>state[i.key]<40).map(i=>i.title.toLocaleLowerCase("en"));
+    const first=strong.length
+      ?"The journey especially strengthened "+strong.join(" and ")+". "
+      :"The journey ended without indicators at or above 75. ";
+    const second=weak.length
+      ?"The aspects requiring the most attention are "+weak.join(" and ")+"."
+      :"No indicator ended below 40, but trade-offs between priorities remain important.";
+    return first+second+" Revisit a decision to see how the subsequent context changes.";
+  }
+  function renderScene(){
+    for(let i=0;i<stages.length;i++){
+      const mark=$("sceneNode"+i);
+      mark.dataset.phase=i<choices.length?"done":i===choices.length?"active":"pending";
+    }
+    $("stageProgress").value=choices.length;
+    $("stageProgressLabel").textContent=choices.length+" of "+stages.length+" decisions made";
+    $("stagePercent").textContent=Math.round(choices.length/stages.length*100)+"%";
+    $("undo").disabled=choices.length===0;
+  }
+  function renderMetrics(state){
+    const list=$("metrics");list.replaceChildren();
+    for(const i of indicators){
+      const section=node("section","metric");
+      section.dataset.low=String(state[i.key]<30);
+      const header=node("div","metric-head");
+      header.append(node("strong","",i.title),node("b","",state[i.key]+"/100"));
+      const progress=node("progress");progress.max=100;progress.value=state[i.key];
+      progress.setAttribute("aria-label",i.title+": "+state[i.key]+" out of 100");
+      section.append(header,progress,node("p","",i.description));
+      list.appendChild(section);
+    }
+  }
+  function renderDecisions(currentState){
+    const complete=choices.length===stages.length;
+    $("choicePanel").hidden=complete;
+    $("completePanel").hidden=!complete;
+    const list=$("choiceList");list.replaceChildren();
+    if(complete){
+      $("outcomeTitle").textContent="Fair completed - four choices made";
+      $("outcomeText").textContent=outcome(currentState);
+      return;
+    }
+    const stage=stages[choices.length];
+    $("stageLabel").textContent="Stage "+(choices.length+1)+" of "+stages.length;
+    $("decisionTitle").textContent=stage.title;
+    $("stageStory").textContent=narrative(stage,currentState);
+    $("stageQuestion").textContent=stage.question;
+    for(const option of stage.options){
+      const li=node("li"),button=node("button","choice");
+      button.type="button";
+      button.append(node("strong","",option.title),node("span","",option.detail));
+      const deltaText=indicators.map(i=>i.title+" "+signed(option.delta[i.key])).join(" · ");
+      button.append(node("small","", "Expected effects: "+deltaText));
+      button.setAttribute("aria-label",option.title+". "+option.detail+". Expected effects: "+deltaText);
+      button.addEventListener("click",()=>choose(option.id));
+      li.appendChild(button);list.appendChild(li);
+    }
+  }
+  function renderFeedback(simulated){
+    const last=simulated.steps.at(-1);
+    $("lastFeedback").hidden=!last;
+    if(!last)return;
+    $("lastFeedbackTitle").textContent="Latest consequence: "+last.option.title;
+    $("lastFeedbackText").textContent=last.option.feedback;
+    const warning=concern(last.after);
+    $("lastFeedbackWarning").hidden=!warning;
+    $("lastFeedbackWarning").textContent=warning;
+    const adjusted=limitAdjustments(last);
+    $("lastFeedbackAdjustment").hidden=adjusted.length===0;
+    $("lastFeedbackAdjustment").textContent=adjusted.length
+      ?"Effect adjusted by the 0-to-100 limits: "+adjusted.join("; ")+".":"";
+  }
+  function limitAdjustments(step){
+    if(!step)return [];
+    return indicators.filter(i=>step.actual[i.key]!==step.option.delta[i.key])
+      .map(i=>i.title+": expected "+signed(step.option.delta[i.key])+", applied "+signed(step.actual[i.key]));
+  }
+  function deltaChip(key,value){
+    const i=indicators.find(i=>i.key===key);
+    const chip=node("span","delta",i.title+" "+signed(value));
+    chip.dataset.negative=String(value<0);
+    return chip;
+  }
+  function renderHistory(simulated){
+    const list=$("history");list.replaceChildren();
+    $("historyEmpty").hidden=simulated.steps.length>0;
+    simulated.steps.forEach((entry,index)=>{
+      const li=node("li");
+      const head=node("div","history-head");
+      head.append(node("strong","", "Stage "+(index+1)+" - "+entry.stage.title),node("small","","Decision recorded"));
+      li.append(head,node("p","history-choice",entry.option.title),node("p","history-note",entry.option.feedback));
+      const impacts=node("div","history-deltas");
+      for(const i of indicators)impacts.appendChild(deltaChip(i.key,entry.actual[i.key]));
+      li.appendChild(impacts);
+      const review=node("button","btn small","Revisit this decision");
+      review.type="button";
+      review.setAttribute("aria-label","Revisit stage "+(index+1)+": "+entry.stage.title+"; subsequent choices will be removed");
+      review.addEventListener("click",()=>revise(index));
+      li.appendChild(review);list.appendChild(li);
+    });
+  }
+  function routeDescription(path){
+    return path.map((id,i)=>(i+1)+". "+findOption(i,id).title).join(" | ");
+  }
+  function renderComparison(){
+    const full=choices.length===stages.length;
+    $("saveBaseline").disabled=!full;
+    $("saveBaseline").textContent=baseline?"Replace reference path":"Save reference path";
+    const results=$("compareResults"),info=$("compareInfo");
+    results.hidden=!baseline||!full;
+    if(!baseline||!full)$("comparisonBody").replaceChildren();
+    if(!baseline){
+      info.textContent=full
+        ?"Path completed. Save it and revisit a decision to compare other consequences."
+        :"Complete all four decisions to save a reference path.";
+      return;
+    }
+    if(!full){
+      info.textContent="A four-stage reference path exists. The current path has "+choices.length+" of four choices; complete it before comparing indicators.";
+      return;
+    }
+    const a=simulate(baseline),b=simulate(choices);
+    const changed=choices.filter((id,index)=>id!==baseline[index]).length;
+    info.textContent=changed
+      ?"Two complete paths: "+changed+" different choice(s)."
+      :"The two paths are identical. Revisit a decision to try another path.";
+    $("baselineRoute").textContent=routeDescription(baseline);
+    $("currentRoute").textContent=routeDescription(choices);
+    const tbody=$("comparisonBody");tbody.replaceChildren();
+    for(const indicator of indicators){
+      const key=indicator.key,difference=b.state[key]-a.state[key];
+      const row=node("tr");
+      const heading=node("th","",indicator.title);
+      heading.setAttribute("scope","row");
+      row.append(heading,node("td","",String(a.state[key])),node("td","",String(b.state[key])));
+      const diff=node("td","",signed(difference));
+      diff.dataset.trend=difference>0?"up":difference<0?"down":"same";
+      row.appendChild(diff);tbody.appendChild(row);
+    }
+    $("comparisonSummary").textContent=changed
+      ?"Illustrative differences between the two complete paths. An increase in one indicator does not establish that a strategy is better in every respect."
+      :"Same choices, same deterministic effects. To compare consequences, change at least one decision.";
+  }
+  function render(){
+    const simulated=simulate(choices);
+    renderScene();renderMetrics(simulated.state);renderDecisions(simulated.state);
+    renderFeedback(simulated);renderHistory(simulated);renderComparison();
+    $("resetConfirmation").hidden=true;
+  }
+  function choose(id){
+    if(choices.length>=stages.length)return;
+    const index=choices.length,option=findOption(index,id);
+    if(!option)return;
+    choices.push(id);render();
+    if(choices.length===stages.length)$("outcomeTitle").focus();
+    else $("decisionTitle").focus();
+    const adjusted=limitAdjustments(simulate(choices).steps.at(-1));
+    const nextMessage=choices.length===stages.length
+      ?"Path completed; you can save a reference and compare journeys."
+      :"Next stage available.";
+    announce("Stage "+(index+1)+" completed: "+option.title+". Indicators updated. "+nextMessage
+      +(adjusted.length?" Some effects reached the 0-to-100 limits; check the feedback.":""));
+  }
+  function revise(index){
+    if(!Number.isInteger(index)||index<0||index>=choices.length)return;
+    const lost=choices.length-index;
+    choices.splice(index);
+    render();$("decisionTitle").focus();
+    announce("Returned to stage "+(index+1)+". "+lost+" choice(s) removed because they depended on the revised decisions. Reference path preserved.");
+  }
+  function undo(){
+    if(!choices.length)return;
+    choices.pop();render();$("decisionTitle").focus();
+    announce("Last decision undone. Accumulated effects recalculated.");
+  }
+  function saveBaseline(){
+    if(choices.length!==stages.length)return;
+    baseline=choices.slice();render();$("saveBaseline").focus();
+    announce("Complete path saved. Revisit a decision and complete another journey to compare.");
+  }
+  function reset(){
+    choices.splice(0);baseline=null;
+    render();$("reset").focus();
+    announce("Simulation reset. Four decisions available; indicators and comparison restored.");
+  }
+  $("undo").addEventListener("click",undo);
+  $("saveBaseline").addEventListener("click",saveBaseline);
+  $("reset").addEventListener("click",()=>{
+    $("resetConfirmation").hidden=false;
+    $("cancelReset").focus();
+    announce("Confirm or cancel the reset. The reference will also be cleared.");
+  });
+  $("cancelReset").addEventListener("click",()=>{
+    $("resetConfirmation").hidden=true;$("reset").focus();
+    announce("Reset canceled. Your choices have been preserved.");
+  });
+  $("confirmReset").addEventListener("click",reset);
+  render();
+})();
+</script>
+</body>
+</html>
