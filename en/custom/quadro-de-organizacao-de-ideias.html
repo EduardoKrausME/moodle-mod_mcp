@@ -120,7 +120,7 @@ header .intro{display:flex;align-items:center;justify-content:space-between;gap:
 <button id="undo" type="button" class="btn" disabled>Undo</button>
 <button id="reset" type="button" class="btn">Reset board</button>
 </div>
-<span class="counter" id="boardCount">5 cards</span>
+<span class="counter" id="boardCount">5 cards</span><span class="counter">Up to 24 cards</span>
 </section>
 <div class="layout">
 <section class="board-wrap" aria-labelledby="boardTitle">
@@ -214,6 +214,7 @@ header .intro{display:flex;align-items:center;justify-content:space-between;gap:
     return n;
   }
   function saveHistory(){
+    $("resetConfirmation").hidden=true;
     history.push(clone(state));
     if(history.length>40)history.shift();
     $("undo").disabled=false;
@@ -285,12 +286,12 @@ header .intro{display:flex;align-items:center;justify-content:space-between;gap:
       else moveVertical(card.id,vertical);
     });
     button.addEventListener("pointerdown",event=>{
-      if(event.button!==undefined&&event.button!==0)return;
-      dragging={id:card.id,startX:event.clientX,startY:event.clientY,moved:false};
+      if(dragging||event.isPrimary===false||(event.button!==undefined&&event.button!==0))return;
+      dragging={id:card.id,pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,moved:false};
       if(button.setPointerCapture&&event.pointerId!==undefined)button.setPointerCapture(event.pointerId);
     });
     button.addEventListener("pointermove",event=>{
-      if(!dragging||dragging.id!==card.id)return;
+      if(!dragging||dragging.id!==card.id||dragging.pointerId!==event.pointerId)return;
       const dx=event.clientX-dragging.startX,dy=event.clientY-dragging.startY;
       if(Math.hypot(dx,dy)<8&&!dragging.moved)return;
       dragging.moved=true;
@@ -304,11 +305,12 @@ header .intro{display:flex;align-items:center;justify-content:space-between;gap:
     });
     button.addEventListener("pointerup",event=>finishDrag(event,false));
     button.addEventListener("pointercancel",event=>finishDrag(event,true));
+    button.addEventListener("lostpointercapture",event=>finishDrag(event,true));
     buttons.set(card.id,button);
     return wrapper;
   }
   function finishDrag(event,cancel){
-    if(!dragging)return;
+    if(!dragging||dragging.pointerId!==event.pointerId)return;
     const info=dragging;dragging=null;
     const wrapper=buttons.get(info.id)?.parentNode;
     if(wrapper){wrapper.style.transform="";wrapper.classList.remove("is-dragging");}
@@ -365,7 +367,7 @@ header .intro{display:flex;align-items:center;justify-content:space-between;gap:
     if(btn)btn.focus();
   }
   function moveCard(id,dest,at){
-    if(!getCard(id)||!state.lanes[dest])return false;
+    if(!getCard(id)||!Object.hasOwn(state.lanes,dest)||!Number.isInteger(at))return false;
     const previous=columnOf(id);
     if(!previous)return false;
     const originIndex=state.lanes[previous].indexOf(id);
@@ -399,13 +401,15 @@ header .intro{display:flex;align-items:center;justify-content:space-between;gap:
     return changed;
   }
   function createNew(){
-    selectedId=null;updateEditor();
+    selectedId=null;
+    buttons.forEach(button=>{button.setAttribute("aria-pressed","false");button.parentNode?.classList?.remove("is-selected");});
+    updateEditor();
     $("cardTitle").focus();
     announcement("New card. Enter a title, description, priority and stage.");
   }
   function validate(title,description,priority,column){
     if(title.length<3){announcement("Enter a title with at least three characters.");$("cardTitle").focus();return false;}
-    if(!Object.hasOwn(priorities,priority)||!state.lanes[column]){announcement("Choose a valid priority and stage.");return false;}
+    if(!Object.hasOwn(priorities,priority)||!Object.hasOwn(state.lanes,column)){announcement("Choose a valid priority and stage.");return false;}
     if(state.cards.some(card=>card.id!==selectedId&&card.title.toLocaleLowerCase("en")===title.toLocaleLowerCase("en"))){
       announcement("A card with this title already exists.");$("cardTitle").focus();return false;
     }
@@ -452,12 +456,15 @@ header .intro{display:flex;align-items:center;justify-content:space-between;gap:
   }
   function undo(){
     if(!history.length)return;
+    $("resetConfirmation").hidden=true;
     rehydrate(history.pop());
     if(!getCard(selectedId))selectedId=null;
-    render();updateEditor();$("undo").focus();
+    render();updateEditor();
+    ($("undo").disabled?(buttons.get(selectedId)||$("createCard")):$("undo")).focus();
     announcement("Last change undone.");
   }
   function resetBoard(){
+    if($("resetConfirmation").hidden)return;
     saveHistory();
     rehydrate(clone(seed));
     selectedId=null;
