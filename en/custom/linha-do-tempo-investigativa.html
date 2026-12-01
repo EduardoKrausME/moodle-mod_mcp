@@ -282,7 +282,7 @@ progress::-moz-progress-bar{background:#3b9b7d;border-radius:99px}
   }
   function reorder(id,to,source){
     const from=order.indexOf(id);
-    if(from<0)return false;
+    if(from<0||!Number.isInteger(to))return false;
     const target=Math.max(0,Math.min(order.length-1,to));
     if(from===target)return false;
     order.splice(from,1);order.splice(target,0,id);
@@ -292,13 +292,13 @@ progress::-moz-progress-bar{background:#3b9b7d;border-radius:99px}
     return true;
   }
   function pointerStart(event,id,button){
-    if(event.button!==undefined&&event.button!==0)return;
+    if(drag||event.isPrimary===false||(event.button!==undefined&&event.button!==0))return;
     suppressClick=null;
-    drag={id,y:event.clientY,moved:false};
+    drag={id,pointerId:event.pointerId,y:event.clientY,moved:false};
     if(button.setPointerCapture&&event.pointerId!==undefined)button.setPointerCapture(event.pointerId);
   }
   function pointerMove(event,id){
-    if(!drag||drag.id!==id)return;
+    if(!drag||drag.id!==id||drag.pointerId!==event.pointerId)return;
     const dy=event.clientY-drag.y;
     if(!drag.moved&&Math.abs(dy)<8)return;
     drag.moved=true;
@@ -307,20 +307,21 @@ progress::-moz-progress-bar{background:#3b9b7d;border-radius:99px}
     if(li){li.dataset.dragging="true";li.style.transform="translateY("+dy+"px)";}
   }
   function pointerEnd(event,cancelled){
-    if(!drag)return;
+    if(!drag||drag.pointerId!==event.pointerId)return;
     const info=drag;drag=null;
     const card=handles.get(info.id)?.parentNode?.parentNode;
     if(card){card.dataset.dragging="false";card.style.transform="";}
     if(cancelled||!info.moved)return;
     suppressClick=info.id;
     // Target card midpoints are measured in viewport coordinates.
-    const target=order.findIndex(id=>{
+    const others=order.filter(id=>id!==info.id);
+    const target=others.findIndex(id=>{
       const sibling=handles.get(id)?.parentNode?.parentNode;
       if(!sibling)return false;
       const bounds=sibling.getBoundingClientRect();
       return event.clientY<bounds.top+bounds.height/2;
     });
-    reorder(info.id,target<0?order.length-1:target,"pointer");
+    reorder(info.id,target<0?others.length:target,"pointer");
   }
   function renderCards(){
     const list=$("events");list.replaceChildren();handles.clear();
@@ -350,6 +351,7 @@ progress::-moz-progress-bar{background:#3b9b7d;border-radius:99px}
       handle.addEventListener("pointermove",event=>pointerMove(event,id));
       handle.addEventListener("pointerup",event=>pointerEnd(event,false));
       handle.addEventListener("pointercancel",event=>pointerEnd(event,true));
+      handle.addEventListener("lostpointercapture",event=>pointerEnd(event,true));
       handles.set(id,handle);
       const meta=node("div","event-meta");
       meta.append(node("span","pill"+(inspected.has(id)?" seen":""),inspected.has(id)?"Source examined":"Source not examined"),node("span","",visibleClue(item)));
@@ -360,7 +362,7 @@ progress::-moz-progress-bar{background:#3b9b7d;border-radius:99px}
       const controls=node("div","event-buttons");
       const inspectButton=node("button","evidence-button",inspected.has(id)?"Review evidence":"Examine evidence");
       inspectButton.type="button";
-      inspectButton.setAttribute("aria-label","Examine evidence for "+item.title);
+      inspectButton.setAttribute("aria-label",(inspected.has(id)?"Review evidence for ":"Examine evidence for ")+item.title);
       inspectButton.addEventListener("click",()=>inspect(id));
       const up=node("button","","↑ Up"),down=node("button","","↓ Down");
       up.type="button";down.type="button";up.disabled=index===0;down.disabled=index===order.length-1;
@@ -417,7 +419,7 @@ progress::-moz-progress-bar{background:#3b9b7d;border-radius:99px}
       box.dataset.kind="warning";
       $("feedbackTitle").textContent=right+" of "+records.length+" correct positions";
       $("feedbackBody").textContent=right===records.length
-        ?"The order is correct; "+remaining+" source(s) remain to be examined to complete the investigation."
+        ?"The order is correct; "+remaining+(remaining===1?" source remains":" sources remain")+" to be examined to complete the investigation."
         :"Compare evidence from the cards marked for review. Use times and before/after relationships; no cards will be moved automatically.";
     }
     $("completion").hidden=!completed();
@@ -441,11 +443,12 @@ progress::-moz-progress-bar{background:#3b9b7d;border-radius:99px}
     announce("Check "+attempts+": "+correctCount()+" of "+records.length+" correct positions.");
   }
   function restart(){
+    if($("resetConfirmation").hidden)return;
     order.splice(0,order.length,...initial);
     inspected.clear();selected=null;attempts=0;lastResult=null;drag=null;suppressClick=null;
     $("studentNote").value="";
     render();focusHandle(order[0]);
-    announce("Investigation reset. The six cards have returned to their original order and no sources have been examined.");
+    announce("Investigation reset. The six cards have returned to their original shuffled order and no sources have been examined.");
   }
   $("validate").addEventListener("click",validateOrder);
   $("backToCard").addEventListener("click",()=>{if(selected)focusHandle(selected);});
