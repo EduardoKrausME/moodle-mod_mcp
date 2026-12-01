@@ -87,6 +87,12 @@ h1{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.04em;line-height:1.12;margi
 @media(max-width:970px){.dashboard{grid-template-columns:1fr}.sidebar{position:static}.select-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.selection-note{margin:0}}
 @media(max-width:540px){.intro-art{display:none}.panel{border-radius:16px;padding:16px}.select-grid{grid-template-columns:1fr}.select-option{min-height:84px}.priority-field{align-items:stretch}.priority-field select{width:100%;min-width:0}.matrix{min-width:500px}.selection-count{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.cell-highlight{display:block;margin-top:8px;font-size:11px;font-weight:800;color:#214e67}
+.matrix td[data-highlighted=true]{box-shadow:inset 0 0 0 2px #237d79}
+.btn{min-height:44px}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex="0"]:focus-visible,.select-option:focus-within,a:focus-visible{outline:3px solid #214e80;outline-offset:3px}
+.footnote a{color:#214e80;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -110,7 +116,7 @@ h1{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.04em;line-height:1.12;margi
 <span class="selection-count" id="count">2 of 4 techniques selected</span>
 </div>
 <p class="panel-lead">Select two to four alternatives. Comparisons update immediately without losing keyboard focus.</p>
-<div class="select-grid" id="options" role="group" aria-label="Techniques to compare"></div>
+<div class="select-grid" id="options" role="group" aria-label="Techniques to compare" aria-describedby="selectionNote"></div>
 <div class="controls">
 <button type="button" class="btn" id="selectAll">Compare all</button>
 <button type="button" class="btn" id="reset">Reset</button>
@@ -126,10 +132,10 @@ h1{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.04em;line-height:1.12;margi
 </section>
 <section class="panel" aria-labelledby="matrixTitle">
 <h2 id="matrixTitle">3. Criteria matrix</h2>
-<p class="panel-lead">The ratings are illustrative educational judgments on a scale of 1 to 5 and depend on the learning context.</p>
+<p class="panel-lead">The ratings are illustrative educational judgments on an ordinal scale of 1 to 5 for the example uses shown. They are not measured effect sizes, probabilities or grades. Equal numerical steps do not imply equal learning gains; no overall score or scientific ranking is calculated.</p>
 <div class="priority-field">
 <label for="priority">Criterion you want to prioritize</label>
-<select id="priority">
+<select id="priority" aria-describedby="criterionDescription">
 <option value="recall">Memory retrieval</option>
 <option value="organization">Organization of ideas</option>
 <option value="application">Practical application</option>
@@ -150,7 +156,7 @@ h1{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.04em;line-height:1.12;margi
 <aside class="panel sidebar" aria-labelledby="insightTitle">
 <span class="summary-label">Contextual interpretation</span>
 <h2 id="insightTitle">What changes with your criterion?</h2>
-<p class="panel-lead">The highlight considers only the selected techniques and the chosen criterion.</p>
+<p class="panel-lead">The highlight considers only the selected techniques and the chosen criterion; tied highest ratings are highlighted together.</p>
 <div class="summary-name" id="topName"></div>
 <div class="summary-score" id="topScore"></div>
 <div class="summary-body" id="insight"></div>
@@ -158,8 +164,8 @@ h1{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.04em;line-height:1.12;margi
 <button type="button" class="btn primary" id="showAll">View all four techniques</button>
 </aside>
 </div>
-<div class="caveat"><span aria-hidden="true">ⓘ</span><div><strong>About these ratings</strong>These ratings and comparisons are educational hypotheses for discussion, not measured research results, automatic individual recommendations or Moodle records. No selection or preference is transmitted or saved.</div></div>
-<p class="footnote">Tip: compare the same pair of techniques using different criteria; a strategy may be strong for organizing ideas but less suitable for practicing recall without looking at notes.</p>
+<div class="caveat"><span aria-hidden="true">ⓘ</span><div><strong>About these ratings</strong>These ratings and comparisons are educational hypotheses for discussion, not measured research results, automatic individual recommendations or Moodle records. Techniques can be combined: spaced practice is a timing strategy, not a mutually exclusive alternative to practice questions or explanation. No selection or preference is transmitted or stored outside page memory by this activity.</div></div>
+<p class="footnote">Tip: compare the same pair of techniques using different criteria; a strategy may be strong for organizing ideas but less suitable for practicing recall without looking at notes. For broader evidence on study strategies, see <a href="https://doi.org/10.1177/1529100612453266" target="_blank" rel="noopener noreferrer">Dunlosky et al. (2013)</a> and <a href="https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full" target="_blank" rel="noopener noreferrer">the 2021 meta-analysis of ten learning techniques</a>. These reviews do not establish the numerical ratings in this example, and explaining to a peer is not identical to self-explanation.</p>
 <div class="sr-only" role="status" aria-live="polite" aria-atomic="true" id="announcer"></div>
 </main>
 <script>
@@ -217,7 +223,7 @@ h1{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.04em;line-height:1.12;margi
         ],
         "application": [
           2,
-          "Requires an additional task to practice application."
+          "In this example, an additional task would help practice application."
         ],
         "continuity": [
           3,
@@ -231,7 +237,7 @@ h1{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.04em;line-height:1.12;margi
       "tagline": "Test answers and receive feedback",
       "tone": "#258579",
       "strengths": [
-        "Require an attempt to recall or apply the content.",
+        "Can require an attempt to recall or apply the content, depending on question design.",
         "Reveal difficulties that can guide further attempts."
       ],
       "limits": [
@@ -265,7 +271,7 @@ h1{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.04em;line-height:1.12;margi
       "tone": "#9b6a37",
       "strengths": [
         "Requires organizing an explanation in your own words.",
-        "Questions reveal gaps in understanding."
+        "Questions can reveal gaps in understanding."
       ],
       "limits": [
         "A convincing explanation can still contain errors.",
@@ -308,7 +314,7 @@ h1{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.04em;line-height:1.12;margi
       "scores": {
         "recall": [
           4,
-          "Works better when sessions include active retrieval."
+          "In this example, review sessions include active retrieval; spacing alone does not require recall."
         ],
         "organization": [
           3,
@@ -316,7 +322,7 @@ h1{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.04em;line-height:1.12;margi
         ],
         "application": [
           3,
-          "Requires practical exercises to emphasize transfer."
+          "Can include practical exercises to support transfer; spacing alone does not specify the task."
         ],
         "continuity": [
           5,
@@ -378,9 +384,11 @@ h1{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.04em;line-height:1.12;margi
       cards.appendChild(createCard(item,index));
     });
   }
-  function createCell(item,criterion){
+  function createCell(item,criterion,highest){
     const [rating,reason]=item.scores[criterion.id];
     const td=node("td");
+    const highlighted=criterion.id===focusCriterion&&rating===highest;
+    td.dataset.highlighted=String(highlighted);
     const score=node("div","cell-score");
     score.append(node("strong","",rating+"/5"),node("span","",scoreLabel(rating)));
     const track=node("div","score-track");
@@ -390,13 +398,15 @@ h1{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.04em;line-height:1.12;margi
     fill.style.setProperty("--tone",item.tone);
     track.appendChild(fill);
     td.append(score,track,node("div","cell-reason",reason));
-    td.setAttribute("aria-label",item.title+", "+criterion.title+": "+rating+" out of 5. "+scoreLabel(rating)+". "+reason);
+    if(highlighted)td.appendChild(node("span","cell-highlight","Highest selected rating"));
+    td.setAttribute("aria-label",item.title+", "+criterion.title+": "+rating+" out of 5. "+scoreLabel(rating)+". "+reason+(highlighted?" Highest selected rating on the priority criterion.":""));
     return td;
   }
   function renderMatrix(){
     const items=techniques.filter(item=>selected.has(item.id));
     const head=$("matrixHead"),body=$("matrixBody");
     head.replaceChildren();body.replaceChildren();
+    $("matrix").style.minWidth=(165+items.length*170)+"px";
     const heading=node("tr");
     const corner=node("th","","Criterion");
     corner.scope="col";
@@ -414,7 +424,8 @@ h1{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.04em;line-height:1.12;margi
       th.scope="row";
       th.append(node("strong","",criterion.title),node("span","matrix-row-note",criterion.subtitle+(focusCriterion===criterion.id?" · Priority criterion":"")));
       row.appendChild(th);
-      items.forEach(item=>row.appendChild(createCell(item,criterion)));
+      const highest=Math.max(...items.map(item=>item.scores[criterion.id][0]));
+      items.forEach(item=>row.appendChild(createCell(item,criterion,highest)));
       body.appendChild(row);
     });
     $("criterionDescription").textContent=criteria.find(item=>item.id===focusCriterion).explanation;
@@ -460,7 +471,7 @@ h1{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.04em;line-height:1.12;margi
     if(checked)selected.add(id);
     else selected.delete(id);
     render();
-    announce(selected.size+" techniques being compared. "+(checked?"Added: ":"Removed: ")+lookup.get(id).title+".");
+    announce(selected.size+" techniques being compared. "+(checked?"Added: ":"Removed: ")+lookup.get(id).title+". Highest selected rating: "+$("topName").textContent+". "+$("topScore").textContent);
   }
   function chooseAll(event){
     techniques.forEach(item=>selected.add(item.id));
@@ -482,11 +493,11 @@ h1{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.04em;line-height:1.12;margi
   $("reset").addEventListener("click",reset);
   $("priority").addEventListener("change",()=>{
     const value=$("priority").value;
-    if(!criteria.some(item=>item.id===value))return;
+    if(!criteria.some(item=>item.id===value)){$("priority").value=focusCriterion;return;}
     focusCriterion=value;
     renderMatrix();
     renderInsight();
-    announce("New highlighted criterion: "+criteria.find(item=>item.id===value).title+".");
+    announce("New highlighted criterion: "+criteria.find(item=>item.id===value).title+". Highest selected rating: "+$("topName").textContent+". "+$("topScore").textContent);
   });
   render();
 })();
