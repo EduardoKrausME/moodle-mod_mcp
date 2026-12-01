@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lightning Quiz</title>
+<style>
+:root{font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:#263452;background:#f6f2ff;--accent:#6546b0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;padding:39px 36px 52px}
+main{max-width:875px;margin:auto}
+.eyebrow{font-size:11px;text-transform:uppercase;color:var(--accent);font-weight:820;letter-spacing:1.8px}
+h1{font-size:38px;line-height:1.12;margin:9px 0 13px;letter-spacing:-1px}
+h2{font-size:21px;overflow-wrap:anywhere}
+header p,.small{color:#52617c}
+header p{max-width:650px;font-size:15px}.small{font-size:13px}
+.panel{background:white;border:1px solid #e0e4f1;border-radius:18px;padding:27px;margin-top:26px;box-shadow:0 10px 30px #2d39610a}
+.btn{font:inherit;font-size:14px;font-weight:730;background:var(--accent);border:1px solid var(--accent);color:white;border-radius:10px;padding:11px 15px;min-height:44px;cursor:pointer}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.card-btn{background:#fff;border:1px solid #8b96ad;border-radius:12px;min-height:70px;padding:16px;font:inherit;font-size:16px;font-weight:740;color:#384765;cursor:pointer;overflow-wrap:anywhere}
+.card-btn:hover{border-color:var(--accent);background:#f0effe}
+.status{margin:17px 0 0;color:#52617c;font-weight:660;min-height:20px}
+.indicators{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+#time{font-variant-numeric:tabular-nums;font-weight:800}
+button:focus-visible,h2:focus-visible{outline:3px solid #705ac4;outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:650px){body{padding:24px 16px}.panel{padding:18px}h1{font-size:29px}.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="eyebrow">EDUCATIONAL GAME · Timed challenge</span><h1>Lightning Quiz</h1><p>Answer short questions before the timer runs out.</p></header>
+<div id="game" class="panel">
+<section id="intro" aria-labelledby="intro-title">
+<h2 id="intro-title">Lightning challenge</h2>
+<p>Answer four questions within 30 seconds. The timer starts only when you select Start. Each correct answer is worth one demonstration point.</p>
+<p class="small">Use Tab and Enter or Space to choose answers with the keyboard, or select an answer using a mouse or touch. You can replay the quiz after it ends.</p>
+<button type="button" class="btn" id="start">Start</button>
+</section>
+<section id="quiz" aria-labelledby="question" hidden>
+<h2 id="question" tabindex="-1"></h2>
+<div class="indicators small"><span id="position">Question 1/4</span><span><span id="time" role="timer" aria-live="off" aria-label="30 seconds remaining">30</span> seconds remaining</span><span id="score">Demonstration score: 0/4</span></div>
+<div id="options" class="grid" role="group" aria-labelledby="question"></div>
+</section>
+<section id="results" aria-labelledby="result-title" hidden>
+<h2 id="result-title" tabindex="-1"></h2>
+<p id="result-text"></p>
+<p class="small">This score is for practice only. It is not an official Moodle grade.</p>
+<button type="button" class="btn" id="again">Play again</button>
+</section>
+<p id="game-status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+<div id="clock-notice" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+</div>
+</main>
+<script>(function gameEngine(c){
+"use strict";
+const questions=[
+ {question:"What is 6 × 6?",options:["36","30","42"],correct:0,explanation:"Six multiplied by six equals 36."},
+ {question:"Which of these is a markup language?",options:["CSS","HTML","SQL"],correct:1,explanation:"HTML is a markup language. CSS styles documents and SQL queries databases."},
+ {question:"How many sides does a hexagon have?",options:["5","7","6"],correct:2,explanation:"A hexagon has six sides."},
+ {question:"What is 100 ÷ 4?",options:["20","25","40"],correct:1,explanation:"One hundred divided into four equal parts gives 25 in each part."}
+];
+const duration=30000;
+const get=id=>document.getElementById(id);
+const intro=get("intro"),quiz=get("quiz"),results=get("results"),start=get("start"),again=get("again"),question=get("question"),position=get("position"),time=get("time"),options=get("options"),scoreLabel=get("score"),status=get("game-status"),clockNotice=get("clock-notice"),resultTitle=get("result-title"),resultText=get("result-text");
+let phase="idle",index=0,score=0,deadline=0,clock=null,round=0,lastSeconds=null;
+function pointsFor(q,choice){
+ return Number(Number.isInteger(choice)&&choice>=0&&choice<q.options.length&&choice===q.correct);
+}
+function announce(message){status.textContent=message;}
+function stopClock(){
+ if(clock!==null){clearInterval(clock);clock=null;}
+}
+function showPhase(){
+ intro.hidden=phase!=="idle";quiz.hidden=phase!=="running";results.hidden=phase!=="finished";
+}
+function updateTimer(now){
+ const seconds=Math.max(0,Math.ceil((deadline-now)/1000));
+ if(seconds!==lastSeconds){
+  time.textContent=String(seconds);time.setAttribute("aria-label",seconds+" seconds remaining");
+  if(seconds<=10&&(lastSeconds===null||lastSeconds>10))clockNotice.textContent="Ten seconds or less remaining.";
+  if(seconds<=5&&(lastSeconds===null||lastSeconds>5))clockNotice.textContent="Five seconds or less remaining.";
+  lastSeconds=seconds;
+ }
+ return seconds;
+}
+function finish(reason,focus=true){
+ if(phase!=="running")return false;
+ phase="finished";stopClock();options.replaceChildren();showPhase();
+ resultTitle.textContent=reason==="completed"?"Quiz completed!":reason==="expired"?"Time is up!":"Quiz interrupted";
+ resultText.textContent="You answered "+index+" of "+questions.length+" questions and got "+score+" correct. Demonstration score: "+score+"/"+questions.length+".";
+ if(reason==="expired"){time.textContent="0";time.setAttribute("aria-label","0 seconds remaining");clockNotice.textContent="Time is up.";}
+ else clockNotice.textContent="";
+ if(focus)resultTitle.focus();
+ return true;
+}
+function tick(token){
+ if(phase!=="running"||token!==round)return false;
+ const now=performance.now();
+ updateTimer(now);
+ if(now>=deadline)return finish("expired");
+ return true;
+}
+function drawQuestion(){
+ const q=questions[index],token=round,expected=index;
+ question.textContent=q.question;position.textContent="Question "+(index+1)+"/"+questions.length;
+ scoreLabel.textContent="Demonstration score: "+score+"/"+questions.length;
+ options.replaceChildren();
+ q.options.forEach((label,choice)=>{
+  const button=document.createElement("button");
+  button.type="button";button.className="card-btn";button.textContent=label;
+  button.addEventListener("click",event=>{
+   if(event.detail>1)return;
+   answer(token,expected,choice);
+  });
+  options.appendChild(button);
+ });
+ question.focus();
+}
+function answer(token,expected,choice){
+ if(phase!=="running"||token!==round||expected!==index)return false;
+ const now=performance.now();
+ if(now>=deadline){updateTimer(now);finish("expired");return false;}
+ const q=questions[index];
+ if(!Number.isInteger(choice)||choice<0||choice>=q.options.length)return false;
+ const correct=pointsFor(q,choice);
+ score+=correct;index++;
+ announce((correct?"Correct! ":"Incorrect. ")+q.explanation);
+ if(index===questions.length)finish("completed");
+ else{updateTimer(now);drawQuestion();}
+ return true;
+}
+function begin(){
+ if(phase!=="idle")return false;
+ stopClock();round++;index=0;score=0;lastSeconds=null;deadline=performance.now()+duration;
+ phase="running";announce("");clockNotice.textContent="";showPhase();
+ updateTimer(performance.now());drawQuestion();
+ const token=round;clock=setInterval(()=>tick(token),100);
+ return true;
+}
+function restart(){
+ if(phase!=="finished")return false;
+ stopClock();round++;phase="idle";index=0;score=0;deadline=0;lastSeconds=null;
+ options.replaceChildren();time.textContent="30";time.setAttribute("aria-label","30 seconds remaining");
+ position.textContent="Question 1/4";scoreLabel.textContent="Demonstration score: 0/4";
+ announce("");clockNotice.textContent="";resultText.textContent="";resultTitle.textContent="";
+ showPhase();start.focus();return true;
+}
+start.addEventListener("click",begin);again.addEventListener("click",restart);
+window.addEventListener("pagehide",()=>{if(phase==="running")finish("interrupted",false);else stopClock();});
+showPhase();
+})({"title":"Lightning Quiz","subtype":"Timed challenge","kind":"Timed challenge","subtitle":"Answer short questions before the timer runs out.","mode":"quick","accent":"#8063c7","background":"#f6f2ff"});</script>
+</body>
+</html>
