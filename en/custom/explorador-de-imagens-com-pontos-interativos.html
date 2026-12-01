@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Image Explorer - The Water Journey</title>
+<style>
+:root{color-scheme:light;font:16px/1.52 system-ui,-apple-system,"Segoe UI",sans-serif;--ink:#153c4d;--muted:#567080;--line:#d1e4e7;--blue:#14788f;--blue-dark:#075a72;--mint:#147e72;--gold:#b97930;--paper:#fff; color:var(--ink);background:#edf6f5}
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(14px,3.1vw,42px);background:radial-gradient(ellipse at 92% 0,#d6ecec 0,transparent 48%),#edf6f5}
+button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,input:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid #cb862f;outline-offset:4px}
+[hidden]{display:none!important}main{max-width:1270px;margin:0 auto}
+.eyebrow{font-size:12px;font-weight:850;letter-spacing:.11em;text-transform:uppercase;color:#1b797e}
+h1{font-size:clamp(30px,4vw,45px);line-height:1.12;letter-spacing:-.045em;margin:9px 0 12px}
+.intro{display:flex;align-items:center;gap:18px;justify-content:space-between;margin-bottom:20px}
+.intro p{max-width:820px;margin:0;color:var(--muted)}
+.intro svg{width:116px;height:112px;flex:none}
+.panel{background:#fff;border:1px solid var(--line);border-radius:21px;box-shadow:0 12px 38px #1f5d6212;padding:clamp(16px,2.4vw,25px);min-width:0}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:17px}
+.progress-zone{flex:1 1 280px;max-width:535px}
+.progress-head{display:flex;align-items:baseline;gap:8px;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:7px}
+.progress-head strong{font-size:21px;color:#106b69}
+progress{display:block;width:100%;height:11px;border:0;border-radius:99px;background:#e0ebed;overflow:hidden}
+progress::-webkit-progress-bar{background:#e0ebed;border-radius:99px}
+progress::-webkit-progress-value{background:linear-gradient(90deg,#398bad,#41a795);border-radius:99px;transition:width .3s}
+progress::-moz-progress-bar{background:#239581;border-radius:99px}
+.buttons{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.btn{min-height:42px;padding:9px 15px;border-radius:10px;background:#fff;border:1px solid #b4d0d7;color:#1f6475;font-size:13px;font-weight:800}
+.btn:hover:not(:disabled){background:#edf7f8}
+.btn.primary{color:#fff;background:var(--blue-dark);border-color:var(--blue-dark)}
+.btn.primary:hover:not(:disabled){background:#074f64}
+.btn.danger{color:#994d39;border-color:#deb9ad}
+.layout{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(295px,.85fr);gap:17px;align-items:start}
+.scene-panel h2,.details h2{font-size:21px;letter-spacing:-.025em;line-height:1.25;margin:2px 0 8px}
+.muted{font-size:13px;color:var(--muted);margin:0 0 13px}
+.scene-wrap{overflow-x:auto;overscroll-behavior-x:contain;max-width:100%;border-radius:17px;border:1px solid #afd5d9;background:#e4f4ed}
+.scene{position:relative;aspect-ratio:1000/600;min-width:715px;isolation:isolate}
+.scene svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+.hotspot-layer{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hotspot{position:absolute;display:flex;align-items:center;justify-content:center;width:45px;height:45px;border-radius:50%;border:3px solid #fff;background:#136f8b;color:white;box-shadow:0 0 0 3px #0c688a66,0 7px 18px #0e435a52;transform:translate(-50%,-50%);font-weight:900;font-size:15px;pointer-events:auto;transition:box-shadow .2s,background .2s,scale .2s}
+.hotspot:not(:disabled):hover{scale:1.13}
+.hotspot[data-visited=true]{background:#27846e;box-shadow:0 0 0 3px #1d8b7377,0 7px 18px #0d4c4052}
+.hotspot[data-current=true]{background:#d78b36;color:#31200c;box-shadow:0 0 0 5px #efc677c7,0 8px 18px #543d1960;z-index:3}
+.hotspot:disabled{background:#6e8d95;box-shadow:0 0 0 2px #ffffffa9,0 5px 11px #3d6b7852;opacity:.73}
+.hotspot:focus-visible{outline:4px solid #d58313;outline-offset:6px}
+.scene-legend{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:14px 0 0;font-size:12px;color:#4b6a7b}
+.dot{display:inline-flex;vertical-align:middle;width:12px;height:12px;border-radius:50%;background:#167c97;margin-right:5px}
+.dot.done{background:#2b9777}.dot.locked{background:#829aa0}.dot.active{background:#d78b36}
+.scene-help{font-size:12px;color:var(--muted);line-height:1.55;margin:12px 0 0}
+.sidebar{display:grid;gap:15px;position:sticky;top:15px}
+.details{min-height:310px}
+.chapter{display:inline-flex;align-items:center;padding:5px 10px;border-radius:99px;background:#e5f4f1;color:#247565;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.chapter.placeholder{background:#eef2f5;color:#657d8b}
+.details h2{font-size:clamp(21px,2.5vw,27px);margin:13px 0 7px}
+.details .subtitle{font-size:14px;font-weight:700;color:#3c7180}
+.details .explanation{font-size:14px;color:#445f70;line-height:1.55;margin:14px 0}
+.insight{padding:13px 14px;background:#f1f8f7;border-left:3px solid #3f9c8d;border-radius:0 11px 11px 0;font-size:13px;color:#325d5e;margin-top:15px}
+.insight strong{display:block;margin-bottom:5px}
+.reflection{border-top:1px solid #dce9ea;margin-top:17px;padding-top:14px;color:#475e76;font-size:13px}
+.reflection strong{display:block;color:#2b647c;margin-bottom:5px}
+.next-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.next-actions .btn{flex:1}
+.guide-note{font-size:12px;color:#6b7f8c;margin-top:15px}
+.step-list{list-style:none;margin:13px 0 0;padding:0;display:grid;gap:7px}
+.step-list li{list-style:none}
+.step-button{width:100%;display:flex;align-items:center;gap:9px;text-align:left;padding:10px 11px;border-radius:11px;background:#f7fbfa;border:1px solid #dbe8e9;color:#254d60;min-height:47px}
+.step-button:hover:not(:disabled){background:#eaf5f6}
+.step-button[data-current=true]{border-color:#bd8d4e;background:#fff6e8}
+.step-button[data-visited=true]{border-color:#b6dccc}
+.step-button .step-number{flex:none;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#d9eef1;color:#1d7180;font-size:12px;font-weight:850}
+.step-button[data-visited=true] .step-number{background:#ccebdd;color:#146e54}
+.step-button[data-current=true] .step-number{background:#f4cf9b;color:#87501e}
+.step-button span:last-child{flex:1;font-size:13px;font-weight:750}
+.step-button .state{flex:none;font-size:10px;font-weight:800;color:#6f8188}
+.step-button:disabled{color:#798b93;background:#f6f8f8}
+.review{margin-top:17px}
+.review h2{font-size:20px;margin:5px 0 10px}
+.review-items{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.review-items li{min-width:0}
+.review-card{width:100%;text-align:left;border:1px solid #d8e8e7;border-radius:12px;background:#f8fcfb;padding:14px;min-height:92px;color:#244e5e}
+.review-card:hover{background:#edf8f5}
+.review-card strong{display:block;font-size:13px;margin:4px 0}
+.review-card small{display:block;font-size:12px;color:#67808c;line-height:1.35}
+.review-empty{font-size:13px;color:var(--muted)}
+.complete{margin-top:15px;border:1px solid #a9d5bf;background:#f0faf4;border-radius:13px;padding:16px;color:#226a53}
+.complete strong{display:block;font-size:16px}.complete p{font-size:13px;margin:4px 0 0}
+.confirm{margin-top:16px;border:1px solid #e8cdac;background:#fff8ef;border-radius:12px;padding:15px}
+.confirm p{margin:0 0 12px;color:#7b572f;font-size:13px}
+.confirm .buttons{justify-content:flex-start}
+.footnote{font-size:12px;color:var(--muted);padding:13px 14px;border-left:3px solid #80aeba;background:#f1f7f8;border-radius:0 9px 9px 0;margin:17px 0 0}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:1080px){.layout{grid-template-columns:1fr}.sidebar{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.details{min-height:0}}
+@media(max-width:730px){.sidebar{grid-template-columns:1fr}.scene{min-width:700px}.review-items{grid-template-columns:1fr 1fr}.panel{border-radius:16px}}
+@media(max-width:440px){.intro svg{display:none}.review-items{grid-template-columns:1fr}.buttons{width:100%}.buttons .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="intro">
+<div><span class="eyebrow">Explorable image · Illustrated journey</span><h1>The Water Journey Through a City</h1>
+<p>Visit eight points in a fictional urban landscape to discover how water is collected, treated, used and returned to the environment. Follow the journey without confusing drinking water with treated wastewater.</p></div>
+<svg viewBox="0 0 125 125" role="img" aria-label="Water droplet and waves" fill="none">
+<path d="M62 11C45 35 31 52 31 73a31 31 0 0 0 62 0c0-21-14-38-31-62Z" fill="#d8f4ef" stroke="#358e9b" stroke-width="4"></path>
+<path d="M47 76c0 12 7 18 18 19" stroke="#398995" stroke-width="5" stroke-linecap="round"></path>
+<path d="M12 111c12-7 23-7 35 0s23 7 35 0 22-7 32 0" stroke="#81b6b7" stroke-width="4" stroke-linecap="round"></path>
+</svg>
+</header>
+<section class="panel toolbar" aria-label="Exploration progress and controls">
+<div class="progress-zone">
+<div class="progress-head"><span id="progressLabel">0 of 8 points explored</span><strong id="progressPercent">0%</strong></div>
+<progress id="progress" max="8" value="0" aria-label="Progress through visited points"></progress>
+</div>
+<div class="buttons">
+<button class="btn" id="freeMode" type="button" aria-pressed="false">Explore freely</button>
+<button class="btn" id="reviewToggle" type="button" aria-expanded="false" aria-controls="reviewPanel" disabled>Review visited points</button>
+<button class="btn" id="reset" type="button">Reset</button>
+</div>
+</section>
+<div class="layout">
+<section class="panel scene-panel" aria-labelledby="sceneTitle">
+<h2 id="sceneTitle">Explore the landscape</h2>
+<p class="muted">In guided mode, each discovery unlocks the next point. You can also enable free exploration or use the text list beside the map.</p>
+<div class="scene-wrap" role="region" tabindex="0" aria-label="Horizontally scrollable illustration of the water journey">
+<div class="scene" id="scene">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="illustrationTitle illustrationDescription" focusable="false">
+<title id="illustrationTitle">Fictional city landscape showing water supply and sanitation</title>
+<desc id="illustrationDescription">Mountains on the left feed a spring and a reservoir. A water treatment plant, an elevated storage tank and homes appear in the center and on the right. Underground pipes carry sewage to another treatment plant before reaching a river. The diagram is schematic and not to scale.</desc>
+<defs>
+<linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#c4e6f2"/><stop offset="1" stop-color="#e7f6ef"/></linearGradient>
+<linearGradient id="lake" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#8dc7d9"/><stop offset="1" stop-color="#3a9fc0"/></linearGradient>
+<linearGradient id="grass" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#a7d7a7"/><stop offset="1" stop-color="#6ab5a3"/></linearGradient>
+<pattern id="soil" width="30" height="24" patternUnits="userSpaceOnUse"><path d="M2 10h4M18 17h7" stroke="#cba888" stroke-width="2" opacity=".6"/></pattern>
+</defs>
+<rect width="1000" height="600" fill="url(#sky)"></rect>
+<circle cx="879" cy="80" r="39" fill="#fae5a5" opacity=".8"></circle>
+<path d="M0 274 85 134l68 83L264 93l100 189 74-119 104 143H0Z" fill="#7daab0"></path>
+<path d="m85 134 26 31-24-7-17 25m194-90 31 57-36-16-16 24" stroke="#ecf8f5" stroke-width="11" fill="none" stroke-linecap="round" opacity=".9"></path>
+<path d="M0 305 85 215l110 92 98-84 123 97 108-63 145 77 110-82 221 73v162H0Z" fill="#79b4a3"></path>
+<path d="M0 330c155-62 286 40 425 3 163-48 235-49 390-18 90 18 136 0 185-14v187H0Z" fill="url(#grass)"></path>
+<path d="M0 463c165-20 322 3 490-7 185-12 355-4 510-22v166H0Z" fill="#dfc3a0"></path>
+<path d="M0 463c165-20 322 3 490-7 185-12 355-4 510-22v166H0Z" fill="url(#soil)"></path>
+<!-- Spring, channel and reservoir -->
+<path d="M130 165c1 53 47 70 69 100 23 32 7 45 16 74" stroke="#3e9dbd" stroke-width="13" stroke-linecap="round" fill="none"></path>
+<path d="M122 155c-5 18-17 26-16 40m19-13-8 25" stroke="#d5f4f6" stroke-width="5" stroke-linecap="round"></path>
+<path d="M150 351c35-47 121-65 180-37 57 28 70 89-20 106-75 14-159-9-177-42-4-8 4-18 17-27Z" fill="url(#lake)" stroke="#3b94ad" stroke-width="5"></path>
+<path d="M177 362q24-10 47 0m41-12q22-10 43 0m-102 34q23-9 48 0" stroke="#c4eff4" stroke-width="4" stroke-linecap="round" fill="none"></path>
+<path d="M337 334v73" stroke="#567f86" stroke-width="10"></path>
+<!-- Urban area, streets and vegetation -->
+<path d="M365 399h635" stroke="#e9dfcd" stroke-width="24" stroke-linecap="round"></path>
+<path d="M365 399h635" stroke="#a6adad" stroke-width="3" stroke-dasharray="25 20"></path>
+<!-- Water treatment plant -->
+<rect x="385" y="277" width="121" height="108" rx="7" fill="#e7f4ed" stroke="#638d9c" stroke-width="4"></rect>
+<path d="m375 281 72-46 70 46Z" fill="#518da2"></path>
+<rect x="402" y="301" width="38" height="65" rx="5" fill="#7fc4d3"></rect><rect x="452" y="301" width="38" height="65" rx="5" fill="#b1d4cf"></rect>
+<path d="M421 308v45m50-46v45" stroke="#e3f9f8" stroke-width="5"></path>
+<rect x="412" y="366" width="67" height="19" rx="3" fill="#6b9ba0"></rect>
+<!-- Elevated water tank -->
+<path d="M557 344v-124m60 124V220M551 338h74" stroke="#69949d" stroke-width="12"></path>
+<path d="M554 255h66" stroke="#7198a0" stroke-width="8"></path>
+<rect x="539" y="177" width="97" height="67" rx="16" fill="#a9cdd2" stroke="#628fa0" stroke-width="5"></rect>
+<path d="M550 201h75m-75 21h75" stroke="#d0e8e9" stroke-width="5"></path>
+<!-- Houses -->
+<rect x="696" y="293" width="92" height="93" fill="#f7e9d3" stroke="#b7a38d" stroke-width="3"></rect>
+<path d="m684 301 58-47 58 47Z" fill="#ca805e"></path>
+<rect x="713" y="322" width="26" height="26" rx="2" fill="#a5cfdb"></rect><rect x="750" y="330" width="25" height="56" fill="#b88365"></rect>
+<rect x="814" y="270" width="117" height="116" fill="#e4ebf1" stroke="#9eacba" stroke-width="3"></rect>
+<path d="m804 275 69-37 68 37Z" fill="#6b91a8"></path>
+<rect x="834" y="295" width="35" height="35" rx="3" fill="#b4d9e0"></rect><rect x="881" y="295" width="35" height="35" rx="3" fill="#b4d9e0"></rect>
+<rect x="857" y="343" width="31" height="43" fill="#9bafbf"></rect>
+<!-- Trees -->
+<g fill="#4c9c73"><circle cx="648" cy="320" r="30"></circle><circle cx="667" cy="336" r="25"></circle><circle cx="965" cy="294" r="31"></circle><circle cx="981" cy="320" r="25"></circle><circle cx="339" cy="277" r="25"></circle></g>
+<g stroke="#83684e" stroke-width="9"><path d="M658 347v51M970 320v67M340 297v59"></path></g>
+<!-- Schematic treated-water main -->
+<path d="M506 355H539V288H697V344" stroke="#267eaa" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="22 7"></path>
+<path d="m682 340 15 12 13-12" fill="none" stroke="#1c7294" stroke-width="5"></path>
+<!-- Underground sewage and treatment plant -->
+<path d="M757 388v82H590v38H502" stroke="#946746" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+<path d="m516 496-16 12 16 12" stroke="#74452e" stroke-width="6" fill="none" stroke-linecap="round"></path>
+<path d="M387 475h132v90H387z" fill="#e6ebde" stroke="#77978f" stroke-width="4"></path>
+<ellipse cx="419" cy="507" rx="22" ry="14" fill="#78b1aa" stroke="#547f80" stroke-width="3"></ellipse>
+<ellipse cx="484" cy="507" rx="22" ry="14" fill="#80b9b3" stroke="#547f80" stroke-width="3"></ellipse>
+<rect x="402" y="535" width="95" height="20" fill="#729ca2"></rect>
+<path d="M386 549H332L299 564" stroke="#487d94" stroke-width="10" fill="none" stroke-linecap="round"></path>
+<!-- River in low-lying terrain -->
+<path d="M0 547c66-33 90 14 165-8 68-23 100-6 159 12 55 16 85-6 139 1 64 10 87 38 151 24 92-21 127-10 188 8 93 28 160 0 198-8v27H0Z" fill="#65afd0" stroke="#448eae" stroke-width="3"></path>
+<path d="M32 564q32-12 66 0m130-2q30-12 61 1m373 19q36-11 78 1" stroke="#cbebf3" stroke-width="4" stroke-linecap="round" fill="none"></path>
+<!-- Thematic routes: arrows -->
+<g stroke="#fff" stroke-width="4" fill="none" opacity=".85" stroke-linecap="round"><path d="m232 300 15 7-9 12"></path><path d="m490 295 12 7-9 12"></path></g>
+<g font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15" font-weight="750" fill="#275e70">
+<text x="26" y="33">HIGHLANDS</text><text x="164" y="449">RESERVOIR</text><text x="396" y="396">WTP</text><text x="553" y="163">STORAGE</text>
+<text x="783" y="414">CITY</text><text x="400" y="463">WWTP</text><text x="100" y="586">RIVER</text>
+</g>
+<g font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12" font-weight="650" fill="#5a7481"><text x="22" y="58">CATCHMENT AREA</text><text x="398" y="415">DRINKING WATER</text><text x="381" y="581">WASTEWATER TREATMENT</text></g>
+</svg>
+<div id="hotspots" class="hotspot-layer" role="group" aria-label="Eight points along the route; use Tab to enter and arrow keys to navigate among available points"></div>
+</div>
+</div>
+<div class="scene-legend" aria-label="Point legend"><span><span class="dot"></span>Available</span><span><span class="dot done"></span>Explored</span><span><span class="dot active"></span>Selected</span><span><span class="dot locked"></span>Locked in guided mode</span></div>
+<p class="scene-help">The image is schematic and not to scale. On mobile devices, scroll the diagram horizontally or use the text list to reach every point. On available markers, use the arrow keys to change focus and Enter to explore.</p>
+</section>
+<div class="sidebar">
+<section class="panel details" aria-labelledby="detailsTitle">
+<span id="chapter" class="chapter placeholder">Start with the first point</span>
+<h2 id="detailsTitle" tabindex="-1">One city, two water networks</h2>
+<p class="subtitle" id="subtitle">Explore water collection, supply and sewerage.</p>
+<p class="explanation" id="explanation">Choose point 1 in the landscape or list. Each visit unlocks a new discovery, while progress tracks the places you have already explored.</p>
+<div class="insight" id="insight" hidden><strong>Why does this matter?</strong><span id="insightText"></span></div>
+<div class="reflection" id="reflection" hidden><strong>For reflection</strong><span id="reflectionText"></span></div>
+<div class="next-actions">
+<button class="btn primary" id="nextPoint" type="button" disabled>Go to the next point</button>
+</div>
+<p class="guide-note" id="guideNote">Guided mode: only the first point is available.</p>
+<div id="completion" class="complete" hidden><strong>Journey complete!</strong><p>You have explored all eight points. Review each stage and connect water supply with sewage collection and treatment.</p></div>
+</section>
+<section class="panel" aria-labelledby="stepListTitle">
+<h2 id="stepListTitle">Points along the route</h2>
+<p class="muted">The same elements from the illustration are also available in this list of buttons.</p>
+<ol id="stepList" class="step-list"></ol>
+</section>
+</div>
+</div>
+<section id="reviewPanel" class="panel review" aria-labelledby="reviewTitle" hidden>
+<h2 id="reviewTitle" tabindex="-1">Review your discoveries</h2>
+<p class="muted" id="reviewText">Reopen visited points to revisit concepts and reflection questions.</p>
+<ul id="reviewList" class="review-items"></ul>
+<p id="reviewEmpty" class="review-empty" hidden>No points explored yet.</p>
+</section>
+<div class="confirm" id="resetConfirmation" hidden role="group" aria-label="Confirm exploration reset">
+<p>Resetting will clear only the discoveries on this page and return to the first point. Do you want to continue?</p>
+<div class="buttons"><button class="btn" id="cancelReset" type="button">Cancel</button><button class="btn danger" id="confirmReset" type="button">Yes, reset</button></div>
+</div>
+<p class="footnote">This is a local educational example, without grades or saving in Moodle. The image represents a fictional city, not the technical design of a real system. Drinking water treatment and wastewater treatment are distinct processes subject to specific technical and environmental requirements.</p>
+<div class="sr-only" id="announcer" role="status" aria-live="polite" aria-atomic="true"></div>
+</main>
+<script>
+(function () {
+  "use strict";
+  const points=[
+    {id:"nascente",x:13,y:30,title:"Spring and catchment area",subtitle:"Stage 1 · Where water comes from",tag:"Source and protection",
+      explanation:"A spring is a place where groundwater emerges at the surface. In different cities, water may be collected from rivers, reservoirs or aquifers, and raw water quality must be assessed before supply.",
+      insight:"Conserving soil, riverbanks and vegetation within the catchment helps protect water sources. Water from a spring should not be assumed safe to drink.",
+      question:"How can changes in land use affect a water source?"},
+    {id:"reservatorio",x:24,y:62,title:"Raw water reservoir",subtitle:"Stage 2 · Store and regulate",tag:"Before treatment",
+      explanation:"A reservoir can store collected water and help regulate its availability. In this illustration, it stores raw water: it has not yet undergone the treatment required for distribution as drinking water.",
+      insight:"Storage alone does not eliminate microorganisms or unwanted substances. Safety requires appropriate monitoring and treatment.",
+      question:"Why is storing water not the same as making it safe to drink?"},
+    {id:"eta",x:44,y:55,title:"Water treatment plant",subtitle:"Stage 3 · Prepare for consumption",tag:"WTP",
+      explanation:"A water treatment plant (WTP) may use stages such as coagulation, flocculation, sedimentation, filtration and disinfection, depending on water quality and the technology used.",
+      insight:"Treatment and quality control must meet applicable standards. Not every plant uses exactly the same sequence of operations.",
+      question:"What is the difference between removing particles and disinfecting water?"},
+    {id:"reserva",x:59,y:36,title:"Treated water storage",subtitle:"Stage 4 · Regulate supply",tag:"Distribution",
+      explanation:"After treatment, water may be stored in elevated or ground-supported reservoirs. These facilities help balance demand and, in some systems, support pressure in the distribution network.",
+      insight:"Treated water reservoirs require maintenance, protection and monitoring because quality can be compromised during storage or distribution.",
+      question:"Why must treated water also be protected throughout the network?"},
+    {id:"cidade",x:77,y:54,title:"Water use in homes and schools",subtitle:"Stage 5 · Responsible use",tag:"Drinking water",
+      explanation:"The distribution network carries treated water to places of consumption, such as homes and schools. Cooking, drinking, washing and personal hygiene are examples of daily uses with different needs.",
+      insight:"Reducing leaks and avoiding waste helps conserve resources and infrastructure. Water used in household activities does not automatically return to the environment in good condition.",
+      question:"How could a school investigate and reduce water losses?"},
+    {id:"coleta",x:75,y:76,title:"Sewage collection network",subtitle:"Stage 6 · After use",tag:"Separate system",
+      explanation:"Water used in sinks, showers and toilets may become part of sanitary sewage and travel through a dedicated network to a treatment plant. Drinking water supply and sewage collection must not be confused.",
+      insight:"Improper connections between sewage and stormwater systems can cause operational problems. Network coverage varies across municipalities and localities.",
+      question:"Why do stormwater and sanitary sewage normally require different infrastructure considerations?"},
+    {id:"ete",x:46,y:87,title:"Wastewater treatment plant",subtitle:"Stage 7 · Reduce pollution",tag:"WWTP",
+      explanation:"A wastewater treatment plant (WWTP) uses physical, biological and, in some cases, chemical processes to reduce pollutant loads before appropriate effluent disposal.",
+      insight:"Treated wastewater is not synonymous with drinking water. Discharge standards and potential uses of effluent depend on treatment and applicable regulations.",
+      question:"Why is it incorrect to use the terms 'treated wastewater' and 'drinking water' interchangeably?"},
+    {id:"rio",x:21,y:94,title:"River and environmental protection",subtitle:"Stage 8 · Ongoing responsibility",tag:"Environmental quality",
+      explanation:"After appropriate treatment and in accordance with authorizations and environmental standards, effluent may be discharged into a body of water. River quality also depends on other impacts in the catchment and on monitoring.",
+      insight:"Sanitation requires an integrated approach to water collection, distribution, sewage collection, treatment, waste management and environmental protection. This figure is a schematic, not a discharge recommendation.",
+      question:"What indicators could help a community monitor river health?"}
+  ];
+  const $=id=>document.getElementById(id);
+  const hotspotButtons=[],stepButtons=[],reviewButtons=[];
+  const visited=new Set();
+  let current=null,free=false,review=false;
+  function element(tag,className,value){
+    const node=document.createElement(tag);
+    if(className)node.className=className;
+    if(value!==undefined)node.textContent=value;
+    return node;
+  }
+  function announce(text){$("announcer").textContent=text;}
+  function available(index){return free||visited.has(index)||index===nextUnvisited();}
+  function nextUnvisited(){return points.findIndex((point,index)=>!visited.has(index));}
+  function selectPoint(index,origin){
+    if(index<0||index>=points.length||!available(index))return false;
+    const wasNew=!visited.has(index);
+    visited.add(index);
+    current=index;
+    render();
+    if(origin==="next"||origin==="review"){
+      hotspotButtons[index].focus();
+    }
+    announce("Point "+(index+1)+": "+points[index].title+". "+(wasNew?"New discovery. ":"Review. ")+visited.size+" of "+points.length+" points visited.");
+    return true;
+  }
+  function moveFocus(index,direction){
+    const enabled=points.map((p,i)=>i).filter(available);
+    const position=enabled.indexOf(index);
+    if(position<0||!enabled.length)return;
+    const next=enabled[(position+direction+enabled.length)%enabled.length];
+    hotspotButtons[next].focus();
+    announce("Focus on point "+(next+1)+": "+points[next].title+". Press Enter to explore.");
+  }
+  function createControls(){
+    const hotspots=$("hotspots"),list=$("stepList");
+    points.forEach((point,index)=>{
+      const pin=element("button","hotspot",String(index+1));
+      pin.type="button";pin.style.left=point.x+"%";pin.style.top=point.y+"%";
+      pin.setAttribute("aria-label","Point "+(index+1)+": "+point.title);
+      pin.setAttribute("aria-controls","detailsTitle");
+      pin.addEventListener("click",()=>selectPoint(index,"hotspot"));
+      pin.addEventListener("keydown",event=>{
+        if(event.key==="ArrowRight"||event.key==="ArrowDown"){
+          event.preventDefault();moveFocus(index,1);
+        }else if(event.key==="ArrowLeft"||event.key==="ArrowUp"){
+          event.preventDefault();moveFocus(index,-1);
+        }else if(event.key==="Home"){
+          event.preventDefault();moveFocusToEnd(false);
+        }else if(event.key==="End"){
+          event.preventDefault();moveFocusToEnd(true);
+        }
+      });
+      hotspots.appendChild(pin);hotspotButtons.push(pin);
+      const li=element("li");
+      const button=element("button","step-button");
+      button.type="button";
+      button.setAttribute("aria-controls","detailsTitle");
+      button.append(element("span","step-number",String(index+1)),element("span","",point.title),element("span","state",""));
+      button.addEventListener("click",()=>selectPoint(index,"list"));
+      li.appendChild(button);list.appendChild(li);stepButtons.push(button);
+    });
+  }
+  function moveFocusToEnd(end){
+    const indices=points.map((p,i)=>i).filter(available);
+    if(!indices.length)return;
+    const index=end?indices[indices.length-1]:indices[0];
+    hotspotButtons[index].focus();
+    announce("Focus on point "+(index+1)+": "+points[index].title+".");
+  }
+  function renderDetails(){
+    const point=current===null?null:points[current];
+    if(!point){
+      $("chapter").textContent="Start with the first point";
+      $("chapter").className="chapter placeholder";
+      $("detailsTitle").textContent="One city, two water networks";
+      $("subtitle").textContent="Explore water collection, supply and sewerage.";
+      $("explanation").textContent="Choose point 1 in the landscape or list. Each visit unlocks a new discovery, while progress tracks the places you have already explored.";
+      $("insight").hidden=true;$("reflection").hidden=true;
+    }else{
+      $("chapter").textContent=point.tag;
+      $("chapter").className="chapter";
+      $("detailsTitle").textContent=point.title;
+      $("subtitle").textContent=point.subtitle;
+      $("explanation").textContent=point.explanation;
+      $("insightText").textContent=point.insight;
+      $("reflectionText").textContent=point.question;
+      $("insight").hidden=false;$("reflection").hidden=false;
+    }
+    const next=nextUnvisited();
+    $("nextPoint").disabled=next<0||!available(next);
+    $("nextPoint").textContent=current===null?"Start at point 1":next<0?"All points explored":"Go to the next point";
+    $("guideNote").textContent=free
+      ?"Free mode: all points are available. Each visit still counts only once."
+      :"Guided mode: visit the next available point to unlock the following stage.";
+    $("completion").hidden=visited.size!==points.length;
+  }
+  function renderReview(){
+    const list=$("reviewList");
+    list.replaceChildren();reviewButtons.length=0;
+    points.forEach((point,index)=>{
+      if(!visited.has(index))return;
+      const li=element("li");
+      const button=element("button","review-card");
+      button.type="button";
+      button.append(element("small","",String(index+1).padStart(2,"0")+" · "+point.tag),element("strong","",point.title),element("small","",point.question));
+      button.setAttribute("aria-label","Revisit point "+(index+1)+": "+point.title);
+      button.addEventListener("click",()=>selectPoint(index,"review"));
+      li.appendChild(button);list.appendChild(li);reviewButtons.push(button);
+    });
+    $("reviewEmpty").hidden=visited.size>0;
+    $("reviewText").textContent=visited.size+" of "+points.length+" points visited. Select any card to review the explanation and reflection question.";
+  }
+  function render(){
+    hotspotButtons.forEach((button,index)=>{
+      const point=points[index],enabled=available(index),done=visited.has(index);
+      button.disabled=!enabled;
+      button.dataset.visited=String(done);
+      button.dataset.current=String(current===index);
+      button.setAttribute("aria-pressed",String(current===index));
+      button.setAttribute("aria-label","Point "+(index+1)+": "+(enabled?point.title:"locked until previous points are explored")+(done?", already explored":""));
+      button.title=enabled?point.title:"Explore previous points first";
+      const row=stepButtons[index];
+      row.disabled=!enabled;row.dataset.visited=String(done);row.dataset.current=String(current===index);
+      row.setAttribute("aria-current",String(current===index));
+      row.setAttribute("aria-label","Point "+(index+1)+": "+(enabled?point.title:"locked")+(done?", visited":""));
+      row.children[2].textContent=done?"Visited":enabled?"Available":"Locked";
+    });
+    $("progress").value=visited.size;
+    $("progressLabel").textContent=visited.size+" of "+points.length+" points explored";
+    $("progressPercent").textContent=Math.round(visited.size/points.length*100)+"%";
+    $("freeMode").textContent=free?"Resume guided tour":"Explore freely";
+    $("freeMode").setAttribute("aria-pressed",String(free));
+    $("reviewToggle").disabled=visited.size===0;
+    $("reviewToggle").setAttribute("aria-expanded",String(review));
+    $("reviewToggle").textContent=review?"Hide review":"Review visited points";
+    $("reviewPanel").hidden=!review;
+    renderDetails();
+    renderReview();
+    $("resetConfirmation").hidden=true;
+  }
+  function toggleFree(){
+    free=!free;
+    render();$("freeMode").focus();
+    announce(free?"Free exploration enabled: all points are available.":"Guided tour enabled: continue exploring in sequence.");
+  }
+  function toggleReview(){
+    if(!visited.size)return;
+    review=!review;
+    render();
+    if(review)$("reviewTitle").focus();
+    else $("reviewToggle").focus();
+    announce(review?"Review of visited points opened.":"Review closed.");
+  }
+  function restart(){
+    visited.clear();current=null;free=false;review=false;
+    render();hotspotButtons[0].focus();
+    announce("Exploration reset. No points visited; start again at point 1.");
+  }
+  createControls();
+  $("nextPoint").addEventListener("click",()=>{
+    const next=nextUnvisited();
+    if(next>=0&&available(next))selectPoint(next,"next");
+  });
+  $("freeMode").addEventListener("click",toggleFree);
+  $("reviewToggle").addEventListener("click",toggleReview);
+  $("reset").addEventListener("click",()=>{
+    $("resetConfirmation").hidden=false;
+    $("cancelReset").focus();
+    announce("Confirm or cancel the exploration reset.");
+  });
+  $("cancelReset").addEventListener("click",()=>{
+    $("resetConfirmation").hidden=true;
+    $("reset").focus();
+    announce("Reset canceled.");
+  });
+  $("confirmReset").addEventListener("click",restart);
+  render();
+})();
+</script>
+</body>
+</html>
