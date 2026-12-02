@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Educational Dominoes - Journey of an HTTPS Request</title><style>
+:root{color-scheme:light;--bg:#f1f3fc;--paper:#ffffff;--ink:#202e4c;--muted:#536880;--line:#d4e0eb;--ocean:#405b9c;--deep:#2e447b;--sky:#e9efff;--aqua:#e1eef9;--mint:#216a57;--mintbg:#e2f6ed;--warn:#865a2e;--warnbg:#fff1df;--shadow:0 8px 30px #123e540b;font:16px/1.53 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh}button{font:inherit;cursor:pointer}button:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #e6a23d;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.46}
+main{max-width:1180px;margin:auto;padding:30px 20px 46px}.eyebrow{margin:0 0 7px;color:var(--ocean);font-size:11px;letter-spacing:1.5px;font-weight:850;text-transform:uppercase}
+h1{font-size:clamp(29px,4.2vw,43px);line-height:1.14;letter-spacing:-.85px;margin:0 0 10px}.intro{font-size:14px;color:var(--muted);max-width:940px;margin:0 0 18px}
+.metrics{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:13px}.metric{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:8px 15px;min-width:105px}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:20px;font-variant-numeric:tabular-nums}.metrics .note{margin-left:auto}
+.progress{height:9px;background:#d9e8ed;border-radius:20px;overflow:hidden;margin-bottom:17px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#3c9fc3,#43b69e);transition:width .25s}
+.layout{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(265px,.77fr);align-items:start;gap:16px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);min-width:0}.panel h2{font-size:18px;margin:0 0 10px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.topline h2{margin:0}.tag{background:var(--sky);color:var(--deep);padding:7px 11px;border-radius:50px;font-size:11px;font-weight:850}
+.chain-frame{background:linear-gradient(145deg,#e9f4f6,#dcecf0);border:1px solid #c0d9df;border-radius:14px;padding:17px 12px;margin:13px 0 10px}.chain-scroll{overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-gutter:stable;padding:8px 2px;min-height:125px}
+.chain{display:flex;gap:5px;align-items:center;width:max-content;min-width:100%;justify-content:center}
+.domino{display:flex;flex:0 0 auto;border:2px solid #639eab;border-radius:10px;background:#fff;box-shadow:0 2px 8px #13455816;overflow:hidden;min-height:82px;color:var(--ink)}
+.domino .half{width:126px;max-width:42vw;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px;text-align:center;padding:10px 9px;overflow-wrap:anywhere}
+.domino .half:first-child{border-right:2px solid #82b3c1;background:#f4fbff}.domino .half:last-child{background:#ecf9f7}.half-label{font-size:12px;font-weight:820;line-height:1.32}.half-meta{font-size:10px;font-weight:730;color:#527b88;letter-spacing:.3px}
+.domino.starter{border-color:#176887;box-shadow:0 0 0 3px #70c1d35c}.domino.starter .half{background:#d9eff7}
+.domino-bank{width:100%;min-height:112px;display:flex;flex-direction:column;gap:7px;border:2px solid #b6ccd5;border-radius:12px;background:#fff;padding:0;overflow:hidden;cursor:pointer;text-align:left;transition:background .15s,border-color .15s}
+.domino-bank:hover:not(:disabled){border-color:#267993;background:#f1fafe}.domino-bank[aria-pressed=true]{border-color:#136a7a;background:#e5f5f5;box-shadow:inset 0 0 0 2px #3794aa}
+.domino-bank .parts{display:grid;grid-template-columns:1fr 1fr;min-height:75px}
+.domino-bank .part{font-size:12px;font-weight:800;overflow-wrap:anywhere;line-height:1.35;display:grid;place-items:center;padding:11px 9px;text-align:center}
+.domino-bank .part:first-child{background:#eef8fb;border-right:2px solid #b4d4dd}.domino-bank .part:last-child{background:#e6f7f1}
+.domino-bank .caption{font-size:10px;font-weight:850;color:var(--deep);padding:6px 9px;background:#f1f7f9}
+.bank-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}.bank-empty{font-size:13px;color:var(--muted)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:19px}.section-head strong{font-size:15px}.section-head span{color:var(--muted);font-size:11px}
+.pointers{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.pointer{border:1px solid #bad7de;background:#f1f9fb;border-radius:10px;padding:11px 13px;min-width:0}
+.pointer small{font-size:11px;color:var(--muted);display:block}.pointer strong{font-size:13px;display:block;overflow-wrap:anywhere;margin:3px 0}
+.selection{background:#eef9f4;border:1px solid #a6d7c4;border-radius:12px;padding:13px;margin:12px 0}.selection strong{display:block;font-size:13px}.selection p{font-size:13px;margin:5px 0 0;overflow-wrap:anywhere}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.btn{border:1px solid var(--ocean);background:var(--ocean);color:var(--button-ink,#fff);min-height:44px;border-radius:10px;padding:11px 14px;font-size:12px;font-weight:840}
+.btn:hover:not(:disabled){background:var(--deep)}.chain-scroll:focus-visible{outline:3px solid #e6a23d;outline-offset:2px}.domino-bank{color:var(--ink)}.btn.secondary{background:var(--paper);color:var(--deep)}.btn.secondary:hover:not(:disabled){background:var(--sky)}.btn.light{background:#e8f7f7;color:#1d6670;border-color:#abd3d2}.btn.light:hover:not(:disabled){background:#d6f0ef}
+.actions .grow{flex:1}
+.feedback{margin-top:14px;padding:13px 15px;border-radius:11px;border:1px solid #bad6e2;background:#e8f3fa;color:#315e73;font-size:13px;line-height:1.6;min-height:69px}
+.feedback strong{font-size:14px;display:block;margin-bottom:4px}.feedback.good{background:var(--mintbg);border-color:#99ccb1;color:var(--mint)}.feedback.warn{background:var(--warnbg);border-color:#dfbb9a;color:var(--warn)}
+.finish{margin-top:13px;padding:16px;background:var(--mintbg);border:1px solid #8fc5ad;color:var(--mint);border-radius:12px}.finish strong{font-size:20px}.finish p{margin:6px 0;font-size:13px}
+.rules{font-size:12px;color:var(--muted);padding-left:19px}.rules li{margin:7px 0}
+.facts{display:grid;gap:8px;margin-top:11px}.fact{background:#f2f8f9;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--ink)}
+.help{padding:12px 14px;background:var(--sky);border-radius:11px;color:#245f78;font-size:12px;line-height:1.6;margin-top:13px}.help strong{display:block;margin-bottom:3px}.help p{margin:0}
+.confirm{border:1px solid #d7af82;background:var(--warnbg);color:var(--warn);padding:13px;margin-top:13px;border-radius:12px;font-size:12px}.confirm p{margin:0}.confirm .actions{margin-top:8px}
+.note{font-size:11px;color:var(--muted);line-height:1.55;margin:13px 0 0}.sub{font-size:12px;color:var(--muted);line-height:1.55;margin:9px 0 0}
+[hidden]{display:none!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.panel{padding:16px}}
+@media(max-width:560px){main{padding:21px 12px 34px}.panel{padding:12px}.bank-grid{gap:7px}.domino-bank .part{font-size:11px;padding:9px 6px}.domino .half{width:114px}.chain-frame{padding:10px 7px}.actions .btn{flex-grow:1}.actions .grow{display:none}.pointers{grid-template-columns:1fr 1fr}.metric{min-width:95px;padding:7px 11px}}
+@media(max-width:380px){.bank-grid{grid-template-columns:1fr}.domino-bank{min-height:85px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
+@media(prefers-contrast:more){.domino-bank{border-width:3px}.domino-bank[aria-pressed=true]{outline:3px solid var(--deep)}.pointer{border:2px solid var(--deep)}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--button-ink:#142b35;--bg:#142b35;--paper:#223e4c;--ink:#eaf7fb;--muted:#bfd4dc;--line:#456a76;--ocean:#9dddea;--deep:#c9f4fa;--sky:#315766;--aqua:#355a57;--mint:#b3f0d3;--mintbg:#2a5144;--warn:#f8d2a6;--warnbg:#574130;--shadow:0 8px 28px #020d1660}
+.chain-frame{background:#244653;border-color:#4b7180}.domino{background:#2d5262;color:#e9fcff;border-color:#76b6c3}.domino .half:first-child{background:#2f586c}.domino .half:last-child{background:#305f57}.half-meta{color:#c2e6f0}.domino.starter .half{background:#3c6571}
+.domino-bank{background:#304e5c;border-color:#648b9b}.domino-bank:hover:not(:disabled){background:#345e6a}.domino-bank[aria-pressed=true]{background:#3b6670;border-color:#a7eaf1}
+.domino-bank .part:first-child{background:#315767;border-color:#79a2af}.domino-bank .part:last-child{background:#2e5a51}.domino-bank .caption{background:#355762;color:#d7f8fb}
+.pointer{background:#2c5361;border-color:#53808e}.selection{background:#2e594e;border-color:#669b89}.btn.secondary{background:#294956;color:#e0fafc}.btn.light{background:#315c5b;color:#e3fff9;border-color:#649d9c}
+.feedback{background:#2e5869;color:#ddf4ff;border-color:#4e8395}.feedback.warn{background:var(--warnbg);color:var(--warn)}.feedback.good{background:var(--mintbg);color:var(--mint)}.help{color:#ddf7fd}.fact{background:#2e4e5c}.finish{color:var(--mint)}
+}
+</style></head>
+<body><main id="activity">
+<p class="eyebrow">Game 24 · Concept matching and sequencing</p>
+<h1>Educational Dominoes: Journey of an HTTPS Request</h1>
+<p class="intro">Build a chain of eight tiles following how a browser requests and receives a web page. Match each stage to the description of the next, flipping tiles and attaching them to the left or right. This is a simplified learning model: complete the journey and connect the final end to the possibility of another navigation.</p>
+<div class="metrics"><div class="metric"><small>Placed tiles</small><strong id="placed-count">1 / 8</strong></div><div class="metric"><small>Tiles in stock</small><strong id="stock-count">7</strong></div><div class="metric"><small>Hints used</small><strong id="hint-count">0</strong></div><span class="note">No timer, score or ranking.</span></div>
+<div id="progress" class="progress" role="progressbar" aria-label="Tiles in the chain" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1"><span id="progress-bar"></span></div>
+<div class="layout">
+<section class="panel" aria-labelledby="table-title">
+ <div class="topline"><h2 id="table-title">Connection table</h2><span class="tag" id="cycle-status">Chain in progress</span></div>
+ <div class="chain-frame">
+  <p class="sub">The chain grows at either end. On narrow screens, scroll horizontally to review all tiles; dragging tiles is not required.</p>
+  <div class="chain-scroll" tabindex="0" role="region" aria-label="Placed tiles; horizontally scrollable region">
+   <div id="chain" class="chain" role="list" aria-label="Current order of domino tiles"></div>
+  </div>
+ </div>
+ <div class="pointers" aria-label="Two available chain ends">
+  <div class="pointer"><small>Open end · left</small><strong id="left-end">Page URL</strong><small id="left-code">Concept: URL</small></div>
+  <div class="pointer"><small>Open end · right</small><strong id="right-end">Resolves a domain name to a network address</strong><small id="right-code">Concept: DNS resolution</small></div>
+ </div>
+ <div class="section-head"><strong>Tile stock</strong><span>Select a tile to prepare a placement</span></div>
+ <div id="bank" class="bank-grid" role="group" aria-label="Tiles available for selection"></div>
+ <p class="sub">Each tile has two halves. Match the stage to the description at an open end, rather than looking only for identical words.</p>
+ <div id="selection-box" class="selection" role="group" aria-label="Selected tile and actions" hidden>
+  <strong id="selected-label">Selected tile</strong><p id="selected-orientation">Original orientation</p>
+  <div class="actions">
+   <button id="flip" class="btn secondary" type="button" disabled>Flip tile</button>
+   <button id="cancel" class="btn light" type="button" disabled>Cancel selection</button>
+  </div>
+  <div class="actions">
+   <button class="btn" data-place="left" id="place-left" type="button" disabled>Attach left</button>
+   <button class="btn" data-place="right" id="place-right" type="button" disabled>Attach right</button>
+  </div>
+ </div>
+ <p id="none-selected" class="sub">No tile selected. Tap a tile or use Tab and Enter/Space to begin.</p>
+ <div class="actions">
+  <button id="remove-last" type="button" class="btn secondary" disabled>Undo last placement</button>
+  <button id="hint" type="button" class="btn light" disabled>Connection hint</button>
+ </div>
+ <div id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true" tabindex="-1">
+  <strong id="feedback-title">Guidance</strong><span id="feedback-message">Preparing the tiles...</span>
+ </div>
+ <div id="victory" class="finish" role="status" tabindex="-1" hidden>
+  <strong>You completed the HTTPS journey!</strong>
+  <p>All eight tiles were connected by the meaning of their ends, from choosing a URL to displaying a page and the possibility of another navigation. This achievement is formative only and does not represent a Moodle grade or academic completion.</p>
+ </div>
+</section>
+<aside class="panel" aria-labelledby="guide-title">
+ <h2 id="guide-title">How do tiles connect?</h2>
+ <ol class="rules">
+  <li>A starting tile is fixed in the chain and cannot be removed.</li>
+  <li>Choose an available tile and examine both halves. You can flip it to exchange left and right.</li>
+  <li>On the left, the new tile's right half must match the current left end; on the right, its left half must match the current right end.</li>
+  <li>When a placement fails, the tile stays in stock without consuming attempts or disrupting the chain.</li>
+  <li>To correct a placement, undo only the last one: the tile returns to the selection in its previous orientation.</li>
+  <li>Attach the seven remaining tiles and close the cycle. Both ends must return to the same concept.</li>
+ </ol>
+ <div class="help"><strong>The goal is to match meanings</strong><p>One half may name DNS resolution, while the matching half describes discovering the network address of a domain. The game matches semantic IDs, not identical labels.</p></div>
+ <h2 style="margin-top:19px">Web navigation reminders</h2>
+ <div id="facts" class="facts" aria-label="Web navigation learning notes"></div>
+ <div class="actions"><button id="reset" type="button" class="btn secondary" disabled>Restart dominoes</button></div>
+ <div id="reset-confirm" class="confirm" role="group" aria-label="Restart confirmation" hidden>
+  <p>Restarting clears the chain, current selection and hint count. The starting tile stays fixed. Continue?</p>
+  <div class="actions"><button id="confirm-reset" type="button" class="btn">Confirm restart</button><button id="cancel-reset" type="button" class="btn secondary">Cancel</button></div>
+ </div>
+ <p class="note">The game works with touch, mouse, Tab, Enter and Space. There is no timer, required dragging, sound, images, remote fonts or external dependencies.</p>
+</aside>
+</div>
+<p class="note">Checking takes place in the browser and does not send grades, scores or academic completion requests to Moodle. Progress saving is confirmed only when the Moodle bridge is available.</p>
+</main><script>(function dominoGame(){
+"use strict";
+const DATA={"type":"domino","title":"Educational Dominoes - Journey of an HTTPS Request","starter":"url-dns","settings":{"allowFlip":true,"requireCycle":true,"seed":"jornada-https-domino-2026","maxTiles":12},"tiles":[{"id":"url-dns","left":{"id":"url","label":"Page URL"},"right":{"id":"dns","label":"Resolves a domain name to a network address"}},{"id":"dns-conexao","left":{"id":"dns","label":"DNS resolution"},"right":{"id":"conexao","label":"Establishes or reuses secure communication with the server"}},{"id":"conexao-pedido","left":{"id":"conexao","label":"Secure connection (TCP + TLS or QUIC)"},"right":{"id":"pedido","label":"Sends an HTTP method, request target and headers"}},{"id":"pedido-servidor","left":{"id":"pedido","label":"HTTP request"},"right":{"id":"servidor","label":"Receives the request and handles or forwards it"}},{"id":"servidor-aplicacao","left":{"id":"servidor","label":"Web server"},"right":{"id":"aplicacao","label":"Runs the logic needed to handle a request"}},{"id":"aplicacao-resposta","left":{"id":"aplicacao","label":"Application"},"right":{"id":"resposta","label":"Returns a status, headers and optional content"}},{"id":"resposta-renderizacao","left":{"id":"resposta","label":"HTTP response"},"right":{"id":"renderizacao","label":"Interprets HTML, CSS and other resources"}},{"id":"renderizacao-url","left":{"id":"renderizacao","label":"Browser rendering"},"right":{"id":"url","label":"A new navigation may begin with another URL"}}],"facts":["DNS resolution can map domain names to network addresses. Cached results can avoid a new lookup.","In the conventional HTTPS path, HTTP/1.1 and HTTP/2 use TLS over TCP; HTTP/3 uses QUIC over UDP, integrating TLS 1.3.","An HTTP request identifies a method and request target; header fields add context. Its representation varies by HTTP version.","An HTTP response includes a status code and can include header fields and content; some responses have no content.","Rendering a page may involve additional requests for CSS, JavaScript and images. Caches, persistent connections, static resources and intermediaries can bypass or overlap stages.","This chain is a simplified learning model, not a mandatory chronological trace. Rendering can begin before a response finishes, and a new navigation is optional."]};
+const root=document.getElementById("activity"),$=id=>document.getElementById(id);
+const controller=new AbortController(),bridge=window.MoodleMCP?.progress;
+const progress=bridge&&typeof bridge.load==="function"&&typeof bridge.save==="function"?bridge:null;
+const storageKey="dominoHttpsJourney2026V1";
+let state=null,ready=false,disposed=false,modified=false,remote=null,saveQueue=Promise.resolve(),saveStamp=0;
+
+// Pure rules: IDs define the match; labels are only presentation.
+function tileById(data,tileId){return data.tiles.find(tile=>tile.id===tileId)||null;}
+function oriented(tile,flipped){
+ return flipped?{left:tile.right,right:tile.left}:{left:tile.left,right:tile.right};
+}
+function ends(data,placed){
+ let first=oriented(tileById(data,data.starter),false).left.id,last=oriented(tileById(data,data.starter),false).right.id;
+ for(const p of placed){
+  const face=oriented(tileById(data,p.id),p.flipped);
+  if(p.side==="left")first=face.left.id;
+  else last=face.right.id;
+ }
+ return {left:first,right:last};
+}
+function chainOf(data,placed){
+ const chain=[{id:data.starter,flipped:false}];
+ for(const p of placed){
+  const entry={id:p.id,flipped:p.flipped};
+  if(p.side==="left")chain.unshift(entry);
+  else chain.push(entry);
+ }
+ return chain;
+}
+function hasSolution(data,budget=120000){
+ const starter=tileById(data,data.starter);
+ if(!starter)return false;
+ const root=oriented(starter,false),used=new Set([data.starter]);
+ let count=0,limitReached=false;
+ function search(left,right){
+  if(++count>budget){limitReached=true;return false;}
+  if(used.size===data.tiles.length)return !data.settings.requireCycle||left===right;
+  for(const tile of data.tiles){
+   if(used.has(tile.id))continue;
+   for(const flipped of (data.settings.allowFlip?[false,true]:[false])){
+    const face=oriented(tile,flipped);
+    if(face.right.id===left){
+     used.add(tile.id);if(search(face.left.id,right))return true;used.delete(tile.id);
+    }
+    if(face.left.id===right){
+     used.add(tile.id);if(search(left,face.right.id))return true;used.delete(tile.id);
+    }
+    if(limitReached)return false;
+   }
+  }
+  return false;
+ }
+ return search(root.left.id,root.right.id);
+}
+function validate(data){
+ if(!data||data.type!=="domino"||typeof data.title!=="string"||!data.title.trim()||typeof data.starter!=="string"||!data.settings||typeof data.settings.allowFlip!=="boolean"||typeof data.settings.requireCycle!=="boolean"||typeof data.settings.seed!=="string"||!data.settings.seed.trim()||!Number.isInteger(data.settings.maxTiles)||data.settings.maxTiles<4||data.settings.maxTiles>14||!Array.isArray(data.tiles)||data.tiles.length<4||data.tiles.length>data.settings.maxTiles)return false;
+ const names=new Set(),semantic=new Set();
+ for(const tile of data.tiles){
+  if(!tile||typeof tile.id!=="string"||!/^[a-z0-9-]+$/.test(tile.id)||names.has(tile.id)||!tile.left||!tile.right)return false;
+  names.add(tile.id);
+  for(const half of [tile.left,tile.right]){
+   if(typeof half.id!=="string"||!/^[a-z0-9-]+$/.test(half.id)||typeof half.label!=="string"||!half.label.trim()||half.label!==half.label.trim()||half.label.length>150)return false;
+   semantic.add(half.id);
+  }
+ }
+ if(!names.has(data.starter)||semantic.size<3)return false;
+ if(data.facts!==undefined&&(!Array.isArray(data.facts)||data.facts.length>12||data.facts.some(x=>typeof x!=="string"||!x.trim()||x.length>320)))return false;
+ return hasSolution(data);
+}
+function hashSeed(str){
+ let v=2166136261;
+ for(let i=0;i<str.length;i++){v^=str.charCodeAt(i);v=Math.imul(v,16777619);}
+ return v>>>0;
+}
+function shuffled(ids,seed){
+ let v=hashSeed(seed)||1;const out=[...ids];
+ function random(){v^=v<<13;v^=v>>>17;v^=v<<5;return (v>>>0)/4294967296;}
+ for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}
+ return out;
+}
+function bankOrder(data){return shuffled(data.tiles.filter(t=>t.id!==data.starter).map(t=>t.id),data.settings.seed);}
+function initialState(){return {placed:[],selected:null,hints:0,complete:false};}
+function validState(s,data){
+ if(!s||typeof s!=="object"||Array.isArray(s)||!Array.isArray(s.placed)||s.placed.length>data.tiles.length-1||!Number.isInteger(s.hints)||s.hints<0||s.hints>5000||typeof s.complete!=="boolean"||!(s.selected===null||typeof s.selected==="object"&&!Array.isArray(s.selected)))return false;
+ const used=new Set([data.starter]);let e=ends(data,[]);
+ for(const p of s.placed){
+  if(!p||typeof p.id!=="string"||!tileById(data,p.id)||used.has(p.id)||typeof p.flipped!=="boolean"||(!data.settings.allowFlip&&p.flipped)||!["left","right"].includes(p.side))return false;
+  const face=oriented(tileById(data,p.id),p.flipped);
+  if(p.side==="left"){if(face.right.id!==e.left)return false;e.left=face.left.id;}
+  else{if(face.left.id!==e.right)return false;e.right=face.right.id;}
+  used.add(p.id);
+ }
+ if(s.selected!==null){
+  if(typeof s.selected.id!=="string"||!tileById(data,s.selected.id)||used.has(s.selected.id)||typeof s.selected.flipped!=="boolean"||(!data.settings.allowFlip&&s.selected.flipped))return false;
+ }
+ const complete=s.placed.length===data.tiles.length-1&&(!data.settings.requireCycle||e.left===e.right);
+ if(s.complete!==complete)return false;
+ if(s.complete&&s.selected!==null)return false;
+ return true;
+}
+function transition(s,action,data){
+ if(action?.type==="restart")return {state:initialState(),changed:true,persist:true,kind:"neutral",message:"Dominoes restarted. The starting tile remains on the table."};
+ if(!validState(s,data))return {state:s,changed:false,kind:"warn",message:"Invalid progress. No tile was changed."};
+ if(action?.type==="hint"){
+  if(s.hints>=5000)return {state:s,changed:false,kind:"neutral",message:"Hint limit reached."};
+  if(s.complete)return {state:s,changed:false,kind:"good",message:"The chain is already complete."};
+  const chain=chainOf(data,s.placed);
+  const left=oriented(tileById(data,chain[0].id),chain[0].flipped).left.label;
+  const right=oriented(tileById(data,chain[chain.length-1].id),chain[chain.length-1].flipped).right.label;
+  return {state:{...s,hints:Math.min(5000,s.hints+1)},changed:true,persist:true,kind:"neutral",message:"Hint "+Math.min(5000,s.hints+1)+": to attach left, the selected tile\u0027s RIGHT half must match the meaning of "+left+"; to attach right, its LEFT half must match "+right+". You can flip the tile. The hint does not place a tile or award points."};
+ }
+ if(s.complete)return {state:s,changed:false,kind:"neutral",message:"Chain complete. Review the result or restart."};
+ if(action?.type==="select"){
+  const tile=tileById(data,action.id);
+  if(!tile||tile.id===data.starter||s.placed.some(p=>p.id===tile.id))return {state:s,changed:false,kind:"warn",message:"This tile is not available in stock."};
+  if(s.selected?.id===tile.id)return {state:s,changed:false,kind:"neutral",message:"This tile is already selected. Flip it or choose an end."};
+  return {state:{...s,selected:{id:tile.id,flipped:false}},changed:true,persist:true,kind:"neutral",message:"Tile selected: "+tile.left.label+" and "+tile.right.label+". You can flip it and try either end."};
+ }
+ if(action?.type==="cancel"){
+  if(s.selected===null)return {state:s,changed:false,kind:"neutral",message:"No tile selected."};
+  return {state:{...s,selected:null},changed:true,persist:true,kind:"neutral",message:"Selection canceled; no tile was removed."};
+ }
+ if(action?.type==="flip"){
+  if(!s.selected)return {state:s,changed:false,kind:"warn",message:"Select a tile before flipping it."};
+  if(!data.settings.allowFlip)return {state:s,changed:false,kind:"warn",message:"Flipping is disabled in this activity."};
+  return {state:{...s,selected:{...s.selected,flipped:!s.selected.flipped}},changed:true,persist:true,kind:"neutral",message:"Tile flipped: both ends exchanged sides."};
+ }
+ if(action?.type==="removeLast"){
+  if(!s.placed.length)return {state:s,changed:false,kind:"neutral",message:"No placements to undo."};
+  const last=s.placed[s.placed.length-1];
+  const next={...s,placed:s.placed.slice(0,-1),selected:{id:last.id,flipped:last.flipped},complete:false};
+  return {state:next,changed:true,persist:true,kind:"neutral",message:"Last placement removed from the "+last.side+". The tile returned to the selection in the same orientation."};
+ }
+ if(action?.type==="place"){
+  if(!s.selected)return {state:s,changed:false,kind:"warn",message:"Select a tile from stock before placing it."};
+  if(!["left","right"].includes(action.side))return {state:s,changed:false,kind:"warn",message:"Choose left or right."};
+  const face=oriented(tileById(data,s.selected.id),s.selected.flipped);
+  const e=ends(data,s.placed);
+  const fits=action.side==="left"?face.right.id===e.left:face.left.id===e.right;
+  if(!fits)return {state:s,changed:false,kind:"warn",message:"Incompatible placement on the "+action.side+". Compare the open-end concept with the selected half; flip the tile or try the other end."};
+  const placed=[...s.placed,{id:s.selected.id,flipped:s.selected.flipped,side:action.side}];
+  const end=ends(data,placed);
+  if(placed.length===data.tiles.length-1&&data.settings.requireCycle&&end.left!==end.right)
+   return {state:s,changed:false,kind:"warn",message:"The final placement must close the journey. Try another orientation or undo the last placement."};
+  const complete=placed.length===data.tiles.length-1;
+  const next={...s,placed,selected:null,complete};
+  return {state:next,changed:true,persist:true,kind:"good",message:complete?"Journey complete! All tiles form a valid chain returning to the start of navigation.":"Valid placement on the "+action.side+". The tile left the stock and is now part of the chain."};
+ }
+ return {state:s,changed:false,kind:"neutral",message:"Choose a tile and one of the two chain ends."};
+}
+// End pure rules.
+
+function node(tag,cls,text){
+ const x=document.createElement(tag);
+ if(cls)x.className=cls;
+ if(text!==undefined)x.textContent=text;
+ return x;
+}
+function getState(){return JSON.parse(JSON.stringify(state));}
+function restoreState(saved){
+ if(!validState(saved,DATA))return false;
+ state=JSON.parse(JSON.stringify(saved));$("reset-confirm").hidden=true;render();return true;
+}
+function announce(message,kind="neutral"){
+ $("feedback").className="feedback"+(kind==="warn"?" warn":kind==="good"?" good":"");
+ $("feedback-title").textContent=kind==="warn"?"Try another placement":kind==="good"?"Well done!":"Guidance";
+ $("feedback-message").textContent=message;
+}
+function conceptLabel(id){return ({url:"URL",dns:"DNS resolution",conexao:"Secure connection",pedido:"HTTP request",servidor:"Web server",aplicacao:"Application",resposta:"HTTP response",renderizacao:"Browser rendering"})[id]||id;}
+function halfElement(side){
+ const half=node("div","half");
+ half.append(node("span","half-label",side.label),node("small","half-meta","Concept "+conceptLabel(side.id)));
+ return half;
+}
+function renderChain(){
+ const container=$("chain");
+ container.replaceChildren();
+ const entries=chainOf(DATA,state.placed);
+ entries.forEach((entry,i)=>{
+  const tile=tileById(DATA,entry.id),face=oriented(tile,entry.flipped);
+  const el=node("div","domino"+(entry.id===DATA.starter?" starter":""));
+  el.setAttribute("role","listitem");
+  el.setAttribute("aria-label","Tile "+(i+1)+" of "+entries.length+(entry.id===DATA.starter?", fixed starter":"")+". Left: "+face.left.label+". Right: "+face.right.label+".");
+  el.append(halfElement(face.left),halfElement(face.right));
+  container.append(el);
+ });
+ const first=oriented(tileById(DATA,entries[0].id),entries[0].flipped);
+ const last=oriented(tileById(DATA,entries[entries.length-1].id),entries[entries.length-1].flipped);
+ $("left-end").textContent=first.left.label;
+ $("right-end").textContent=last.right.label;
+ $("left-code").textContent="Concept: "+conceptLabel(first.left.id);
+ $("right-code").textContent="Concept: "+conceptLabel(last.right.id);
+}
+function renderBank(){
+ const bank=$("bank"),available=new Set(state.placed.map(p=>p.id));
+ const previous=document.activeElement?.dataset?.tile||null;
+ bank.replaceChildren();
+ let stock=0;
+ for(const id of bankOrder(DATA)){
+  if(available.has(id))continue;
+  stock++;
+  const t=tileById(DATA,id),face=oriented(t,state.selected?.id===id&&state.selected.flipped);
+  const button=node("button","domino-bank");
+  button.type="button";button.dataset.tile=id;
+  button.disabled=!ready||state.complete;
+  button.setAttribute("aria-pressed",String(state.selected?.id===id));
+  button.setAttribute("aria-label","Select tile. Left: "+face.left.label+". Right: "+face.right.label+(state.selected?.id===id?". Selected tile.":""));
+  const parts=node("span","parts");
+  parts.append(node("span","part",face.left.label),node("span","part",face.right.label));
+  button.append(parts,node("span","caption",state.selected?.id===id?"Selected"+(state.selected.flipped?" · flipped":""):"Select tile"));
+  bank.append(button);
+ }
+ if(stock===0)bank.append(node("p","bank-empty","No tiles remaining: the chain is complete."));
+ $("stock-count").textContent=String(stock);
+ if(previous){const current=[...bank.querySelectorAll("button[data-tile]")].find(b=>b.dataset.tile===previous);current?.focus({preventScroll:true});}
+}
+function renderSelection(){
+ const s=state.selected;
+ $("selection-box").hidden=!s;
+ $("none-selected").hidden=!!s;
+ $("flip").disabled=!ready||!s||!DATA.settings.allowFlip||state.complete;
+ $("cancel").disabled=!ready||!s||state.complete;
+ $("place-left").disabled=!ready||!s||state.complete;
+ $("place-right").disabled=!ready||!s||state.complete;
+ if(!s)return;
+ const face=oriented(tileById(DATA,s.id),s.flipped);
+ $("selected-label").textContent="Selected tile: "+face.left.label+" | "+face.right.label;
+ $("selected-orientation").textContent=s.flipped?"Flipped 180°: the ends are reversed.":"Original orientation: flip before placing if needed.";
+}
+function render(){
+ if(!state||disposed)return;
+ const total=DATA.tiles.length,placed=1+state.placed.length;
+ $("placed-count").textContent=placed+" / "+total;
+ $("hint-count").textContent=String(state.hints);
+ $("progress").setAttribute("aria-valuenow",String(placed));
+ $("progress-bar").style.width=100*placed/total+"%";
+ $("cycle-status").textContent=state.complete?"Complete journey":"Chain in progress";
+ $("victory").hidden=!state.complete;
+ $("remove-last").disabled=!ready||state.complete||!state.placed.length;
+ $("reset").disabled=!ready;
+ $("hint").disabled=!ready||state.complete||state.hints>=5000;
+ renderChain();renderBank();renderSelection();
+}
+function save(){
+ if(!progress||!remote||disposed)return;
+ const snapshot=getState(),stamp=++saveStamp;
+ saveQueue=saveQueue.then(async()=>{
+  if(disposed||!remote||stamp!==saveStamp)return;
+  const old=remote.data&&typeof remote.data==="object"&&!Array.isArray(remote.data)?remote.data:{};
+  const data={...old,[storageKey]:snapshot};
+  if(new TextEncoder().encode(JSON.stringify(data)).length>12288){announce("Progress exceeds 12 KiB and was not synchronized.","warn");return;}
+  remote=await progress.save({version:remote.version,location:"games/domino-https-journey",data});
+ }).catch(async()=>{
+  if(disposed)return;saveStamp++;
+  try{
+   remote=await progress.load();
+   if(remote?.data?.[storageKey]&&restoreState(remote.data[storageKey]))announce("Another session changed progress. The latest saved state was restored.","warn");
+   else announce("Progress could not be reconciled. Continue on this page without overwriting the other session.","warn");
+  }catch(_){remote=null;announce("Moodle synchronization unavailable. The activity still works.","warn");}
+ });
+}
+function handleAction(action){
+ if(disposed||!ready)return;
+ const focusFrom=state.selected?.id||null;
+ const result=transition(state,action,DATA);
+ if(!result.changed){announce(result.message,result.kind);return;}
+ state=result.state;modified=true;render();
+ if(result.persist)save();
+ announce(result.message,result.kind);
+ if(action.type==="restart")$("reset-confirm").hidden=true;
+ if(action.type==="place"){
+  if(state.complete)$("victory").focus({preventScroll:true});
+  else root.querySelector("#bank button[data-tile]")?.focus({preventScroll:true});
+ }else if(action.type==="removeLast"){
+  const b=[...root.querySelectorAll("#bank button[data-tile]")].find(x=>x.dataset.tile===state.selected?.id);
+  b?.focus({preventScroll:true});
+ }else if(action.type==="cancel"&&focusFrom){
+  const b=[...root.querySelectorAll("#bank button[data-tile]")].find(x=>x.dataset.tile===focusFrom);
+  b?.focus({preventScroll:true});
+ }
+}
+function askRestart(){
+ if(state.placed.length||state.selected||state.hints||state.complete){
+  $("reset-confirm").hidden=false;
+  $("confirm-reset").focus({preventScroll:true});
+  announce("Restarting clears placements and hints. Confirm or cancel.","warn");
+ }else handleAction({type:"restart"});
+}
+async function init(container,data){
+ if(!container||!validate(data)){
+  announce("Invalid domino data or no complete chain is possible. Review tiles and matches.","warn");return;
+ }
+ state=initialState();
+ const facts=$("facts");facts.replaceChildren();
+ for(const fact of data.facts||[])facts.append(node("div","fact",fact));
+ render();
+ if(progress)try{
+  const saved=await progress.load();if(disposed)return;remote=saved;
+  if(!modified&&saved?.data?.[storageKey]&&restoreState(saved.data[storageKey]))announce("Progress restored without moving focus. Continue connecting tiles.");
+  else announce("Choose a tile from stock and try placing it on the left or right.");
+ }catch(_){announce("The HTML works without the Moodle bridge; progress synchronization is unavailable.");}
+ else announce("Choose a tile from stock. No Moodle connection is available to save progress automatically.");
+ if(disposed)return;ready=true;render();
+}
+function destroy(){disposed=true;controller.abort();}
+root.addEventListener("click",event=>{
+ const b=event.target.closest("button");if(!b||!root.contains(b)||b.disabled||!ready||disposed)return;
+ if(b.dataset.tile){handleAction({type:"select",id:b.dataset.tile});return;}
+ if(b.dataset.place){handleAction({type:"place",side:b.dataset.place});return;}
+ if(b.id==="flip"||b.id==="cancel"||b.id==="hint"){handleAction({type:b.id});return;}
+ if(b.id==="remove-last"){handleAction({type:"removeLast"});return;}
+ if(b.id==="reset"){askRestart();return;}
+ if(b.id==="confirm-reset"){
+  if($("reset-confirm").hidden)return;
+  $("reset-confirm").hidden=true;handleAction({type:"restart"});
+  $("reset").focus({preventScroll:true});return;
+ }
+ if(b.id==="cancel-reset"){
+  $("reset-confirm").hidden=true;announce("Restart canceled. All tiles were preserved.");
+  $("reset").focus({preventScroll:true});
+ }
+},{signal:controller.signal});
+window.addEventListener("pagehide",destroy,{once:true,signal:controller.signal});
+init(root,DATA);
+})();</script></body></html>
