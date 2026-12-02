@@ -88,6 +88,33 @@ a{color:#305f63;font-weight:750}.skip{position:absolute;left:10px;top:-100px;z-i
 @media(max-width:780px){.explorers{grid-template-columns:1fr}.type-preview{grid-template-columns:135px 1fr}}
 @media(max-width:560px){.page{padding:11px}.hero{grid-template-columns:1fr;border-radius:13px;padding:24px 18px}.hero svg{display:none}.hero h1{font-size:2.5rem}.sheet-head,.details{padding:18px}.sheet h2{font-size:1.95rem}.scene{min-height:210px}.scene svg{height:205px}.facts,.question-grid{grid-template-columns:1fr}.type-preview{grid-template-columns:100px 1fr}.type-preview svg{height:110px}.step-actions button{padding:10px}.guide{padding:13px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.steps{scroll-snap-type:none}}
+
+html,body{min-width:0}
+.timeline-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 12px}
+.timeline-toolbar h2{font:800 1.1rem/1.3 system-ui;margin:0 0 4px!important;color:inherit!important}
+.timeline-toolbar p{font:.8rem/1.5 system-ui;margin:0!important;color:inherit!important;max-width:70ch}
+.timeline-arrows{display:flex;gap:7px;flex:none}.timeline-arrows button{width:44px;height:44px;border:1px solid currentColor;border-radius:50%;font:700 1.25rem system-ui;background:transparent;color:inherit;cursor:pointer}
+.timeline-gallery{display:flex!important;position:relative;align-items:stretch!important;gap:14px!important;min-width:0;max-width:100%;max-height:none!important;overflow:auto hidden!important;padding:8px 5px 28px!important;scroll-snap-type:none!important;scrollbar-width:thin;overscroll-behavior-x:contain;isolation:isolate}
+.timeline-gallery::before{display:none!important}
+.timeline-dragging,.timeline-dragging *{cursor:grabbing!important;user-select:none}
+.timeline-gallery .timeline-event{position:relative;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:flex-start!important;gap:5px!important;flex:0 0 clamp(145px,16vw,190px)!important;width:auto!important;min-width:0!important;max-width:none!important;min-height:0!important;margin:0!important;padding:8px!important;text-align:left;background:var(--tl-card)!important;color:var(--tl-text)!important;border:1px solid var(--tl-edge)!important;border-radius:12px!important;box-shadow:none!important;scroll-snap-align:none!important;overflow:visible!important;white-space:normal}
+.timeline-gallery .timeline-event:before{content:none!important}
+.timeline-gallery .timeline-event:after{content:""!important;display:block!important;position:absolute!important;left:50%!important;top:auto!important;bottom:-17px!important;width:10px!important;height:10px!important;border:2px solid var(--tl-edge)!important;border-radius:50%!important;background:var(--tl-card)!important;transform:translateX(-50%);z-index:2}
+.timeline-gallery .timeline-event[aria-current="true"]{border-color:var(--tl-selected)!important;box-shadow:inset 0 0 0 2px var(--tl-selected)!important}
+.timeline-gallery .timeline-event[aria-current="true"]:after{background:var(--tl-selected)!important;border-color:var(--tl-selected)!important}
+.timeline-gallery .timeline-event:focus-visible{outline:3px solid var(--tl-focus)!important;outline-offset:2px!important;z-index:3}
+.timeline-gallery .timeline-event:hover{border-color:var(--tl-selected)!important}
+.timeline-gallery .timeline-event .timeline-thumb{display:block!important;flex:none;width:100%!important;height:90px!important;max-width:none!important;max-height:none!important;overflow:hidden;border-radius:7px;color:var(--tl-art);background:radial-gradient(ellipse at 75% 22%,var(--tl-light) 0 13%,transparent 37%),linear-gradient(150deg,var(--tl-sky),var(--tl-ground));pointer-events:none}
+.timeline-gallery .timeline-event .timeline-context{font:600 .68rem/1.35 system-ui!important;color:var(--tl-text)!important;opacity:.85;margin-top:auto;padding-top:3px;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event time,.timeline-gallery .timeline-event .when,.timeline-gallery .timeline-event .age,.timeline-gallery .timeline-event .year,.timeline-gallery .timeline-event .stamp,.timeline-gallery .timeline-event .stop-date,.timeline-gallery .timeline-event .num,.timeline-gallery .timeline-event .number{font-size:.72rem!important;line-height:1.35!important;min-width:0!important;margin:0!important;padding:0!important;color:var(--tl-text)!important;opacity:.85}
+.timeline-gallery .timeline-event b,.timeline-gallery .timeline-event .name,.timeline-gallery .timeline-event .label,.timeline-gallery .timeline-event .short,.timeline-gallery .timeline-event .stop-name{font-size:.85rem!important;line-height:1.35!important;font-weight:800!important;margin:0!important;min-height:0!important;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event small{font-size:.7rem!important;color:var(--tl-text)!important;margin:0!important}
+.timeline-gallery:not(.timeline-space):not(.timeline-inventions):not(.timeline-astrology):not(.timeline-zodiac) .timeline-event:not(:last-child)::before{content:""!important;display:block!important;position:absolute!important;top:auto!important;bottom:-12px!important;left:50%!important;width:calc(100% + 14px)!important;height:2px!important;border:0!important;background:var(--tl-edge)!important;z-index:1}
+@media(max-width:600px){.timeline-toolbar{align-items:flex-start;gap:8px}.timeline-toolbar h2{font-size:1rem}.timeline-toolbar p{font-size:.75rem}.timeline-gallery .timeline-event{flex-basis:138px!important}.timeline-gallery .timeline-event .timeline-thumb{height:76px!important}}
+@media(prefers-reduced-motion:reduce){.timeline-gallery,.timeline-gallery *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+:root{--tl-sky:#f3e1e8;--tl-ground:#b1cfa0;--tl-art:#375f40;--tl-light:#fff6dd;--tl-card:#fffdf7;--tl-text:#263d40;--tl-edge:#a9b8af;--tl-selected:#236b58;--tl-focus:#115d87}
+.hero{min-height:0!important;padding:14px!important;margin-bottom:12px!important}.hero h1{font-size:clamp(1.8rem,3.8vw,3rem)!important;line-height:1.12!important}.hero p{margin:7px 0!important;line-height:1.5!important}
+.workspace{display:block!important;min-width:0;overflow:visible!important}.workspace > aside{width:auto!important;border-right:0!important;margin:0 0 16px;padding:14px!important;min-width:0}.hero>svg{max-height:130px!important}.guide{margin:8px 0 12px!important}.scene{min-height:0!important}.scene svg{max-height:300px!important}.timeline-flower .timeline-event:nth-child(n+7) .timeline-thumb{background:linear-gradient(145deg,#e0ebc8,#e5c593)!important}.timeline-process .timeline-event:not(:last-child)::after,.timeline-flower .timeline-event:not(:last-child)::after{content:"→"!important;font:700 1.1rem system-ui!important;line-height:18px!important;width:20px!important;height:20px!important;bottom:-23px!important;border:0!important;border-radius:0!important;background:transparent!important;color:var(--tl-art)!important}
 </style></head>
 <body>
 <a class="skip" href="#stage-panel">Ir para o conteúdo da etapa</a>
@@ -96,7 +123,7 @@ a{color:#305f63;font-weight:750}.skip{position:absolute;left:10px;top:-100px;z-i
 <div class="guide"><div><b>Uma sequência de processos, não um calendário.</b> Cada espécie tem seus próprios ritmos; as etapas ilustram um caso didático geral de reprodução de angiospermas.</div><span>12 ETAPAS · 18 ILUSTRAÇÕES · 6 TIPOS DE FRUTO</span></div>
 <div class="workspace">
 <aside class="sidebar" aria-label="Navegação da linha do tempo"><h2>Diário do desenvolvimento</h2><p>Selecione uma fase, ou use ↑ ↓, Home e End nos marcos. No celular, deslize a sequência com o dedo.</p>
-<div class="filters" id="stage-filters" role="group" aria-label="Filtrar etapas por fase"></div><nav class="steps" id="stages" aria-label="Etapas da flor à fruta"></nav>
+<div class="filters" id="stage-filters" role="group" aria-label="Filtrar etapas por fase"></div><nav class="steps timeline-gallery timeline-flower" id="stages" aria-label="Etapas da flor à fruta"></nav>
 <div class="progress"><strong id="progress-label">1 de 12 etapas exploradas</strong><div id="progress" class="meter" role="progressbar" aria-label="Etapas exploradas" aria-valuemin="0" aria-valuemax="12" aria-valuenow="1"><span id="progress-fill"></span></div><button type="button" id="reset-all" class="reset">Recomeçar atividade inteira</button></div></aside>
 <article id="stage-panel" class="sheet" aria-labelledby="stage-title" tabindex="-1">
 <div class="sheet-head"><div class="sheet-meta"><span id="stage-number">LÂMINA 01 / 12</span><span id="stage-group" class="group-label">A flor</span></div><h2 id="stage-title">Botão floral</h2><p id="stage-subtitle" class="subtitle">Proteção antes da abertura</p></div>
@@ -157,6 +184,75 @@ a{color:#305f63;font-weight:750}.skip{position:absolute;left:10px;top:-100px;z-i
 </main>
 <script>
 "use strict";
+
+function decorate(button,item,symbolId,context,index){
+    const ns="http://www.w3.org/2000/svg";
+    const symbol=document.getElementById(symbolId);
+    if(!symbol){throw new Error("Missing timeline artwork: "+symbolId);}
+    const thumb=document.createElementNS(ns,"svg");
+    thumb.setAttribute("viewBox",symbol.getAttribute("viewBox")||"0 0 420 300");
+    thumb.setAttribute("aria-hidden","true");thumb.setAttribute("focusable","false");
+    thumb.classList.add("timeline-thumb");
+    const use=document.createElementNS(ns,"use");
+    use.setAttribute("href","#"+symbolId);thumb.append(use);
+    button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
+    button.prepend(thumb);
+    if(context){
+        const meta=document.createElement("span");meta.className="timeline-context";
+        meta.textContent=context;button.append(meta);
+    }
+}
+function centerTimeline(host,card,behavior){
+    const frame=host.getBoundingClientRect(),target=card.getBoundingClientRect();
+    host.scrollTo({left:Math.max(0,host.scrollLeft+target.left-frame.left-(host.clientWidth-target.width)/2),top:Math.max(0,host.scrollTop+target.top-frame.top-(host.clientHeight-target.height)/2),behavior});
+}
+function setupGallery(id,label,note,vertical){
+    const host=document.getElementById(id),toolbar=document.createElement("div");
+    toolbar.className="timeline-toolbar";
+    const text=document.createElement("div"),heading=document.createElement("h2"),hint=document.createElement("p");
+    heading.textContent=label;hint.textContent=note;text.append(heading,hint);toolbar.append(text);
+    if(id!=="sign-list"){
+        const controls=document.createElement("div");controls.className="timeline-arrows";
+        for(const direction of [-1,1]){
+            const button=document.createElement("button");button.type="button";
+            button.textContent=vertical?(direction<0?"↑":"↓"):(direction<0?"←":"→");
+            button.setAttribute("aria-label",direction<0?"Ver marcos anteriores":"Ver próximos marcos");button.setAttribute("aria-controls",id);
+            button.addEventListener("click",()=>{
+                const distance=Math.max(100,(vertical?host.clientHeight:host.clientWidth)*.8);
+                const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+                host.scrollBy(vertical?{top:direction*distance,behavior}:{left:direction*distance,behavior});
+            });
+            controls.append(button);
+        }
+        toolbar.append(controls);
+        let drag=null,suppress=false;
+        host.addEventListener("pointerdown",e=>{
+            if(e.pointerType!=="mouse"||e.button!==0){return;}
+            suppress=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:host.scrollLeft,top:host.scrollTop,moved:false};
+        });
+        host.addEventListener("pointermove",e=>{
+            if(!drag||drag.id!==e.pointerId||!(e.buttons&1)){return;}
+            const delta=vertical?e.clientY-drag.y:e.clientX-drag.x;
+            if(!drag.moved&&Math.abs(delta)<7){return;}
+            if(!drag.moved){drag.moved=true;host.setPointerCapture(e.pointerId);host.classList.add("timeline-dragging");}
+            if(vertical){host.scrollTop=drag.top-delta;}else{host.scrollLeft=drag.left-delta;}
+            e.preventDefault();
+        });
+        const finish=e=>{
+            if(!drag||drag.id!==e.pointerId){return;}
+            suppress=drag.moved;drag=null;host.classList.remove("timeline-dragging");
+            if(host.hasPointerCapture(e.pointerId)){host.releasePointerCapture(e.pointerId);}
+        };
+        host.addEventListener("pointerup",finish);host.addEventListener("pointercancel",finish);host.addEventListener("lostpointercapture",finish);
+        host.addEventListener("click",e=>{if(suppress&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();suppress=false;}},true);
+    }
+    host.parentNode.insertBefore(toolbar,host);
+}
+function moveBefore(target,selectors){
+    const detail=document.querySelector(target);
+    for(const selector of selectors){detail.parentNode.insertBefore(document.querySelector(selector),detail);}
+}
+
 const model={"stages":[{"id":"botao","group":"flor","n":"01","title":"Botão floral","subtitle":"Proteção antes da abertura","description":"No botão floral, as peças da flor ainda estão em desenvolvimento; sépalas frequentemente protegem suas estruturas.","importance":"Os órgãos reprodutivos se formam e se preparam para a antese.","caution":"Botões não são iguais em todas as espécies; algumas flores são muito reduzidas.","motif":"bud","source":"OpenStax · Angiospermas e reprodução","url":"https://openstax.org/books/biology/pages/26-3-angiosperms"},{"id":"abertura","group":"flor","n":"02","title":"A flor se abre","subtitle":"Antese","description":"A abertura floral expõe estruturas reprodutivas. Em algumas espécies, pétalas, aromas e néctar atraem polinizadores.","importance":"A forma da flor influencia as maneiras possíveis de transportar pólen.","caution":"Muitas plantas dependem de vento, e nem todas têm pétalas vistosas.","motif":"flower","source":"OpenStax · Angiospermas e reprodução","url":"https://openstax.org/books/biology/pages/26-3-angiosperms"},{"id":"estames","group":"flor","n":"03","title":"Produção de pólen","subtitle":"Anteras e estames","description":"Anteras produzem e liberam grãos de pólen, que carregam o gametófito masculino das plantas com flores.","importance":"A produção de pólen é essencial para a reprodução sexuada em angiospermas.","caution":"Grão de pólen não é semente e antera não é estigma.","motif":"stamen","source":"OpenStax · Angiospermas e reprodução","url":"https://openstax.org/books/biology/pages/26-3-angiosperms"},{"id":"transporte","group":"polinizacao","n":"04","title":"O pólen é transportado","subtitle":"Animais, vento e outros vetores","description":"Grãos de pólen podem deslocar-se entre flores ou dentro da mesma flor por animais, vento e outros mecanismos.","importance":"O transporte pode conectar o pólen à superfície receptiva adequada.","caution":"Uma visita de inseto não garante a deposição de pólen compatível.","motif":"bee","source":"USA National Phenology Network · Botany Primer","url":"https://usanpn.org/files/education/usa-npn_botany-primer-2018.pdf"},{"id":"estigma","group":"polinizacao","n":"05","title":"Polinização no estigma","subtitle":"Pólen encontra a superfície receptiva","description":"Polinização é a deposição do pólen no estigma. Dependendo da espécie, pode haver autofecundação ou cruzamento posterior.","importance":"O pólen chega à estrutura que permite iniciar a etapa de germinação.","caution":"Polinização não é fecundação: a união dos gametas ainda não ocorreu.","motif":"stigma","source":"OpenStax Biology 2e · Pollination and Fertilization","url":"https://openstax.org/books/biology-2e/pages/32-2-pollination-and-fertilization"},{"id":"tubo","group":"polinizacao","n":"06","title":"Tubo polínico","subtitle":"Crescimento pelo estilete","description":"Quando compatível, o grão de pólen pode germinar e formar um tubo que cresce pelo estilete na direção do óvulo.","importance":"O tubo leva células espermáticas até a região onde ocorrerá fecundação.","caution":"Nem todo pólen que alcança o estigma germina ou completa o percurso.","motif":"tube","source":"OpenStax Biology 2e · Pollination and Fertilization","url":"https://openstax.org/books/biology-2e/pages/32-2-pollination-and-fertilization"},{"id":"dupla","group":"fecundacao","n":"07","title":"Dupla fecundação","subtitle":"Dois encontros celulares","description":"Nas angiospermas, uma célula espermática se une à oosfera, formando o zigoto; outra participa da formação do endosperma.","importance":"O processo dá origem ao embrião e contribui para seu tecido nutritivo.","caution":"O modelo ilustrado simplifica mecanismos celulares; existem variações entre linhagens.","motif":"fertilization","source":"OpenStax · Angiospermas e reprodução","url":"https://openstax.org/books/biology/pages/26-3-angiosperms"},{"id":"semente","group":"fecundacao","n":"08","title":"O óvulo vira semente","subtitle":"Embrião e envoltórios","description":"Após fecundação, um óvulo pode originar uma semente que contém embrião e tecidos protetores, com reservas de distribuição variável.","importance":"A semente protege uma nova geração e pode germinar quando houver condições adequadas.","caution":"Há frutos partenocárpicos que se desenvolvem sem fecundação, podendo não formar sementes viáveis.","motif":"seed","source":"Journal of Experimental Botany · Parthenocarpy","url":"https://academic.oup.com/jxb/article/69/5/955/4796817"},{"id":"ovario","group":"fruto","n":"09","title":"O ovário cresce","subtitle":"Formação do fruto","description":"Em geral, o ovário aumenta de tamanho e a parede ovariana passa por mudanças que originam o pericarpo.","importance":"Essa estrutura envolve e protege sementes durante o desenvolvimento.","caution":"Em frutos acessórios, receptáculo e outras peças florais também contribuem.","motif":"ovary","source":"OpenStax · Angiospermas e reprodução","url":"https://openstax.org/books/biology/pages/26-3-angiosperms"},{"id":"pericarpo","group":"fruto","n":"10","title":"Camadas se diferenciam","subtitle":"Pericarpo carnoso ou seco","description":"A parede do ovário pode formar regiões externas, médias e internas com texturas diferentes, suculentas ou secas.","importance":"As formas do pericarpo colaboram na proteção e na dispersão.","caution":"Nem todo fruto tem polpa doce: tomate e vagem são frutos muito diferentes.","motif":"pericarp","source":"University of Minnesota · Fruit Morphology","url":"https://open.lib.umn.edu/horticulture/chapter/8-1-fruit-morphology/"},{"id":"maduracao","group":"fruto","n":"11","title":"O fruto amadurece","subtitle":"Cor, aroma e consistência","description":"Dependendo da espécie, a maturação envolve alterações de pigmentos, textura, aroma e composição do fruto.","importance":"A maturação pode influenciar relações com animais e estratégias de dispersão.","caution":"Nem todos os frutos mudam de cor ou amadurecem no mesmo ritmo.","motif":"ripe","source":"Oregon State University · Reproductive Plant Parts","url":"https://extension.oregonstate.edu/catalog/em-9900-reproductive-plant-parts"},{"id":"dispersao","group":"fruto","n":"12","title":"Dispersão e novo ciclo","subtitle":"Vento, água, animais e mecanismos próprios","description":"Frutos e sementes podem ser deslocados por vento, água, animais ou mecanismos de abertura; algumas sementes germinam em ambiente favorável.","importance":"A dispersão pode conectar novas gerações a locais onde poderão se estabelecer.","caution":"Dispersar não garante germinação; espécies partenocárpicas podem ter frutos sem sementes viáveis.","motif":"disperse","source":"OpenStax · Angiospermas e reprodução","url":"https://openstax.org/books/biology/pages/26-3-angiosperms"}],"types":[{"id":"tomate","title":"Tomate","kind":"Baga · simples e carnoso","origin":"Um ovário de uma flor","description":"Tomate é baga na classificação botânica: desenvolve-se de um ovário e contém sementes internas.","caution":"É usado como hortaliça na cozinha, mas isso não altera a origem botânica.","motif":"tomato","source":"University of Minnesota · Fruit Morphology","url":"https://open.lib.umn.edu/horticulture/chapter/8-1-fruit-morphology/"},{"id":"pessego","title":"Pêssego","kind":"Drupa · simples e carnoso","origin":"Um ovário, com endocarpo endurecido","description":"A parte dura do caroço corresponde ao endocarpo, que envolve a semente.","caution":"O caroço inteiro não é a mesma coisa que a semente.","motif":"peach","source":"University of Minnesota · Fruit Morphology","url":"https://open.lib.umn.edu/horticulture/chapter/8-1-fruit-morphology/"},{"id":"morango","title":"Morango","kind":"Agregado e acessório","origin":"Uma flor com vários ovários; receptáculo carnoso","description":"Cada pequeno aquênio na superfície é um fruto; a parte vermelha comestível deriva principalmente do receptáculo.","caution":"O morango não é uma baga verdadeira; as sementes ficam no interior dos aquênios.","motif":"strawberry","source":"University of Minnesota · Fruit Morphology","url":"https://open.lib.umn.edu/horticulture/chapter/8-1-fruit-morphology/"},{"id":"abacaxi","title":"Abacaxi","kind":"Múltiplo · infrutescência","origin":"Muitas flores de uma inflorescência","description":"Vários conjuntos florais contribuem para uma estrutura composta reconhecida como abacaxi.","caution":"Múltiplo usa várias flores; agregado envolve vários ovários de uma só flor.","motif":"pineapple","source":"University of Minnesota · Fruit Morphology","url":"https://open.lib.umn.edu/horticulture/chapter/8-1-fruit-morphology/"},{"id":"maca","title":"Maçã","kind":"Acessório · pomo","origin":"Ovário e tecidos florais adicionais","description":"Grande parte da região carnosa resulta de tecidos ligados ao hipanto ou receptáculo; o ovário abriga as sementes.","caution":"O termo acessório descreve a origem do tecido, não qualidade alimentar inferior.","motif":"apple","source":"University of Minnesota · Fruit Morphology","url":"https://open.lib.umn.edu/horticulture/chapter/8-1-fruit-morphology/"},{"id":"feijao","title":"Vagem de feijão","kind":"Simples seco · legume","origin":"Um ovário que pode abrir na maturidade","description":"A vagem é um fruto seco que abriga as sementes de feijão.","caution":"Fruto e semente são estruturas diferentes, embora ambos possam fazer parte do alimento.","motif":"pod","source":"University of Minnesota · Fruit Morphology","url":"https://open.lib.umn.edu/horticulture/chapter/8-1-fruit-morphology/"}],"anatomy":[{"id":"estigma","label":"Estigma","description":"Superfície que recebe pólen compatível. Receber pólen é polinização; a fecundação pode ocorrer depois."},{"id":"estilete","label":"Estilete","description":"Liga estigma e ovário em muitas flores e permite o crescimento do tubo polínico."},{"id":"antera","label":"Antera","description":"Parte do estame onde grãos de pólen são produzidos e liberados."},{"id":"ovario","label":"Ovário","description":"Estrutura do carpelo que abriga óvulos e cuja parede normalmente origina o pericarpo do fruto."},{"id":"ovulo","label":"Óvulo","description":"Estrutura que pode transformar-se em semente após a fecundação."}],"quiz":[{"question":"O que distingue polinização de fecundação?","options":["Polinização deposita pólen no estigma; fecundação une células reprodutivas.","São nomes diferentes para o mesmo evento.","Fecundação sempre vem antes de o pólen alcançar o estigma."],"answer":0,"feedback":"Depositar pólen no estigma é polinização. O tubo polínico e a fecundação normalmente vêm depois."},{"question":"Qual estrutura da flor pode originar uma semente?","options":["Uma pétala.","O óvulo.","A antera."],"answer":1,"feedback":"O óvulo pode desenvolver-se em semente, enquanto a parede do ovário normalmente participa da formação do fruto."},{"question":"Que fruto deriva da contribuição de várias flores?","options":["Tomate.","Pêssego.","Abacaxi."],"answer":2,"feedback":"O abacaxi é uma infrutescência formada a partir de várias flores. Morango é agregado e acessório."},{"question":"Qual fenômeno permite que alguns frutos se desenvolvam sem fecundação?","options":["Partenocarpia.","Produção de estames.","Queda das pétalas."],"answer":0,"feedback":"A partenocarpia permite o desenvolvimento de frutos sem fecundação, frequentemente sem sementes viáveis."}]};
 const stages=model.stages,types=model.types,anatomy=model.anatomy,quiz=model.quiz;
 const categories=[["all","Todas"],["flor","Flor"],["polinizacao","Polinização"],["fecundacao","Fecundação"],["fruto","Fruto"]];
@@ -191,6 +287,7 @@ function stepsRender(){
    if(event.key==="End")target=data.length-1;
    if(target!==null){event.preventDefault();select(data[target].id);const next=host.querySelectorAll(".step")[target];if(next)next.focus();}
   });
+  decorate(b,s,"fd-"+s.motif,s.subtitle,index);
   host.append(b);
  });
 }
@@ -215,8 +312,7 @@ function select(id){
  const host=byId("stages"),target=host.querySelectorAll(".step")[index];
  if(target){
   const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
-  if(window.matchMedia("(max-width:990px)").matches)host.scrollTo({left:Math.max(0,target.offsetLeft-host.offsetLeft-host.clientWidth/2+target.clientWidth/2),behavior});
-  else host.scrollTo({top:Math.max(0,target.offsetTop-host.offsetTop-host.clientHeight/2+target.clientHeight/2),behavior});
+  centerTimeline(host,target,behavior);
  }
  byId("announcement").textContent="Etapa "+s.n+" de 12, "+s.title+". "+groupNames[s.group]+".";
 }
@@ -293,4 +389,6 @@ byId("reset-all").addEventListener("click",()=>{
  byId("announcement").textContent="Atividade reiniciada na primeira etapa.";
 });
 filtersRender();select(state.stage);anatomyRender();chooseType(state.type);quizRender();
+
+setupGallery("stages","Da primeira flor à dispersão","As fases representam uma sequência biológica, não um calendário fixo.",false);
 </script></body></html>

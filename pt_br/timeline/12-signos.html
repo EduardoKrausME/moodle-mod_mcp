@@ -109,6 +109,32 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
 @media(max-width:750px){.hero{grid-template-columns:1fr}.hero svg{display:none}.history-list{grid-template-columns:1fr 1fr}.sign-list{grid-template-columns:repeat(3,minmax(0,1fr))}.questions{grid-template-columns:1fr}}
 @media(max-width:550px){.wrap{padding:11px}.hero{padding:24px 18px;border-radius:14px}.hero h1{font-size:2.55rem}.sign-list{grid-template-columns:1fr 1fr}.sign-button{min-height:58px}.feature-head,.feature-body{padding:18px}.feature h2{font-size:2rem}.illumination{min-height:210px}.illumination svg{height:195px}.fact-pair,.wheel-grid{grid-template-columns:1fr}.zodiac-wheel{max-height:275px}.history-list{grid-template-columns:1fr 1fr}.actions button{padding:10px 9px}.history-button{min-height:68px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+html,body{min-width:0}
+.timeline-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 12px}
+.timeline-toolbar h2{font:800 1.1rem/1.3 system-ui;margin:0 0 4px!important;color:inherit!important}
+.timeline-toolbar p{font:.8rem/1.5 system-ui;margin:0!important;color:inherit!important;max-width:70ch}
+.timeline-arrows{display:flex;gap:7px;flex:none}.timeline-arrows button{width:44px;height:44px;border:1px solid currentColor;border-radius:50%;font:700 1.25rem system-ui;background:transparent;color:inherit;cursor:pointer}
+.timeline-gallery{display:flex!important;position:relative;align-items:stretch!important;gap:14px!important;min-width:0;max-width:100%;max-height:none!important;overflow:auto hidden!important;padding:8px 5px 28px!important;scroll-snap-type:none!important;scrollbar-width:thin;overscroll-behavior-x:contain;isolation:isolate}
+.timeline-gallery::before{display:none!important}
+.timeline-dragging,.timeline-dragging *{cursor:grabbing!important;user-select:none}
+.timeline-gallery .timeline-event{position:relative;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:flex-start!important;gap:5px!important;flex:0 0 clamp(145px,16vw,190px)!important;width:auto!important;min-width:0!important;max-width:none!important;min-height:0!important;margin:0!important;padding:8px!important;text-align:left;background:var(--tl-card)!important;color:var(--tl-text)!important;border:1px solid var(--tl-edge)!important;border-radius:12px!important;box-shadow:none!important;scroll-snap-align:none!important;overflow:visible!important;white-space:normal}
+.timeline-gallery .timeline-event:before{content:none!important}
+.timeline-gallery .timeline-event:after{content:""!important;display:block!important;position:absolute!important;left:50%!important;top:auto!important;bottom:-17px!important;width:10px!important;height:10px!important;border:2px solid var(--tl-edge)!important;border-radius:50%!important;background:var(--tl-card)!important;transform:translateX(-50%);z-index:2}
+.timeline-gallery .timeline-event[aria-current="true"]{border-color:var(--tl-selected)!important;box-shadow:inset 0 0 0 2px var(--tl-selected)!important}
+.timeline-gallery .timeline-event[aria-current="true"]:after{background:var(--tl-selected)!important;border-color:var(--tl-selected)!important}
+.timeline-gallery .timeline-event:focus-visible{outline:3px solid var(--tl-focus)!important;outline-offset:2px!important;z-index:3}
+.timeline-gallery .timeline-event:hover{border-color:var(--tl-selected)!important}
+.timeline-gallery .timeline-event .timeline-thumb{display:block!important;flex:none;width:100%!important;height:90px!important;max-width:none!important;max-height:none!important;overflow:hidden;border-radius:7px;color:var(--tl-art);background:radial-gradient(ellipse at 75% 22%,var(--tl-light) 0 13%,transparent 37%),linear-gradient(150deg,var(--tl-sky),var(--tl-ground));pointer-events:none}
+.timeline-gallery .timeline-event .timeline-context{font:600 .68rem/1.35 system-ui!important;color:var(--tl-text)!important;opacity:.85;margin-top:auto;padding-top:3px;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event time,.timeline-gallery .timeline-event .when,.timeline-gallery .timeline-event .age,.timeline-gallery .timeline-event .year,.timeline-gallery .timeline-event .stamp,.timeline-gallery .timeline-event .stop-date,.timeline-gallery .timeline-event .num,.timeline-gallery .timeline-event .number{font-size:.72rem!important;line-height:1.35!important;min-width:0!important;margin:0!important;padding:0!important;color:var(--tl-text)!important;opacity:.85}
+.timeline-gallery .timeline-event b,.timeline-gallery .timeline-event .name,.timeline-gallery .timeline-event .label,.timeline-gallery .timeline-event .short,.timeline-gallery .timeline-event .stop-name{font-size:.85rem!important;line-height:1.35!important;font-weight:800!important;margin:0!important;min-height:0!important;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event small{font-size:.7rem!important;color:var(--tl-text)!important;margin:0!important}
+.timeline-gallery:not(.timeline-space):not(.timeline-inventions):not(.timeline-astrology):not(.timeline-zodiac) .timeline-event:not(:last-child)::before{content:""!important;display:block!important;position:absolute!important;top:auto!important;bottom:-12px!important;left:50%!important;width:calc(100% + 14px)!important;height:2px!important;border:0!important;background:var(--tl-edge)!important;z-index:1}
+@media(max-width:600px){.timeline-toolbar{align-items:flex-start;gap:8px}.timeline-toolbar h2{font-size:1rem}.timeline-toolbar p{font-size:.75rem}.timeline-gallery .timeline-event{flex-basis:138px!important}.timeline-gallery .timeline-event .timeline-thumb{height:76px!important}}
+@media(prefers-reduced-motion:reduce){.timeline-gallery,.timeline-gallery *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+:root{--tl-sky:#e9d8ef;--tl-ground:#c6a0c1;--tl-art:#5d3d72;--tl-light:#f9edcf;--tl-card:#fffdf7;--tl-text:#263d40;--tl-edge:#a9b8af;--tl-selected:#236b58;--tl-focus:#115d87}
+.hero{min-height:0!important;padding:14px!important;margin-bottom:12px!important}.hero h1{font-size:clamp(1.8rem,3.8vw,3rem)!important;line-height:1.12!important}.hero p{margin:7px 0!important;line-height:1.5!important}.hero>svg{max-height:110px!important}.grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:start!important;gap:14px!important}.grid>.wheel-card{grid-column:1;margin:0!important;min-width:0}.grid>.selector{grid-column:2;margin:0!important;min-width:0}.grid>.feature{grid-column:1/-1;min-width:0}.wheel-card .wheel-grid{display:block!important}.wheel-card .wheel-grid svg{width:min(100%,430px)!important;max-height:430px!important;margin:auto}.timeline-zodiac{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible!important;gap:7px!important;padding:4px!important}.timeline-zodiac .timeline-event{width:100%!important;padding:5px!important;align-items:center!important;text-align:center!important}.timeline-zodiac .timeline-event:after,.timeline-zodiac .timeline-event .glyph{display:none!important}.timeline-zodiac .timeline-event .timeline-thumb{height:48px!important}.timeline-zodiac .timeline-event .range{color:var(--tl-text)!important}.exploration{grid-template-columns:minmax(0,1fr)!important}.illumination{min-height:0!important}.illumination svg{max-height:300px!important}@media(max-width:860px){.grid{display:block!important}.grid>.selector,.grid>.feature{margin-top:14px!important}}
 </style></head>
 <body>
 <a class="skip" href="#sign-feature">Ir para a ficha do signo</a>
@@ -121,7 +147,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
 <div class="grid">
 <aside class="selector" aria-label="Catálogo de doze signos">
 <h2>As doze figuras</h2><p>Escolha um signo ou use as setas, Home e End. A ordem segue os setores convencionais, não datas fixas de nascimento.</p>
-<nav id="sign-list" class="sign-list" aria-label="Selecionar signo"></nav>
+<nav id="sign-list" class="sign-list timeline-gallery timeline-zodiac" aria-label="Selecionar signo"></nav>
 <div class="progress"><strong id="visited-label">1 de 12 figuras exploradas</strong><div id="meter" class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="1" aria-label="Figuras visitadas"><span id="meter-fill"></span></div><button class="reset" type="button" id="reset-all">Reiniciar exploração</button></div>
 </aside>
 <section id="sign-feature" class="feature" aria-labelledby="sign-title" tabindex="-1">
@@ -223,6 +249,75 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
 </main>
 <script>
 "use strict";
+
+function decorate(button,item,symbolId,context,index){
+    const ns="http://www.w3.org/2000/svg";
+    const symbol=document.getElementById(symbolId);
+    if(!symbol){throw new Error("Missing timeline artwork: "+symbolId);}
+    const thumb=document.createElementNS(ns,"svg");
+    thumb.setAttribute("viewBox",symbol.getAttribute("viewBox")||"0 0 420 300");
+    thumb.setAttribute("aria-hidden","true");thumb.setAttribute("focusable","false");
+    thumb.classList.add("timeline-thumb");
+    const use=document.createElementNS(ns,"use");
+    use.setAttribute("href","#"+symbolId);thumb.append(use);
+    button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
+    button.prepend(thumb);
+    if(context){
+        const meta=document.createElement("span");meta.className="timeline-context";
+        meta.textContent=context;button.append(meta);
+    }
+}
+function centerTimeline(host,card,behavior){
+    const frame=host.getBoundingClientRect(),target=card.getBoundingClientRect();
+    host.scrollTo({left:Math.max(0,host.scrollLeft+target.left-frame.left-(host.clientWidth-target.width)/2),top:Math.max(0,host.scrollTop+target.top-frame.top-(host.clientHeight-target.height)/2),behavior});
+}
+function setupGallery(id,label,note,vertical){
+    const host=document.getElementById(id),toolbar=document.createElement("div");
+    toolbar.className="timeline-toolbar";
+    const text=document.createElement("div"),heading=document.createElement("h2"),hint=document.createElement("p");
+    heading.textContent=label;hint.textContent=note;text.append(heading,hint);toolbar.append(text);
+    if(id!=="sign-list"){
+        const controls=document.createElement("div");controls.className="timeline-arrows";
+        for(const direction of [-1,1]){
+            const button=document.createElement("button");button.type="button";
+            button.textContent=vertical?(direction<0?"↑":"↓"):(direction<0?"←":"→");
+            button.setAttribute("aria-label",direction<0?"Ver marcos anteriores":"Ver próximos marcos");button.setAttribute("aria-controls",id);
+            button.addEventListener("click",()=>{
+                const distance=Math.max(100,(vertical?host.clientHeight:host.clientWidth)*.8);
+                const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+                host.scrollBy(vertical?{top:direction*distance,behavior}:{left:direction*distance,behavior});
+            });
+            controls.append(button);
+        }
+        toolbar.append(controls);
+        let drag=null,suppress=false;
+        host.addEventListener("pointerdown",e=>{
+            if(e.pointerType!=="mouse"||e.button!==0){return;}
+            suppress=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:host.scrollLeft,top:host.scrollTop,moved:false};
+        });
+        host.addEventListener("pointermove",e=>{
+            if(!drag||drag.id!==e.pointerId||!(e.buttons&1)){return;}
+            const delta=vertical?e.clientY-drag.y:e.clientX-drag.x;
+            if(!drag.moved&&Math.abs(delta)<7){return;}
+            if(!drag.moved){drag.moved=true;host.setPointerCapture(e.pointerId);host.classList.add("timeline-dragging");}
+            if(vertical){host.scrollTop=drag.top-delta;}else{host.scrollLeft=drag.left-delta;}
+            e.preventDefault();
+        });
+        const finish=e=>{
+            if(!drag||drag.id!==e.pointerId){return;}
+            suppress=drag.moved;drag=null;host.classList.remove("timeline-dragging");
+            if(host.hasPointerCapture(e.pointerId)){host.releasePointerCapture(e.pointerId);}
+        };
+        host.addEventListener("pointerup",finish);host.addEventListener("pointercancel",finish);host.addEventListener("lostpointercapture",finish);
+        host.addEventListener("click",e=>{if(suppress&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();suppress=false;}},true);
+    }
+    host.parentNode.insertBefore(toolbar,host);
+}
+function moveBefore(target,selectors){
+    const detail=document.querySelector(target);
+    for(const selector of selectors){detail.parentNode.insertBefore(document.querySelector(selector),detail);}
+}
+
 const model={"signs":[{"id":"aries","name":"Áries","latin":"Aries","glyph":"♈","figure":"Carneiro","element":"Fogo","mode":"Cardinal","cultural":"O nome tradicional representa um carneiro, imagem presente em repertórios culturais antigos transmitidos por diferentes sociedades.","astronomy":"A constelação de Aries é uma área da esfera celeste reconhecida pela IAU, não um setor de exatamente 30°.","motif":"ram","index":1,"start":0,"end":30,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx"},{"id":"taurus","name":"Touro","latin":"Taurus","glyph":"♉","figure":"Touro","element":"Terra","mode":"Fixo","cultural":"A figura de um touro aparece em tradições do céu e na iconografia de diferentes culturas; o nome latino é Taurus.","astronomy":"A constelação de Taurus contém muitas estrelas e sua área oficial não tem tamanho igual à das demais constelações zodiacais.","motif":"bull","index":2,"start":30,"end":60,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx"},{"id":"gemini","name":"Gêmeos","latin":"Gemini","glyph":"♊","figure":"Gêmeos","element":"Ar","mode":"Mutável","cultural":"Os gêmeos formam a imagem histórica associada a Gemini, interpretada em tradições e mitos de modos diferentes.","astronomy":"Gemini é uma das constelações oficiais, com limites definidos pela astronomia e não pelos meses dos horóscopos.","motif":"twins","index":3,"start":60,"end":90,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx"},{"id":"cancer","name":"Câncer","latin":"Cancer","glyph":"♋","figure":"Caranguejo","element":"Água","mode":"Cardinal","cultural":"O símbolo cultural de Cancer é um caranguejo; sua representação como figura celeste pertence à história da iconografia.","astronomy":"Cancer é uma região astronômica definida por limites oficiais; a extensão da eclíptica dentro dela não é um signo de 30°.","motif":"crab","index":4,"start":90,"end":120,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx"},{"id":"leo","name":"Leão","latin":"Leo","glyph":"♌","figure":"Leão","element":"Fogo","mode":"Fixo","cultural":"O leão é a figura tradicional associada ao nome latino Leo; a imagem aparece em cartografias e relatos clássicos.","astronomy":"A constelação Leo é observável e cartografável, mas isso não estabelece relação com temperamento humano.","motif":"lion","index":5,"start":120,"end":150,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx"},{"id":"virgo","name":"Virgem","latin":"Virgo","glyph":"♍","figure":"Figura feminina","element":"Terra","mode":"Mutável","cultural":"Virgo foi representada tradicionalmente como uma figura feminina, às vezes associada a uma espiga ou à colheita.","astronomy":"A região oficial da constelação Virgo possui limites astronômicos que não seguem divisões exatas de 30°.","motif":"maiden","index":6,"start":150,"end":180,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx"},{"id":"libra","name":"Libra","latin":"Libra","glyph":"♎","figure":"Balança","element":"Ar","mode":"Cardinal","cultural":"O nome latino significa balança; essa imagem passou a representar o signo em tradições zodiacais.","astronomy":"Libra é uma constelação oficial com limites próprios; o símbolo não demonstra equilíbrio de personalidade.","motif":"scales","index":7,"start":180,"end":210,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx"},{"id":"scorpio","name":"Escorpião","latin":"Scorpius","glyph":"♏","figure":"Escorpião","element":"Água","mode":"Fixo","cultural":"A figura do escorpião aparece em tradições muito antigas; a constelação astronômica usa o nome latino Scorpius.","astronomy":"A eclíptica atravessa Scorpius e também Ophiuchus, mostrando por que a contagem astronômica não coincide com doze signos.","motif":"scorpion","index":8,"start":210,"end":240,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx"},{"id":"sagittarius","name":"Sagitário","latin":"Sagittarius","glyph":"♐","figure":"Arqueiro","element":"Fogo","mode":"Mutável","cultural":"O arqueiro é uma representação difundida em cartografia zodiacal e aparece com variações culturais.","astronomy":"A região de Sagittarius tem suas próprias estrelas e limites; não equivale a um intervalo uniforme de 30°.","motif":"archer","index":9,"start":240,"end":270,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx"},{"id":"capricorn","name":"Capricórnio","latin":"Capricornus","glyph":"♑","figure":"Cabra marinha","element":"Terra","mode":"Cardinal","cultural":"Capricornus é associado historicamente a uma figura híbrida de cabra e peixe, uma imagem simbólica, não uma espécie real.","astronomy":"A constelação oficial Capricornus possui fronteiras astronômicas diferentes do setor chamado Capricórnio.","motif":"seagoat","index":10,"start":270,"end":300,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx"},{"id":"aquarius","name":"Aquário","latin":"Aquarius","glyph":"♒","figure":"Portador de água","element":"Ar","mode":"Fixo","cultural":"Aquarius é representado tradicionalmente por uma figura que verte água, com narrativas que variaram ao longo da história.","astronomy":"A constelação Aquarius pode ser localizada por observações, mas isso não valida previsões ligadas ao signo.","motif":"waterbearer","index":11,"start":300,"end":330,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx"},{"id":"pisces","name":"Peixes","latin":"Pisces","glyph":"♓","figure":"Dois peixes","element":"Água","mode":"Mutável","cultural":"A representação dos dois peixes está ligada à iconografia zodiacal clássica e a diferentes narrativas tradicionais.","astronomy":"Pisces é uma região oficial do céu; sua extensão na eclíptica não é uma divisão fixa de 30°.","motif":"fish","index":12,"start":330,"end":360,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx"}],"history":[{"id":"babylon","date":"c. século V a.C.","title":"Doze setores ganham uso como referência","detail":"Em tradições astronômicas babilônicas, o zodíaco de doze partes iguais passou a servir de referência para posições ao longo da eclíptica. Dividir o círculo é uma convenção útil para calcular e registrar, não uma prova de efeitos sobre pessoas.","url":"https://www.iranicaonline.org/articles/zodiac/"},{"id":"hellenic","date":"séculos II a.C.–II d.C.","title":"Circulação e interpretação helenística","detail":"Conhecimentos babilônicos, egípcios e gregos foram combinados em tradições helenísticas que ampliaram a interpretação horoscópica. A documentação histórica comprova a existência das práticas, não suas previsões.","url":"https://iep.utm.edu/hellenistic-astrology/"},{"id":"iau-list","date":"1922","title":"A IAU reconhece 88 constelações","detail":"A União Astronômica Internacional acordou uma lista de 88 constelações. São regiões reconhecidas da esfera celeste, não doze faixas astrológicas.","url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx"},{"id":"iau-limits","date":"1928–1930","title":"Limites científicos das constelações","detail":"A IAU aprovou os limites oficiais em 1928 e os publicou em 1930, delimitando áreas com extensões diferentes. A eclíptica atravessa também Ophiuchus (Ofiúco).","url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx"}],"quiz":[{"id":"q-sectors","question":"No zodíaco convencional de doze signos, qual é a medida angular de cada signo?","options":["30 graus","30 dias obrigatórios","A extensão real de sua constelação"],"right":0,"why":"O círculo de 360° dividido em doze partes iguais produz 30° por signo. Essa divisão é convencional."},{"id":"q-ophiuchus","question":"Por que Ofiúco aparece em estudos astronômicos do zodíaco?","options":["Porque a IAU mudou obrigatoriamente todos os horóscopos","Porque a eclíptica atravessa sua constelação","Porque existe uma décima terceira personalidade cientificamente comprovada"],"right":1,"why":"Ofiúco é uma das áreas oficialmente reconhecidas atravessadas pela trajetória aparente do Sol. Isso não cria um novo signo obrigatório."},{"id":"q-symbol","question":"O que uma ilustração histórica de Leão demonstra?","options":["Que todas as pessoas desse signo têm a mesma personalidade","Que uma figura de leão foi usada como símbolo cultural","Que estrelas de Leo estão todas à mesma distância"],"right":1,"why":"A imagem documenta convenções e repertórios simbólicos; ela não comprova influência sobre personalidade."},{"id":"q-iau","question":"Qual é o critério atual para um objeto celeste pertencer a uma constelação oficial?","options":["Nascer sob um mês específico","Seu alinhamento com um signo convencional","Estar dentro dos limites de coordenadas definidos para aquela região"],"right":2,"why":"A IAU usa regiões com fronteiras definidas por coordenadas; desenhos de estrelas são ilustrações históricas."},{"id":"q-evidence","question":"Qual conclusão respeita as evidências científicas?","options":["Cálculos astronômicos existem, mas não validam previsões astrológicas sobre destino","A repetição de horóscopos prova que eles preveem eventos","As constelações são blocos físicos de estrelas no mesmo plano"],"right":0,"why":"A astronomia usa observações e modelos testáveis; afirmações astrológicas sobre personalidade e destino não têm validação científica confiável."}],"sources":{"iau":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","faq":"https://www.iau.org/IAU/IAU/Astronomy-FAQs/FAQs.aspx","nasa":"https://nightsky.jpl.nasa.gov/media/documents/resources/0SolSysManual.pdf","history":"https://iep.utm.edu/hellenistic-astrology/","zodiac":"https://www.iranicaonline.org/articles/zodiac/"}};
 const signs=model.signs,history=model.history,quiz=model.quiz;
 const constellations=[
@@ -260,6 +355,7 @@ function renderSigns(){
     if(event.key==="End")target=signs.length-1;
     if(target!==null){event.preventDefault();selectSign(target);const buttons=host.querySelectorAll(".sign-button");if(buttons[target])buttons[target].focus();}
   });
+  decorate(b,sign,"z-"+sign.motif,"",i);
   host.append(b);
  });
 }
@@ -384,5 +480,8 @@ dom("reset-all").addEventListener("click",()=>{
  dom("announcement").textContent="Exploração reiniciada em Áries.";
 });
 selectSign(0);setComparison("signs");chooseHistory(0);renderQuiz();
+
+document.querySelector(".grid").prepend(document.querySelector(".wheel-card"));
+setupGallery("sign-list","Ciclo de doze setores","A roda representa uma convenção angular, não datas de nascimento nem posições atuais.",false);
 </script>
 </body></html>

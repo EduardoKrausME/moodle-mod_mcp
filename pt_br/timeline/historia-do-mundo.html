@@ -27,6 +27,32 @@ button{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid #f8dc
 @media(max-width:850px){.panorama{grid-template-columns:1fr}.art-side{min-height:275px}.artwork{max-height:175px}.masthead{flex-direction:column;gap:8px}.masthead .stamp{margin:0}.questions{grid-template-columns:1fr}.story{min-height:370px}}
 @media(max-width:500px){.atlas{padding:14px}.panorama{border-radius:15px}.story{padding:22px 17px}.art-side{min-height:230px}.artwork{max-height:135px}.story h2{font-size:1.85rem}.timeline-heading{align-items:flex-start;flex-direction:column;gap:6px}.stop{min-width:132px;max-width:132px}.actions .action{padding:10px 13px}.stamp{font-size:.72rem}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.track{scroll-snap-type:none}}
+
+html,body{min-width:0}
+.timeline-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 12px}
+.timeline-toolbar h2{font:800 1.1rem/1.3 system-ui;margin:0 0 4px!important;color:inherit!important}
+.timeline-toolbar p{font:.8rem/1.5 system-ui;margin:0!important;color:inherit!important;max-width:70ch}
+.timeline-arrows{display:flex;gap:7px;flex:none}.timeline-arrows button{width:44px;height:44px;border:1px solid currentColor;border-radius:50%;font:700 1.25rem system-ui;background:transparent;color:inherit;cursor:pointer}
+.timeline-gallery{display:flex!important;position:relative;align-items:stretch!important;gap:14px!important;min-width:0;max-width:100%;max-height:none!important;overflow:auto hidden!important;padding:8px 5px 28px!important;scroll-snap-type:none!important;scrollbar-width:thin;overscroll-behavior-x:contain;isolation:isolate}
+.timeline-gallery::before{display:none!important}
+.timeline-dragging,.timeline-dragging *{cursor:grabbing!important;user-select:none}
+.timeline-gallery .timeline-event{position:relative;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:flex-start!important;gap:5px!important;flex:0 0 clamp(145px,16vw,190px)!important;width:auto!important;min-width:0!important;max-width:none!important;min-height:0!important;margin:0!important;padding:8px!important;text-align:left;background:var(--tl-card)!important;color:var(--tl-text)!important;border:1px solid var(--tl-edge)!important;border-radius:12px!important;box-shadow:none!important;scroll-snap-align:none!important;overflow:visible!important;white-space:normal}
+.timeline-gallery .timeline-event:before{content:none!important}
+.timeline-gallery .timeline-event:after{content:""!important;display:block!important;position:absolute!important;left:50%!important;top:auto!important;bottom:-17px!important;width:10px!important;height:10px!important;border:2px solid var(--tl-edge)!important;border-radius:50%!important;background:var(--tl-card)!important;transform:translateX(-50%);z-index:2}
+.timeline-gallery .timeline-event[aria-current="true"]{border-color:var(--tl-selected)!important;box-shadow:inset 0 0 0 2px var(--tl-selected)!important}
+.timeline-gallery .timeline-event[aria-current="true"]:after{background:var(--tl-selected)!important;border-color:var(--tl-selected)!important}
+.timeline-gallery .timeline-event:focus-visible{outline:3px solid var(--tl-focus)!important;outline-offset:2px!important;z-index:3}
+.timeline-gallery .timeline-event:hover{border-color:var(--tl-selected)!important}
+.timeline-gallery .timeline-event .timeline-thumb{display:block!important;flex:none;width:100%!important;height:90px!important;max-width:none!important;max-height:none!important;overflow:hidden;border-radius:7px;color:var(--tl-art);background:radial-gradient(ellipse at 75% 22%,var(--tl-light) 0 13%,transparent 37%),linear-gradient(150deg,var(--tl-sky),var(--tl-ground));pointer-events:none}
+.timeline-gallery .timeline-event .timeline-context{font:600 .68rem/1.35 system-ui!important;color:var(--tl-text)!important;opacity:.85;margin-top:auto;padding-top:3px;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event time,.timeline-gallery .timeline-event .when,.timeline-gallery .timeline-event .age,.timeline-gallery .timeline-event .year,.timeline-gallery .timeline-event .stamp,.timeline-gallery .timeline-event .stop-date,.timeline-gallery .timeline-event .num,.timeline-gallery .timeline-event .number{font-size:.72rem!important;line-height:1.35!important;min-width:0!important;margin:0!important;padding:0!important;color:var(--tl-text)!important;opacity:.85}
+.timeline-gallery .timeline-event b,.timeline-gallery .timeline-event .name,.timeline-gallery .timeline-event .label,.timeline-gallery .timeline-event .short,.timeline-gallery .timeline-event .stop-name{font-size:.85rem!important;line-height:1.35!important;font-weight:800!important;margin:0!important;min-height:0!important;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event small{font-size:.7rem!important;color:var(--tl-text)!important;margin:0!important}
+.timeline-gallery:not(.timeline-space):not(.timeline-inventions):not(.timeline-astrology):not(.timeline-zodiac) .timeline-event:not(:last-child)::before{content:""!important;display:block!important;position:absolute!important;top:auto!important;bottom:-12px!important;left:50%!important;width:calc(100% + 14px)!important;height:2px!important;border:0!important;background:var(--tl-edge)!important;z-index:1}
+@media(max-width:600px){.timeline-toolbar{align-items:flex-start;gap:8px}.timeline-toolbar h2{font-size:1rem}.timeline-toolbar p{font-size:.75rem}.timeline-gallery .timeline-event{flex-basis:138px!important}.timeline-gallery .timeline-event .timeline-thumb{height:76px!important}}
+@media(prefers-reduced-motion:reduce){.timeline-gallery,.timeline-gallery *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+:root{--tl-sky:#e8c79d;--tl-ground:#a97c57;--tl-art:#233a50;--tl-light:#fff0bb;--tl-card:#172c41;--tl-text:#f2f6fa;--tl-edge:#67849d;--tl-selected:#f2ce85;--tl-focus:#f7df9c}
+.masthead{min-height:0!important;padding:14px!important;margin-bottom:12px!important}.masthead h1{font-size:clamp(1.8rem,3.8vw,3rem)!important;line-height:1.12!important}.masthead p{margin:7px 0!important;line-height:1.5!important}.timeline-heading{display:none!important}.masthead .stamp{display:none}.panorama{min-height:0!important}.art-side{min-height:250px!important}.artwork{max-height:300px}.progress-area{margin:6px 0 18px!important}.timeline-world .timeline-thumb{height:110px!important}
 </style>
 </head>
 <body>
@@ -74,7 +100,7 @@ button{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid #f8dc
     </article>
   </section>
   <div class="timeline-heading"><h2>Escolha um momento da história</h2><p>Use as setas do teclado na faixa para percorrer os marcos.</p></div>
-  <nav class="track" id="track" aria-label="Marcos históricos em ordem cronológica"></nav>
+  <nav class="track timeline-gallery timeline-world" id="track" aria-label="Marcos históricos em ordem cronológica"></nav>
   <div class="progress-area"><span id="progress-label">1 de 12 marcos explorados</span><div class="meter" role="progressbar" aria-label="Marcos explorados" aria-valuemin="0" aria-valuemax="12" aria-valuenow="1" id="meter"><div class="meter-fill" id="meter-fill"></div></div><button type="button" class="reset" id="reset">Recomeçar exploração</button></div>
   <section class="review" aria-labelledby="review-title">
     <h2 id="review-title">Teste suas conexões</h2>
@@ -86,6 +112,75 @@ button{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid #f8dc
 </main>
 <script>
 "use strict";
+
+function decorate(button,item,symbolId,context,index){
+    const ns="http://www.w3.org/2000/svg";
+    const symbol=document.getElementById(symbolId);
+    if(!symbol){throw new Error("Missing timeline artwork: "+symbolId);}
+    const thumb=document.createElementNS(ns,"svg");
+    thumb.setAttribute("viewBox",symbol.getAttribute("viewBox")||"0 0 420 300");
+    thumb.setAttribute("aria-hidden","true");thumb.setAttribute("focusable","false");
+    thumb.classList.add("timeline-thumb");
+    const use=document.createElementNS(ns,"use");
+    use.setAttribute("href","#"+symbolId);thumb.append(use);
+    button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
+    button.prepend(thumb);
+    if(context){
+        const meta=document.createElement("span");meta.className="timeline-context";
+        meta.textContent=context;button.append(meta);
+    }
+}
+function centerTimeline(host,card,behavior){
+    const frame=host.getBoundingClientRect(),target=card.getBoundingClientRect();
+    host.scrollTo({left:Math.max(0,host.scrollLeft+target.left-frame.left-(host.clientWidth-target.width)/2),top:Math.max(0,host.scrollTop+target.top-frame.top-(host.clientHeight-target.height)/2),behavior});
+}
+function setupGallery(id,label,note,vertical){
+    const host=document.getElementById(id),toolbar=document.createElement("div");
+    toolbar.className="timeline-toolbar";
+    const text=document.createElement("div"),heading=document.createElement("h2"),hint=document.createElement("p");
+    heading.textContent=label;hint.textContent=note;text.append(heading,hint);toolbar.append(text);
+    if(id!=="sign-list"){
+        const controls=document.createElement("div");controls.className="timeline-arrows";
+        for(const direction of [-1,1]){
+            const button=document.createElement("button");button.type="button";
+            button.textContent=vertical?(direction<0?"↑":"↓"):(direction<0?"←":"→");
+            button.setAttribute("aria-label",direction<0?"Ver marcos anteriores":"Ver próximos marcos");button.setAttribute("aria-controls",id);
+            button.addEventListener("click",()=>{
+                const distance=Math.max(100,(vertical?host.clientHeight:host.clientWidth)*.8);
+                const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+                host.scrollBy(vertical?{top:direction*distance,behavior}:{left:direction*distance,behavior});
+            });
+            controls.append(button);
+        }
+        toolbar.append(controls);
+        let drag=null,suppress=false;
+        host.addEventListener("pointerdown",e=>{
+            if(e.pointerType!=="mouse"||e.button!==0){return;}
+            suppress=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:host.scrollLeft,top:host.scrollTop,moved:false};
+        });
+        host.addEventListener("pointermove",e=>{
+            if(!drag||drag.id!==e.pointerId||!(e.buttons&1)){return;}
+            const delta=vertical?e.clientY-drag.y:e.clientX-drag.x;
+            if(!drag.moved&&Math.abs(delta)<7){return;}
+            if(!drag.moved){drag.moved=true;host.setPointerCapture(e.pointerId);host.classList.add("timeline-dragging");}
+            if(vertical){host.scrollTop=drag.top-delta;}else{host.scrollLeft=drag.left-delta;}
+            e.preventDefault();
+        });
+        const finish=e=>{
+            if(!drag||drag.id!==e.pointerId){return;}
+            suppress=drag.moved;drag=null;host.classList.remove("timeline-dragging");
+            if(host.hasPointerCapture(e.pointerId)){host.releasePointerCapture(e.pointerId);}
+        };
+        host.addEventListener("pointerup",finish);host.addEventListener("pointercancel",finish);host.addEventListener("lostpointercapture",finish);
+        host.addEventListener("click",e=>{if(suppress&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();suppress=false;}},true);
+    }
+    host.parentNode.insertBefore(toolbar,host);
+}
+function moveBefore(target,selectors){
+    const detail=document.querySelector(target);
+    for(const selector of selectors){detail.parentNode.insertBefore(document.querySelector(selector),detail);}
+}
+
 const milestones = [{"date":"c. 3500 a.C.","sort":-3500,"region":"Ásia Ocidental","short":"Primeiras cidades","title":"As cidades transformam a vida coletiva","subtitle":"Mesopotâmia, entre os rios Tigre e Eufrates","summary":"Centros urbanos como Uruk reuniram agricultura, especialização do trabalho, circulação de bens e estruturas de governo. A urbanização surgiu em ritmos diferentes em outras regiões, e não a partir de uma única cidade que inventou tudo.","impact":"Viver em cidades ampliou a coordenação de obras, trocas e decisões, mas também trouxe disputas por recursos e desigualdades.","nuance":"Data aproximada: não há um único ano de nascimento das cidades. A organização urbana tem histórias independentes pelo planeta.","art":"cities","color":"#79E6DC"},{"date":"c. 2600 a.C.","sort":-2600,"region":"Sul da Ásia","short":"Vale do Indo","title":"O planejamento urbano no Vale do Indo","subtitle":"Harappa e Mohenjo-daro","summary":"Grandes centros da civilização do Indo apresentavam traçados planejados, redes de drenagem e complexas formas de produção e troca. Sua escrita ainda não foi decifrada de modo consensual.","impact":"Essas cidades mostram como infraestrutura e gestão da água já eram desafios centrais da vida urbana muito antes das metrópoles atuais.","nuance":"Não confunda a escrita do Indo com textos já traduzidos: várias interpretações sobre sua organização política continuam em debate.","art":"indus","color":"#FFC98B"},{"date":"221 a.C.","sort":-221,"region":"Leste Asiático","short":"China Qin","title":"A dinastia Qin unifica reinos","subtitle":"Formação do primeiro império Qin","summary":"Após o período dos Reinos Combatentes, Qin Shi Huang consolidou a unificação política de grandes territórios chineses. A padronização de medidas, escrita e administração teve efeitos duradouros.","impact":"A reorganização do território e da administração influenciou instituições imperiais posteriores, embora o governo Qin tenha durado pouco.","nuance":"Unificação política não significou uniformidade cultural, nem ausência de violência e resistência.","art":"qin","color":"#FFB3C7"},{"date":"622 d.C.","sort":622,"region":"Península Arábica","short":"Hégira","title":"A Hégira marca uma nova era","subtitle":"Migração de Maomé de Meca para Medina","summary":"A Hégira, em 622, tornou-se o ponto de referência do calendário islâmico. Nas décadas seguintes, sociedades sob diferentes governos islâmicos desenvolveram importantes redes de intercâmbio cultural, econômico e intelectual.","impact":"Calendários também expressam referências históricas e culturais: a contagem dos anos depende de convenções compartilhadas.","nuance":"O calendário islâmico é lunar; suas datas não correspondem de forma fixa às datas do calendário gregoriano.","art":"hegira","color":"#B4B9FF"},{"date":"c. 1235 d.C.","sort":1235,"region":"África Ocidental","short":"Império do Mali","title":"O Império do Mali ganha força","subtitle":"Rotas comerciais e centros de aprendizagem","summary":"A tradição histórica situa a ascensão de Sundiata Keita no século XIII. O Império do Mali consolidou redes de comércio transaariano, enquanto cidades como Tombuctu se tornaram centros importantes de estudo em períodos posteriores.","impact":"Ouro, sal, livros e ideias circularam em redes africanas e intercontinentais, contrariando a ideia de uma África isolada da história mundial.","nuance":"As datas iniciais do império e alguns episódios da vida de Sundiata variam conforme fontes orais e registros escritos.","art":"mali","color":"#F6D97D"},{"date":"c. 1450 d.C.","sort":1450,"region":"Europa / Ásia","short":"Tipos móveis","title":"Impressão e circulação de ideias","subtitle":"Expansão da imprensa de Gutenberg na Europa","summary":"Na Europa, as técnicas de Gutenberg ampliaram a produção de livros impressos com tipos móveis metálicos. A impressão e os tipos móveis tinham antecedentes importantes na China e na Coreia, que não devem ser apagados dessa história.","impact":"A multiplicação de exemplares favoreceu a circulação de debates e conhecimentos, embora acesso à leitura e poder editorial continuassem desiguais.","nuance":"A data é aproximada e se refere à expansão europeia, não à invenção mundial da impressão.","art":"printing","color":"#A8E9A0"},{"date":"1492 d.C.","sort":1492,"region":"Atlântico / Américas","short":"Atlântico","title":"Travessias atlânticas mudam o planeta","subtitle":"Conquistas, contatos e colonização","summary":"A viagem de Colombo em 1492 integra o avanço europeu pelo Atlântico. Povos indígenas já habitavam as Américas havia milênios; os contatos que se seguiram envolveram intercâmbio biológico e cultural, conquistas, escravização e epidemias.","impact":"As conexões atlânticas reconfiguraram populações, economias e ecossistemas em vários continentes, com efeitos profundamente desiguais.","nuance":"1492 não representa a 'descoberta' de terras vazias. O marco é usado para examinar processos globais e seus custos humanos.","art":"atlantic","color":"#89C6FF"},{"date":"c. 1760 d.C.","sort":1760,"region":"Reino Unido / Mundo","short":"Indústria","title":"Produção mecanizada ganha escala","subtitle":"Primeira Revolução Industrial","summary":"A industrialização britânica acelerou a mecanização de setores como o têxtil, com uso crescente do carvão e da máquina a vapor. O processo se espalhou em tempos e condições diferentes pelo mundo.","impact":"Mudaram as relações de trabalho, as cidades e o consumo de energia, enquanto aumentaram a poluição e diversas formas de exploração laboral.","nuance":"Revolução Industrial é um processo prolongado, não um evento iniciado universalmente em um único ano.","art":"industry","color":"#FFAD89"},{"date":"1804 d.C.","sort":1804,"region":"Caribe","short":"Haiti","title":"O Haiti conquista a independência","subtitle":"Revolução e ruptura com a escravidão colonial","summary":"Em 1804, após uma revolução liderada por pessoas escravizadas e libertas, o Haiti declarou independência da França. Foi um acontecimento central na história do abolicionismo e das lutas anticoloniais.","impact":"A revolução desafiou diretamente o sistema escravista atlântico e transformou debates sobre liberdade e cidadania.","nuance":"A independência não encerrou os desafios: isolamento diplomático, pressões externas e obrigações financeiras marcaram o país.","art":"haiti","color":"#FF9BB5"},{"date":"1945 d.C.","sort":1945,"region":"Mundo","short":"ONU","title":"Guerra mundial termina; ONU é fundada","subtitle":"Reconstrução e cooperação internacional","summary":"A Segunda Guerra Mundial terminou em 1945. No mesmo ano, entrou em vigor a Carta das Nações Unidas, criada com o objetivo de fortalecer a cooperação e a paz internacional após uma catástrofe global.","impact":"O período reorganizou relações entre Estados e impulsionou debates sobre direitos humanos, descolonização e ordem internacional.","nuance":"A fundação da ONU não eliminou guerras, conflitos ou desigualdades entre os países.","art":"un","color":"#8CD8F5"},{"date":"1969 d.C.","sort":1969,"region":"Lua","short":"Chegada à Lua","title":"Pessoas caminham na superfície lunar","subtitle":"Missão Apollo 11","summary":"Em julho de 1969, Neil Armstrong e Buzz Aldrin caminharam na Lua, enquanto Michael Collins permaneceu em órbita lunar. A missão envolveu décadas de pesquisa e grandes equipes de engenharia.","impact":"A exploração espacial mobilizou ciência, tecnologia, comunicação e imaginação coletiva durante a corrida espacial.","nuance":"O feito foi resultado de trabalho coletivo e ocorreu no contexto de disputa geopolítica da Guerra Fria.","art":"moon","color":"#D2BAFF"},{"date":"1991 d.C.","sort":1991,"region":"Redes globais","short":"World Wide Web","title":"A Web começa a se abrir ao mundo","subtitle":"Documentos conectados por hiperlinks","summary":"Tim Berners-Lee propôs a Web em 1989 no CERN, e a tecnologia passou a ser disponibilizada publicamente em 1991. Ela funciona sobre a internet, que já existia antes da Web.","impact":"Páginas ligadas por hiperlinks transformaram publicação, pesquisa, comércio e circulação de informações em escala global.","nuance":"Internet e Web não são sinônimos. O acesso foi desigual e a expansão trouxe novos desafios de privacidade e desinformação.","art":"web","color":"#8BE9C1"}];
 const checks = [
  {question:"Qual evento ocorreu primeiro?",options:["Independência do Haiti","Unificação Qin","Fundação da ONU"],answer:1,why:"A unificação Qin ocorreu em 221 a.C.; Haiti em 1804 e ONU em 1945."},
@@ -111,6 +206,7 @@ const nodes = milestones.map((item,index)=>{
     if(e.key==="End")target=milestones.length-1;
     if(target!==null){e.preventDefault();select(target);nodes[target].focus();}
   });
+  decorate(button,item,"art-"+item.art,item.region,index);
   track.append(button);
   return button;
 });
@@ -140,7 +236,7 @@ function select(index){
   byId("meter").setAttribute("aria-valuenow",String(state.visited.size));
   byId("meter-fill").style.width=(state.visited.size*100/milestones.length)+"%";
   byId("announcement").textContent="Marco "+(index+1)+" de "+milestones.length+": "+item.date+", "+item.title;
-  track.scrollTo({left:Math.max(0,nodes[index].offsetLeft-track.offsetLeft-track.clientWidth/2+nodes[index].clientWidth/2),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  centerTimeline(track,nodes[index],window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth");
 }
 byId("previous").addEventListener("click",()=>select(state.current-1));
 byId("next").addEventListener("click",()=>select(state.current+1));
@@ -174,6 +270,9 @@ function showChecks(){
   });
 }
 showChecks();select(0);
+
+moveBefore(".panorama",[".timeline-heading","#track",".progress-area"]);
+setupGallery("track","Panorama histórico","Marcos em ordem cronológica, sem escala proporcional; compare regiões e acontecimentos.",false);
 </script>
 </body>
 </html>

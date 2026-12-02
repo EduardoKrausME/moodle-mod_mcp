@@ -73,6 +73,32 @@ header p:last-child{line-height:1.6;max-width:660px;color:#536477;margin:13px 0 
 @media(max-width:850px){header{align-items:start;flex-direction:column}.stage{grid-template-columns:1fr}.art{min-height:300px;border-right:0;border-bottom:1px solid #44536e}.diagram{min-height:185px}.craft{height:205px}.questions{grid-template-columns:1fr}}
 @media(max-width:500px){.shell{padding:13px}.panel{border-radius:13px}.art{min-height:215px;padding:17px}.diagram{min-height:125px}.craft{height:145px}.content{padding:19px}.content h2{font-size:1.8rem}.stop{flex-basis:140px}.actions button{padding:10px 12px}.panelbar{padding:11px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.track{scroll-snap-type:none}}
+
+html,body{min-width:0}
+.timeline-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 12px}
+.timeline-toolbar h2{font:800 1.1rem/1.3 system-ui;margin:0 0 4px!important;color:inherit!important}
+.timeline-toolbar p{font:.8rem/1.5 system-ui;margin:0!important;color:inherit!important;max-width:70ch}
+.timeline-arrows{display:flex;gap:7px;flex:none}.timeline-arrows button{width:44px;height:44px;border:1px solid currentColor;border-radius:50%;font:700 1.25rem system-ui;background:transparent;color:inherit;cursor:pointer}
+.timeline-gallery{display:flex!important;position:relative;align-items:stretch!important;gap:14px!important;min-width:0;max-width:100%;max-height:none!important;overflow:auto hidden!important;padding:8px 5px 28px!important;scroll-snap-type:none!important;scrollbar-width:thin;overscroll-behavior-x:contain;isolation:isolate}
+.timeline-gallery::before{display:none!important}
+.timeline-dragging,.timeline-dragging *{cursor:grabbing!important;user-select:none}
+.timeline-gallery .timeline-event{position:relative;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:flex-start!important;gap:5px!important;flex:0 0 clamp(145px,16vw,190px)!important;width:auto!important;min-width:0!important;max-width:none!important;min-height:0!important;margin:0!important;padding:8px!important;text-align:left;background:var(--tl-card)!important;color:var(--tl-text)!important;border:1px solid var(--tl-edge)!important;border-radius:12px!important;box-shadow:none!important;scroll-snap-align:none!important;overflow:visible!important;white-space:normal}
+.timeline-gallery .timeline-event:before{content:none!important}
+.timeline-gallery .timeline-event:after{content:""!important;display:block!important;position:absolute!important;left:50%!important;top:auto!important;bottom:-17px!important;width:10px!important;height:10px!important;border:2px solid var(--tl-edge)!important;border-radius:50%!important;background:var(--tl-card)!important;transform:translateX(-50%);z-index:2}
+.timeline-gallery .timeline-event[aria-current="true"]{border-color:var(--tl-selected)!important;box-shadow:inset 0 0 0 2px var(--tl-selected)!important}
+.timeline-gallery .timeline-event[aria-current="true"]:after{background:var(--tl-selected)!important;border-color:var(--tl-selected)!important}
+.timeline-gallery .timeline-event:focus-visible{outline:3px solid var(--tl-focus)!important;outline-offset:2px!important;z-index:3}
+.timeline-gallery .timeline-event:hover{border-color:var(--tl-selected)!important}
+.timeline-gallery .timeline-event .timeline-thumb{display:block!important;flex:none;width:100%!important;height:90px!important;max-width:none!important;max-height:none!important;overflow:hidden;border-radius:7px;color:var(--tl-art);background:radial-gradient(ellipse at 75% 22%,var(--tl-light) 0 13%,transparent 37%),linear-gradient(150deg,var(--tl-sky),var(--tl-ground));pointer-events:none}
+.timeline-gallery .timeline-event .timeline-context{font:600 .68rem/1.35 system-ui!important;color:var(--tl-text)!important;opacity:.85;margin-top:auto;padding-top:3px;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event time,.timeline-gallery .timeline-event .when,.timeline-gallery .timeline-event .age,.timeline-gallery .timeline-event .year,.timeline-gallery .timeline-event .stamp,.timeline-gallery .timeline-event .stop-date,.timeline-gallery .timeline-event .num,.timeline-gallery .timeline-event .number{font-size:.72rem!important;line-height:1.35!important;min-width:0!important;margin:0!important;padding:0!important;color:var(--tl-text)!important;opacity:.85}
+.timeline-gallery .timeline-event b,.timeline-gallery .timeline-event .name,.timeline-gallery .timeline-event .label,.timeline-gallery .timeline-event .short,.timeline-gallery .timeline-event .stop-name{font-size:.85rem!important;line-height:1.35!important;font-weight:800!important;margin:0!important;min-height:0!important;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event small{font-size:.7rem!important;color:var(--tl-text)!important;margin:0!important}
+.timeline-gallery:not(.timeline-space):not(.timeline-inventions):not(.timeline-astrology):not(.timeline-zodiac) .timeline-event:not(:last-child)::before{content:""!important;display:block!important;position:absolute!important;top:auto!important;bottom:-12px!important;left:50%!important;width:calc(100% + 14px)!important;height:2px!important;border:0!important;background:var(--tl-edge)!important;z-index:1}
+@media(max-width:600px){.timeline-toolbar{align-items:flex-start;gap:8px}.timeline-toolbar h2{font-size:1rem}.timeline-toolbar p{font-size:.75rem}.timeline-gallery .timeline-event{flex-basis:138px!important}.timeline-gallery .timeline-event .timeline-thumb{height:76px!important}}
+@media(prefers-reduced-motion:reduce){.timeline-gallery,.timeline-gallery *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+:root{--tl-sky:#203d64;--tl-ground:#52749d;--tl-art:#d5f0ff;--tl-light:#88b4e4;--tl-card:#172c41;--tl-text:#f2f6fa;--tl-edge:#67849d;--tl-selected:#f2ce85;--tl-focus:#f7df9c}
+main > header{min-height:0!important;padding:14px!important;margin-bottom:12px!important}main > header h1{font-size:clamp(1.8rem,3.8vw,3rem)!important;line-height:1.12!important}main > header p{margin:7px 0!important;line-height:1.5!important}.heading2{display:none!important}.track-wrap{background:#12243b!important;color:#edf6ff!important;border-color:#506b86!important;padding:12px!important}.track-wrap::before{display:none!important}.timeline-space{display:grid!important;grid-template-rows:repeat(3,minmax(120px,auto));grid-auto-columns:154px;gap:8px!important;padding:8px 4px!important;background:repeating-linear-gradient(0deg,#172f48 0,#172f48 31%,#32485f 32%,#12243b 33%,#12243b 100%)}.timeline-space .timeline-event{width:154px!important;max-width:154px!important;padding:6px!important;min-height:120px!important}.timeline-space .timeline-event .timeline-thumb{height:44px!important}.timeline-space .timeline-event:after{display:none!important}.timeline-space [data-lane=ussr]{grid-row:1;border-left:5px solid #f29c9c!important}.timeline-space [data-lane=usa]{grid-row:2;border-left:5px solid #83c9ff!important}.timeline-space [data-lane=other]{grid-row:3;border-left:5px solid #c6b0f9!important}.timeline-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0;font-size:.8rem;font-weight:700}.timeline-legend span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:var(--lane-color)}.panelbar{display:none!important}.stage .art{min-height:250px!important}
 </style>
 </head>
 <body>
@@ -112,13 +138,82 @@ header p:last-child{line-height:1.6;max-width:660px;color:#536477;margin:13px 0 
 </section>
 <div class="heading2"><h2>Rota de missões</h2><p>Escolha uma categoria e selecione os marcos. Use as setas, Home e End do teclado na faixa.</p></div>
 <div class="filters" id="filters" role="group" aria-label="Filtrar a linha do tempo"></div>
-<nav class="track-wrap" aria-label="Missões em ordem cronológica"><div class="track" id="track"></div></nav>
+<nav class="track-wrap" aria-label="Missões em ordem cronológica"><div class="track timeline-gallery timeline-space" id="track"></div></nav>
 <div class="progress"><span id="progress-text">1 de 14 marcos visitados</span><div class="bar" id="progress-bar" role="progressbar" aria-label="Marcos explorados" aria-valuemin="0" aria-valuemax="14" aria-valuenow="1"><div id="progress-fill"></div></div><button type="button" id="reset" class="reset">Reiniciar exploração</button></div>
 <section class="quiz" aria-labelledby="quiz-title"><h2 id="quiz-title">Sala de briefing · teste seus conhecimentos</h2><p>Responda três perguntas com feedback. A avaliação é formativa e não gera nota oficial.</p><div class="questions" id="questions"></div><p class="fineprint">Recorte didático de missões, não uma lista completa. Datas e feitos têm contextos históricos específicos; os desenhos são esquemáticos. O progresso e as respostas existem somente na memória desta página, sem gravação no Moodle.</p></section>
 <p id="live" class="sr-only" aria-live="polite" aria-atomic="true"></p>
 </main>
 <script>
 "use strict";
+
+function decorate(button,item,symbolId,context,index){
+    const ns="http://www.w3.org/2000/svg";
+    const symbol=document.getElementById(symbolId);
+    if(!symbol){throw new Error("Missing timeline artwork: "+symbolId);}
+    const thumb=document.createElementNS(ns,"svg");
+    thumb.setAttribute("viewBox",symbol.getAttribute("viewBox")||"0 0 420 300");
+    thumb.setAttribute("aria-hidden","true");thumb.setAttribute("focusable","false");
+    thumb.classList.add("timeline-thumb");
+    const use=document.createElementNS(ns,"use");
+    use.setAttribute("href","#"+symbolId);thumb.append(use);
+    button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
+    button.prepend(thumb);
+    if(context){
+        const meta=document.createElement("span");meta.className="timeline-context";
+        meta.textContent=context;button.append(meta);
+    }
+}
+function centerTimeline(host,card,behavior){
+    const frame=host.getBoundingClientRect(),target=card.getBoundingClientRect();
+    host.scrollTo({left:Math.max(0,host.scrollLeft+target.left-frame.left-(host.clientWidth-target.width)/2),top:Math.max(0,host.scrollTop+target.top-frame.top-(host.clientHeight-target.height)/2),behavior});
+}
+function setupGallery(id,label,note,vertical){
+    const host=document.getElementById(id),toolbar=document.createElement("div");
+    toolbar.className="timeline-toolbar";
+    const text=document.createElement("div"),heading=document.createElement("h2"),hint=document.createElement("p");
+    heading.textContent=label;hint.textContent=note;text.append(heading,hint);toolbar.append(text);
+    if(id!=="sign-list"){
+        const controls=document.createElement("div");controls.className="timeline-arrows";
+        for(const direction of [-1,1]){
+            const button=document.createElement("button");button.type="button";
+            button.textContent=vertical?(direction<0?"↑":"↓"):(direction<0?"←":"→");
+            button.setAttribute("aria-label",direction<0?"Ver marcos anteriores":"Ver próximos marcos");button.setAttribute("aria-controls",id);
+            button.addEventListener("click",()=>{
+                const distance=Math.max(100,(vertical?host.clientHeight:host.clientWidth)*.8);
+                const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+                host.scrollBy(vertical?{top:direction*distance,behavior}:{left:direction*distance,behavior});
+            });
+            controls.append(button);
+        }
+        toolbar.append(controls);
+        let drag=null,suppress=false;
+        host.addEventListener("pointerdown",e=>{
+            if(e.pointerType!=="mouse"||e.button!==0){return;}
+            suppress=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:host.scrollLeft,top:host.scrollTop,moved:false};
+        });
+        host.addEventListener("pointermove",e=>{
+            if(!drag||drag.id!==e.pointerId||!(e.buttons&1)){return;}
+            const delta=vertical?e.clientY-drag.y:e.clientX-drag.x;
+            if(!drag.moved&&Math.abs(delta)<7){return;}
+            if(!drag.moved){drag.moved=true;host.setPointerCapture(e.pointerId);host.classList.add("timeline-dragging");}
+            if(vertical){host.scrollTop=drag.top-delta;}else{host.scrollLeft=drag.left-delta;}
+            e.preventDefault();
+        });
+        const finish=e=>{
+            if(!drag||drag.id!==e.pointerId){return;}
+            suppress=drag.moved;drag=null;host.classList.remove("timeline-dragging");
+            if(host.hasPointerCapture(e.pointerId)){host.releasePointerCapture(e.pointerId);}
+        };
+        host.addEventListener("pointerup",finish);host.addEventListener("pointercancel",finish);host.addEventListener("lostpointercapture",finish);
+        host.addEventListener("click",e=>{if(suppress&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();suppress=false;}},true);
+    }
+    host.parentNode.insertBefore(toolbar,host);
+}
+function moveBefore(target,selectors){
+    const detail=document.querySelector(target);
+    for(const selector of selectors){detail.parentNode.insertBefore(document.querySelector(selector),detail);}
+}
+
 const missions = [{"id":"sputnik","year":1957,"date":"04 out 1957","name":"Sputnik 1","group":"pioneiros","origin":"URSS","kind":"Satélite","title":"Primeiro satélite artificial em órbita","summary":"O Sputnik 1 transmitia sinais de rádio enquanto orbitava a Terra, marcando a entrada da humanidade na era espacial.","impact":"Seu lançamento intensificou a disputa científica e tecnológica entre potências e demonstrou a viabilidade de satélites artificiais.","caveat":"Não tinha câmeras nem tripulantes.","color":"#ffc467"},{"id":"vostok","year":1961,"date":"12 abr 1961","name":"Vostok 1","group":"pioneiros","origin":"URSS","kind":"Voo humano","title":"O primeiro humano alcança o espaço","summary":"Yuri Gagarin realizou uma volta orbital da Terra em um voo de cerca de 108 minutos.","impact":"A missão comprovou a possibilidade de seres humanos viajarem em órbita.","caveat":"Gagarin ejetou da cápsula antes de aterrissar, conforme o plano da missão.","color":"#fba58a"},{"id":"tereshkova","year":1963,"date":"16 jun 1963","name":"Vostok 6","group":"pioneiros","origin":"URSS","kind":"Voo humano","title":"Valentina Tereshkova viaja ao espaço","summary":"Tereshkova tornou-se a primeira mulher no espaço e permaneceu quase três dias em órbita.","impact":"Sua missão foi um marco de representação, embora barreiras para mulheres nos programas espaciais persistissem.","caveat":"Foi a primeira mulher no espaço, não a primeira pessoa.","color":"#e1a8f9"},{"id":"apollo","year":1969,"date":"20 jul 1969","name":"Apollo 11","group":"pioneiros","origin":"EUA","kind":"Missão lunar","title":"O primeiro pouso humano na Lua","summary":"Neil Armstrong e Buzz Aldrin caminharam na Lua; Michael Collins permaneceu em órbita lunar no módulo de comando.","impact":"A missão consolidou capacidades de engenharia, computação, comunicação e navegação em plena Guerra Fria.","caveat":"A Apollo 11 envolveu três astronautas e milhares de profissionais em terra.","color":"#ffe18c"},{"id":"salyut","year":1971,"date":"19 abr 1971","name":"Salyut 1","group":"orbita","origin":"URSS","kind":"Estação orbital","title":"A primeira estação espacial é lançada","summary":"A Salyut 1 foi construída para permitir permanências humanas prolongadas em órbita terrestre.","impact":"A experiência com estações abriu caminho para pesquisas em microgravidade e sistemas de suporte à vida.","caveat":"A tripulação da Soyuz 11, que ocupou a estação, morreu no retorno à Terra.","color":"#a6efca"},{"id":"voyager","year":1977,"date":"ago–set 1977","name":"Voyager 1 e 2","group":"sondas","origin":"EUA","kind":"Sondas","title":"Sondas exploram o Sistema Solar externo","summary":"A Voyager 2 foi lançada em agosto, seguida pela Voyager 1 em setembro, para investigar planetas gigantes e suas luas.","impact":"Os dados transformaram o conhecimento sobre Júpiter, Saturno e, com a Voyager 2, Urano e Netuno.","caveat":"A Voyager 2 foi lançada antes da Voyager 1.","color":"#a2cdff"},{"id":"shuttle","year":1981,"date":"12 abr 1981","name":"STS-1 Columbia","group":"orbita","origin":"EUA","kind":"Ônibus espacial","title":"Começam os voos orbitais do ônibus espacial","summary":"John Young e Robert Crippen realizaram o primeiro voo orbital do ônibus espacial Columbia.","impact":"O orbitador reutilizável viabilizou missões sucessivas, lançamentos e construção de estruturas orbitais.","caveat":"Nem todas as partes do sistema eram reutilizáveis.","color":"#ffb39b"},{"id":"hubble","year":1990,"date":"24 abr 1990","name":"Hubble","group":"observatorios","origin":"NASA / ESA","kind":"Telescópio","title":"O Hubble observa acima da atmosfera","summary":"O telescópio Hubble entrou em órbita terrestre em 1990 e recebeu reparos após a descoberta de um problema óptico.","impact":"Suas observações transformaram estudos sobre galáxias, estrelas e expansão cósmica.","caveat":"O Hubble não foi o primeiro telescópio espacial.","color":"#b3bdf5"},{"id":"iss","year":1998,"date":"nov–dez 1998","name":"ISS","group":"orbita","origin":"Parceria internacional","kind":"Estação orbital","title":"Começa a montagem da ISS","summary":"Zarya e Unity foram os primeiros módulos conectados da Estação Espacial Internacional em 1998.","impact":"A ISS se tornou uma plataforma de pesquisa e cooperação entre agências de vários países.","caveat":"A presença humana contínua só começou em novembro de 2000.","color":"#85e6cb"},{"id":"rovers","year":2004,"date":"jan 2004","name":"Spirit e Opportunity","group":"sondas","origin":"EUA","kind":"Rovers","title":"Robôs investigam o solo de Marte","summary":"Spirit e Opportunity pousaram em Marte e examinaram geologia e vestígios de ambientes antigos associados à água.","impact":"Os rovers ampliaram a investigação científica móvel na superfície marciana.","caveat":"Não foram os primeiros rovers em Marte: Sojourner chegou em 1997.","color":"#ffb180"},{"id":"rosetta","year":2014,"date":"12 nov 2014","name":"Rosetta / Philae","group":"sondas","origin":"ESA","kind":"Cometa","title":"Uma sonda alcança a superfície de um cometa","summary":"Philae foi liberado pela Rosetta e tocou o cometa 67P/Churyumov-Gerasimenko em 2014.","impact":"A missão trouxe dados sobre materiais preservados desde fases antigas do Sistema Solar.","caveat":"Philae quicou e ficou em uma posição desfavorável após o contato.","color":"#cbb6f7"},{"id":"webb","year":2021,"date":"25 dez 2021","name":"James Webb","group":"observatorios","origin":"NASA / ESA / CSA","kind":"Telescópio","title":"O James Webb parte para o espaço","summary":"Lançado em 2021, o telescópio James Webb começou observações científicas divulgadas em 2022, sobretudo no infravermelho.","impact":"Ajuda a estudar galáxias distantes, formação estelar e atmosferas de exoplanetas.","caveat":"Opera perto de Sol–Terra L2, e não em órbita lunar.","color":"#ffdb86"},{"id":"artemis","year":2022,"date":"nov–dez 2022","name":"Artemis I","group":"sondas","origin":"EUA","kind":"Missão lunar","title":"Uma nave não tripulada contorna a Lua","summary":"A Artemis I testou a nave Orion sem astronautas, em uma viagem lunar com retorno à Terra.","impact":"O teste avaliou tecnologias de navegação, reentrada e recuperação para missões futuras.","caveat":"Não pousou na Lua nem levou tripulantes.","color":"#b6c4fa"},{"id":"chandrayaan","year":2023,"date":"23 ago 2023","name":"Chandrayaan-3","group":"sondas","origin":"Índia","kind":"Pouso lunar","title":"A Índia pousa na região polar sul lunar","summary":"A missão Chandrayaan-3, da ISRO, realizou um pouso controlado e liberou o rover Pragyan na superfície da Lua.","impact":"O feito ampliou o grupo de países capazes de realizar pousos lunares suaves.","caveat":"O pouso ocorreu na região polar sul, não exatamente no polo sul geográfico.","color":"#ffc398"}];
 const groups=[["all","Todas"],["pioneiros","Primeiros voos"],["orbita","Naves e estações"],["sondas","Sondas e pousos"],["observatorios","Observatórios"]];
 const checks=[
@@ -155,6 +250,7 @@ function renderTrack(){
    if(event.key==="End")target=list.length-1;
    if(target!==null){event.preventDefault();select(list[target].id);const btn=host.querySelectorAll(".stop")[target];if(btn)btn.focus();}
   });
+  decorate(b,m,"ship-"+m.id,m.origin,index); b.dataset.lane=m.origin==="URSS"?"ussr":m.origin==="EUA"?"usa":"other"; b.style.gridColumn=String(index+1);
   host.append(b);
  });
 }
@@ -171,7 +267,7 @@ function select(id){
  el("progress-fill").style.width=(100*state.seen.size/missions.length)+"%";
  renderTrack();
  const host=el("track"),target=host.querySelectorAll(".stop")[index];
- if(target)host.scrollTo({left:Math.max(0,target.offsetLeft-host.offsetLeft-host.clientWidth/2+target.clientWidth/2),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+ if(target)centerTimeline(host,target,window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth");
  el("live").textContent="Marco "+(missions.indexOf(m)+1)+" de "+missions.length+": "+m.year+", "+m.name;
 }
 function changeFilter(id){
@@ -206,6 +302,10 @@ el("reset").addEventListener("click",()=>{
  drawQuestions();renderFilters();select(missions[0].id);el("live").textContent="Exploração reiniciada.";
 });
 drawQuestions();renderFilters();select(missions[0].id);
+
+moveBefore(".panel",[".heading2","#filters",".track-wrap",".progress"]);
+setupGallery("track","Trajetórias da exploração espacial","Trilhas de URSS, EUA e outros programas ou parcerias; espaçamento ordinal, não proporcional.",false);
+{const legend=document.createElement("div");legend.className="timeline-legend";for(const [label,color] of [["URSS","#f29c9c"],["EUA","#83c9ff"],["Outros programas e parcerias","#c6b0f9"]]){const span=document.createElement("span");span.textContent=label;span.style.setProperty("--lane-color",color);legend.append(span);}const host=document.getElementById("track");host.parentNode.insertBefore(legend,host);}
 </script>
 </body>
 </html>

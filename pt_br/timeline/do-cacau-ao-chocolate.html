@@ -92,6 +92,33 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
 @media(max-width:920px){.workspace,.process-workspace{grid-template-columns:1fr}.timeline{display:flex;overflow-x:auto;overflow-y:hidden;max-height:none;scroll-snap-type:x proximity;padding-bottom:13px}.stop{flex:0 0 165px;scroll-snap-align:start}.steps{display:flex;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity}.step{flex:0 0 147px;scroll-snap-align:start}}
 @media(max-width:650px){.page{padding:12px}.hero{grid-template-columns:1fr;border-radius:14px}.hero svg{width:135px;height:100px}.hero h1{font-size:2.4rem}.mode-nav button{flex:1;padding:11px 10px}.story-intro,.story-details{padding:18px}.illustration{min-height:220px}.illustration svg{height:205px}.fact-grid,.lab-facts,.question-grid{grid-template-columns:1fr}.lab-body{padding:17px}.story-actions button,.lab-actions button{padding:11px 10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.steps,.timeline{scroll-snap-type:none}}
+
+html,body{min-width:0}
+.timeline-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 12px}
+.timeline-toolbar h2{font:800 1.1rem/1.3 system-ui;margin:0 0 4px!important;color:inherit!important}
+.timeline-toolbar p{font:.8rem/1.5 system-ui;margin:0!important;color:inherit!important;max-width:70ch}
+.timeline-arrows{display:flex;gap:7px;flex:none}.timeline-arrows button{width:44px;height:44px;border:1px solid currentColor;border-radius:50%;font:700 1.25rem system-ui;background:transparent;color:inherit;cursor:pointer}
+.timeline-gallery{display:flex!important;position:relative;align-items:stretch!important;gap:14px!important;min-width:0;max-width:100%;max-height:none!important;overflow:auto hidden!important;padding:8px 5px 28px!important;scroll-snap-type:none!important;scrollbar-width:thin;overscroll-behavior-x:contain;isolation:isolate}
+.timeline-gallery::before{display:none!important}
+.timeline-dragging,.timeline-dragging *{cursor:grabbing!important;user-select:none}
+.timeline-gallery .timeline-event{position:relative;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:flex-start!important;gap:5px!important;flex:0 0 clamp(145px,16vw,190px)!important;width:auto!important;min-width:0!important;max-width:none!important;min-height:0!important;margin:0!important;padding:8px!important;text-align:left;background:var(--tl-card)!important;color:var(--tl-text)!important;border:1px solid var(--tl-edge)!important;border-radius:12px!important;box-shadow:none!important;scroll-snap-align:none!important;overflow:visible!important;white-space:normal}
+.timeline-gallery .timeline-event:before{content:none!important}
+.timeline-gallery .timeline-event:after{content:""!important;display:block!important;position:absolute!important;left:50%!important;top:auto!important;bottom:-17px!important;width:10px!important;height:10px!important;border:2px solid var(--tl-edge)!important;border-radius:50%!important;background:var(--tl-card)!important;transform:translateX(-50%);z-index:2}
+.timeline-gallery .timeline-event[aria-current="true"]{border-color:var(--tl-selected)!important;box-shadow:inset 0 0 0 2px var(--tl-selected)!important}
+.timeline-gallery .timeline-event[aria-current="true"]:after{background:var(--tl-selected)!important;border-color:var(--tl-selected)!important}
+.timeline-gallery .timeline-event:focus-visible{outline:3px solid var(--tl-focus)!important;outline-offset:2px!important;z-index:3}
+.timeline-gallery .timeline-event:hover{border-color:var(--tl-selected)!important}
+.timeline-gallery .timeline-event .timeline-thumb{display:block!important;flex:none;width:100%!important;height:90px!important;max-width:none!important;max-height:none!important;overflow:hidden;border-radius:7px;color:var(--tl-art);background:radial-gradient(ellipse at 75% 22%,var(--tl-light) 0 13%,transparent 37%),linear-gradient(150deg,var(--tl-sky),var(--tl-ground));pointer-events:none}
+.timeline-gallery .timeline-event .timeline-context{font:600 .68rem/1.35 system-ui!important;color:var(--tl-text)!important;opacity:.85;margin-top:auto;padding-top:3px;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event time,.timeline-gallery .timeline-event .when,.timeline-gallery .timeline-event .age,.timeline-gallery .timeline-event .year,.timeline-gallery .timeline-event .stamp,.timeline-gallery .timeline-event .stop-date,.timeline-gallery .timeline-event .num,.timeline-gallery .timeline-event .number{font-size:.72rem!important;line-height:1.35!important;min-width:0!important;margin:0!important;padding:0!important;color:var(--tl-text)!important;opacity:.85}
+.timeline-gallery .timeline-event b,.timeline-gallery .timeline-event .name,.timeline-gallery .timeline-event .label,.timeline-gallery .timeline-event .short,.timeline-gallery .timeline-event .stop-name{font-size:.85rem!important;line-height:1.35!important;font-weight:800!important;margin:0!important;min-height:0!important;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event small{font-size:.7rem!important;color:var(--tl-text)!important;margin:0!important}
+.timeline-gallery:not(.timeline-space):not(.timeline-inventions):not(.timeline-astrology):not(.timeline-zodiac) .timeline-event:not(:last-child)::before{content:""!important;display:block!important;position:absolute!important;top:auto!important;bottom:-12px!important;left:50%!important;width:calc(100% + 14px)!important;height:2px!important;border:0!important;background:var(--tl-edge)!important;z-index:1}
+@media(max-width:600px){.timeline-toolbar{align-items:flex-start;gap:8px}.timeline-toolbar h2{font-size:1rem}.timeline-toolbar p{font-size:.75rem}.timeline-gallery .timeline-event{flex-basis:138px!important}.timeline-gallery .timeline-event .timeline-thumb{height:76px!important}}
+@media(prefers-reduced-motion:reduce){.timeline-gallery,.timeline-gallery *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+:root{--tl-sky:#efcfaa;--tl-ground:#bd8258;--tl-art:#613b2e;--tl-light:#fff3d8;--tl-card:#fffdf7;--tl-text:#263d40;--tl-edge:#a9b8af;--tl-selected:#236b58;--tl-focus:#115d87}
+.hero{min-height:0!important;padding:14px!important;margin-bottom:12px!important}.hero h1{font-size:clamp(1.8rem,3.8vw,3rem)!important;line-height:1.12!important}.hero p{margin:7px 0!important;line-height:1.5!important}
+.workspace,.process-workspace{display:block!important;min-width:0;overflow:visible!important}.workspace > aside,.process-workspace > aside{width:auto!important;border-right:0!important;margin:0 0 16px;padding:14px!important;min-width:0}.hero{min-height:0!important}.hero>svg{max-height:140px!important}.hero h1 br{display:none}.hero-seal{display:none!important}.illustration,.lab-art{min-height:0!important}.illustration svg,.lab-art svg{max-height:310px!important}.timeline-process .timeline-event:not(:last-child)::after,.timeline-flower .timeline-event:not(:last-child)::after{content:"→"!important;font:700 1.1rem system-ui!important;line-height:18px!important;width:20px!important;height:20px!important;bottom:-23px!important;border:0!important;border-radius:0!important;background:transparent!important;color:var(--tl-art)!important}
 </style>
 </head><body>
 <main class="page">
@@ -133,7 +160,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
 <section id="history-view" class="mode is-active" aria-label="Linha do tempo histórica">
  <div class="workspace"><aside class="timeline-sidebar"><h2>Arquivo do cacau</h2><p class="muted">Filtre uma época e escolha um marco. Use setas, Home e End para navegar na lista.</p>
  <div id="filters" class="filters" role="group" aria-label="Filtrar marcos históricos"></div>
- <nav id="timeline" class="timeline" aria-label="Linha do tempo do cacau"></nav>
+ <nav id="timeline" class="timeline timeline-gallery timeline-cacao" aria-label="Linha do tempo do cacau"></nav>
  <div class="progress"><span id="progress-label">1 de 14 marcos visitados</span><div class="meter" role="progressbar" id="history-progress" aria-label="Progresso histórico" aria-valuemin="0" aria-valuemax="14" aria-valuenow="1"><span id="progress-fill"></span></div><button type="button" class="reset" id="reset-history">Reiniciar história</button></div>
  </aside>
  <article class="story-card" aria-labelledby="history-title">
@@ -147,7 +174,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
 <section id="process-view" class="mode" aria-label="Laboratório de processamento" hidden>
  <div class="process-workspace">
  <aside class="lab-sidebar"><h2>Trilha de transformação</h2><p class="muted">Nove etapas educativas do fruto à barra. Selecione com toque, mouse ou teclado.</p>
- <nav id="process-steps" class="steps" aria-label="Etapas do processamento do cacau"></nav>
+ <nav id="process-steps" class="steps timeline-gallery timeline-process" aria-label="Etapas do processamento do cacau"></nav>
  <button type="button" class="reset" id="reset-process">Recomeçar laboratório</button></aside>
  <article class="lab-body" aria-labelledby="process-title"><div class="lab-top"><span id="process-index">ETAPA 01 / 09</span><span>CIÊNCIA E PROCESSO</span></div><h2 id="process-title">Colheita</h2><p id="process-subtitle" class="subtitle">Fruto e plantio</p>
  <div class="lab-art"><svg viewBox="0 0 400 260" role="img" aria-labelledby="process-art-title process-art-desc"><title id="process-art-title">Desenho da etapa</title><desc id="process-art-desc">Ilustração original sem escala.</desc><use id="process-use" href="#cacao-pod"></use></svg></div>
@@ -161,6 +188,75 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
 </main>
 <script>
 "use strict";
+
+function decorate(button,item,symbolId,context,index){
+    const ns="http://www.w3.org/2000/svg";
+    const symbol=document.getElementById(symbolId);
+    if(!symbol){throw new Error("Missing timeline artwork: "+symbolId);}
+    const thumb=document.createElementNS(ns,"svg");
+    thumb.setAttribute("viewBox",symbol.getAttribute("viewBox")||"0 0 420 300");
+    thumb.setAttribute("aria-hidden","true");thumb.setAttribute("focusable","false");
+    thumb.classList.add("timeline-thumb");
+    const use=document.createElementNS(ns,"use");
+    use.setAttribute("href","#"+symbolId);thumb.append(use);
+    button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
+    button.prepend(thumb);
+    if(context){
+        const meta=document.createElement("span");meta.className="timeline-context";
+        meta.textContent=context;button.append(meta);
+    }
+}
+function centerTimeline(host,card,behavior){
+    const frame=host.getBoundingClientRect(),target=card.getBoundingClientRect();
+    host.scrollTo({left:Math.max(0,host.scrollLeft+target.left-frame.left-(host.clientWidth-target.width)/2),top:Math.max(0,host.scrollTop+target.top-frame.top-(host.clientHeight-target.height)/2),behavior});
+}
+function setupGallery(id,label,note,vertical){
+    const host=document.getElementById(id),toolbar=document.createElement("div");
+    toolbar.className="timeline-toolbar";
+    const text=document.createElement("div"),heading=document.createElement("h2"),hint=document.createElement("p");
+    heading.textContent=label;hint.textContent=note;text.append(heading,hint);toolbar.append(text);
+    if(id!=="sign-list"){
+        const controls=document.createElement("div");controls.className="timeline-arrows";
+        for(const direction of [-1,1]){
+            const button=document.createElement("button");button.type="button";
+            button.textContent=vertical?(direction<0?"↑":"↓"):(direction<0?"←":"→");
+            button.setAttribute("aria-label",direction<0?"Ver marcos anteriores":"Ver próximos marcos");button.setAttribute("aria-controls",id);
+            button.addEventListener("click",()=>{
+                const distance=Math.max(100,(vertical?host.clientHeight:host.clientWidth)*.8);
+                const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+                host.scrollBy(vertical?{top:direction*distance,behavior}:{left:direction*distance,behavior});
+            });
+            controls.append(button);
+        }
+        toolbar.append(controls);
+        let drag=null,suppress=false;
+        host.addEventListener("pointerdown",e=>{
+            if(e.pointerType!=="mouse"||e.button!==0){return;}
+            suppress=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:host.scrollLeft,top:host.scrollTop,moved:false};
+        });
+        host.addEventListener("pointermove",e=>{
+            if(!drag||drag.id!==e.pointerId||!(e.buttons&1)){return;}
+            const delta=vertical?e.clientY-drag.y:e.clientX-drag.x;
+            if(!drag.moved&&Math.abs(delta)<7){return;}
+            if(!drag.moved){drag.moved=true;host.setPointerCapture(e.pointerId);host.classList.add("timeline-dragging");}
+            if(vertical){host.scrollTop=drag.top-delta;}else{host.scrollLeft=drag.left-delta;}
+            e.preventDefault();
+        });
+        const finish=e=>{
+            if(!drag||drag.id!==e.pointerId){return;}
+            suppress=drag.moved;drag=null;host.classList.remove("timeline-dragging");
+            if(host.hasPointerCapture(e.pointerId)){host.releasePointerCapture(e.pointerId);}
+        };
+        host.addEventListener("pointerup",finish);host.addEventListener("pointercancel",finish);host.addEventListener("lostpointercapture",finish);
+        host.addEventListener("click",e=>{if(suppress&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();suppress=false;}},true);
+    }
+    host.parentNode.insertBefore(toolbar,host);
+}
+function moveBefore(target,selectors){
+    const detail=document.querySelector(target);
+    for(const selector of selectors){detail.parentNode.insertBefore(document.querySelector(selector),detail);}
+}
+
 const records=[{"id":"equador","year":-3300,"date":"c. 3300 a.C.","short":"Vestígios na alta Amazônia","category":"origens","place":"Equador · cultura Mayo-Chinchipe","title":"A semente já tinha história","description":"Em Santa Ana-La Florida, no sudeste do Equador, análises de resíduos de teobromina, amido e DNA vegetal identificaram uso de cacau de cerca de 5.300 anos atrás.","impact":"O achado ampliou a compreensão do uso antigo do cacau para além da Mesoamérica.","caveat":"O vestígio de uso não prova, sozinho, uma receita idêntica ao chocolate atual nem a primeira domesticação absoluta.","sourceLabel":"Nature Ecology & Evolution · Zarrillo et al. (2018)","sourceUrl":"https://www.nature.com/articles/s41559-018-0697-x","motif":"origin"},{"id":"meso","year":-1500,"date":"c. 1500 a.C.","short":"Cacau na Mesoamérica","category":"origens","place":"Mesoamérica","title":"Bebidas e tradições antigas","description":"O cacau foi usado por diferentes populações mesoamericanas em bebidas e práticas sociais, com evidências arqueológicas de longa duração.","impact":"O ingrediente adquiriu significados que iam além de seu valor alimentar.","caveat":"Registros antigos e cronologias variam por povo e sítio; não se deve tratar todas as culturas como uma única tradição.","sourceLabel":"HISTORY · History of Chocolate","sourceUrl":"https://www.history.com/articles/history-of-chocolate","motif":"cup"},{"id":"maia","year":600,"date":"c. séculos III–IX","short":"Usos entre os maias","category":"culturas","place":"Terras maias","title":"Uma bebida com significado social","description":"Em sociedades maias, o cacau integrou práticas alimentares, cerimônias e objetos registrados em imagens e textos.","impact":"A história do chocolate inclui relações culturais e conhecimentos locais anteriores à industrialização.","caveat":"Receitas e usos variavam; bebidas antigas não eram necessariamente doces nem equivalentes a uma barra moderna.","sourceLabel":"HISTORY · History of Chocolate","sourceUrl":"https://www.history.com/articles/history-of-chocolate","motif":"maya"},{"id":"mexica","year":1450,"date":"século XV","short":"Cacau em redes mesoamericanas","category":"culturas","place":"Vale do México e Mesoamérica","title":"Troca, tributos e prestígio","description":"Entre povos da Mesoamérica, inclusive no contexto do Império Mexica, sementes de cacau circularam como mercadoria e em relações de tributo.","impact":"Sua circulação mostra como uma planta podia reunir valor alimentar, cultural e econômico.","caveat":"Não se deve dizer que o cacau foi universalmente moeda em todos os povos ou em todas as épocas.","sourceLabel":"HISTORY · History of Chocolate","sourceUrl":"https://www.history.com/articles/history-of-chocolate","motif":"market"},{"id":"europa","year":1550,"date":"século XVI","short":"Travessias coloniais","category":"culturas","place":"Américas e Europa","title":"O cacau atravessa o Atlântico","description":"A circulação colonial levou o cacau e modos de preparo à Europa, onde a bebida foi adaptada com novos ingredientes e hábitos de consumo.","impact":"A expansão conectou mercados e transformou a forma como a bebida era preparada e distribuída.","caveat":"A circulação ocorreu em um contexto de conquista, exploração e desigualdades; a história não começou na Europa.","sourceLabel":"HISTORY · History of Chocolate","sourceUrl":"https://www.history.com/articles/history-of-chocolate","motif":"ship"},{"id":"casas","year":1650,"date":"meados do século XVII","short":"Chocolate nas casas europeias","category":"culturas","place":"Europa","title":"Bebida, comércio e encontros","description":"Bebidas de chocolate adoçadas ganharam espaço em círculos urbanos e comerciais europeus, com casas especializadas e receitas variadas.","impact":"O chocolate passou a circular em novos contextos de sociabilidade e consumo.","caveat":"O acesso era desigual, e açúcar e cacau estavam ligados a sistemas coloniais de trabalho.","sourceLabel":"HISTORY · History of Chocolate","sourceUrl":"https://www.history.com/articles/history-of-chocolate","motif":"pot"},{"id":"nome","year":1753,"date":"1753","short":"O nome Theobroma cacao","category":"culturas","place":"Classificação botânica","title":"A planta recebe um nome científico","description":"Carl Linnaeus publicou a classificação Theobroma cacao no século XVIII, aplicando um nome binomial à espécie.","impact":"A nomenclatura ajudou a organizar o estudo científico e a comunicação sobre a planta.","caveat":"Nomear cientificamente não significa descobrir a planta: diferentes povos a conheciam havia milênios.","sourceLabel":"Scientific Reports · História genética do cacau (2024)","sourceUrl":"https://www.nature.com/articles/s41598-024-53010-6","motif":"leaf"},{"id":"prensa","year":1828,"date":"1828","short":"A prensagem amplia possibilidades","category":"industria","place":"Países Baixos","title":"Separar componentes da massa","description":"Inovações de prensa associadas à família Van Houten permitiram separar mais facilmente parte da manteiga de cacau da massa, produzindo uma torta que podia ser pulverizada.","impact":"A separação abriu possibilidades para bebidas em pó, receitas e formulações de chocolate.","caveat":"A atribuição exata envolve contribuições de Casparus e Coenraad van Houten; não foi a primeira utilização do cacau.","sourceLabel":"HISTORY · History of Chocolate","sourceUrl":"https://www.history.com/articles/history-of-chocolate","motif":"press"},{"id":"barra","year":1847,"date":"1847","short":"Chocolate sólido moldado","category":"industria","place":"Reino Unido","title":"Uma nova maneira de comer chocolate","description":"A empresa J. S. Fry & Sons desenvolveu uma formulação de chocolate para consumo sólido usando massa de cacau, açúcar e manteiga de cacau.","impact":"Barras tornaram-se um formato comercial importante e ampliaram possibilidades de consumo.","caveat":"A data não significa que ninguém antes tivesse preparado alimentos sólidos contendo cacau.","sourceLabel":"HISTORY · History of Chocolate","sourceUrl":"https://www.history.com/articles/history-of-chocolate","motif":"bar"},{"id":"leite","year":1875,"date":"1875","short":"Chocolate ao leite","category":"industria","place":"Suíça","title":"Novas formulações","description":"Daniel Peter desenvolveu uma formulação histórica de chocolate ao leite, associada a avanços na produção e conservação de leite.","impact":"O uso de leite mudou sabor, textura e o alcance comercial de certos chocolates.","caveat":"Há antecedentes e contribuições técnicas de outras pessoas, incluindo o desenvolvimento de ingredientes lácteos.","sourceLabel":"HISTORY · History of Chocolate","sourceUrl":"https://www.history.com/articles/history-of-chocolate","motif":"milk"},{"id":"concha","year":1879,"date":"1879","short":"Conchagem do chocolate","category":"industria","place":"Suíça","title":"Refinar aroma e textura","description":"Rodolphe Lindt é associado ao desenvolvimento da conchagem, etapa de mistura e trabalho prolongado da massa para obter características sensoriais desejadas.","impact":"O processo ajudou a desenvolver chocolates mais homogêneos e com sensação suave na boca.","caveat":"Conchagem não substitui fermentação, secagem, torra ou controle de formulação.","sourceLabel":"HISTORY · History of Chocolate","sourceUrl":"https://www.history.com/articles/history-of-chocolate","motif":"conche"},{"id":"africa","year":1900,"date":"fim do séc. XIX e início do XX","short":"Cultivo e comércio se expandem","category":"comercio","place":"África Ocidental e mercados globais","title":"Do cacaueiro à cadeia internacional","description":"O cultivo de cacau ampliou-se em diferentes regiões tropicais, incluindo a África Ocidental, enquanto a indústria e as redes de transporte cresceram.","impact":"O chocolate passou a depender de uma cadeia que conecta produtores, transportadores e fábricas.","caveat":"A expansão comercial também envolve disputas por renda, condições de trabalho e impactos ambientais.","sourceLabel":"ICCO · Processing Cocoa","sourceUrl":"https://www.icco.org/processing-cocoa/","motif":"farm"},{"id":"origem","year":2000,"date":"início do século XXI","short":"Interesse por origem e rastreabilidade","category":"comercio","place":"Diversas regiões produtoras","title":"Saber de onde vem cada lote","description":"Iniciativas de rastreabilidade e valorização de origem buscam relacionar qualidade, variedades, manejo e condições de produção.","impact":"Consumidores e fabricantes passaram a discutir mais diretamente a origem do ingrediente e a remuneração de produtores.","caveat":"Rótulos e certificações não garantem, isoladamente, ausência de problemas sociais ou ambientais.","sourceLabel":"European Cocoa Association · Cocoa Supply Chain","sourceUrl":"https://www.eurococoa.com/the-cocoa-supply-chain/","motif":"trace"},{"id":"desafios","year":2020,"date":"década de 2020","short":"Cacau e desafios atuais","category":"comercio","place":"Produção global","title":"Biodiversidade, clima e trabalho","description":"Pesquisas e iniciativas do setor discutem alterações climáticas, doenças, diversidade genética, desmatamento e condições de vida de produtores.","impact":"A sustentabilidade depende da combinação de políticas, pesquisa, manejo e relações comerciais responsáveis.","caveat":"Não existe uma solução única aplicável a todas as paisagens, cultivares e comunidades.","sourceLabel":"ICCO · Processing Cocoa","sourceUrl":"https://www.icco.org/processing-cocoa/","motif":"forest"}];
 const phases=[{"id":"colheita","n":"01","name":"Colheita","subtitle":"Fruto e plantio","description":"Frutos maduros de cacaueiros cultivados são colhidos e abertos com cuidado para retirar sementes envoltas em polpa branca.","why":"O fruto é uma cápsula com sementes; cacau não nasce como chocolate doce pronto.","caveat":"O ponto de maturação varia entre cultivares e condições de cultivo.","motif":"pod"},{"id":"abertura","n":"02","name":"Extração","subtitle":"Sementes e polpa","description":"A abertura do fruto revela as sementes recobertas de polpa açucarada, que serão encaminhadas para as próximas etapas.","why":"A polpa alimenta microrganismos que participam da fermentação.","caveat":"Não confunda a polpa clara com manteiga de cacau, produto obtido posteriormente.","motif":"seeds"},{"id":"fermentacao","n":"03","name":"Fermentação","subtitle":"Transformação bioquímica","description":"As sementes com polpa são mantidas em condições apropriadas para a ação de leveduras, bactérias e reações químicas.","why":"Essa etapa cria precursores de sabor e altera características internas das sementes.","caveat":"Não é uma receita caseira com tempo e temperatura universais; manejo inadequado compromete qualidade.","motif":"ferment"},{"id":"secagem","n":"04","name":"Secagem","subtitle":"Redução de umidade","description":"Após a fermentação, a secagem reduz a umidade para favorecer armazenamento e transporte, usando métodos controlados.","why":"Ajuda a preservar o lote e permite que a cadeia prossiga.","caveat":"Secagem insuficiente aumenta riscos de deterioração; exposição e duração dependem do clima e do método.","motif":"sun"},{"id":"torra","n":"05","name":"Torra","subtitle":"Aromas se desenvolvem","description":"A torra, conduzida conforme o perfil sensorial desejado, transforma compostos e favorece aromas característicos de chocolate.","why":"Aquece e desenvolve sabores, complementando mudanças iniciadas na fermentação.","caveat":"Não há um único binômio tempo/temperatura adequado a todos os lotes.","motif":"roast"},{"id":"descasque","n":"06","name":"Quebra e separação","subtitle":"Nibs de cacau","description":"As sementes torradas passam por quebra e separação de cascas, originando fragmentos chamados nibs.","why":"Os nibs concentram a parte útil para a moagem e a formulação.","caveat":"Limpeza e controle de qualidade devem acompanhar as etapas, não apenas o descarte de cascas.","motif":"nibs"},{"id":"moagem","n":"07","name":"Moagem","subtitle":"Massa de cacau","description":"Os nibs são moídos, liberando gordura natural e formando massa de cacau, também chamada liquor de cacau.","why":"A massa pode ser usada diretamente em formulações ou prensada para separar manteiga e torta de cacau.","caveat":"Liquor de cacau não é bebida alcoólica; o termo designa massa fluida de cacau.","motif":"grind"},{"id":"formulacao","n":"08","name":"Formulação e refino","subtitle":"Mistura e textura","description":"Massa, manteiga de cacau, açúcar e eventualmente ingredientes lácteos passam por mistura, refino e conchagem, conforme a receita.","why":"O equilíbrio entre ingredientes, tamanho de partículas e processamento define parte da experiência sensorial.","caveat":"Não existe uma receita universal: chocolates diferentes exigem composições e processos distintos.","motif":"mix"},{"id":"temperagem","n":"09","name":"Temperagem e moldagem","subtitle":"Uma barra estável","description":"A cristalização controlada da manteiga de cacau, seguida de moldagem e resfriamento, ajuda a obter brilho, ruptura e estabilidade adequados.","why":"Uma barra pode apresentar textura e aparência mais consistentes.","caveat":"O processo exige controle industrial e sanitário; a ilustração é educativa, não instrução de fabricação.","motif":"mold"}];
 const filters=[["all","Todas"],["origens","Origens"],["culturas","Culturas"],["industria","Inovações"],["comercio","Produção"]];
@@ -208,6 +304,7 @@ function renderTimeline(){
    if(event.key==="End")target=visible.length-1;
    if(target!==null){event.preventDefault();chooseRecord(visible[target].id);const b=host.querySelectorAll(".stop")[target];if(b)b.focus();}
   });
+  decorate(btn,r,"cacao-"+r.motif,r.place,index);
   host.append(btn);
  });
 }
@@ -235,8 +332,7 @@ function chooseRecord(id){
  const host=get("timeline"),btn=host.querySelectorAll(".stop")[index];
  if(btn){
   const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
-  if(window.matchMedia("(max-width:920px)").matches)host.scrollTo({left:Math.max(0,btn.offsetLeft-host.offsetLeft-host.clientWidth/2+btn.clientWidth/2),behavior});
-  else host.scrollTo({top:Math.max(0,btn.offsetTop-host.offsetTop-host.clientHeight/2+btn.clientHeight/2),behavior});
+  centerTimeline(host,btn,behavior);
  }
  get("announcement").textContent="Documento "+(records.indexOf(r)+1)+": "+r.short+", "+r.date;
 }
@@ -266,6 +362,7 @@ function renderPhaseList(){
     if(event.key==="End")target=phases.length-1;
     if(target!==null){event.preventDefault();choosePhase(target);const control=host.querySelectorAll(".step")[target];if(control)control.focus();}
   });
+  decorate(btn,phase,"cacao-"+phase.motif,"",i);
   host.append(btn);
  });
 }
@@ -323,5 +420,8 @@ get("reset-history").addEventListener("click",()=>{
 get("reset-process").addEventListener("click",()=>{choosePhase(0);get("announcement").textContent="Laboratório reiniciado.";});
 get("reset-questions").addEventListener("click",()=>{state.answers.clear();drawQuestions();get("announcement").textContent="Perguntas reiniciadas.";});
 renderFilters();chooseRecord(records[0].id);choosePhase(0);drawQuestions();showMode("history");
+
+setupGallery("timeline","História do cacau","Explore as datas ou alterne para a sequência de transformação do fruto à barra.",false);
+setupGallery("process-steps","Esteira do fruto à barra","A ordem representa etapas didáticas, não uma duração fixa.",false);
 </script>
 </body></html>
