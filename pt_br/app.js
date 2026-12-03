@@ -152,6 +152,8 @@ function syncFullscreenButton(){
  const expanded=previewIsFullscreen();
  fullscreenButton.setAttribute("aria-pressed",String(expanded));
  $("fullscreen-label").textContent=expanded?"Sair da tela cheia":"Tela cheia";
+ fullscreenButton.setAttribute("aria-label",$("fullscreen-label").textContent);
+ fullscreenButton.title=$("fullscreen-label").textContent;
  fullscreenButton.querySelector("path").setAttribute("d",expanded?"M3 8h5V3m13 5h-5V3M8 21v-5H3m13 5v-5h5":"M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5");
 }
 function exitPreviewFullscreen(){
@@ -178,24 +180,45 @@ async function togglePreviewFullscreen(){
  syncFullscreenButton();
 }
 
+
 const deviceControls=$("device-controls");
+const previewDevices=["mobile","tablet","desktop"];
+function getHostDevice(width,height,coarse){
+ if(width<768||(coarse&&width<1100&&height<=500))return "mobile";
+ if(width<1100||(coarse&&width<=1366))return "tablet";
+ return "desktop";
+}
 function setPreviewDevice(device){
- if(!["desktop","tablet","mobile"].includes(device))return;
+ const host=nodes.dialog.dataset.hostDevice||"desktop";
+ if(!previewDevices.includes(device)||previewDevices.indexOf(device)>previewDevices.indexOf(host))return;
  nodes.dialog.dataset.device=device;
  for(const button of deviceControls.querySelectorAll("[data-device]")){
   button.setAttribute("aria-pressed",String(button.dataset.device===device));
  }
 }
+function syncPreviewViewport(reset=false){
+ const host=getHostDevice(window.innerWidth,window.innerHeight,window.matchMedia("(pointer: coarse)").matches);
+ nodes.dialog.dataset.hostDevice=host;
+ for(const button of deviceControls.querySelectorAll("[data-device]")){
+  button.hidden=previewDevices.indexOf(button.dataset.device)>previewDevices.indexOf(host);
+ }
+ const current=nodes.dialog.dataset.device;
+ if(reset||!previewDevices.includes(current)||previewDevices.indexOf(current)>previewDevices.indexOf(host)){
+  setPreviewDevice(host);
+ }
+ deviceControls.hidden=host==="mobile"||nodes.preview.hidden;
+}
 deviceControls.addEventListener("click",event=>{
  const button=event.target.closest("button[data-device]");
- if(button&&deviceControls.contains(button))setPreviewDevice(button.dataset.device);
+ if(button&&deviceControls.contains(button)&&!button.hidden)setPreviewDevice(button.dataset.device);
 });
+syncPreviewViewport(true);
 
 function showDialogView(mode){
- deviceControls.hidden=mode!=="preview";
  if(mode!=="preview")exitPreviewFullscreen();
  fullscreenButton.hidden=mode!=="preview";
  nodes.preview.hidden=mode!=="preview";
+ syncPreviewViewport();
  nodes.codeView.hidden=mode!=="html";
  $("prompt-view").hidden=mode!=="prompt";
  for(const tab of $("dialog-tabs").querySelectorAll('[role="tab"]')){
@@ -248,7 +271,7 @@ function openPreview(item,updateURL=true){
   if(catalog.some(c=>url.hash==="#"+c.id))url.hash="";
   if(url.href!==location.href)history.pushState(null,"",url);
  }
- if(openedPreviewPath!==item.path)setPreviewDevice("desktop");
+ if(openedPreviewPath!==item.path)syncPreviewViewport(true);
  openedPreviewPath=item.path;
  nodes.dialog.querySelector("#dialog-title").textContent=item.title;
  $("dialog-description").textContent=item.description;
@@ -423,7 +446,7 @@ function syncFromURL(){
 }
 window.addEventListener("popstate",syncFromURL);
 window.addEventListener("hashchange",syncFromURL);
-window.addEventListener("resize",()=>{if(!frameObserver)document.querySelectorAll(".card-preview").forEach(fitFrame);});
+window.addEventListener("resize",()=>{syncPreviewViewport();if(!frameObserver)document.querySelectorAll(".card-preview").forEach(fitFrame);});
 (async()=>{try{const data=await readJSON("./catalog.json");catalog=(data.categories||[]).filter(c=>/^[a-z-]+$/.test(c.id)&&c.manifest===c.id+"/examples.json");for(const c of catalog){const b=el("button","nav-button",c.label);b.type="button";b.dataset.category=c.id;b.setAttribute("aria-current","false");b.addEventListener("click",()=>{
  const url=new URL(location.href);
  url.searchParams.set("category",c.id);url.searchParams.delete("page");url.searchParams.delete("preview");url.hash="";

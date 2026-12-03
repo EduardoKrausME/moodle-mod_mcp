@@ -37,18 +37,31 @@
 .preview-dialog .code-view[hidden]{display:none}
 .preview-dialog.is-expanded .dialog-bar,.preview-dialog .dialog-inner:fullscreen .dialog-bar{display:none}
 .preview-dialog .dialog-inner:fullscreen{width:100%;height:100%;max-width:none;max-height:none}
-@media(max-width:1050px){
- .preview-dialog .dialog-actions{grid-template-columns:1fr 1fr}
- .dialog-action-left{grid-column:1;grid-row:1}
- .dialog-action-right{grid-column:2;grid-row:1}
- .preview-dialog .device-controls{grid-column:1/-1;grid-row:2}
-}
+
+/* Keep the preview toolbar compact; available devices follow the host viewport. */
+.preview-dialog .dialog-actions{grid-template-columns:auto minmax(0,1fr) auto}
+.preview-dialog .dialog-action-left{grid-column:1;grid-row:1}
+.preview-dialog .dialog-action-right{grid-column:3;grid-row:1;flex-wrap:nowrap}
+.preview-dialog .device-controls{grid-column:2;grid-row:1}
+.preview-dialog .device-button[hidden]{display:none}
+.preview-dialog .dialog-tabs{flex-wrap:nowrap}
+.preview-dialog .dialog-tab{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.preview-dialog .toolbar-icon{width:18px;height:18px;flex:none}
+.preview-dialog .dialog-tab .toolbar-icon,.preview-dialog #open-tab .toolbar-icon,.preview-dialog #copy-code .toolbar-icon{display:none}
+.preview-dialog #copy-message:empty{display:none}
+.preview-dialog #copy-message:not(:empty){flex-basis:100%}
+.preview-dialog[data-host-device="tablet"] .dialog-actions{grid-template-columns:minmax(0,1fr) auto auto;gap:6px;padding-inline:8px}
+.preview-dialog[data-host-device="tablet"] .dialog-tab,.preview-dialog[data-host-device="tablet"] .dialog-actions .btn,.preview-dialog[data-host-device="tablet"] .device-button{padding-inline:7px}
+.preview-dialog[data-host-device="mobile"] .dialog-actions{grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:4px 6px 6px}
+.preview-dialog[data-host-device="mobile"] .dialog-action-right{grid-column:2}
+.preview-dialog[data-host-device="mobile"] .device-controls{display:none}
+.preview-dialog[data-host-device="mobile"] .dialog-tabs{width:auto;gap:2px;padding:2px}
+.preview-dialog[data-host-device="mobile"] .dialog-tab,.preview-dialog[data-host-device="mobile"] .dialog-actions .btn{flex:none;min-width:44px;min-height:44px;padding:0}
+.preview-dialog[data-host-device="mobile"] .toolbar-label,.preview-dialog[data-host-device="mobile"] #fullscreen-label{display:none}
+.preview-dialog[data-host-device="mobile"] .dialog-tab .toolbar-icon,.preview-dialog[data-host-device="mobile"] #open-tab .toolbar-icon,.preview-dialog[data-host-device="mobile"] #copy-code .toolbar-icon{display:block}
+.preview-dialog[data-host-device="mobile"] .toolbar-icon,.preview-dialog[data-host-device="mobile"] #fullscreen-preview svg{width:20px;height:20px}
+.preview-dialog[data-host-device="mobile"] .dialog-preview iframe{width:100%;box-shadow:none}
 @media(max-width:560px){
- .preview-dialog .dialog-actions{grid-template-columns:1fr;padding:4px 6px;gap:5px}
- .dialog-action-left,.dialog-action-right{grid-column:1;grid-row:auto;justify-content:center}
- .preview-dialog .device-controls{grid-column:1;grid-row:auto}
  .preview-dialog .dialog-bar{padding:6px 8px 2px}
  .preview-dialog .dialog-heading p:not(.eyebrow){font-size:11px}
- .preview-dialog .dialog-tabs{justify-content:center}
- .preview-dialog .dialog-actions .btn,.device-button{min-height:44px}
 }
