@@ -18,7 +18,7 @@ for(const locale of ['pt_br','en'])for(const kind of ['page','quiz']){
    const code=scripts[0][1].match(/function calculate\(v,cp\)\{[^}]+\}/)[0];
    const calc=new Script(code+';calculate').runInNewContext();
    const q=.5*1.225*50**2;
-   assert.equal(calc(50,0)[0],q);
+   assert.ok(Math.abs(calc(50,0)[0]-q)<1e-8);
    assert.equal(calc(50,0)[4],50);
    assert.ok(Math.abs(calc(50,-.1)[3]-q*1.1)<1e-8);
    assert.ok(Math.abs(calc(50,.1)[3]-q*.9)<1e-8);
