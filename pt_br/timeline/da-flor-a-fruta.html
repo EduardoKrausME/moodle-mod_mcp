@@ -192,6 +192,19 @@ html,body{background:#f7f5ed}
 
 main .timeline-flower .timeline-event:not(:last-child)::after{bottom:calc(50% - 10px)!important;left:calc(100% + 8px)!important}
 @media(max-width:700px){main .timeline-flower .timeline-event:not(:last-child)::after{left:calc(100% + 6px)!important}}
+
+/* Timeline illustration assets: responsive images with embedded SVG fallbacks. */
+img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
+.timeline-photo{display:block;position:relative;z-index:1;width:min(100%,720px);height:auto;aspect-ratio:16/9;object-fit:contain;max-width:100%;border-radius:8px}
+.timeline-photo--hero{width:100%;max-width:240px;align-self:center;justify-self:center}
+.timeline-photo--type{width:100%;max-width:100%;min-width:0}
+.timeline-artwork-replaced{position:absolute!important;width:0!important;height:0!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important}
+.timeline-map-image{margin:12px 0;min-width:0}
+.timeline-map-image[hidden]{display:none!important}
+.timeline-map-image figcaption{font-size:.8125rem;line-height:1.4;margin-top:6px}
+@media(max-width:700px){.timeline-photo--hero{display:none!important}.timeline-photo{max-width:100%}}
+
+.timeline-photo[hidden]{display:none!important}
 </style></head>
 <body>
 <a class="skip" href="#stage-panel">Ir para o conteúdo da etapa</a>
@@ -223,7 +236,7 @@ main .timeline-flower .timeline-event:not(:last-child)::after{bottom:calc(50% - 
 <symbol id="fd-pineapple" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M224 85q-99-14-97 80 0 96 97 118 97-22 97-118 2-94-97-80zM224 88V24m0 63q-61-30-66-70 54 5 66 70zm0-8q51-43 81-51-7 47-81 51zM130 125l189 93m-183 13 180-92M151 112l152 138m-151 0 146-139"/></g></symbol>
 <symbol id="fd-apple" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="5"><path d="M220 84q-64-49-112 13-64 99 14 163 47 27 98-6 52 32 98 6 78-64 13-163-49-62-111-13zM220 82V30m0 19q-51-38-77-8 33 39 77 8zM187 142q33-24 66 0l-7 85q-26 20-51 0z"/><ellipse cx="220" cy="188" rx="13" ry="27" fill="#639454" fill-opacity=".24"/></g></symbol>
 <symbol id="fd-pod" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M112 44q-44 67 0 133 37 72 167 74 47-15 47-65-31-38-95-61-60-26-119-81zM112 44q9 77 92 130t122 12"/><ellipse cx="157" cy="139" rx="13" ry="21" transform="rotate(-39 157 139)" fill="#c18b41" fill-opacity=".24"/><ellipse cx="215" cy="185" rx="13" ry="21" transform="rotate(-39 215 185)" fill="#a9688a" fill-opacity=".24"/><ellipse cx="276" cy="211" rx="13" ry="21" transform="rotate(-39 276 211)" fill="#639454" fill-opacity=".24"/></g></symbol>
-</defs><use id="stage-art-use" href="#fd-bud"></use></svg><span class="scene-label end">SVG AUTORAL · SEM ESCALA</span></div>
+</defs><use id="stage-art-use" href="#fd-bud"></use></svg><span class="scene-label end">ILUSTRAÇÃO DIDÁTICA · SEM ESCALA</span></div>
 <div class="details"><p id="stage-description"></p><div class="facts"><div class="fact"><b>Por que é importante</b><p id="stage-importance"></p></div><div class="fact caveat"><b>Não simplifique demais</b><p id="stage-caution"></p></div></div>
 <p class="reference">Fonte para aprofundar: <a id="stage-source" target="_blank" rel="noopener noreferrer" href="https://openstax.org/books/biology/pages/26-3-angiosperms">OpenStax</a>.</p>
 <div class="step-actions"><button type="button" id="previous">← Etapa anterior</button><button type="button" id="next">Próxima etapa →</button></div></div></article>
@@ -256,11 +269,57 @@ main .timeline-flower .timeline-event:not(:last-child)::after{bottom:calc(50% - 
 <div class="type-note"><b>Observe a diferença:</b> <span id="type-caution"></span><a id="type-source" target="_blank" rel="noopener noreferrer" href="https://open.lib.umn.edu/horticulture/chapter/8-1-fruit-morphology/">Conferir referência botânica</a></div>
 </section></div>
 <section class="quiz" aria-labelledby="quiz-heading"><h2 id="quiz-heading">Caderno de investigação</h2><p>Quatro perguntas para verificar as diferenças entre polinização, fecundação e tipos de fruto. O resultado é apenas formativo.</p><div class="question-grid" id="questions"></div><button type="button" class="reset" id="reset-quiz">Reiniciar perguntas</button></section>
-<p class="note">As ilustrações são originais, esquemáticas e sem escala. Não há um prazo universal entre polinização e amadurecimento; a reprodução das angiospermas possui exceções, como a partenocarpia. Esta atividade não salva respostas ou notas no Moodle, não carrega recursos remotos e não coleta dados pessoais.</p>
+<p class="note">As imagens didáticas são geradas por IA; os diagramas e desenhos esquemáticos são sem escala. Não há um prazo universal entre polinização e amadurecimento; a reprodução das angiospermas possui exceções, como a partenocarpia. Esta atividade não salva respostas ou notas no Moodle, não carrega recursos remotos e não coleta dados pessoais.</p>
 <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
 </main>
 <script>
 "use strict";
+
+// Images are stored beside this example. Embedded vector artwork remains an offline/error fallback.
+const timelineImageIds = new Set(["abacaxi","abertura","botao","dispersao","dupla","estames","estigma","feijao","maca","maduracao","morango","ovario","pericarpo","pessego","semente","tomate","transporte","tubo"]);
+function timelineImagePath(id){
+    return timelineImageIds.has(id) ? "images/da-flor-a-fruta/"+id+".webp" : "";
+}
+function makeTimelineImage(id,alt,className){
+    const path=timelineImagePath(id);
+    if(!path)return null;
+    const photo=document.createElement("img");
+    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.width=1672;photo.height=941;
+    photo.dataset.timelineSource=path;
+    return photo;
+}
+function replaceTimelineArtwork(svg,id,alt,extraClass){
+    if(!svg)return;
+    const previous=svg.previousElementSibling;
+    if(previous&&previous.classList.contains("timeline-photo")){
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        previous.remove();
+    }
+    svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    const photo=makeTimelineImage(id,alt,"timeline-photo"+(extraClass?" "+extraClass:""));
+    if(!photo)return;
+    photo.hidden=true;
+    photo.addEventListener("load",()=>{
+        if(!photo.isConnected)return;
+        photo.hidden=false;svg.classList.add("timeline-artwork-replaced");svg.setAttribute("aria-hidden","true");
+    },{once:true});
+    photo.addEventListener("error",()=>{
+        if(!photo.isConnected)return;
+        photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    },{once:true});
+    svg.before(photo);photo.src=photo.dataset.timelineSource;
+}
+function showTimelineArtwork(useId,item){
+    const use=document.getElementById(useId);
+    const title=item.name||item.short||item.title||item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),item.id,"Ilustração didática gerada por IA: "+title,
+        useId==="type-art-use"?"timeline-photo--type":"");
+}
+
+
+
+replaceTimelineArtwork(document.querySelector(".hero > svg"),"abertura","", "timeline-photo--hero");
 
 function decorate(button,item,symbolId,context,index){
     const ns="http://www.w3.org/2000/svg";
@@ -274,6 +333,12 @@ function decorate(button,item,symbolId,context,index){
     use.setAttribute("href","#"+symbolId);thumb.append(use);
     button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
     button.prepend(thumb);
+    const photo=makeTimelineImage(item.id,"","timeline-thumb");
+    if(photo){
+        photo.setAttribute("aria-hidden","true");photo.loading="lazy";
+        photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
+        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+    }
     if(context){
         const meta=document.createElement("span");meta.className="timeline-context";
         meta.textContent=context;button.append(meta);
@@ -382,6 +447,7 @@ function select(id){
  };
  for(const [id,value] of Object.entries(values))byId(id).textContent=value;
  byId("stage-source").href=s.url;byId("stage-art-use").setAttribute("href","#fd-"+s.motif);
+ showTimelineArtwork("stage-art-use",s);
  byId("previous").disabled=index===0;byId("next").disabled=index===list.length-1;
  byId("progress").setAttribute("aria-valuenow",String(state.visited.size));
  byId("progress-fill").style.width=state.visited.size/stages.length*100+"%";
@@ -435,6 +501,7 @@ function chooseType(id){
  };
  for(const [key,value] of Object.entries(values))byId(key).textContent=value;
  byId("type-art-use").setAttribute("href","#fd-"+t.motif);
+ showTimelineArtwork("type-art-use",t);
  byId("type-source").href=t.url;
 }
 function quizRender(){

@@ -204,6 +204,19 @@ html,body{background:#091624}
 .plate svg{color:#c7edf4!important;filter:none!important}
 .plate{background:radial-gradient(ellipse at 70% 23%,#36556c,transparent 70%),linear-gradient(145deg,#14283f,#27485f)!important}
 .plate .corner{color:#c7edf4!important}main .timeline-astronomy .timeline-event:nth-child(3n+1) .timeline-thumb{background:linear-gradient(145deg,#233a4b,#3c5365)!important}.archival{box-shadow:none!important}.method-banner{border-radius:10px!important}
+
+/* Timeline illustration assets: responsive images with embedded SVG fallbacks. */
+img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
+.timeline-photo{display:block;position:relative;z-index:1;width:min(100%,720px);height:auto;aspect-ratio:16/9;object-fit:contain;max-width:100%;border-radius:8px}
+.timeline-photo--hero{width:100%;max-width:240px;align-self:center;justify-self:center}
+.timeline-photo--type{width:100%;max-width:100%;min-width:0}
+.timeline-artwork-replaced{position:absolute!important;width:0!important;height:0!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important}
+.timeline-map-image{margin:12px 0;min-width:0}
+.timeline-map-image[hidden]{display:none!important}
+.timeline-map-image figcaption{font-size:.8125rem;line-height:1.4;margin-top:6px}
+@media(max-width:700px){.timeline-photo--hero{display:none!important}.timeline-photo{max-width:100%}}
+
+.timeline-photo[hidden]{display:none!important}
 </style></head>
 <body>
 <a class="skip" href="#archive">Ir para a descoberta selecionada</a>
@@ -213,7 +226,7 @@ html,body{background:#091624}
 <h1>História da Astronomia</h1>
 <p>Como passamos de registros do céu em tabuletas a observatórios capazes de captar ondas gravitacionais e estudar galáxias distantes? Nesta viagem, cada descoberta está ligada aos instrumentos, às evidências e às pessoas que tornaram possível corrigir nossas ideias sobre o Universo.</p>
 </header>
-<div class="method-banner"><p><b>Três perguntas para cada marco:</b> o que foi observado ou proposto, por que isso mudou a astronomia e quais são os limites da conclusão? Um modelo superado pode ter sido matematicamente útil em sua época, enquanto uma observação precisa pode continuar válida mesmo quando a explicação muda.</p><span class="seal">24 MARCOS · 24 SVG · 3 MODELOS · 4 SINAIS</span></div>
+<div class="method-banner"><p><b>Três perguntas para cada marco:</b> o que foi observado ou proposto, por que isso mudou a astronomia e quais são os limites da conclusão? Um modelo superado pode ter sido matematicamente útil em sua época, enquanto uma observação precisa pode continuar válida mesmo quando a explicação muda.</p><span class="seal">24 MARCOS · 24 IMAGENS · 3 MODELOS · 4 SINAIS</span></div>
 <div class="track-layout">
 <aside class="index" aria-label="Índice da astronomia histórica">
 <h2>Registro de observações</h2><p>Escolha um período ou um marco. Use as setas, Home e End na sequência. Em telas pequenas, deslize com o dedo.</p>
@@ -229,7 +242,7 @@ html,body{background:#091624}
 <div class="archive-meta"><span id="event-index">OBSERVAÇÃO 01 / 24</span><span id="event-place" class="context-label">Mesopotâmia</span></div>
 <h2 id="event-title">Astronomia registrada em tabuletas</h2><p id="event-date" class="date">c. século VII–VI a.C.</p>
 </div>
-<div class="plate"><span class="corner">LÂMINA VETORIAL ORIGINAL</span>
+<div class="plate"><span class="corner">ILUSTRAÇÃO DIDÁTICA</span>
 <svg viewBox="0 0 460 300" role="img" aria-labelledby="illustration-title illustration-desc"><title id="illustration-title">Ilustração da descoberta</title><desc id="illustration-desc">Gravura esquemática original, sem escala.</desc><defs>
 <symbol id="obs-tablet" viewBox="0 0 460 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="105" y="28" width="250" height="245" rx="24" fill="#d6aa62" fill-opacity=".24"/><path d="M144 82l23-28 24 28m44-27 23 28m40-18 24 18M147 120l32-17 24 17m42-17 27 19m-125 39 27-24 21 23m41-17 24 19m40-18 23 17M148 206l30-18 21 21m42-24 28 23m-122 29 30-15m77 3 29-16"/><circle cx="297" cy="218" r="10" fill="#65b6c8" fill-opacity=".24"/></g></symbol>
 <symbol id="obs-armillary" viewBox="0 0 460 300"><g fill="none" stroke="currentColor" stroke-width="5"><circle cx="228" cy="133" r="102"/><ellipse cx="228" cy="133" rx="47" ry="102" transform="rotate(24 228 133)"/><ellipse cx="228" cy="133" rx="102" ry="46" transform="rotate(-18 228 133)"/><path d="M228 235v37m-59 0h118M126 133h204M228 31v204"/><circle cx="228" cy="133" r="13" fill="#65b6c8" fill-opacity=".24"/><path d="M148 68 308 199" stroke-dasharray="8 9"/></g></symbol>
@@ -306,11 +319,54 @@ html,body{background:#091624}
 <div id="score" class="score" role="status" aria-live="polite">0 de 6 respondidas · 0 acertos</div>
 <div id="questions" class="questions"></div>
 <button type="button" id="reset-quiz" class="reset">Reiniciar perguntas</button></section>
-<p class="note">As 24 gravuras SVG e os diagramas são ilustrações originais, não reconstruções exatas de artefatos, observações ou dados científicos. Datas antigas são aproximadas; modelos históricos substituídos são apresentados com seus contextos. Progresso e respostas permanecem em memória, sem recursos remotos, sem contas, dados pessoais ou notas no Moodle.</p>
+<p class="note">As 24 imagens geradas por IA, os desenhos alternativos e os diagramas são ilustrações didáticas, não reconstruções exatas de artefatos, observações ou dados científicos. Datas antigas são aproximadas; modelos históricos substituídos são apresentados com seus contextos. Progresso e respostas permanecem em memória, sem recursos remotos, sem contas, dados pessoais ou notas no Moodle.</p>
 <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
 </main>
 <script>
 "use strict";
+
+// Images are stored beside this example. Embedded vector artwork remains an offline/error fallback.
+const timelineImageIds = new Set(["andromeda","aryabhata","babylon","battani","black-hole","brahe","cmb","copernicus","exoplanet","expansion","galileo","gravitational","hipparchus","hubble-space","kepler","leavitt","newton","ptolemy","radio","spectra","supernova","ulugh","uranus","webb"]);
+function timelineImagePath(id){
+    return timelineImageIds.has(id) ? "images/historia-da-astronomia/"+id+".webp" : "";
+}
+function makeTimelineImage(id,alt,className){
+    const path=timelineImagePath(id);
+    if(!path)return null;
+    const photo=document.createElement("img");
+    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.width=1672;photo.height=941;
+    photo.dataset.timelineSource=path;
+    return photo;
+}
+function replaceTimelineArtwork(svg,id,alt,extraClass){
+    if(!svg)return;
+    const previous=svg.previousElementSibling;
+    if(previous&&previous.classList.contains("timeline-photo")){
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        previous.remove();
+    }
+    svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    const photo=makeTimelineImage(id,alt,"timeline-photo"+(extraClass?" "+extraClass:""));
+    if(!photo)return;
+    photo.hidden=true;
+    photo.addEventListener("load",()=>{
+        if(!photo.isConnected)return;
+        photo.hidden=false;svg.classList.add("timeline-artwork-replaced");svg.setAttribute("aria-hidden","true");
+    },{once:true});
+    photo.addEventListener("error",()=>{
+        if(!photo.isConnected)return;
+        photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    },{once:true});
+    svg.before(photo);photo.src=photo.dataset.timelineSource;
+}
+function showTimelineArtwork(useId,item){
+    const use=document.getElementById(useId);
+    const title=item.name||item.short||item.title||item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),item.id,"Ilustração didática gerada por IA: "+title,
+        useId==="type-art-use"?"timeline-photo--type":"");
+}
+
 
 function decorate(button,item,symbolId,context,index){
     const ns="http://www.w3.org/2000/svg";
@@ -324,6 +380,12 @@ function decorate(button,item,symbolId,context,index){
     use.setAttribute("href","#"+symbolId);thumb.append(use);
     button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
     button.prepend(thumb);
+    const photo=makeTimelineImage(item.id,"","timeline-thumb");
+    if(photo){
+        photo.setAttribute("aria-hidden","true");photo.loading="lazy";
+        photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
+        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+    }
     if(context){
         const meta=document.createElement("span");meta.className="timeline-context";
         meta.textContent=context;button.append(meta);
@@ -450,6 +512,7 @@ function selectEvent(id){
  for(const [key,value] of Object.entries(values))byId(key).textContent=value;
  byId("event-source").href=e.url;
  byId("illustration-use").setAttribute("href","#obs-"+e.motif);
+ showTimelineArtwork("illustration-use",e);
  byId("previous").disabled=index===0;byId("next").disabled=index===list.length-1;
  byId("progress").setAttribute("aria-valuenow",String(state.seen.size));
  byId("progress-fill").style.width=100*state.seen.size/events.length+"%";

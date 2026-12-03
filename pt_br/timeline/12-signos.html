@@ -209,6 +209,19 @@ html,body{background:#f5ecf0}
 .illumination svg{color:#4b325f!important;filter:none!important}
 .illumination{background:radial-gradient(ellipse at 70% 23%,#fff0da,transparent 70%),linear-gradient(145deg,#f1e2ed,#d7bedc)!important}
 .plate-id{color:#4b325f!important}.hero{grid-template-columns:minmax(0,1fr) minmax(100px,155px)!important}main .timeline-zodiac{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;padding:5px!important}main .timeline-zodiac .timeline-event{padding:7px!important;min-width:0!important;max-width:none!important;width:100%!important;gap:3px!important;align-items:center!important;text-align:center!important}main .timeline-zodiac .timeline-event .timeline-thumb{height:58px!important}main .timeline-zodiac .timeline-event .sign-name{font-size:.9375rem!important}main .timeline-zodiac .timeline-event .range{font-size:.8125rem!important}main .timeline-zodiac .timeline-event::after{display:none!important}.wheel-card,.selector{box-shadow:none!important}.feature{box-shadow:none!important}@media(max-width:700px){.hero{grid-template-columns:1fr!important}.hero>svg{display:none!important}main .timeline-zodiac{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+/* Timeline illustration assets: responsive images with embedded SVG fallbacks. */
+img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
+.timeline-photo{display:block;position:relative;z-index:1;width:min(100%,720px);height:auto;aspect-ratio:16/9;object-fit:contain;max-width:100%;border-radius:8px}
+.timeline-photo--hero{width:100%;max-width:240px;align-self:center;justify-self:center}
+.timeline-photo--type{width:100%;max-width:100%;min-width:0}
+.timeline-artwork-replaced{position:absolute!important;width:0!important;height:0!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important}
+.timeline-map-image{margin:12px 0;min-width:0}
+.timeline-map-image[hidden]{display:none!important}
+.timeline-map-image figcaption{font-size:.8125rem;line-height:1.4;margin-top:6px}
+@media(max-width:700px){.timeline-photo--hero{display:none!important}.timeline-photo{max-width:100%}}
+
+.timeline-photo[hidden]{display:none!important}
 </style></head>
 <body>
 <a class="skip" href="#sign-feature">Ir para a ficha do signo</a>
@@ -282,7 +295,7 @@ html,body{background:#f5ecf0}
 <circle cx="195" cy="101" r="6" fill="#7595a5" fill-opacity=".24"/><circle cx="350" cy="196" r="6" fill="#b78361" fill-opacity=".24"/>
 <path d="M145 67q7 35 0 70m157 22q7 35 0 72M223 108q53-20 24 35-19 38 22 42" stroke-dasharray="9 9"/>
 <path d="M105 103h70m104 93h72"/></g></symbol>
-</defs><use id="sign-use" href="#z-ram"></use></svg><span class="plate-id end">DESENHO AUTORAL · SEM POSIÇÕES ASTRAIS</span></div>
+</defs><use id="sign-use" href="#z-ram"></use></svg><span class="plate-id end">ILUSTRAÇÃO DIDÁTICA · SEM POSIÇÕES ASTRAIS</span></div>
 <div class="feature-body"><p id="sign-cultural" class="cultural"></p>
 <div class="fact-pair"><div class="fact"><b>Nome astronômico oficial</b><p id="sign-astronomy"></p></div><div class="fact warning"><b>Associações tradicionais, não científicas</b><p id="sign-tradition"></p></div></div>
 <p class="source">Para conferir as constelações reconhecidas: <a id="sign-reference" target="_blank" rel="noopener noreferrer" href="https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx">União Astronômica Internacional</a>.</p>
@@ -318,11 +331,57 @@ html,body{background:#f5ecf0}
 <section class="quiz" aria-labelledby="quiz-heading"><h2 id="quiz-heading">Caderno de verificação</h2><p>Cinco questões com explicação para diferenciar símbolos tradicionais, medidas angulares e regiões astronômicas, sem atribuir características pessoais aos estudantes.</p><div class="score" id="score" role="status" aria-live="polite">0 de 5 respondidas · 0 acertos</div>
 <div id="questions" class="questions"></div><button class="reset" type="button" id="reset-quiz">Reiniciar questões</button>
 </section>
-<p class="note">Os doze nomes e ícones são representações culturais históricas, não avaliações de personalidade. O diagrama de constelações é deliberadamente ilustrativo: para localizar corpos no céu use coordenadas astronômicas e fontes atuais. Todas as ilustrações são SVG originais; não há bibliotecas, imagens remotas, dados pessoais, notas ou persistência Moodle nesta demonstração.</p>
+<p class="note">Os doze nomes e ícones são representações culturais históricas, não avaliações de personalidade. O diagrama de constelações é deliberadamente ilustrativo: para localizar corpos no céu use coordenadas astronômicas e fontes atuais. As imagens ilustrativas foram geradas por IA, com diagramas SVG incorporados para comparação e como alternativa; não há bibliotecas externas, dados pessoais, notas ou persistência Moodle nesta demonstração.</p>
 <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
 </main>
 <script>
 "use strict";
+
+// Images are stored beside this example. Embedded vector artwork remains an offline/error fallback.
+const timelineImageIds = new Set(["aquarius","aries","cancer","capricorn","gemini","leo","libra","pisces","roda-zodiacal","sagittarius","scorpio","taurus","virgo"]);
+function timelineImagePath(id){
+    return timelineImageIds.has(id) ? "images/12-signos/"+id+".webp" : "";
+}
+function makeTimelineImage(id,alt,className){
+    const path=timelineImagePath(id);
+    if(!path)return null;
+    const photo=document.createElement("img");
+    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.width=1672;photo.height=941;
+    photo.dataset.timelineSource=path;
+    return photo;
+}
+function replaceTimelineArtwork(svg,id,alt,extraClass){
+    if(!svg)return;
+    const previous=svg.previousElementSibling;
+    if(previous&&previous.classList.contains("timeline-photo")){
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        previous.remove();
+    }
+    svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    const photo=makeTimelineImage(id,alt,"timeline-photo"+(extraClass?" "+extraClass:""));
+    if(!photo)return;
+    photo.hidden=true;
+    photo.addEventListener("load",()=>{
+        if(!photo.isConnected)return;
+        photo.hidden=false;svg.classList.add("timeline-artwork-replaced");svg.setAttribute("aria-hidden","true");
+    },{once:true});
+    photo.addEventListener("error",()=>{
+        if(!photo.isConnected)return;
+        photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    },{once:true});
+    svg.before(photo);photo.src=photo.dataset.timelineSource;
+}
+function showTimelineArtwork(useId,item){
+    const use=document.getElementById(useId);
+    const title=item.name||item.short||item.title||item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),item.id,"Ilustração didática gerada por IA: "+title,
+        useId==="type-art-use"?"timeline-photo--type":"");
+}
+
+
+
+replaceTimelineArtwork(document.querySelector(".hero > svg"),"roda-zodiacal","", "timeline-photo--hero");
 
 function decorate(button,item,symbolId,context,index){
     const ns="http://www.w3.org/2000/svg";
@@ -336,6 +395,12 @@ function decorate(button,item,symbolId,context,index){
     use.setAttribute("href","#"+symbolId);thumb.append(use);
     button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
     button.prepend(thumb);
+    const photo=makeTimelineImage(item.id,"","timeline-thumb");
+    if(photo){
+        photo.setAttribute("aria-hidden","true");photo.loading="lazy";
+        photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
+        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+    }
     if(context){
         const meta=document.createElement("span");meta.className="timeline-context";
         meta.textContent=context;button.append(meta);
@@ -457,6 +522,7 @@ function selectSign(i){
  };
  for(const [id,value] of Object.entries(values))dom(id).textContent=value;
  dom("sign-use").setAttribute("href","#z-"+sign.motif);
+ showTimelineArtwork("sign-use",sign);
  dom("sign-reference").href=sign.url;
  dom("wheel-selected").setAttribute("d",arc(sign.start));
  dom("wheel-desc").textContent="Roda dividida em doze setores iguais de 30 graus. Selecionado: "+sign.name+" ("+sign.start+" a "+sign.end+" graus). Não representa posições reais das constelações.";

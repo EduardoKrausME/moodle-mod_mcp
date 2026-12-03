@@ -188,6 +188,19 @@ html,body{background:#f8f2e5}
 .illustration svg{color:#254b34!important;filter:none!important}
 .illustration{background:radial-gradient(ellipse at 70% 23%,#fff6d9,transparent 70%),linear-gradient(145deg,#f7edbd,#c3d3a0)!important}
 .plate-label{color:#254b34!important}.header-tags span{color:#f7f3dc!important}main .timeline-banana .timeline-event:nth-child(3n+2) .timeline-thumb{background:linear-gradient(145deg,#e6edd5,#bdcfd7)!important}.main-grid>.routes{border-radius:12px!important}.main-grid>.story{border-radius:12px!important;box-shadow:none!important}
+
+/* Timeline illustration assets: responsive images with embedded SVG fallbacks. */
+img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
+.timeline-photo{display:block;position:relative;z-index:1;width:min(100%,720px);height:auto;aspect-ratio:16/9;object-fit:contain;max-width:100%;border-radius:8px}
+.timeline-photo--hero{width:100%;max-width:240px;align-self:center;justify-self:center}
+.timeline-photo--type{width:100%;max-width:100%;min-width:0}
+.timeline-artwork-replaced{position:absolute!important;width:0!important;height:0!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important}
+.timeline-map-image{margin:12px 0;min-width:0}
+.timeline-map-image[hidden]{display:none!important}
+.timeline-map-image figcaption{font-size:.8125rem;line-height:1.4;margin-top:6px}
+@media(max-width:700px){.timeline-photo--hero{display:none!important}.timeline-photo{max-width:100%}}
+
+.timeline-photo[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -253,11 +266,66 @@ html,body{background:#f8f2e5}
 </section>
 </div>
 <section class="review" aria-labelledby="review-title"><h2 id="review-title">Caderno de observação</h2><p>Três questões sobre botânica, diversidade e fitossanidade. A correção é somente formativa e não grava notas.</p><div class="questions" id="questions"></div></section>
-<p class="note">Esta é uma seleção didática, com datas aproximadas onde indicado. Desenhos SVG autorais incorporados ao arquivo, nenhuma imagem ou biblioteca remota, nenhuma coleta de dados de alunos e nenhum registro de nota no Moodle. Ao reiniciar, respostas e progresso são apagados da memória desta página.</p>
+<p class="note">Esta é uma seleção didática, com datas aproximadas onde indicado. Imagens didáticas geradas por IA e desenhos SVG incorporados como alternativa e apoio, nenhuma biblioteca externa, nenhuma coleta de dados de alunos e nenhum registro de nota no Moodle. Ao reiniciar, respostas e progresso são apagados da memória desta página.</p>
 <p class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></p>
 </main>
 <script>
 "use strict";
+
+// Images are stored beside this example. Embedded vector artwork remains an offline/error fallback.
+const timelineImageIds = new Set(["africa","atlantic","cavendish","coldship","colombia","expo","future","genebank","hybrids","india","kuk","mapa-dispersao","panama","peru","tr4","trade"]);
+function timelineImagePath(id){
+    return timelineImageIds.has(id) ? "images/historia-da-banana-pelo-mundo/"+id+".webp" : "";
+}
+function makeTimelineImage(id,alt,className){
+    const path=timelineImagePath(id);
+    if(!path)return null;
+    const photo=document.createElement("img");
+    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.width=1672;photo.height=941;
+    photo.dataset.timelineSource=path;
+    return photo;
+}
+function replaceTimelineArtwork(svg,id,alt,extraClass){
+    if(!svg)return;
+    const previous=svg.previousElementSibling;
+    if(previous&&previous.classList.contains("timeline-photo")){
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        previous.remove();
+    }
+    svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    const photo=makeTimelineImage(id,alt,"timeline-photo"+(extraClass?" "+extraClass:""));
+    if(!photo)return;
+    photo.hidden=true;
+    photo.addEventListener("load",()=>{
+        if(!photo.isConnected)return;
+        photo.hidden=false;svg.classList.add("timeline-artwork-replaced");svg.setAttribute("aria-hidden","true");
+    },{once:true});
+    photo.addEventListener("error",()=>{
+        if(!photo.isConnected)return;
+        photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    },{once:true});
+    svg.before(photo);photo.src=photo.dataset.timelineSource;
+}
+function showTimelineArtwork(useId,item){
+    const use=document.getElementById(useId);
+    const title=item.name||item.short||item.title||item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),item.id,"Ilustração didática gerada por IA: "+title,
+        useId==="type-art-use"?"timeline-photo--type":"");
+}
+
+
+
+const routeArt=document.querySelector(".route-graphic");
+const routePhoto=makeTimelineImage("mapa-dispersao","Ilustração artística das grandes conexões históricas da dispersão da banana.","timeline-photo");
+if(routeArt&&routePhoto){
+    const figure=document.createElement("figure");figure.className="timeline-map-image";figure.hidden=true;
+    const caption=document.createElement("figcaption");caption.textContent="Imagem gerada por IA, de caráter ilustrativo. Consulte o diagrama interativo para explorar as conexões históricas.";
+    figure.append(routePhoto,caption);routeArt.before(figure);
+    routePhoto.addEventListener("load",()=>{figure.hidden=false;},{once:true});
+    routePhoto.addEventListener("error",()=>figure.remove(),{once:true});
+    routePhoto.src=routePhoto.dataset.timelineSource;
+}
 
 function decorate(button,item,symbolId,context,index){
     const ns="http://www.w3.org/2000/svg";
@@ -271,6 +339,12 @@ function decorate(button,item,symbolId,context,index){
     use.setAttribute("href","#"+symbolId);thumb.append(use);
     button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
     button.prepend(thumb);
+    const photo=makeTimelineImage(item.id,"","timeline-thumb");
+    if(photo){
+        photo.setAttribute("aria-hidden","true");photo.loading="lazy";
+        photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
+        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+    }
     if(context){
         const meta=document.createElement("span");meta.className="timeline-context";
         meta.textContent=context;button.append(meta);
@@ -406,6 +480,7 @@ function select(id){
  for(const [id,value] of Object.entries(values))byId(id).textContent=value;
  byId("event-source").href=event.url;
  byId("drawing-use").setAttribute("href","#ban-"+event.motif);
+ showTimelineArtwork("drawing-use",event);
  byId("previous").disabled=index===0;
  byId("next").disabled=index===list.length-1;
  byId("meter").setAttribute("aria-valuenow",String(state.seen.size));

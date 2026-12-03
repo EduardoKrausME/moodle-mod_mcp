@@ -179,6 +179,19 @@ html,body{background:#f4efe5}
 .figure .drawing{color:#183d59!important;filter:none!important}
 .figure{background:radial-gradient(ellipse at 70% 23%,#f7f1db,transparent 70%),linear-gradient(145deg,#e5edf0,#c8d9df)!important}
 .intro{display:block!important}.intro .eyebrow{color:#713d27!important}.rail{background:#e8edec!important}main .timeline-inventions{grid-auto-columns:190px!important;grid-template-rows:repeat(2,minmax(160px,auto))!important;gap:10px!important}main .timeline-inventions .timeline-event{width:190px!important}main .timeline-inventions .timeline-event .timeline-thumb{height:76px!important}main .timeline-inventions .timeline-event::after{display:none!important}.dossier{background-image:none!important}.figure-marker{color:#183d59!important}.dossier h2{color:#183d59!important}@media(max-width:700px){main .timeline-inventions{grid-auto-columns:160px!important}main .timeline-inventions .timeline-event{width:160px!important}}
+
+/* Timeline illustration assets: responsive images with embedded SVG fallbacks. */
+img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
+.timeline-photo{display:block;position:relative;z-index:1;width:min(100%,720px);height:auto;aspect-ratio:16/9;object-fit:contain;max-width:100%;border-radius:8px}
+.timeline-photo--hero{width:100%;max-width:240px;align-self:center;justify-self:center}
+.timeline-photo--type{width:100%;max-width:100%;min-width:0}
+.timeline-artwork-replaced{position:absolute!important;width:0!important;height:0!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important}
+.timeline-map-image{margin:12px 0;min-width:0}
+.timeline-map-image[hidden]{display:none!important}
+.timeline-map-image figcaption{font-size:.8125rem;line-height:1.4;margin-top:6px}
+@media(max-width:700px){.timeline-photo--hero{display:none!important}.timeline-photo{max-width:100%}}
+
+.timeline-photo[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -209,7 +222,7 @@ html,body{background:#f4efe5}
 <symbol id="sk-transistor" viewBox="0 0 420 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M145 80q65-62 129 0v121H145zM164 201v58m46-58v58m45-58v58M173 117h74m-74 29h74M190 146v34l-25 21m57-55v34l32 21"/><circle cx="210" cy="81" r="14" fill="#748d64" fill-opacity=".24"/><path d="M85 251h49m152 0h49M98 225v26m223-26v26"/></g></symbol>
 <symbol id="sk-web" viewBox="0 0 420 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M93 77 210 143 330 65M93 77l13 140 104-74 117 79 3-157M106 217l221 5M210 143V33m0 110 5 109M93 77 210 33l120 32M106 217l109 35 112-30"/><circle cx="93" cy="77" r="16" fill="#477d94" fill-opacity=".24"/><circle cx="210" cy="143" r="22" fill="#a26737" fill-opacity=".24"/><circle cx="330" cy="65" r="16" fill="#748d64" fill-opacity=".24"/><circle cx="106" cy="217" r="16" fill="#477d94" fill-opacity=".24"/><circle cx="327" cy="222" r="16" fill="#a26737" fill-opacity=".24"/><circle cx="210" cy="33" r="12" fill="#748d64" fill-opacity=".24"/><circle cx="215" cy="252" r="12" fill="#477d94" fill-opacity=".24"/></g></symbol>
 <symbol id="sk-transformer" viewBox="0 0 420 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M64 68h48v48H64zm0 79h48v48H64zm0 79h48v48H64zM304 68h48v48h-48zm0 79h48v48h-48zm0 79h48v48h-48z"/><path d="M112 92 304 92m-192 0 192 79m-192-79 192 158M112 171 304 92m-192 79h192m-192 0 192 79m-192 79 192-158m-192 79 192-158m-192 158h192" opacity=".65"/><circle cx="208" cy="171" r="35" fill="#fffdfa"/><path d="m194 172 10 11 18-24"/></g></symbol>
-</defs><use id="drawing-use" href="#sk-wheel"></use></svg><span class="figure-marker right">SEM ESCALA · SVG AUTORAL</span></div>
+</defs><use id="drawing-use" href="#sk-wheel"></use></svg><span class="figure-marker right">SEM ESCALA · ILUSTRAÇÃO DIDÁTICA</span></div>
  <div class="tabs" role="tablist" aria-label="Perspectivas da invenção"><button class="tab" type="button" id="tab-problem" role="tab" aria-controls="explanation" aria-selected="true">01 · O problema</button><button class="tab" type="button" id="tab-solution" role="tab" aria-controls="explanation" aria-selected="false" tabindex="-1">02 · A solução</button><button class="tab" type="button" id="tab-impact" role="tab" aria-controls="explanation" aria-selected="false" tabindex="-1">03 · O impacto</button></div>
  <div id="explanation" class="explanation" role="tabpanel" aria-labelledby="tab-problem" tabindex="0"><h3 id="explanation-title">Qual problema precisava ser resolvido?</h3><p id="explanation-text"></p></div>
  <p class="context-note"><strong>Importante:</strong> <span id="invention-caveat"></span></p>
@@ -227,6 +240,49 @@ html,body{background:#f4efe5}
 <script>
 "use strict";
 
+// Images are stored beside this example. Embedded vector artwork remains an offline/error fallback.
+const timelineImageIds = new Set(["aviao","bussola","escrita","imprensa","lampada","papel","roda","telegrafo","tipos","transformer","transistor","vacina","vapor","web"]);
+function timelineImagePath(id){
+    return timelineImageIds.has(id) ? "images/grandes-invencoes-da-humanidade/"+id+".webp" : "";
+}
+function makeTimelineImage(id,alt,className){
+    const path=timelineImagePath(id);
+    if(!path)return null;
+    const photo=document.createElement("img");
+    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.width=1672;photo.height=941;
+    photo.dataset.timelineSource=path;
+    return photo;
+}
+function replaceTimelineArtwork(svg,id,alt,extraClass){
+    if(!svg)return;
+    const previous=svg.previousElementSibling;
+    if(previous&&previous.classList.contains("timeline-photo")){
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        previous.remove();
+    }
+    svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    const photo=makeTimelineImage(id,alt,"timeline-photo"+(extraClass?" "+extraClass:""));
+    if(!photo)return;
+    photo.hidden=true;
+    photo.addEventListener("load",()=>{
+        if(!photo.isConnected)return;
+        photo.hidden=false;svg.classList.add("timeline-artwork-replaced");svg.setAttribute("aria-hidden","true");
+    },{once:true});
+    photo.addEventListener("error",()=>{
+        if(!photo.isConnected)return;
+        photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    },{once:true});
+    svg.before(photo);photo.src=photo.dataset.timelineSource;
+}
+function showTimelineArtwork(useId,item){
+    const use=document.getElementById(useId);
+    const title=item.name||item.short||item.title||item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),item.id,"Ilustração didática gerada por IA: "+title,
+        useId==="type-art-use"?"timeline-photo--type":"");
+}
+
+
 function decorate(button,item,symbolId,context,index){
     const ns="http://www.w3.org/2000/svg";
     const symbol=document.getElementById(symbolId);
@@ -239,6 +295,12 @@ function decorate(button,item,symbolId,context,index){
     use.setAttribute("href","#"+symbolId);thumb.append(use);
     button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
     button.prepend(thumb);
+    const photo=makeTimelineImage(item.id,"","timeline-thumb");
+    if(photo){
+        photo.setAttribute("aria-hidden","true");photo.loading="lazy";
+        photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
+        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+    }
     if(context){
         const meta=document.createElement("span");meta.className="timeline-context";
         meta.textContent=context;button.append(meta);
@@ -357,6 +419,7 @@ function select(id){
  el("invention-source").textContent=item.source;
  el("invention-source").href=item.url;
  el("drawing-use").setAttribute("href","#sk-"+item.motif);
+ showTimelineArtwork("drawing-use",item);
  el("drawing-title").textContent="Ilustração original: "+item.short;
  el("drawing-desc").textContent="Ilustração vetorial autoral, esquemática e sem escala da tecnologia "+item.short+".";
  el("previous").disabled=index===0;el("following").disabled=index===items.length-1;
