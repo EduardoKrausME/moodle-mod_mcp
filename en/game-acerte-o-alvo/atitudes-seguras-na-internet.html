@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hit the Target - Habits That Protect Your Data</title><style>
+:root{color-scheme:light;--page:#f0f5fa;--card:#fff;--ink:#203950;--muted:#546e80;--stroke:#c9dce7;--navy:#1d5f8f;--soft:#e7f4fb;--success:#17674c;--successBg:#e5f6ec;--alert:#a34f39;--alertBg:#fff0e9;--amber:#856123;--amberBg:#fff2d8;--shadow:0 10px 28px #17395413;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0}button{font:inherit;cursor:pointer}button:disabled{cursor:not-allowed}button:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #e7a23b;outline-offset:3px}main{max-width:1250px;padding:24px 17px 45px;margin:auto}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(28px,3.8vw,44px);line-height:1.13;letter-spacing:-.8px}h2{font-size:20px}h3{font-size:15px}p{line-height:1.65}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;font-weight:850;color:var(--navy);margin-bottom:6px}.lead{font-size:14px;color:var(--muted);max-width:740px}.small{font-size:12px;color:var(--muted)}.micro{font-size:11px;color:var(--muted)}.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(220px,.7fr);gap:20px;align-items:center;background:linear-gradient(112deg,var(--card),#e4f1f9);border:1px solid var(--stroke);border-radius:20px;padding:24px;box-shadow:var(--shadow)}.hero svg{width:100%;height:auto;display:block;max-height:220px}.metrics{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 12px}.metric{background:var(--card);border:1px solid var(--stroke);border-radius:12px;padding:8px 13px;min-width:123px}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:20px;font-variant-numeric:tabular-nums}.bar{height:9px;border-radius:20px;background:#c5dce8;overflow:hidden;margin:0 0 17px}.bar span{height:100%;display:block;width:0;background:linear-gradient(90deg,#3676ac,#36a77f);transition:width .2s}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.7fr);gap:16px;align-items:start}.column{display:grid;gap:16px;min-width:0}.panel{min-width:0;background:var(--card);border:1px solid var(--stroke);border-radius:17px;padding:18px;box-shadow:var(--shadow)}.between{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.button{border:1px solid var(--navy);background:var(--navy);color:white;font-size:12px;font-weight:800;line-height:1.4;border-radius:10px;padding:9px 13px;min-height:44px}.button.secondary{background:var(--card);color:var(--navy)}.button.danger{background:var(--card);color:var(--alert);border-color:#cba094}.button:hover:not(:disabled){filter:brightness(.92)}.button:disabled{opacity:.57}.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0 12px}.tile{border:1px solid var(--stroke);background:#f3f8fb;border-radius:12px;padding:9px;min-width:0;display:flex;flex-direction:column}.target{width:100%;min-width:0;min-height:124px;border:2px solid #91b5cd;border-radius:11px;background:var(--card);padding:12px 10px;text-align:left;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:8px;justify-content:space-between;font-size:13px;font-weight:770;line-height:1.37;position:relative;z-index:1}.target:hover:not(:disabled){border-color:var(--navy);background:var(--soft)}.target .mark{display:grid;place-items:center;border:3px solid #679bb8;border-radius:50%;width:26px;height:26px;min-width:26px;min-height:26px;position:relative}.target .mark:after{content:"";width:9px;height:9px;display:block;border:2px solid #679bb8;border-radius:50%}.target .status{font-weight:850;font-size:11px;line-height:1.35;color:var(--muted)}.target:disabled{opacity:1;cursor:default}.target.correct{background:var(--successBg);border-color:#6bab8d}.target.wrong{background:var(--alertBg);border-color:#d39a89}.target.correct .status{color:var(--success)}.target.wrong .status{color:var(--alert)}.target.correct .mark{border-color:var(--success)}.target.correct .mark:after{border-color:var(--success);background:var(--success)}.target.wrong .mark{border-color:var(--alert)}.target.wrong .mark:after{border-color:var(--alert)}.board.moving:not(.paused) .target.active{animation:float-target 2.5s ease-in-out infinite;animation-delay:var(--delay,0s)}@keyframes float-target{0%,100%{transform:translateY(0)}50%{transform:translateY(var(--distance,4px))}}.mode-status{font-size:12px;color:var(--muted)}.tag{border-radius:20px;padding:4px 9px;background:var(--soft);color:var(--navy);font-size:11px;font-weight:850}.feedback{border:1px solid #a8cfdf;border-radius:11px;padding:13px;background:var(--soft);font-size:13px;line-height:1.65;min-height:85px}.feedback strong{display:block;margin-bottom:5px}.feedback.good{border-color:#9ccbae;background:var(--successBg)}.feedback.bad{border-color:#dfa99b;background:var(--alertBg)}.feedback.note{border-color:#dec38f;background:var(--amberBg)}.result{margin-top:13px;border:1px solid #92c8ad;border-radius:12px;background:var(--successBg);padding:14px}.result.limit{background:var(--alertBg);border-color:#d9ac9d}.result h3{font-size:18px;margin-bottom:6px}.result p{font-size:13px}.result ul{padding-left:19px;margin:10px 0}.result li{font-size:12px;margin:6px 0}.history{padding:0;margin:10px 0;list-style:none;display:grid;gap:8px}.history li{border:1px solid var(--stroke);background:#f6f9fb;border-radius:10px;padding:11px}.history strong{display:block;font-size:12px}.history .why{font-size:12px;margin:5px 0 0;line-height:1.6}.history .good{color:var(--success)}.history .bad{color:var(--alert)}.empty{color:var(--muted);font-size:12px}.confirm{margin-top:13px;padding:12px;border:1px solid #d9bd84;border-radius:11px;background:var(--amberBg);font-size:12px}.confirm p{font-size:12px}.separator{border-top:1px solid var(--stroke);padding-top:14px;margin-top:16px}.error{border:2px solid var(--alert);border-radius:13px;background:var(--alertBg);padding:16px;color:var(--alert)}[hidden]{display:none!important}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.board{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:640px){main{padding:12px 9px 28px}.hero{grid-template-columns:1fr;padding:15px}.hero svg{max-height:140px}.panel{padding:13px}.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.target{min-height:135px;padding:10px}.metric{min-width:105px;padding:8px 11px}}@media(max-width:370px){.board{grid-template-columns:1fr}.target{min-height:100px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-contrast:more){.target,.button,.tile,.history li{border-width:3px}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#172b3b;--card:#253e50;--ink:#edf7ff;--muted:#c5d9e5;--stroke:#597789;--navy:#b6e1ff;--soft:#33566c;--success:#b5f1d0;--successBg:#315545;--alert:#ffb4a7;--alertBg:#583d35;--amber:#ffdda3;--amberBg:#51442e;--shadow:0 10px 25px #0005}.hero{background:linear-gradient(112deg,#253e50,#304e60)}.tile{background:#2b4658}.target{background:#294557;color:var(--ink);border-color:#7ca4ba}.target:hover:not(:disabled){background:var(--soft)}.target.correct{background:var(--successBg)}.target.wrong{background:var(--alertBg)}.button{background:var(--navy);color:#193a50}.button.secondary,.button.danger{background:var(--card);color:var(--navy)}.button.danger{color:var(--alert)}.feedback{background:var(--soft)}.feedback.good,.result{background:var(--successBg)}.feedback.bad,.result.limit{background:var(--alertBg)}.feedback.note,.confirm{background:var(--amberBg)}.history li{background:#2c4a5c}}
+</style></head><body><main id="activity"><section class="hero"><div><p class="eyebrow">Game 30 · Recognition and categorization</p><h1>Hit the Target: Habits That Protect Your Data</h1>
+<p class="lead">Select only habits that help protect accounts and personal information. Nine of the 18 targets are recommended habits; the others are risky situations. Every choice receives an explanation, and each target can be selected only once.</p>
+<p class="micro">The game starts with stationary targets and no time or mistake limit. Optional motion earns no extra points and is never required to finish. The result is formative, not an official grade.</p></div><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 274" role="img" aria-labelledby="illustration-title illustration-desc">
+<title id="illustration-title">Laptop protected by a digital shield</title>
+<desc id="illustration-desc">Original vector illustration of a laptop with a sign-in screen, shield and padlock, a suspicious message and verification symbols. The illustration provides context; answers are presented exclusively in text buttons.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#cbe5f1"/><stop offset="1" stop-color="#e1f2e9"/></linearGradient><linearGradient id="shield" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55a9a2"/><stop offset="1" stop-color="#247a80"/></linearGradient></defs>
+<rect width="630" height="274" rx="21" fill="url(#bg)"/>
+<path d="M0 242Q151 216 302 243T630 232V274H0Z" fill="#a0c9be"/>
+<rect x="39" y="45" width="350" height="194" rx="13" fill="#355f79" stroke="#214a64" stroke-width="7"/>
+<rect x="55" y="59" width="316" height="166" rx="7" fill="#fffefb"/>
+<rect x="78" y="78" width="164" height="22" rx="6" fill="#cee8f0"/>
+<rect x="78" y="114" width="221" height="15" rx="5" fill="#a7cad6"/>
+<rect x="78" y="144" width="221" height="15" rx="5" fill="#a7cad6"/>
+<rect x="78" y="180" width="134" height="25" rx="6" fill="#358e83"/>
+<path d="M20 240h388l25 19H4Z" fill="#7395a2" stroke="#506f80" stroke-width="5"/>
+<path d="M354 52q58 32 116 0v81q-1 71-58 95-57-26-58-95Z" fill="url(#shield)" stroke="#216b73" stroke-width="7"/>
+<path d="M394 130v-17a18 18 0 0 1 36 0v17" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+<rect x="383" y="129" width="57" height="48" rx="9" fill="#f4f7ec"/><circle cx="411" cy="148" r="6" fill="#3a8b8a"/><path d="M411 154v11" stroke="#3a8b8a" stroke-width="5"/>
+<rect x="467" y="77" width="137" height="81" rx="12" fill="#fff9e9" stroke="#b9a379" stroke-width="5"/>
+<path d="M480 94l55 36 56-36" fill="none" stroke="#ae8563" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="584" cy="143" r="17" fill="#df9378"/><path d="M584 132v14" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="584" cy="152" r="2.5" fill="#fff"/>
+<g fill="none" stroke="#218b72" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M505 206l12 12 23-28"/><path d="M555 220l9 10 20-25"/></g>
+</svg><p class="micro">Original SVG: laptop, shield with padlock and suspicious message. Target icons are drawn in CSS, with no external images.</p></div></section>
+<div class="metrics">
+<div class="metric"><small>Protective habits identified</small><strong id="hits">0 / 9</strong></div>
+<div class="metric"><small>Unsuitable choices</small><strong id="misses">0</strong></div>
+<div class="metric"><small>Targets examined</small><strong id="seen">0 / 18</strong></div>
+<div class="metric"><small>Status</small><strong id="status" style="font-size:15px">In progress</strong></div>
+</div><div id="progress" class="bar" role="progressbar" aria-label="Protective habits identified" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"><span id="bar-fill"></span></div>
+<div class="layout"><section class="panel">
+<div class="between"><h2>Find the safe habits</h2><span class="tag" id="mode-label">Stationary targets</span></div>
+<p id="game-prompt" class="small"></p>
+<div class="controls"><button class="button secondary" id="motion" type="button">Enable optional motion</button><button class="button secondary" id="pause" type="button" hidden>Pause motion</button></div>
+<p class="micro" id="motion-note">Motion is visual only. Targets remain within their individual tiles without collisions.</p>
+<div class="board" id="board" aria-label="Target grid; navigate with Tab and activate with Enter or Space"></div>
+<p class="micro">Taps outside buttons and repeated attempts on examined targets do not count as mistakes. A confirmed target remains disabled until restart.</p>
+<div class="separator"><h3>Last choice and feedback</h3><div class="feedback" id="feedback" role="status" aria-live="polite" aria-atomic="true"><strong id="feedback-heading">Guidance</strong><span id="feedback-body">Read the targets and select only recommended habits.</span></div></div>
+<div id="outcome" class="result" hidden><h3 id="outcome-title" tabindex="-1"></h3><p id="outcome-summary"></p><ul id="outcome-list"></ul></div>
+<div class="controls"><button id="restart" class="button danger" type="button">Restart activity</button></div>
+<div id="restart-confirm" class="confirm" role="group" aria-label="Confirm restart" hidden><p>Restarting clears the examined targets, correct choices and mistakes for this attempt. Continue?</p><div class="controls"><button id="restart-yes" class="button danger" type="button">Confirm restart</button><button id="restart-no" class="button secondary" type="button">Cancel</button></div></div>
+</section><aside class="column"><section class="panel"><h2>How to play</h2>
+<p class="small">Select a card only if the described habit protects accounts or data. An explanation appears after each choice, which cannot be changed in this round. Incorrect choices also receive explanations, with no speed penalty.</p>
+<p class="small">Targets may move gently within their own tiles if motion is enabled. Pause or return to the stationary grid whenever you wish; these actions do not change correct choices or mistakes.</p>
+<p class="small">The game ends when all nine protective habits are selected. In this demonstration, <strong>there is no mistake limit</strong>. Without the MoodleMCP bridge, progress stays in the current page session.</p></section>
+<section class="panel"><h2>History and explanations</h2><p class="small">Each confirmed choice appears here with its explanation for later review.</p>
+<ol class="history" id="history" aria-label="Choices and explanations for this attempt"></ol>
+<p class="micro">Answers in the HTML are not secret and must not be treated as evidence for an official grade.</p></section></aside></div></main><script>(function targetClick(){
+"use strict";
+const DATA={"type":"target_click","title":"Hit the Target - Habits That Protect Your Data","prompt":"Tap or press Enter/Space only on habits that help protect accounts and personal data.","instructions":"There are 18 targets, nine of which represent recommended habits. Each target can be selected only once. Unsuitable habits count as a mistake, but this example has no mistake limit or timer. Motion is optional and can be paused or turned off.","targets":[{"id":"domain","label":"Check the actual website address before signing in","valid":true,"explanation":"Fake links can imitate familiar services. Check the full domain and, when in doubt, use the official app or address."},{"id":"codes","label":"Send verification codes to anyone who requests them in chat","valid":false,"explanation":"Keep sign-in and recovery codes private. A request via messaging may be an attempt to take over your account."},{"id":"mfa","label":"Enable two-step authentication whenever available","valid":true,"explanation":"A second verification step helps protect an account even if its password is compromised. Prefer phishing-resistant methods when supported."},{"id":"reuse","label":"Reuse the same password across different services","valid":false,"explanation":"If a reused password is exposed by one service, it can be tried against other accounts."},{"id":"updates","label":"Keep your operating system and apps updated","valid":true,"explanation":"Updates can fix known security vulnerabilities; use official update mechanisms and trusted sources."},{"id":"unexpected","label":"Open unexpected attachments without verifying their origin","valid":false,"explanation":"Unexpected attachments can contain malicious content. Verify the sender through a trusted independent channel before opening them."},{"id":"verify","label":"Verify urgent requests through an independent official channel","valid":true,"explanation":"When a message pressures you for payment or data, open the official app or website directly instead of following the link you received."},{"id":"padlock","label":"Trust a link simply because the browser displays a padlock","valid":false,"explanation":"A padlock indicates an encrypted connection, but does not by itself prove that the site belongs to the organization you expect or that it is trustworthy."},{"id":"manager","label":"Use a trustworthy password manager","valid":true,"explanation":"Password managers can generate and store strong, unique passwords; protect access to the manager itself."},{"id":"alerts","label":"Disable alerts about suspicious sign-ins","valid":false,"explanation":"These alerts can help detect unauthorized access; investigate notifications through an official channel."},{"id":"lockscreen","label":"Lock your screen whenever you step away","valid":true,"explanation":"Locking the screen reduces the risk of others accessing your files and accounts while you are away."},{"id":"extensions","label":"Install any browser extension without checking its origin","valid":false,"explanation":"Extensions may request extensive permissions. Check their provenance and whether they are necessary before installing them."},{"id":"permissions","label":"Review the permissions requested by apps","valid":true,"explanation":"Granting only necessary access reduces unnecessary exposure of files, camera, contacts and location."},{"id":"bank","label":"Enter banking details through a link in an unexpected message","valid":false,"explanation":"Unexpected links can lead to fake pages. Verify requests through the institution's official channel."},{"id":"backup","label":"Keep backups of important files","valid":true,"explanation":"Backups help recover information after failures, device loss or attacks; test restoration and protect the backup copies."},{"id":"ignore","label":"Ignore notifications about critical security updates","valid":false,"explanation":"Leaving security fixes unapplied can prolong exposure to known vulnerabilities."},{"id":"suspicious","label":"Be wary of urgent messages demanding secrecy or pressuring you","valid":true,"explanation":"Urgency and secrecy can be signs of social engineering. Stop, verify and use independent channels."},{"id":"sharepassword","label":"Share your password with colleagues to speed up tasks","valid":false,"explanation":"Each user should use their own authorized access; sharing credentials undermines access control and accountability."}],"displayOrder":["padlock","mfa","unexpected","domain","extensions","backup","codes","verify","reuse","lockscreen","bank","manager","sharepassword","permissions","updates","alerts","suspicious","ignore"],"settings":{"moving":true,"initialMode":"static","maxMistakes":0,"moveDistancePx":4}};
+const root=document.getElementById("activity"),$=id=>root.querySelector("#"+id);
+const controller=new AbortController(),sdk=window.MoodleMCP&&window.MoodleMCP.progress;
+const progress=sdk&&typeof sdk.load==="function"&&typeof sdk.save==="function"?sdk:null;
+const storeKey="targetClickDigitalSafetyV1",location="games/target-click-digital-safety";
+let state=initialState(DATA),ready=false,disposed=false,modified=false,remote=null,saveQueue=Promise.resolve(),saveSerial=0;
+const media=typeof window.matchMedia==="function"?window.matchMedia("(prefers-reduced-motion: reduce)"):null;
+let reduced=!!media?.matches;
+// PURE_START
+function targetMap(d){return new Map(d.targets.map(t=>[t.id,t]));}
+function validate(d){
+ if(!d||d.type!=="target_click"||typeof d.title!=="string"||!d.title.trim()||
+ typeof d.prompt!=="string"||!d.prompt.trim()||typeof d.instructions!=="string"||!d.instructions.trim()||
+ !Array.isArray(d.targets)||d.targets.length<6||d.targets.length>30||
+ !Array.isArray(d.displayOrder)||d.displayOrder.length!==d.targets.length||!d.settings||
+ typeof d.settings.moving!=="boolean"||!["static","moving"].includes(d.settings.initialMode)||
+ (d.settings.initialMode==="moving"&&!d.settings.moving)||
+ !Number.isInteger(d.settings.maxMistakes)||d.settings.maxMistakes<0||d.settings.maxMistakes>30||
+ !Number.isInteger(d.settings.moveDistancePx)||d.settings.moveDistancePx<0||d.settings.moveDistancePx>6)return false;
+ const ids=new Set();let good=0,bad=0;
+ for(const t of d.targets){
+  if(!t||typeof t.id!=="string"||!/^[a-z][a-z0-9-]*$/.test(t.id)||ids.has(t.id)||
+   typeof t.label!=="string"||!t.label.trim()||t.label.length>150||
+   typeof t.valid!=="boolean"||typeof t.explanation!=="string"||!t.explanation.trim())return false;
+  ids.add(t.id);t.valid?good++:bad++;
+ }
+ if(!good||!bad||d.settings.maxMistakes>bad||new Set(d.displayOrder).size!==ids.size||
+ d.displayOrder.some(id=>!ids.has(id)))return false;
+ return true;
+}
+function counts(s,d){
+ const map=targetMap(d);let hits=0,misses=0;
+ for(const id of s.chosen)map.get(id).valid?hits++:misses++;
+ return {hits,misses,needed:d.targets.filter(t=>t.valid).length};
+}
+function derivedStatus(s,d){
+ const n=counts(s,d);
+ if(n.hits===n.needed)return "completed";
+ if(d.settings.maxMistakes>0&&n.misses>=d.settings.maxMistakes)return "limit";
+ return "active";
+}
+function initialState(d){return {v:1,order:[...d.displayOrder],chosen:[],mode:d.settings.initialMode,paused:false,status:"active"};}
+function validState(s,d){
+ if(!s||typeof s!=="object"||Array.isArray(s)||s.v!==1||!Array.isArray(s.order)||!Array.isArray(s.chosen)||
+ s.order.length!==d.targets.length||new Set(s.order).size!==s.order.length||
+ s.order.some(id=>!d.targets.some(t=>t.id===id))||new Set(s.chosen).size!==s.chosen.length||
+ s.chosen.some(id=>!d.targets.some(t=>t.id===id))||!["static","moving"].includes(s.mode)||
+ (s.mode==="moving"&&!d.settings.moving)||typeof s.paused!=="boolean"||
+ (s.mode==="static"&&s.paused)||!["active","completed","limit"].includes(s.status))return false;
+ const partial={chosen:[]};
+ for(const id of s.chosen){
+  if(derivedStatus(partial,d)!=="active")return false;
+  partial.chosen.push(id);
+ }
+ return s.status===derivedStatus(s,d);
+}
+function transition(s,a,d){
+ if(!validState(s,d))return {state:s,changed:false,kind:"bad",message:"Invalid state. No choice was applied."};
+ if(!a||typeof a.type!=="string")return {state:s,changed:false,kind:"note",message:"Choose a valid command."};
+ if(a.type==="restart"){
+  if(!s.chosen.length&&s.mode===d.settings.initialMode&&!s.paused)return {state:s,changed:false,kind:"note",message:"The attempt is already at the beginning."};
+  return {state:initialState(d),changed:true,kind:"note",message:"New attempt started. The grid returned to its default order and motion mode."};
+ }
+ if(a.type==="mode"){
+  if(!d.settings.moving)return {state:s,changed:false,kind:"note",message:"Motion is not enabled in this activity."};
+  const mode=s.mode==="static"?"moving":"static";
+  return {state:{...s,mode,paused:false},changed:true,kind:"note",message:mode==="moving"?"Optional motion enabled. Targets remain within their individual tiles.":"Stationary mode enabled. Progress was preserved."};
+ }
+ if(a.type==="pause"){
+  if(s.mode!=="moving")return {state:s,changed:false,kind:"note",message:"Enable motion before pausing it."};
+  return {state:{...s,paused:!s.paused},changed:true,kind:"note",message:s.paused?"Motion resumed.":"Motion paused without affecting choices."};
+ }
+ if(a.type==="hit"){
+  if(s.status!=="active")return {state:s,changed:false,kind:"note",message:"This attempt has ended. Review the explanations or restart."};
+  const target=targetMap(d).get(a.id);
+  if(!target)return {state:s,changed:false,kind:"note",message:"No known target was activated. No penalty was applied."};
+  if(s.chosen.includes(a.id))return {state:s,changed:false,kind:"note",message:"This target has already been examined and cannot count again."};
+  const next={...s,chosen:[...s.chosen,a.id]};
+  next.status=derivedStatus(next,d);
+  const explanation=(target.valid?"Good choice: ":"This habit does not protect your data: ")+target.explanation;
+  const end=next.status==="completed"?" You found all the protective habits and completed the activity.":next.status==="limit"?" The configured mistake limit was reached; restart for another attempt.":"";
+  return {state:next,changed:true,kind:target.valid?"good":"bad",message:explanation+end,target:target.id};
+ }
+ return {state:s,changed:false,kind:"note",message:"Unknown action. No target was changed."};
+}
+// PURE_END
+function E(tag,cls,value){const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e;}
+function getState(){return {v:1,order:[...state.order],chosen:[...state.chosen],mode:state.mode,paused:state.paused,status:state.status};}
+function restoreState(saved){
+ if(!validState(saved,DATA))return false;
+ state={v:1,order:[...saved.order],chosen:[...saved.chosen],mode:saved.mode,paused:saved.paused,status:saved.status};
+ render();return true;
+}
+function announce(message,kind="note"){
+ $("feedback").className="feedback "+kind;
+ $("feedback-heading").textContent=kind==="good"?"Protective habit":kind==="bad"?"Unsuitable habit":"Guidance";
+ $("feedback-body").textContent=message;
+}
+function movingAllowed(){return DATA.settings.moving&&!reduced;}
+function renderHistory(){
+ const history=$("history");history.replaceChildren();
+ if(!state.chosen.length){history.append(E("li","empty","You have not selected a target yet. Explanations will appear here."));return;}
+ const map=targetMap(DATA);
+ for(const [i,id] of state.chosen.entries()){
+  const t=map.get(id),item=E("li");
+  item.append(E("strong","",String(i+1)+". "+t.label),E("span",t.valid?"good":"bad",t.valid?"Protective habit":"Unsuitable habit"),E("p","why",t.explanation));
+  history.append(item);
+ }
+}
+function render(){
+ if(disposed||!validate(DATA)||!validState(state,DATA))return;
+ const map=targetMap(DATA),n=counts(state,DATA),done=state.status!=="active",board=$("board");
+ $("game-prompt").textContent=DATA.prompt;
+ $("hits").textContent=n.hits+" / "+n.needed;$("misses").textContent=String(n.misses);
+ $("seen").textContent=state.chosen.length+" / "+DATA.targets.length;
+ $("status").textContent=state.status==="completed"?"Completed":state.status==="limit"?"Limit reached":"In progress";
+ $("progress").setAttribute("aria-valuemax",String(n.needed));
+ $("progress").setAttribute("aria-valuenow",String(n.hits));
+ $("bar-fill").style.width=(100*n.hits/n.needed)+"%";
+ board.classList.toggle("moving",state.mode==="moving"&&!reduced);
+ board.classList.toggle("paused",state.paused||reduced);
+ board.style.setProperty("--distance",DATA.settings.moveDistancePx+"px");
+ const previouslyFocused=document.activeElement,hadFocusedTarget=previouslyFocused&&board.contains(previouslyFocused);
+ board.replaceChildren();
+ for(const [index,id] of state.order.entries()){
+  const target=map.get(id),chosen=state.chosen.includes(id),item=E("div","tile"),button=E("button","target"+(chosen?(target.valid?" correct":" wrong"):" active"));
+  button.type="button";button.dataset.target=id;button.style.setProperty("--delay",(-index%5)*.25+"s");
+  button.disabled=!ready||chosen||done;
+  button.setAttribute("aria-label",target.label+(chosen?(target.valid?". Already selected: protective habit.":". Already selected: unsuitable habit."):"; select as a habit that protects data."));
+  button.append(E("span","mark"),E("span","",target.label),E("span","status",chosen?(target.valid?"Selected · protects data":"Selected · does not protect data"):"Not yet selected"));
+  item.append(button);board.append(item);
+ }
+ $("mode-label").textContent=reduced?"Reduced motion preference":state.mode==="static"?"Stationary targets":state.paused?"Motion paused":"Gentle motion";
+ $("motion").disabled=!ready||(!movingAllowed()&&state.mode==="static");
+ $("motion").textContent=state.mode==="static"?"Enable optional motion":"Return to stationary mode";
+ $("pause").hidden=state.mode==="static";$("pause").disabled=!ready||reduced;
+ $("pause").textContent=state.paused?"Resume motion":"Pause motion";
+ $("motion-note").textContent=reduced?"Your reduced-motion preference keeps all targets stationary; the assessment is the same.":"Gentle motion within each tile, without overlap.";
+ $("restart").disabled=!ready;
+ const result=$("outcome");result.hidden=!done;
+ if(done){
+  result.className="result"+(state.status==="limit"?" limit":"");
+  $("outcome-title").textContent=state.status==="completed"?"All protective habits identified!":"Attempt mistake limit reached";
+  $("outcome-summary").textContent=state.status==="completed"?"You identified "+n.hits+" protective habits, with "+n.misses+" unsuitable choice(s). Review the explanations and use Restart to practice again.":"The configured mistake limit ended this attempt; explanations remain available.";
+  const list=$("outcome-list");list.replaceChildren();
+  list.append(E("li","",DATA.settings.maxMistakes===0?"This example has no mistake limit.":"Configured mistake limit: "+DATA.settings.maxMistakes+"."));
+  list.append(E("li","","This achievement is formative and does not award an official grade or academic completion."));
+ }
+ renderHistory();
+ if(hadFocusedTarget&&!done){
+  const next=board.querySelector("button.target:not(:disabled)");
+  if(next)next.focus({preventScroll:true});
+ }
+}
+function focusNextAfterHit(id){
+ if(state.status!=="active"){$("outcome-title").focus({preventScroll:true});return;}
+ const index=state.order.indexOf(id),order=state.order;
+ for(let step=1;step<=order.length;step++){
+  const candidate=order[(index+step)%order.length];
+  const button=[...$("board").querySelectorAll("button[data-target]")].find(b=>b.dataset.target===candidate&&!b.disabled);
+  if(button){button.focus({preventScroll:true});return;}
+ }
+}
+function save(){
+ if(!progress||!remote||disposed)return;
+ const snapshot=getState(),current=++saveSerial;
+ saveQueue=saveQueue.then(async()=>{
+  if(disposed||!remote||current!==saveSerial)return;
+  const prior=remote.data&&typeof remote.data==="object"&&!Array.isArray(remote.data)?remote.data:{};
+  const payload={...prior,[storeKey]:snapshot};
+  if(new TextEncoder().encode(JSON.stringify(payload)).length>12288){announce("Progress would exceed the 12 KiB limit and was not synchronized.","bad");return;}
+  const saved=await progress.save({version:remote.version,location,data:payload});
+  if(!disposed)remote={...saved,data:payload};
+ }).catch(async()=>{
+  if(disposed)return;saveSerial++;
+  try{
+   const latest=await progress.load();if(disposed)return;
+   if(latest?.data?.[storeKey]&&restoreState(latest.data[storeKey])){
+    remote=latest;announce("The remote version changed or saving failed. Server progress was recovered without overwriting another session.","bad");
+   }else{
+    remote=null;announce("Unable to reconcile server progress. Continue locally without further automatic saves.","bad");
+   }
+  }catch(_){remote=null;announce("Remote saving failed and was not confirmed. Continue locally.","bad");}
+ });
+}
+function handleAction(a){
+ if(disposed||!ready)return;
+ const result=transition(state,a,DATA);
+ if(!result.changed){announce(result.message,result.kind);return;}
+ state=result.state;modified=true;render();save();announce(result.message,result.kind);
+ if(a.type==="hit")focusNextAfterHit(a.id);
+ if(a.type==="restart")$("restart").focus({preventScroll:true});
+ if(a.type==="mode")$("motion").focus({preventScroll:true});
+ if(a.type==="pause")$("pause").focus({preventScroll:true});
+}
+function askReset(){
+ if(!state.chosen.length&&state.mode===DATA.settings.initialMode&&!state.paused){announce("The activity is already at the beginning.");return;}
+ $("restart-confirm").hidden=false;$("restart-yes").focus({preventScroll:true});
+ announce("Restarting clears current progress. Confirm or cancel.","note");
+}
+function destroy(){disposed=true;saveSerial++;controller.abort();}
+async function init(container,data){
+ if(!container||!validate(data)){
+  if(container)container.replaceChildren(E("div","error","Invalid data: check IDs, correct and incorrect targets, explanations, order and settings."));
+  return;
+ }
+ render();
+ if(progress){
+  try{
+   const loaded=await progress.load();if(disposed)return;remote=loaded;
+   if(!modified&&loaded?.data?.[storeKey]){
+    if(restoreState(loaded.data[storeKey])){
+     const last=state.chosen.at(-1);
+     if(last){const t=targetMap(DATA).get(last);announce("Activity resumed. Last choice: "+t.label+". "+t.explanation,"note");}
+     else announce("Activity resumed at the beginning.","note");
+    }else announce("Remote progress is invalid; it was not overwritten during loading.","bad");
+   }
+  }catch(_){remote=null;announce("Unable to load progress. The game continues without confirmed synchronization.","bad");}
+ }else announce("Standalone mode active. The game works, but Moodle synchronization is not confirmed.");
+ if(disposed)return;ready=true;render();
+}
+root.addEventListener("click",event=>{
+ const button=event.target.closest("button");if(!button||!root.contains(button))return;
+ if(button.dataset.target){handleAction({type:"hit",id:button.dataset.target});return;}
+ if(button.id==="motion"){
+  if(reduced&&state.mode==="static"){announce("Motion is disabled by your accessibility preference.");return;}
+  handleAction({type:"mode"});return;
+ }
+ if(button.id==="pause"){if(!reduced)handleAction({type:"pause"});return;}
+ if(button.id==="restart"){askReset();return;}
+ if(button.id==="restart-yes"){$("restart-confirm").hidden=true;handleAction({type:"restart"});return;}
+ if(button.id==="restart-no"){$("restart-confirm").hidden=true;$("restart").focus({preventScroll:true});announce("Restart canceled. Correct choices and mistakes were preserved.");}
+},{signal:controller.signal});
+if(media)media.addEventListener("change",event=>{reduced=event.matches;render();announce(reduced?"Reduced-motion preference detected: stationary targets.":"You can choose stationary mode or enable optional motion.");},{signal:controller.signal});
+window.addEventListener("pagehide",destroy,{once:true,signal:controller.signal});
+init(root,DATA);
+})();</script></body></html>
