@@ -201,6 +201,34 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
 
 .timeline-photo[hidden]{display:none!important}
 
+
+/* BEGIN SHARED TIMELINE CSS */
+/* Shared timeline image and layout rules. Inline for portable Moodle activities. */
+main .timeline-gallery .timeline-event img.timeline-thumb,
+main .timeline-gallery.timeline-space .timeline-event img.timeline-thumb,
+main .timeline-gallery.timeline-astrology .timeline-event img.timeline-thumb{
+    display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+    aspect-ratio:16/9;object-fit:contain;object-position:center;background:var(--tl-card)!important;
+}
+main .timeline-gallery.timeline-space{grid-template-rows:repeat(3,minmax(178px,auto))!important}
+.timeline-photo{max-width:100%;height:auto;object-fit:contain}
+.timeline-photo[hidden],.history-illustration[hidden]{display:none!important}
+.timeline-photo--type{width:100%;min-width:0}
+.timeline-photo--hero{width:min(100%,240px)}
+.timeline-gallery{overscroll-behavior-inline:contain}
+.timeline-gallery.timeline-astrology{overscroll-behavior-block:contain}
+.timeline-gallery .timeline-event{min-width:0;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event img{image-rendering:auto}
+.timeline-image-caution{font-size:.875rem;line-height:1.5;margin:8px 0 0;color:inherit;max-width:75ch}
+@media(max-width:700px){
+    main .timeline-gallery.timeline-space{grid-template-rows:repeat(3,minmax(165px,auto))!important}
+    .timeline-photo--hero:not([hidden]){display:block!important;max-width:220px;margin-inline:auto}
+    .timeline-toolbar{flex-wrap:wrap}
+    .timeline-toolbar>div:first-child{min-width:0}
+    .history-thumb{object-fit:contain}
+}
+@media(prefers-reduced-motion:reduce){.timeline-gallery,.timeline-gallery *{scroll-behavior:auto!important}}
+/* END SHARED TIMELINE CSS */
 </style>
 </head>
 <body>
@@ -268,28 +296,55 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
 <section class="review" aria-labelledby="review-title"><h2 id="review-title">Observation notebook</h2><p>Three questions on botany, diversity and plant health. Feedback is formative and no grades are recorded.</p><div class="questions" id="questions"></div></section>
 <p class="note">This is an educational selection, with approximate dates where indicated. Historical disease alerts are not a current outbreak inventory; see the <a href="https://ippc.int/en/news/ippc-pest-alert-fusarium-oxysporum-f-sp-cubense-tropical-race-4/" target="_blank" rel="noopener noreferrer">IPPC alert on Ecuador (December 2025)</a> and the <a href="https://www.fao.org/tr4gn/en/" target="_blank" rel="noopener noreferrer">FAO TR4 Global Network</a> for further information. AI-generated illustrations are shared with the Portuguese edition, with embedded SVG fallback drawings and no external libraries, no collection of student data and no Moodle grade recording. Restarting clears answers and progress from this page's memory. BCE means Before Common Era; CE means Common Era.</p>
 <p class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></p>
+<aside class="timeline-image-caution" aria-label="Limits of the images"><p><strong>About the images: </strong>The artistic map does not document itineraries, and disease and surveillance images are not outbreak records or plant-health diagnoses. Use the sources and interactive conceptual map.</p></aside>
 </main>
 <script>
 "use strict";
 
 const timelineImageIds = new Set(["africa","atlantic","cavendish","coldship","colombia","expo","future","genebank","hybrids","india","kuk","mapa-dispersao","panama","peru","tr4","trade"]);
+const timelineAssetRoot = "../../pt_br/timeline/images/historia-da-banana-pelo-mundo/";
+const timelineOptimized = false;
+const timelineEmbedded = null;
+const timelineLabels = {"previous":"View previous milestones","next":"View next milestones"};
+const timelineAlt = {"africa":"Historical illustration of banana cultivation and dispersal in Africa.","atlantic":"Illustration of Atlantic routes of banana dispersal.","cavendish":"Illustration of Cavendish banana cultivation in a British greenhouse.","coldship":"Illustration of refrigerated maritime banana transport.","colombia":"Illustration of plant-health surveillance related to TR4 detection in Colombia.","expo":"Illustration of bananas at a nineteenth-century commercial exhibition.","future":"Illustration of banana diversity and options for the crop's future.","genebank":"Illustration of a laboratory banana germplasm collection.","hybrids":"Illustration of wild bananas, seeds and genetic diversity.","india":"Illustration of banana cultivation and dispersal in South Asia.","kuk":"Illustration of ancient crop cultivation in New Guinea.","mapa-dispersao":"Artistic map of historical banana dispersal connections; not verified geographical routes.","panama":"Illustration of Panama disease's impact on commercial production.","peru":"Illustration of plant-health surveillance related to TR4 in Peru.","tr4":"Illustration of the TR4 plant-health threat to Cavendish bananas.","trade":"Illustration of trade across the Indian Ocean."};
+
+/* BEGIN SHARED TIMELINE RUNTIME */
 function timelineImagePath(id){
-    return timelineImageIds.has(id) ? "../../pt_br/timeline/images/historia-da-banana-pelo-mundo/"+id+".webp" : "";
+    if(!timelineImageIds.has(id))return "";
+    return timelineEmbedded?.[id]||timelineAssetRoot+id+".webp";
 }
 function makeTimelineImage(id,alt,className){
     const path=timelineImagePath(id);
     if(!path)return null;
     const photo=document.createElement("img");
-    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.className=className;photo.alt=alt?(timelineAlt[id]||alt):"";photo.decoding="async";
+    photo.dataset.timelineId=id;
     photo.width=1672;photo.height=941;
     photo.dataset.timelineSource=path;
     return photo;
+}
+function startTimelineImage(photo){
+    const id=photo.dataset.timelineId;
+    const source=photo.dataset.timelineSource;
+    if(timelineOptimized&&!timelineEmbedded&&timelineImageIds.has(id)){
+        const thumb=photo.classList.contains("timeline-thumb")||photo.classList.contains("history-thumb");
+        photo.sizes=thumb?"(max-width: 700px) 180px, 220px":"(max-width: 700px) 100vw, 720px";
+        const stem=timelineAssetRoot+"_optimized/"+id;
+        photo.addEventListener("error",event=>{
+            if(!photo.hasAttribute("srcset"))return;
+            event.stopImmediatePropagation();
+            photo.removeAttribute("srcset");photo.removeAttribute("sizes");
+            photo.src=source;
+        },{capture:true,once:true});
+        photo.srcset=stem+"-400.webp 400w, "+stem+"-800.webp 800w"+(thumb?"":", "+source+" 1672w");
+        photo.src=stem+(thumb?"-400.webp":"-800.webp");
+    }else photo.src=source;
 }
 function replaceTimelineArtwork(svg,id,alt,extraClass){
     if(!svg)return;
     const previous=svg.previousElementSibling;
     if(previous&&previous.classList.contains("timeline-photo")){
-        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===(alt?(timelineAlt[id]||alt):""))return;
         previous.remove();
     }
     svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
@@ -304,28 +359,15 @@ function replaceTimelineArtwork(svg,id,alt,extraClass){
         if(!photo.isConnected)return;
         photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
     },{once:true});
-    svg.before(photo);photo.src=photo.dataset.timelineSource;
+    svg.before(photo);startTimelineImage(photo);
 }
+
 function showTimelineArtwork(useId,item){
     const use=document.getElementById(useId);
-    const title=item.name||item.short||item.title||item.id;
-    replaceTimelineArtwork(use&&use.closest("svg"),item.id,"AI-generated educational illustration: "+title,
+    const id=item.art&&timelineImageIds.has(item.art)?item.art:item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),id,timelineAlt[id]||item.name||item.short||item.title||id,
         useId==="type-art-use"?"timeline-photo--type":"");
 }
-
-
-
-const routeArt=document.querySelector(".route-graphic");
-const routePhoto=makeTimelineImage("mapa-dispersao","Artistic illustration of major historical banana dispersal connections.","timeline-photo");
-if(routeArt&&routePhoto){
-    const figure=document.createElement("figure");figure.className="timeline-map-image";figure.hidden=true;
-    const caption=document.createElement("figcaption");caption.textContent="AI-generated illustrative image. Use the interactive diagram to explore historical connections.";
-    figure.append(routePhoto,caption);routeArt.before(figure);
-    routePhoto.addEventListener("load",()=>{figure.hidden=false;},{once:true});
-    routePhoto.addEventListener("error",()=>figure.remove(),{once:true});
-    routePhoto.src=routePhoto.dataset.timelineSource;
-}
-
 function decorate(button,item,symbolId,context,index){
     const ns="http://www.w3.org/2000/svg";
     const symbol=document.getElementById(symbolId);
@@ -337,12 +379,13 @@ function decorate(button,item,symbolId,context,index){
     const use=document.createElementNS(ns,"use");
     use.setAttribute("href","#"+symbolId);thumb.append(use);
     button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
+    const id=item.art&&timelineImageIds.has(item.art)?item.art:item.id;button.dataset.timelineKey=id;
     button.prepend(thumb);
-    const photo=makeTimelineImage(item.id,"","timeline-thumb");
+    const photo=makeTimelineImage(id,"","timeline-thumb");
     if(photo){
         photo.setAttribute("aria-hidden","true");photo.loading="lazy";
         photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
-        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+        thumb.replaceWith(photo);startTimelineImage(photo);
     }
     if(context){
         const meta=document.createElement("span");meta.className="timeline-context";
@@ -354,7 +397,8 @@ function centerTimeline(host,card,behavior){
     host.scrollTo({left:Math.max(0,host.scrollLeft+target.left-frame.left-(host.clientWidth-target.width)/2),top:Math.max(0,host.scrollTop+target.top-frame.top-(host.clientHeight-target.height)/2),behavior});
 }
 function setupGallery(id,label,note,vertical){
-    const host=document.getElementById(id),toolbar=document.createElement("div");
+    const host=document.getElementById(id);if(!host||host.dataset.timelineReady)return;
+    host.dataset.timelineReady="true";const toolbar=document.createElement("div");
     toolbar.className="timeline-toolbar";
     const text=document.createElement("div"),heading=document.createElement("h2"),hint=document.createElement("p");
     heading.textContent=label;hint.textContent=note;text.append(heading,hint);toolbar.append(text);
@@ -363,7 +407,7 @@ function setupGallery(id,label,note,vertical){
         for(const direction of [-1,1]){
             const button=document.createElement("button");button.type="button";
             button.textContent=vertical?(direction<0?"↑":"↓"):(direction<0?"←":"→");
-            button.setAttribute("aria-label",direction<0?"View previous milestones":"View next milestones");button.setAttribute("aria-controls",id);
+            button.setAttribute("aria-label",direction<0?timelineLabels.previous:timelineLabels.next);button.setAttribute("aria-controls",id);
             button.addEventListener("click",()=>{
                 const distance=Math.max(100,(vertical?host.clientHeight:host.clientWidth)*.8);
                 const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
@@ -399,6 +443,37 @@ function moveBefore(target,selectors){
     const detail=document.querySelector(target);
     for(const selector of selectors){detail.parentNode.insertBefore(document.querySelector(selector),detail);}
 }
+/** Keep the actual buttons alive when only the active/visited state changes. */
+function syncTimelineCards(host,items,active,visited,visitedClass="visited",attribute="aria-current"){
+    const cards=Array.from(host.children);
+    if(cards.length!==items.length||cards.some((card,i)=>card.dataset.timelineKey!==items[i].id))return false;
+    cards.forEach((card,i)=>{
+        const id=items[i].id;card.setAttribute(attribute,String(id===active));
+        if(visited)card.classList.toggle(visitedClass,visited.has(id));
+    });
+    return true;
+}
+
+/** Stable controls for immutable filter, comparison and model lists. */
+function syncTimelinePressed(host,items,active){
+    const controls=Array.from(host.children);
+    if(controls.length!==items.length||controls.some(node=>node.tagName!=="BUTTON"))return false;
+    controls.forEach((node,i)=>node.setAttribute("aria-pressed",String((Array.isArray(items[i])?items[i][0]:items[i].id)===active)));
+    return true;
+}
+/* END SHARED TIMELINE RUNTIME */
+
+const routeArt=document.querySelector(".route-graphic");
+const routePhoto=makeTimelineImage("mapa-dispersao","Artistic illustration of major historical banana dispersal connections.","timeline-photo");
+if(routeArt&&routePhoto){
+    const figure=document.createElement("figure");figure.className="timeline-map-image";figure.hidden=true;
+    const caption=document.createElement("figcaption");caption.textContent="AI-generated illustrative image. Use the interactive diagram to explore historical connections.";
+    figure.append(routePhoto,caption);routeArt.before(figure);
+    routePhoto.addEventListener("load",()=>{figure.hidden=false;},{once:true});
+    routePhoto.addEventListener("error",()=>figure.remove(),{once:true});
+    startTimelineImage(routePhoto);
+}
+
 
 const events=[
   {
@@ -780,7 +855,9 @@ const byId=id=>document.getElementById(id);
 const state={filter:"all",active:events[0].id,seen:new Set([events[0].id]),route:null,cultivar:null,answers:new Map()};
 const visible=()=>events.filter(e=>state.filter==="all"||e.chapter===state.filter);
 function drawFilters(){
- const host=byId("chapters");host.replaceChildren();
+ const host=byId("chapters");
+ if(syncTimelinePressed(host,chapters,state.filter))return;
+ host.replaceChildren();
  for(const chapter of chapters){
   const button=document.createElement("button");button.className="chapter";button.type="button";button.textContent=chapter.label;
   button.setAttribute("aria-pressed",String(chapter.id===state.filter));
@@ -789,7 +866,9 @@ function drawFilters(){
  }
 }
 function drawStops(){
- const host=byId("journey"),list=visible();host.replaceChildren();
+ const host=byId("journey"),list=visible();
+ if(syncTimelineCards(host,list,state.active,state.visited,"seen"))return;
+ host.replaceChildren();
  list.forEach((event,index)=>{
   const button=document.createElement("button");button.type="button";button.className="stop";button.dataset.eventId=event.id;
   button.classList.toggle("seen",state.seen.has(event.id));
@@ -857,7 +936,9 @@ function filterTo(id){
 byId("previous").addEventListener("click",()=>{const list=visible(),i=list.findIndex(e=>e.id===state.active);if(i>0){select(list[i-1].id);if(byId("previous").disabled)byId("journey").querySelectorAll(".stop")[i-1].focus();}});
 byId("next").addEventListener("click",()=>{const list=visible(),i=list.findIndex(e=>e.id===state.active);if(i>=0&&i<list.length-1){select(list[i+1].id);if(byId("next").disabled)byId("journey").querySelectorAll(".stop")[i+1].focus();}});
 function drawRoutes(){
- const host=byId("route-buttons");host.replaceChildren();
+ const host=byId("route-buttons");
+ if(syncTimelinePressed(host,routes,state.route))return;
+ host.replaceChildren();
  routes.forEach(route=>{
   const button=document.createElement("button");button.type="button";button.className="route-button";button.textContent=route.label;
   button.setAttribute("aria-pressed",String(state.route===route.id));
@@ -879,7 +960,9 @@ function showRoute(id){
  }
 }
 function drawCultivars(){
- const host=byId("cultivar-buttons");host.replaceChildren();
+ const host=byId("cultivar-buttons");
+ if(syncTimelinePressed(host,cultivars,state.cultivar))return;
+ host.replaceChildren();
  cultivars.forEach((item,index)=>{
   const button=document.createElement("button");button.type="button";button.className="cultivar";
   button.setAttribute("aria-pressed",String(state.cultivar===item.id));

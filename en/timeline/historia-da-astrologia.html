@@ -203,6 +203,34 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
 
 .timeline-photo[hidden]{display:none!important}
 
+
+/* BEGIN SHARED TIMELINE CSS */
+/* Shared timeline image and layout rules. Inline for portable Moodle activities. */
+main .timeline-gallery .timeline-event img.timeline-thumb,
+main .timeline-gallery.timeline-space .timeline-event img.timeline-thumb,
+main .timeline-gallery.timeline-astrology .timeline-event img.timeline-thumb{
+    display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+    aspect-ratio:16/9;object-fit:contain;object-position:center;background:var(--tl-card)!important;
+}
+main .timeline-gallery.timeline-space{grid-template-rows:repeat(3,minmax(178px,auto))!important}
+.timeline-photo{max-width:100%;height:auto;object-fit:contain}
+.timeline-photo[hidden],.history-illustration[hidden]{display:none!important}
+.timeline-photo--type{width:100%;min-width:0}
+.timeline-photo--hero{width:min(100%,240px)}
+.timeline-gallery{overscroll-behavior-inline:contain}
+.timeline-gallery.timeline-astrology{overscroll-behavior-block:contain}
+.timeline-gallery .timeline-event{min-width:0;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event img{image-rendering:auto}
+.timeline-image-caution{font-size:.875rem;line-height:1.5;margin:8px 0 0;color:inherit;max-width:75ch}
+@media(max-width:700px){
+    main .timeline-gallery.timeline-space{grid-template-rows:repeat(3,minmax(165px,auto))!important}
+    .timeline-photo--hero:not([hidden]){display:block!important;max-width:220px;margin-inline:auto}
+    .timeline-toolbar{flex-wrap:wrap}
+    .timeline-toolbar>div:first-child{min-width:0}
+    .history-thumb{object-fit:contain}
+}
+@media(prefers-reduced-motion:reduce){.timeline-gallery,.timeline-gallery *{scroll-behavior:auto!important}}
+/* END SHARED TIMELINE CSS */
 </style></head>
 <body>
 <a class="skip" href="#archive">Skip to historical record</a>
@@ -260,28 +288,55 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
 </section>
 <p class="note">Educational material with approximate dates (BCE: Before Common Era; CE: Common Era) and further reading. Using astronomical calculations does not establish the scientific validity of astrological predictions; the historical value of a belief does not demonstrate its causal efficacy. No personal data, actual birth chart, classification or progress is stored in Moodle. Educational illustrations are AI-generated; embedded diagrams and fallback drawings are schematic. Further reading on empirical tests: <a href="https://doi.org/10.1038/318419a0" target="_blank" rel="noopener noreferrer">Carlson (1985)</a> and <a href="https://doi.org/10.1016/j.paid.2005.11.017" target="_blank" rel="noopener noreferrer">Hartmann, Reuter and Nyborg (2006)</a>.</p>
 <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+<aside class="timeline-image-caution" aria-label="Limits of the images"><p><strong>About the images: </strong>Historical scenes are artistic reconstructions; clothing, instruments, manuscripts and people are not identified documentary reproductions or portraits. Celestial symbols do not represent measured positions.</p></aside>
 </main>
 <script>
 "use strict";
 
 const timelineImageIds = new Set(["abumashar","baghdad","critical","digital","hellenistic","india-transfer","natal","newspapers","omen","omen-corpus","ptolemy","renaissance","separation","toledo","varahamihira","zodiac"]);
+const timelineAssetRoot = "../../pt_br/timeline/images/historia-da-astrologia/";
+const timelineOptimized = false;
+const timelineEmbedded = null;
+const timelineLabels = {"previous":"View previous milestones","next":"View next milestones"};
+const timelineAlt = {"abumashar":"Scholar in medieval Islamic-inspired dress writing among manuscripts and instruments.","baghdad":"Scholars working with manuscripts in an Abbasid-inspired library.","critical":"Contemporary researchers analysing data and documents together.","digital":"Person consulting zodiac imagery on a phone and computer.","hellenistic":"Hellenistic-inspired scholars discussing celestial charts in an open room.","india-transfer":"Indian scholars discussing manuscripts and instruments in an imagined historical scene.","natal":"Scribes with clay tablets in an imagined Mesopotamian scene.","newspapers":"Person reading a printed page with zodiac imagery at a newsstand.","omen":"Observers on an imagined Mesopotamian terrace pointing at the night sky.","omen-corpus":"Scribes recording omens on clay tablets beside instruments.","ptolemy":"Greco-Roman-inspired scholar writing on a celestial manuscript.","renaissance":"Hand-printing workshop producing sheets with astronomical motifs.","separation":"Scholar beside a telescope, books and astronomical instruments.","toledo":"Translators in a medieval Iberian setting studying manuscripts together.","varahamihira":"Indian scholar writing in manuscripts beside instruments and architectural scenery.","zodiac":"Mesopotamian scribes working with tablets and symbols associated with the zodiac."};
+
+/* BEGIN SHARED TIMELINE RUNTIME */
 function timelineImagePath(id){
-    return timelineImageIds.has(id) ? "../../pt_br/timeline/images/historia-da-astrologia/"+id+".webp" : "";
+    if(!timelineImageIds.has(id))return "";
+    return timelineEmbedded?.[id]||timelineAssetRoot+id+".webp";
 }
 function makeTimelineImage(id,alt,className){
     const path=timelineImagePath(id);
     if(!path)return null;
     const photo=document.createElement("img");
-    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.className=className;photo.alt=alt?(timelineAlt[id]||alt):"";photo.decoding="async";
+    photo.dataset.timelineId=id;
     photo.width=1672;photo.height=941;
     photo.dataset.timelineSource=path;
     return photo;
+}
+function startTimelineImage(photo){
+    const id=photo.dataset.timelineId;
+    const source=photo.dataset.timelineSource;
+    if(timelineOptimized&&!timelineEmbedded&&timelineImageIds.has(id)){
+        const thumb=photo.classList.contains("timeline-thumb")||photo.classList.contains("history-thumb");
+        photo.sizes=thumb?"(max-width: 700px) 180px, 220px":"(max-width: 700px) 100vw, 720px";
+        const stem=timelineAssetRoot+"_optimized/"+id;
+        photo.addEventListener("error",event=>{
+            if(!photo.hasAttribute("srcset"))return;
+            event.stopImmediatePropagation();
+            photo.removeAttribute("srcset");photo.removeAttribute("sizes");
+            photo.src=source;
+        },{capture:true,once:true});
+        photo.srcset=stem+"-400.webp 400w, "+stem+"-800.webp 800w"+(thumb?"":", "+source+" 1672w");
+        photo.src=stem+(thumb?"-400.webp":"-800.webp");
+    }else photo.src=source;
 }
 function replaceTimelineArtwork(svg,id,alt,extraClass){
     if(!svg)return;
     const previous=svg.previousElementSibling;
     if(previous&&previous.classList.contains("timeline-photo")){
-        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===(alt?(timelineAlt[id]||alt):""))return;
         previous.remove();
     }
     svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
@@ -296,16 +351,15 @@ function replaceTimelineArtwork(svg,id,alt,extraClass){
         if(!photo.isConnected)return;
         photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
     },{once:true});
-    svg.before(photo);photo.src=photo.dataset.timelineSource;
+    svg.before(photo);startTimelineImage(photo);
 }
+
 function showTimelineArtwork(useId,item){
     const use=document.getElementById(useId);
-    const title=item.name||item.short||item.title||item.id;
-    replaceTimelineArtwork(use&&use.closest("svg"),item.id,"AI-generated educational illustration: "+title,
+    const id=item.art&&timelineImageIds.has(item.art)?item.art:item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),id,timelineAlt[id]||item.name||item.short||item.title||id,
         useId==="type-art-use"?"timeline-photo--type":"");
 }
-
-
 function decorate(button,item,symbolId,context,index){
     const ns="http://www.w3.org/2000/svg";
     const symbol=document.getElementById(symbolId);
@@ -317,12 +371,13 @@ function decorate(button,item,symbolId,context,index){
     const use=document.createElementNS(ns,"use");
     use.setAttribute("href","#"+symbolId);thumb.append(use);
     button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
+    const id=item.art&&timelineImageIds.has(item.art)?item.art:item.id;button.dataset.timelineKey=id;
     button.prepend(thumb);
-    const photo=makeTimelineImage(item.id,"","timeline-thumb");
+    const photo=makeTimelineImage(id,"","timeline-thumb");
     if(photo){
         photo.setAttribute("aria-hidden","true");photo.loading="lazy";
         photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
-        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+        thumb.replaceWith(photo);startTimelineImage(photo);
     }
     if(context){
         const meta=document.createElement("span");meta.className="timeline-context";
@@ -334,7 +389,8 @@ function centerTimeline(host,card,behavior){
     host.scrollTo({left:Math.max(0,host.scrollLeft+target.left-frame.left-(host.clientWidth-target.width)/2),top:Math.max(0,host.scrollTop+target.top-frame.top-(host.clientHeight-target.height)/2),behavior});
 }
 function setupGallery(id,label,note,vertical){
-    const host=document.getElementById(id),toolbar=document.createElement("div");
+    const host=document.getElementById(id);if(!host||host.dataset.timelineReady)return;
+    host.dataset.timelineReady="true";const toolbar=document.createElement("div");
     toolbar.className="timeline-toolbar";
     const text=document.createElement("div"),heading=document.createElement("h2"),hint=document.createElement("p");
     heading.textContent=label;hint.textContent=note;text.append(heading,hint);toolbar.append(text);
@@ -343,7 +399,7 @@ function setupGallery(id,label,note,vertical){
         for(const direction of [-1,1]){
             const button=document.createElement("button");button.type="button";
             button.textContent=vertical?(direction<0?"↑":"↓"):(direction<0?"←":"→");
-            button.setAttribute("aria-label",direction<0?"View previous milestones":"View next milestones");button.setAttribute("aria-controls",id);
+            button.setAttribute("aria-label",direction<0?timelineLabels.previous:timelineLabels.next);button.setAttribute("aria-controls",id);
             button.addEventListener("click",()=>{
                 const distance=Math.max(100,(vertical?host.clientHeight:host.clientWidth)*.8);
                 const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
@@ -379,6 +435,26 @@ function moveBefore(target,selectors){
     const detail=document.querySelector(target);
     for(const selector of selectors){detail.parentNode.insertBefore(document.querySelector(selector),detail);}
 }
+/** Keep the actual buttons alive when only the active/visited state changes. */
+function syncTimelineCards(host,items,active,visited,visitedClass="visited",attribute="aria-current"){
+    const cards=Array.from(host.children);
+    if(cards.length!==items.length||cards.some((card,i)=>card.dataset.timelineKey!==items[i].id))return false;
+    cards.forEach((card,i)=>{
+        const id=items[i].id;card.setAttribute(attribute,String(id===active));
+        if(visited)card.classList.toggle(visitedClass,visited.has(id));
+    });
+    return true;
+}
+
+/** Stable controls for immutable filter, comparison and model lists. */
+function syncTimelinePressed(host,items,active){
+    const controls=Array.from(host.children);
+    if(controls.length!==items.length||controls.some(node=>node.tagName!=="BUTTON"))return false;
+    controls.forEach((node,i)=>node.setAttribute("aria-pressed",String((Array.isArray(items[i])?items[i][0]:items[i].id)===active)));
+    return true;
+}
+/* END SHARED TIMELINE RUNTIME */
+
 
 const model={"milestones":[{"id":"omen","year":-1800,"date":"c. 2nd millennium BCE","short":"Reading the sky as omens","era":"mesopotamia","place":"Mesopotamia","title":"Observation and divination","description":"Texts from the second millennium BCE attest to Mesopotamian celestial divination. Scholars observed phenomena such as eclipses and interpreted signs in relation to rulers and communities.","impact":"Records of celestial phenomena contributed to traditions of systematic observation and astronomical calculation.","caution":"This was not modern sun-sign astrology. The evidence spans different periods; later systematic records should not be projected back unchanged into the earliest texts.","motif":"tablet","source":"History Compass · Mesopotamian astrology (2019)","url":"https://doi.org/10.1111/rec3.12318","artDescription":"A rounded rectangular tablet carries abstract wedge-like markings, not an actual inscription."},{"id":"omen-corpus","year":-700,"date":"c. 1st millennium BCE","short":"Compilations of celestial omens","era":"mesopotamia","place":"Babylonia and Assyria","title":"Written traditions","description":"The celestial omen series Enūma Anu Enlil compiled interpretations of phenomena involving the Moon, Sun, weather and planets. Seventh-century BCE court reports and copies attest to its use in Assyria.","impact":"The tablets preserve historical practices and evidence of interest in astronomical cycles.","caution":"The corpus had earlier antecedents and developed over centuries. The date refers to its documented transmission and use, not its invention.","motif":"crescent","source":"Cambridge University Press · The Babylonian Science of Celestial Signs","url":"https://www.cambridge.org/core/elements/babylonian-science-of-celestial-signs/C42DD52A47ED4C5D276A5BF0574D1F51","artDescription":"A crescent Moon and stylised stars represent celestial signs."},{"id":"zodiac","year":-425,"date":"Late 5th century BCE (approximate)","short":"The twelve-part zodiac","era":"mesopotamia","place":"Babylonia","title":"A conventional model of the sky","description":"Babylonian texts attest to the development of a zodiac divided into twelve equal sectors of 30 degrees along the ecliptic by the late fifth century BCE.","impact":"A standardised coordinate convention helped communicate and calculate celestial positions.","caution":"The exact date is uncertain; the sectors are a coordinate convention, not the boundaries of the modern astronomical constellations.","motif":"zodiac","source":"Cambridge University Press · The Babylonian Science of Celestial Signs","url":"https://www.cambridge.org/core/elements/babylonian-science-of-celestial-signs/C42DD52A47ED4C5D276A5BF0574D1F51","artDescription":"Concentric rings and radial lines surround a central star; this is a decorative symbol, not a calibrated twelve-sector chart."},{"id":"natal","year":-410,"date":"410 BCE and later","short":"Individual horoscopes in Babylonia","era":"mesopotamia","place":"Babylonia","title":"From the state to the individual","description":"Surviving Babylonian horoscopes record celestial positions associated with births. The earliest dated examples are from 410 BCE; the practice continued into the late first century BCE.","impact":"Astrological interpretation expanded to questions concerning individual lives.","caution":"The existence of such texts establishes a cultural practice, not the truth of their predictions.","motif":"birth","source":"Francesca Rochberg · Personal Celestial Divination: The Babylonian Horoscopes","url":"https://www.cambridge.org/core/books/abs/heavenly-writing/personal-celestial-divination-the-babylonian-horoscopes/481E4E18C78D40097BC8368BC2C859AD","artDescription":"A circular chart contains radial lines, a central star and small circles; it is not a real birth chart."},{"id":"hellenistic","year":-200,"date":"c. 3rd–1st centuries BCE","short":"Syntheses in Hellenistic Egypt","era":"helenistica","place":"Hellenistic Egypt","title":"Traditions in contact","description":"Mesopotamian astral traditions encountered Greek mathematics and philosophy and Egyptian practices, contributing to the development of horoscopic astrology.","impact":"Intellectual exchanges fostered methods for representing and interpreting birth charts.","caution":"The whole system cannot be attributed to a single person or city, nor treated as a scientifically validated predictive method.","motif":"column","source":"Internet Encyclopedia of Philosophy · Hellenistic Astrology","url":"https://iep.utm.edu/hellenistic-astrology/","artDescription":"A stylised classical building with three columns and a triangular pediment."},{"id":"ptolemy","year":150,"date":"c. 2nd century CE","short":"Ptolemy and the Tetrabiblos","era":"helenistica","place":"Alexandria, Roman Egypt","title":"An influential treatise","description":"Claudius Ptolemy organised astrological arguments in the Tetrabiblos, distinct from the Almagest, his work on mathematical astronomy.","impact":"The works illustrate historical connections between celestial calculation and cultural interpretation.","caution":"The author's historical standing does not validate personal predictions; astronomy and astrology are evaluated differently today.","motif":"scroll","source":"Internet Encyclopedia of Philosophy · Hellenistic Astrology","url":"https://iep.utm.edu/hellenistic-astrology/","artDescription":"A rolled scroll with lines suggesting writing and a circular seal."},{"id":"india-transfer","year":250,"date":"Early centuries CE","short":"Translations and adaptations in India","era":"india","place":"South Asia","title":"Jyotisha in transformation","description":"South Asian traditions of calendrical and astral knowledge interacted with Greco-Babylonian horoscopic methods in the early centuries CE. Sanskrit works such as the Yavanajātaka reflect adaptation, not simple replication.","impact":"The history shows intellectual exchange and local reinterpretation.","caution":"The chronology, authorship and transmission of the Yavanajātaka are disputed. The date here is a broad historical marker, not a proven year of translation.","motif":"lotus","source":"Bill M. Mak (2013) · History of Science in South Asia","url":"https://doi.org/10.18732/H2RP4T","artDescription":"A stylised lotus flower represents the cultural setting, not a historical astrological artefact."},{"id":"varahamihira","year":550,"date":"6th century CE","short":"Sanskrit texts and scholarly synthesis","era":"india","place":"India","title":"Astral knowledge in Sanskrit","description":"Varāhamihira's sixth-century Sanskrit works include the Pañcasiddhāntikā, a survey of astronomical systems, and the Bṛhatsaṃhitā, a compilation covering celestial and terrestrial topics, including divination.","impact":"These texts were read and commented upon for centuries, contributing to the history of mathematics and culture.","caution":"Accurate calendars or astronomical calculations do not establish the validity of interpretations of individual destinies.","motif":"manuscript","source":"University of St Andrews · MacTutor: Varahamihira","url":"https://mathshistory.st-andrews.ac.uk/Biographies/Varahamihira/","artDescription":"An open book with abstract lines representing writing, not a facsimile."},{"id":"baghdad","year":800,"date":"8th–9th centuries","short":"Arabic-language textual exchange","era":"islamica","place":"Baghdad and other centres","title":"Knowledge in translation","description":"Under the Abbasids, Arabic-language scholarly networks drew on Greek, Persian and Indian astral knowledge. Translators and authors worked across different languages and religious communities.","impact":"Translations supported the circulation of tables, mathematical methods and interpretive traditions.","caution":"The label Islamic world describes a historical setting, not uniform religious endorsement. Astronomy and astrology had different roles and were debated.","motif":"astrolabe","source":"Encyclopaedia Iranica · Abu Ma'shar","url":"https://www.iranicaonline.org/articles/abu-masar-jafar-b/","artDescription":"A circular instrument with a suspension loop and intersecting lines symbolises an astrolabe."},{"id":"abumashar","year":875,"date":"9th century","short":"Abu Ma'shar and medieval astrology","era":"islamica","place":"Abbasid world","title":"Treatises and intellectual circulation","description":"Abū Maʿshar (Albumasar, ninth century) wrote influential Arabic astrological treatises. His works were subsequently translated into Latin, including an introduction translated by Hermann of Carinthia in 1140.","impact":"Their reception forms part of medieval intellectual history across regions.","caution":"Historical influence and textual transmission do not confer demonstrated predictive power on these models.","motif":"arabic","source":"Encyclopaedia Iranica · Abū Maʿshar","url":"https://www.iranicaonline.org/articles/abu-masar-jafar-b/","artDescription":"A pointed architectural outline with decorative curved lines suggests a scholarly tradition; it is not actual Arabic writing."},{"id":"toledo","year":1150,"date":"12th century","short":"Latin translations in Europe","era":"europa","place":"Iberian Peninsula and Latin Europe","title":"Routes of books and concepts","description":"Twelfth-century translators working in several centres made Arabic and Greek astral texts available in Latin. A documented example is Hermann of Carinthia's 1140 translation of Abū Maʿshar's introduction, printed in Augsburg in 1489.","impact":"The process broadened mathematical and cosmological repertoires.","caution":"Transmission was gradual and involved numerous translators and centres, rather than one transaction.","motif":"translation","source":"Library of Congress · Introduction to Astronomy, Containing the Eight Divided Books of Abu Ma'shar Abalachus","url":"https://www.loc.gov/item/2021666125/","artDescription":"Two documents with abstract writing are linked by an arrow."},{"id":"renaissance","year":1500,"date":"15th–16th centuries","short":"Astrology in Renaissance courts","era":"europa","place":"Renaissance Europe","title":"Prestige, patronage and debate","description":"Astrology circulated in Renaissance courts, print shops and universities, where it could be associated with mathematics, medicine and natural philosophy. Astronomical tables served several purposes, not just astrological interpretation.","impact":"Some of these demands encouraged the production of astronomical tables and precise observations.","caution":"Critics disputed astrological judgments long before modern astronomy. Even astronomers who contributed to new cosmologies sometimes practised astrology.","motif":"print","source":"The Historical Journal · Reassessing the Marginalization of Astrology in the Early Modern World","url":"https://www.cambridge.org/core/journals/historical-journal/article/reassessing-the-marginalization-of-astrology-in-the-early-modern-world/873EA8DCA2DFA2D3FF5F86E7F4CBEB52","artDescription":"A stylised printing press or printed sheet carries parallel horizontal lines."},{"id":"separation","year":1650,"date":"17th–18th centuries","short":"Methods and fields diverge","era":"europa","place":"Europe","title":"Scientific changes","description":"Across the seventeenth and eighteenth centuries, astrology gradually lost standing within many European learned institutions, while astronomy increasingly used mathematical models and physical explanations tested against observations.","impact":"The methodological distinction grew stronger, although cultural astrological practices continued.","caution":"There was no single event that separated the fields. Intellectual, institutional, religious and social changes contributed; the development was not identical everywhere.","motif":"telescope","source":"Cambridge History of Science · Astrology","url":"https://www.cambridge.org/core/books/abs/cambridge-history-of-science/astrology/17E3D5BB41AE55616C6B9AB7949FE0F1","artDescription":"A telescope on a tripod points towards a stylised star."},{"id":"newspapers","year":1930,"date":"1930 and subsequent decades","short":"Horoscopes reach the popular press","era":"moderna","place":"United Kingdom and other countries","title":"A column for mass audiences","description":"R. H. Naylor's 1930 Sunday Express feature about the birth of Princess Margaret became a milestone in the development of popular horoscope columns, which later adopted sun-sign forecasts.","impact":"The format distributed similar texts to wide audiences through newspapers and magazines.","caution":"This was not the invention of the zodiac or of all horoscopes; the newspaper format evolved over years.","motif":"newspaper","source":"Columbia Journalism Review · Why horoscopes and media are a match","url":"https://www.cjr.org/analysis/horoscopes_astrology.php","artDescription":"A newspaper outline contains headline lines, columns and a circular picture."},{"id":"digital","year":2000,"date":"Late 20th and early 21st centuries","short":"From paper to websites and apps","era":"moderna","place":"Digital circulation","title":"Interpretations in new media","description":"The internet and later mobile devices enabled digital distribution and personalisation of astrological texts and tools.","impact":"The subject remains relevant to studies of media, religion, culture and behaviour.","caution":"Availability, popularity and personalisation do not demonstrate scientific accuracy of predictions.","motif":"screen","source":"Comparative Studies in Society and History · Mirrors of the Past: Time and Historical Consciousness in Contemporary Western Astrology","url":"https://www.cambridge.org/core/journals/comparative-studies-in-society-and-history/article/abs/mirrors-of-the-past-time-and-historical-consciousness-in-contemporary-western-astrology/6E69FB9B71646714E888F81847C49FCD","artDescription":"A computer display shows abstract text and a circular diagram."},{"id":"critical","year":2020,"date":"21st century","short":"Astronomy, culture and evidence testing","era":"moderna","place":"Scientific and cultural debate","title":"How to read a claim about the sky","description":"Historians study astrology as a cultural practice; astronomy investigates physical phenomena through observation and testable models. A 1985 double-blind study tested natal-chart personality matching, and a 2006 large-scale study examined birth dates and personality. Neither established reliable astrological predictive power.","impact":"Separating historical study from scientific evaluation helps us understand traditions without presenting beliefs as research findings.","caution":"The studies address particular testable claims, not the cultural meaning of astrology. Accurate astronomical calculations and popularity do not establish the reliability of personal predictions.","motif":"compass","source":"Carlson (1985) · Nature: A double-blind test of astrology","url":"https://doi.org/10.1038/318419a0","artDescription":"A compass-like circular dial with a central four-pointed star symbolises critical orientation."}],"claims":[{"id":"orbit","text":"Earth completes an orbit around the Sun in approximately one year.","answer":"observacao","why":"Orbital motion is described by physical models and supported by astronomical measurements."},{"id":"traits","text":"The Sun's zodiac sign at birth determines a person's personality.","answer":"crenca","why":"Large-scale studies of birth dates and personality have not established the claimed predictive association. This is a testable claim, not an established scientific result."},{"id":"tablets","text":"Mesopotamian tablets containing interpretations of celestial omens exist.","answer":"historia","why":"This is a historical claim about documents and practices that can be investigated."},{"id":"eclipse","text":"Astronomical calculations can predict when eclipses occur.","answer":"observacao","why":"Eclipses depend on physical alignments and calculable orbits, not interpretations of destiny."},{"id":"triumph","text":"A person's success in a particular profession depends on their birth chart.","answer":"crenca","why":"The asserted dependence on birth charts is a testable causal or predictive claim, not a demonstrated relationship. Evaluation requires controlled comparisons and replicable evidence."},{"id":"translation","text":"Astrological treatises circulated between the Arabic-speaking world and medieval Latin Europe.","answer":"historia","why":"Translations and textual transmission are documented; this does not establish the truth of their predictive claims."}],"glossary":[{"id":"ecliptica","name":"Ecliptic","description":"The projection of Earth's orbital plane on the celestial sphere, corresponding approximately to the apparent annual path of the Sun against the background stars."},{"id":"signo","name":"Zodiac sign","description":"A conventional 30-degree sector in many twelve-sign astrological systems; it does not necessarily correspond to an astronomical constellation."},{"id":"constelacao","name":"Constellation","description":"In modern astronomy, a constellation is one of 88 bounded regions of the celestial sphere, as defined by the IAU. Historical cultures also use other star patterns and groupings."},{"id":"precessao","name":"Precession","description":"A gradual change in Earth's rotation-axis orientation, with a cycle of about 26,000 years, mainly due to gravitational torques from the Moon and Sun. It shifts the equinoxes relative to the background stars."},{"id":"mapa","name":"Birth chart","description":"A representation used in astrological traditions to interpret celestial positions at birth; it is not a scientifically validated tool for predicting personality or destiny."}]};
 const milestones=model.milestones,claims=model.claims,glossary=model.glossary;
@@ -408,7 +484,9 @@ const byId=id=>document.getElementById(id);
 const state={filter:"all",active:milestones[0].id,visited:new Set([milestones[0].id]),wheel:"signs",gloss:null,answers:new Map()};
 const visible=()=>milestones.filter(e=>state.filter==="all"||e.era===state.filter);
 function filterRender(){
- const host=byId("filters");host.replaceChildren();
+ const host=byId("filters");
+ if(syncTimelinePressed(host,eras,state.filter))return;
+ host.replaceChildren();
  eras.forEach(e=>{
   const b=document.createElement("button");b.type="button";b.className="filter";b.textContent=e.label;
   b.setAttribute("aria-pressed",String(state.filter===e.id));
@@ -416,7 +494,9 @@ function filterRender(){
  });
 }
 function listRender(){
- const list=visible(),host=byId("timeline");host.replaceChildren();
+ const list=visible(),host=byId("timeline");
+ if(syncTimelineCards(host,list,state.active,state.visited,"seen"))return;
+ host.replaceChildren();
  list.forEach((entry,index)=>{
   const b=document.createElement("button");b.type="button";b.className="stop";b.dataset.entryId=entry.id;
   b.setAttribute("aria-current",String(entry.id===state.active));
@@ -473,7 +553,9 @@ function setFilter(id){
 byId("prev").addEventListener("click",()=>{const list=visible(),i=list.findIndex(x=>x.id===state.active);if(i>0){choose(list[i-1].id);if(byId("prev").disabled)byId("timeline").querySelectorAll(".stop")[i-1].focus();}});
 byId("next").addEventListener("click",()=>{const list=visible(),i=list.findIndex(x=>x.id===state.active);if(i>=0&&i<list.length-1){choose(list[i+1].id);if(byId("next").disabled)byId("timeline").querySelectorAll(".stop")[i+1].focus();}});
 function wheelRender(){
- const host=byId("wheel-buttons");host.replaceChildren();
+ const host=byId("wheel-buttons");
+ if(syncTimelinePressed(host,wheelViews,state.wheel))return;
+ host.replaceChildren();
  wheelViews.forEach(view=>{
   const button=document.createElement("button");button.type="button";button.textContent=view.label;
   button.setAttribute("aria-pressed",String(state.wheel===view.id));
@@ -495,7 +577,9 @@ function showWheel(id){
  byId("wheel-desc").textContent=view.heading+". "+view.description+" Illustrative diagram without actual sky positions.";
 }
 function glossRender(){
- const host=byId("gloss-buttons");host.replaceChildren();
+ const host=byId("gloss-buttons");
+ if(syncTimelinePressed(host,glossary,state.gloss))return;
+ host.replaceChildren();
  glossary.forEach(term=>{
   const b=document.createElement("button");b.type="button";b.textContent=term.name;
   b.setAttribute("aria-pressed",String(state.gloss===term.id));

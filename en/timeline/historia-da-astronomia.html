@@ -217,6 +217,34 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
 
 .timeline-photo[hidden]{display:none!important}
 
+
+/* BEGIN SHARED TIMELINE CSS */
+/* Shared timeline image and layout rules. Inline for portable Moodle activities. */
+main .timeline-gallery .timeline-event img.timeline-thumb,
+main .timeline-gallery.timeline-space .timeline-event img.timeline-thumb,
+main .timeline-gallery.timeline-astrology .timeline-event img.timeline-thumb{
+    display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+    aspect-ratio:16/9;object-fit:contain;object-position:center;background:var(--tl-card)!important;
+}
+main .timeline-gallery.timeline-space{grid-template-rows:repeat(3,minmax(178px,auto))!important}
+.timeline-photo{max-width:100%;height:auto;object-fit:contain}
+.timeline-photo[hidden],.history-illustration[hidden]{display:none!important}
+.timeline-photo--type{width:100%;min-width:0}
+.timeline-photo--hero{width:min(100%,240px)}
+.timeline-gallery{overscroll-behavior-inline:contain}
+.timeline-gallery.timeline-astrology{overscroll-behavior-block:contain}
+.timeline-gallery .timeline-event{min-width:0;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event img{image-rendering:auto}
+.timeline-image-caution{font-size:.875rem;line-height:1.5;margin:8px 0 0;color:inherit;max-width:75ch}
+@media(max-width:700px){
+    main .timeline-gallery.timeline-space{grid-template-rows:repeat(3,minmax(165px,auto))!important}
+    .timeline-photo--hero:not([hidden]){display:block!important;max-width:220px;margin-inline:auto}
+    .timeline-toolbar{flex-wrap:wrap}
+    .timeline-toolbar>div:first-child{min-width:0}
+    .history-thumb{object-fit:contain}
+}
+@media(prefers-reduced-motion:reduce){.timeline-gallery,.timeline-gallery *{scroll-behavior:auto!important}}
+/* END SHARED TIMELINE CSS */
 </style></head>
 <body>
 <a class="skip" href="#archive">Skip to the selected discovery</a>
@@ -321,28 +349,55 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
 <button type="button" id="reset-quiz" class="reset">Restart questions</button></section>
 <p class="note">The 24 AI-generated illustrations and embedded diagrams are educational representations, not accurate reconstructions of artefacts, observations or scientific data. Ancient dates are approximate (BCE: Before Common Era; CE: Common Era); superseded historical models are presented in context. Progress and answers remain in memory only, with no automatically loaded remote resources, accounts, personal data or Moodle grades. This is a selected history, not a complete survey or a current discovery catalogue. Further reading: <a href="https://science.nasa.gov/solar-system/orbits-and-keplers-laws/" target="_blank" rel="noopener noreferrer">NASA: Kepler's laws</a>; <a href="https://science.nasa.gov/ems/01_intro/" target="_blank" rel="noopener noreferrer">NASA: electromagnetic spectrum</a>; <a href="https://ligo.org/science-summaries/gw150914/" target="_blank" rel="noopener noreferrer">LIGO: first direct gravitational-wave detection</a>.</p>
 <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+<aside class="timeline-image-caution" aria-label="Limits of the images"><p><strong>About the images: </strong>Images of galaxies, exoplanets, black holes, radiation and gravitational waves are educational interpretations, not original observations, spectra or measurements. Consult each milestone's scientific sources.</p></aside>
 </main>
 <script>
 "use strict";
 
 const timelineImageIds = new Set(["andromeda","aryabhata","babylon","battani","black-hole","brahe","cmb","copernicus","exoplanet","expansion","galileo","gravitational","hipparchus","hubble-space","kepler","leavitt","newton","ptolemy","radio","spectra","supernova","ulugh","uranus","webb"]);
+const timelineAssetRoot = "../../pt_br/timeline/images/historia-da-astronomia/";
+const timelineOptimized = false;
+const timelineEmbedded = null;
+const timelineLabels = {"previous":"View previous milestones","next":"View next milestones"};
+const timelineAlt = {"andromeda":"Illustration of the Andromeda galaxy and the discovery of other galaxies.","aryabhata":"Historical illustration of Aryabhata's astronomical and mathematical studies.","babylon":"Illustration of Babylonian celestial observations and records.","battani":"Historical illustration of Al-Battani's observations and calculations.","black-hole":"Artistic depiction of the M87 black hole; not the EHT observational image.","brahe":"Illustration of Tycho Brahe's observational instruments.","cmb":"Conceptual illustration of the cosmic microwave background and its detection.","copernicus":"Historical illustration of Copernicus's heliocentric studies.","exoplanet":"Artistic depiction of an extrasolar planet associated with the discovery of 51 Pegasi b.","expansion":"Conceptual illustration of cosmic expansion and distant galaxies.","galileo":"Illustration of Galileo's telescopic observations.","gravitational":"Conceptual illustration of gravitational waves; not measured data.","hipparchus":"Historical illustration of celestial measurements associated with Hipparchus.","hubble-space":"Illustration of the Hubble Space Telescope.","kepler":"Conceptual illustration of Kepler's studies of planetary orbits.","leavitt":"Historical illustration of Henrietta Leavitt's analysis of variable stars.","newton":"Historical illustration of Newton's studies of gravitation and motion.","ptolemy":"Historical illustration of Ptolemy's mathematical astronomy.","radio":"Illustration of radio astronomy instruments and sky observation.","spectra":"Illustration of astronomical spectroscopy; not a measured spectrum.","supernova":"Artistic depiction of a historically observed supernova.","ulugh":"Illustration of Ulugh Beg's observatory and astronomical measurements.","uranus":"Historical illustration of Uranus's discovery through telescopic observation.","webb":"Artistic depiction of the James Webb Space Telescope and infrared observation."};
+
+/* BEGIN SHARED TIMELINE RUNTIME */
 function timelineImagePath(id){
-    return timelineImageIds.has(id) ? "../../pt_br/timeline/images/historia-da-astronomia/"+id+".webp" : "";
+    if(!timelineImageIds.has(id))return "";
+    return timelineEmbedded?.[id]||timelineAssetRoot+id+".webp";
 }
 function makeTimelineImage(id,alt,className){
     const path=timelineImagePath(id);
     if(!path)return null;
     const photo=document.createElement("img");
-    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.className=className;photo.alt=alt?(timelineAlt[id]||alt):"";photo.decoding="async";
+    photo.dataset.timelineId=id;
     photo.width=1672;photo.height=941;
     photo.dataset.timelineSource=path;
     return photo;
+}
+function startTimelineImage(photo){
+    const id=photo.dataset.timelineId;
+    const source=photo.dataset.timelineSource;
+    if(timelineOptimized&&!timelineEmbedded&&timelineImageIds.has(id)){
+        const thumb=photo.classList.contains("timeline-thumb")||photo.classList.contains("history-thumb");
+        photo.sizes=thumb?"(max-width: 700px) 180px, 220px":"(max-width: 700px) 100vw, 720px";
+        const stem=timelineAssetRoot+"_optimized/"+id;
+        photo.addEventListener("error",event=>{
+            if(!photo.hasAttribute("srcset"))return;
+            event.stopImmediatePropagation();
+            photo.removeAttribute("srcset");photo.removeAttribute("sizes");
+            photo.src=source;
+        },{capture:true,once:true});
+        photo.srcset=stem+"-400.webp 400w, "+stem+"-800.webp 800w"+(thumb?"":", "+source+" 1672w");
+        photo.src=stem+(thumb?"-400.webp":"-800.webp");
+    }else photo.src=source;
 }
 function replaceTimelineArtwork(svg,id,alt,extraClass){
     if(!svg)return;
     const previous=svg.previousElementSibling;
     if(previous&&previous.classList.contains("timeline-photo")){
-        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===(alt?(timelineAlt[id]||alt):""))return;
         previous.remove();
     }
     svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
@@ -357,16 +412,15 @@ function replaceTimelineArtwork(svg,id,alt,extraClass){
         if(!photo.isConnected)return;
         photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
     },{once:true});
-    svg.before(photo);photo.src=photo.dataset.timelineSource;
+    svg.before(photo);startTimelineImage(photo);
 }
+
 function showTimelineArtwork(useId,item){
     const use=document.getElementById(useId);
-    const title=item.name||item.short||item.title||item.id;
-    replaceTimelineArtwork(use&&use.closest("svg"),item.id,"AI-generated educational illustration: "+title,
+    const id=item.art&&timelineImageIds.has(item.art)?item.art:item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),id,timelineAlt[id]||item.name||item.short||item.title||id,
         useId==="type-art-use"?"timeline-photo--type":"");
 }
-
-
 function decorate(button,item,symbolId,context,index){
     const ns="http://www.w3.org/2000/svg";
     const symbol=document.getElementById(symbolId);
@@ -378,12 +432,13 @@ function decorate(button,item,symbolId,context,index){
     const use=document.createElementNS(ns,"use");
     use.setAttribute("href","#"+symbolId);thumb.append(use);
     button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
+    const id=item.art&&timelineImageIds.has(item.art)?item.art:item.id;button.dataset.timelineKey=id;
     button.prepend(thumb);
-    const photo=makeTimelineImage(item.id,"","timeline-thumb");
+    const photo=makeTimelineImage(id,"","timeline-thumb");
     if(photo){
         photo.setAttribute("aria-hidden","true");photo.loading="lazy";
         photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
-        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+        thumb.replaceWith(photo);startTimelineImage(photo);
     }
     if(context){
         const meta=document.createElement("span");meta.className="timeline-context";
@@ -395,7 +450,8 @@ function centerTimeline(host,card,behavior){
     host.scrollTo({left:Math.max(0,host.scrollLeft+target.left-frame.left-(host.clientWidth-target.width)/2),top:Math.max(0,host.scrollTop+target.top-frame.top-(host.clientHeight-target.height)/2),behavior});
 }
 function setupGallery(id,label,note,vertical){
-    const host=document.getElementById(id),toolbar=document.createElement("div");
+    const host=document.getElementById(id);if(!host||host.dataset.timelineReady)return;
+    host.dataset.timelineReady="true";const toolbar=document.createElement("div");
     toolbar.className="timeline-toolbar";
     const text=document.createElement("div"),heading=document.createElement("h2"),hint=document.createElement("p");
     heading.textContent=label;hint.textContent=note;text.append(heading,hint);toolbar.append(text);
@@ -404,7 +460,7 @@ function setupGallery(id,label,note,vertical){
         for(const direction of [-1,1]){
             const button=document.createElement("button");button.type="button";
             button.textContent=vertical?(direction<0?"↑":"↓"):(direction<0?"←":"→");
-            button.setAttribute("aria-label",direction<0?"View previous milestones":"View next milestones");button.setAttribute("aria-controls",id);
+            button.setAttribute("aria-label",direction<0?timelineLabels.previous:timelineLabels.next);button.setAttribute("aria-controls",id);
             button.addEventListener("click",()=>{
                 const distance=Math.max(100,(vertical?host.clientHeight:host.clientWidth)*.8);
                 const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
@@ -440,6 +496,26 @@ function moveBefore(target,selectors){
     const detail=document.querySelector(target);
     for(const selector of selectors){detail.parentNode.insertBefore(document.querySelector(selector),detail);}
 }
+/** Keep the actual buttons alive when only the active/visited state changes. */
+function syncTimelineCards(host,items,active,visited,visitedClass="visited",attribute="aria-current"){
+    const cards=Array.from(host.children);
+    if(cards.length!==items.length||cards.some((card,i)=>card.dataset.timelineKey!==items[i].id))return false;
+    cards.forEach((card,i)=>{
+        const id=items[i].id;card.setAttribute(attribute,String(id===active));
+        if(visited)card.classList.toggle(visitedClass,visited.has(id));
+    });
+    return true;
+}
+
+/** Stable controls for immutable filter, comparison and model lists. */
+function syncTimelinePressed(host,items,active){
+    const controls=Array.from(host.children);
+    if(controls.length!==items.length||controls.some(node=>node.tagName!=="BUTTON"))return false;
+    controls.forEach((node,i)=>node.setAttribute("aria-pressed",String((Array.isArray(items[i])?items[i][0]:items[i].id)===active)));
+    return true;
+}
+/* END SHARED TIMELINE RUNTIME */
+
 
 const data={"events":[{"id":"babylon","year":-600,"date":"c. 7th–6th centuries BCE","short":"Records of celestial cycles","era":"antiga","classification":"registro","place":"Mesopotamia","title":"Astronomy recorded on tablets","what":"Babylonian scholars kept systematic records of apparent celestial motion and cycles. Predicting periodic phenomena through observation and mathematics was part of traditions developed across different regions.","impact":"Accumulated observations reveal regularities and allow comparisons over long periods.","caution":"These were not the earliest human observations of the sky. Historical interpretations of omens do not demonstrate causal effects on destiny.","motif":"tablet","source":"Cambridge University Press · The Babylonian Science of Celestial Signs","url":"https://www.cambridge.org/core/elements/babylonian-science-of-celestial-signs/C42DD52A47ED4C5D276A5BF0574D1F51","artDescription":"A rounded rectangular tablet with abstract incised markings."},{"id":"hipparchus","year":-150,"date":"c. 2nd century BCE","short":"Stars and precession","era":"antiga","classification":"registro","place":"Greek world","title":"Comparing stellar positions","what":"Hipparchus is associated with catalogues of stellar positions and the identification of equinoctial precession through comparison of observations from different periods.","impact":"Comparing observations revealed slow changes in the celestial reference frame.","caution":"The date is approximate and does not mark the isolated invention of catalogues; earlier traditions already recorded positions and cycles.","motif":"armillary","source":"Canadian Space Agency · A brief history of astronomy","url":"https://www.asc-csa.gc.ca/eng/astronomy/basics/brief-history-astronomy.asp","artDescription":"A ringed sphere with inclined elliptical rings represents an armillary sphere."},{"id":"ptolemy","year":150,"date":"c. 2nd century CE","short":"Ptolemy's geocentric system","era":"antiga","classification":"modelo","place":"Alexandria, Roman Egypt","title":"A superseded historical model","what":"In the Almagest, Ptolemy systematised a geometric account of planetary motions centred on Earth, including deferents and epicycles to fit observed positions.","impact":"The model predicted positions in its historical context and illustrates the difference between mathematical usefulness and a correct physical explanation.","caution":"Ptolemaic geocentrism was superseded as a physical account of planetary orbits. This does not negate the observations or calculations of its practitioners.","motif":"geocentric","source":"NASA · Planetary Motion: The History of an Idea","url":"https://science.nasa.gov/earth/earth-observatory/planetary-motion/","artDescription":"Concentric circles around a central body represent geocentric geometry."},{"id":"aryabhata","year":499,"date":"499 CE","short":"Aryabhatiya and Earth's rotation","era":"global","classification":"modelo","place":"India","title":"Mathematical astronomy in Sanskrit","what":"The Aryabhatiya, attributed to Aryabhata, contains astronomical calculations and uses Earth's rotation to explain apparent daily stellar motion.","impact":"Sophisticated discussions of Earth's motion occurred in different intellectual traditions, not only in early modern Europe.","caution":"Explaining apparent daily motion by Earth's rotation is not the same as proposing modern heliocentrism or universal gravitation. Historical interpretations of his planetary models remain debated.","motif":"manuscript","source":"University of St Andrews · MacTutor: Aryabhata","url":"https://mathshistory.st-andrews.ac.uk/Biographies/Aryabhata_I/","artDescription":"An open manuscript with abstract lines of writing."},{"id":"battani","year":900,"date":"c. 9th–10th centuries","short":"Al-Battani refines measurements","era":"global","classification":"registro","place":"Raqqa and centres of astronomy in Islamic-ruled regions","title":"Measuring the sky more precisely","what":"Observations by al-Battani and other astronomers refined parameters of solar and lunar motion and astronomical calculations.","impact":"Tables and instruments enabled long-term comparison and circulated through networks of translation and teaching.","caution":"Astronomy in Islamic-ruled regions encompassed diverse people, languages and institutions; it was not a uniform practice or the work of one inventor.","motif":"quadrant","source":"University of St Andrews · MacTutor: Al-Battani","url":"https://mathshistory.st-andrews.ac.uk/Biographies/Al-Battani/","artDescription":"A schematic graduated quadrant with a diagonal sighting line."},{"id":"supernova","year":1054,"date":"1054 CE","short":"A new star recorded in China","era":"global","classification":"registro","place":"China and East Asian observations","title":"Records across the centuries","what":"Chinese astronomers recorded a temporary bright guest star. The event is now associated with the supernova that produced the Crab Nebula.","impact":"Historical observations can be compared with remnants studied by contemporary telescopes.","caution":"The historical account records apparent brightness, not a modern physical explanation of the explosion at the time.","motif":"supernova","source":"NASA/Hubble · Peering into the Heart of the Crab Nebula","url":"https://science.nasa.gov/missions/hubble/peering-into-the-heart-of-the-crab-nebula/","artDescription":"A stylised starburst with pointed rays, not an observed supernova image."},{"id":"ulugh","year":1437,"date":"15th century (c. 1437)","short":"Samarkand observatory","era":"global","classification":"instrumento","place":"Samarkand, Central Asia","title":"Catalogues and large instruments","what":"Ulugh Beg and teams of scholars measured stellar positions in Samarkand using large instruments and compiled astronomical tables.","impact":"Observational institutions allowed researchers to compare calculations with precise records.","caution":"This was collaborative work over a period of compilation. The observatory was not a modern imaging instrument.","motif":"observatory","source":"UNESCO · Evolution of astronomy along the Silk Roads","url":"https://www.unesco.org/en/articles/evolution-astronomy-along-silk-roads","artDescription":"A domed observatory symbol with internal structural lines."},{"id":"copernicus","year":1543,"date":"1543","short":"Copernicus publishes a heliocentric model","era":"revolucao","classification":"modelo","place":"Europe","title":"Earth is no longer the centre of planetary orbits","what":"In De revolutionibus, Nicolaus Copernicus presented a mathematical arrangement in which planets move around the Sun, reorganising astronomical problems and encouraging further tests.","impact":"Heliocentrism provided a framework for comparison with observations and later improvements.","caution":"Copernicus retained combinations of circular motions; his model was not modern gravitational theory. Heliocentric ideas had ancient precedents.","motif":"heliocentric","source":"NASA · Planetary Motion: The History of an Idea","url":"https://science.nasa.gov/earth/earth-observatory/planetary-motion/","artDescription":"Concentric orbital rings around a central Sun-like body."},{"id":"brahe","year":1580,"date":"Late 16th century","short":"Tycho Brahe gathers precise measurements","era":"revolucao","classification":"registro","place":"Danish observatories","title":"Measurements before the telescope","what":"Tycho Brahe and his collaborators gathered highly precise naked-eye planetary positions using large sighting and angle-measuring instruments before telescopic astronomy.","impact":"The observations allowed researchers to test and improve accounts of planetary motion.","caution":"The date represents a long period of work, not the invention of angular measurement. Tycho's geoheliocentric system is not the modern physical explanation.","motif":"quadrant2","source":"NASA · Planetary Motion: The History of an Idea","url":"https://science.nasa.gov/earth/earth-observatory/planetary-motion/","artDescription":"A large graduated quadrant with vertical, horizontal and diagonal lines."},{"id":"kepler","year":1609,"date":"1609 (and 1619)","short":"Kepler proposes elliptical orbits","era":"revolucao","classification":"modelo","place":"Europe","title":"Ellipses replace perfect circles","what":"Using Tycho Brahe's observations, Kepler published his first two laws in 1609: planets follow ellipses with the Sun at one focus, and the Sun–planet line sweeps equal areas in equal times. The third law, relating squared period to cubed semimajor axis, followed in 1619.","impact":"The mathematical laws describe orbital motion accurately in relevant conditions and supported later physical explanations.","caution":"These are mathematical laws, not a mechanism of gravity. The ideal two-body description is refined for perturbations and relativistic effects.","motif":"ellipse","source":"NASA · Orbits and Kepler's Laws","url":"https://science.nasa.gov/solar-system/orbits-and-keplers-laws/","artDescription":"An exaggerated ellipse with a Sun-like body and a planet, not a mathematically calibrated orbital diagram."},{"id":"galileo","year":1610,"date":"1610","short":"Galileo observes Jupiter's moons","era":"revolucao","classification":"registro","place":"Italy","title":"Telescopes expand the evidence","what":"Galileo recorded telescopic observations of satellites orbiting Jupiter and details of the Moon, showing that not every celestial body revolves around Earth.","impact":"Independent observations challenged aspects of traditional geocentrism.","caution":"Jupiter's moons show that not everything orbits Earth, but are also compatible with Tycho Brahe's geoheliocentric model. This observation alone does not distinguish every competing model.","motif":"jupiter","source":"Canadian Space Agency · A brief history of astronomy","url":"https://www.asc-csa.gc.ca/eng/astronomy/basics/brief-history-astronomy.asp","artDescription":"A striped disc representing Jupiter surrounded by small circles."},{"id":"newton","year":1687,"date":"1687","short":"Universal gravitation and mechanics","era":"revolucao","classification":"modelo","place":"England","title":"A dynamical explanation of orbits","what":"In the Principia, Isaac Newton presented laws of motion and gravitation explaining why planetary trajectories approximately follow Kepler's laws.","impact":"Astronomy connected observations and mathematical models with testable physical mechanisms.","caution":"Newtonian gravity is a highly successful approximation in weak gravitational fields and at speeds small compared with light. General relativity provides a broader description.","motif":"gravity","source":"NASA · Planetary Motion: The History of an Idea","url":"https://science.nasa.gov/earth/earth-observatory/planetary-motion/","artDescription":"Nested elliptical curves symbolise gravitationally governed motion."},{"id":"uranus","year":1781,"date":"1781","short":"Uranus expands the known Solar System","era":"revolucao","classification":"registro","place":"United Kingdom","title":"A planet identified through a telescope","what":"William Herschel observed Uranus in 1781, initially reporting it as a possible comet; subsequent observations and orbital calculations established its planetary nature.","impact":"Telescopic observations revealed worlds beyond the planets known since antiquity.","caution":"Uranus had been observed earlier without recognition as a planet; this milestone concerns its identification and subsequent recognition.","motif":"uranus","source":"Canadian Space Agency · A brief history of astronomy","url":"https://www.asc-csa.gc.ca/eng/astronomy/basics/brief-history-astronomy.asp","artDescription":"A planet disc surrounded by a tilted elliptical ring."},{"id":"spectra","year":1859,"date":"1859–1860","short":"Spectroscopy reveals composition","era":"cosmos","classification":"instrumento","place":"Europe","title":"Light carries chemical signatures","what":"Gustav Kirchhoff and Robert Bunsen established spectroscopic methods linking characteristic spectral lines with chemical elements, enabling interpretation of solar and stellar light.","impact":"Astronomers could investigate the composition of objects inaccessible to direct sampling.","caution":"Spectral lines require calibration and physical interpretation; a schematic spectrum is not a complete chemical test.","motif":"spectrum","source":"Cambridge University Press · Astronomical Spectroscopy","url":"https://assets.cambridge.org/97811076/01796/excerpt/9781107601796_excerpt.pdf","artDescription":"A rectangular spectrum with vertical lines at uneven intervals, not measured wavelengths."},{"id":"leavitt","year":1912,"date":"1912","short":"Henrietta Leavitt measures stellar rhythms","era":"cosmos","classification":"registro","place":"Harvard College Observatory, USA","title":"Variable stars as cosmic distance indicators","what":"Henrietta Swan Leavitt established a period–brightness relation for Cepheids in the Small Magellanic Cloud, assuming their approximately common distance. Calibrating the period–luminosity relation enabled distance estimates.","impact":"The relation helped extend the cosmic distance scale beyond the Solar System.","caution":"Distance estimates require calibration and corrections; Leavitt did not personally measure every galaxy.","motif":"cepheid","source":"Harvard-Smithsonian · Variable Stars (Henrietta Leavitt)","url":"https://library.cfa.harvard.edu/henrietta-swan-leavitt/variable-stars","artDescription":"A schematic repeating light curve on unlabelled axes, not observational data."},{"id":"andromeda","year":1923,"date":"1923–1924","short":"Andromeda is another galaxy","era":"cosmos","classification":"registro","place":"Mount Wilson, USA","title":"The Milky Way is not the entire universe","what":"Edwin Hubble identified Cepheid variables in the Andromeda Nebula and used the distance technique enabled by Leavitt and others to establish that it lies beyond the Milky Way.","impact":"Distance measurements radically expanded the known cosmic scale.","caution":"The conclusion relied on multiple contributors and calibration; nebula was a historical designation rather than the modern interpretation.","motif":"galaxies","source":"ESA/Hubble · Edwin Powell Hubble","url":"https://esahubble.org/about/history/the_scientist_behind_the_name/","artDescription":"Two spiral-like shapes represent separate galaxies."},{"id":"expansion","year":1929,"date":"1929","short":"Cosmic expansion gains evidence","era":"cosmos","classification":"modelo","place":"US observatories and cosmology","title":"Distant galaxies show a redshift–distance trend","what":"Slipher's spectra, Friedmann's evolving relativistic models, Georges Lemaître's 1927 analysis and Hubble's 1929 distance–velocity relation contributed to the interpretation of cosmic expansion.","impact":"The universe could be studied as evolving rather than necessarily static.","caution":"At low redshift the Hubble–Lemaître relation approximates recession speed proportional to distance. Local peculiar velocities can dominate nearby, and cosmological redshift is not simply an ordinary Doppler velocity at all distances. Expansion does not imply a centre in space.","motif":"expansion","source":"American Astronomical Society · Timeline","url":"https://aas.org/timeline","artDescription":"Circles separated by radial lines represent increasing distances, not expansion from a privileged centre."},{"id":"radio","year":1932,"date":"1932 (published 1933)","short":"Radio astronomy detects the cosmos","era":"cosmos","classification":"instrumento","place":"Bell Labs, USA","title":"The sky also emits radio waves","what":"Karl Jansky identified extraterrestrial radio emission in 1932 and published the result in 1933. Later work, including Grote Reber's, developed radio astronomy.","impact":"Different wavelengths reveal regions and processes invisible in visible-light observations.","caution":"Radio waves are electromagnetic radiation, not inherently intelligent messages or sound travelling through a vacuum.","motif":"radio","source":"American Astronomical Society · Timeline","url":"https://aas.org/timeline","artDescription":"A tilted dish-like antenna represents radio reception."},{"id":"cmb","year":1965,"date":"1965","short":"Cosmic microwave background detected","era":"cosmos","classification":"registro","place":"United States","title":"A signal from the early universe","what":"Arno Penzias and Robert Wilson identified microwave noise of cosmic origin, interpreted alongside theoretical work as compelling evidence for a hot early universe.","impact":"The cosmic microwave background can be measured and compared with cosmological predictions.","caution":"The CMB is relic electromagnetic radiation from the epoch when matter and radiation decoupled, about 380,000 years after the Big Bang. It supports a hot, dense early universe, not a direct observation of an initial singularity.","motif":"microwave","source":"NASA · Big Bang and the Evolution of the Universe","url":"https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/big-bang-and-the-evolution-of-the-universe/","artDescription":"Three schematic wavy lines symbolise microwave radiation, not measured amplitudes."},{"id":"hubble-space","year":1990,"date":"1990","short":"Hubble begins observing above the atmosphere","era":"multimensageiro","classification":"instrumento","place":"Earth orbit","title":"A space telescope opens new windows","what":"The launch of the Hubble Space Telescope enabled visible, ultraviolet and near-infrared observations above Earth's atmosphere.","impact":"Space observations complement ground telescopes and help investigate stars, galaxies and cosmic expansion.","caution":"Hubble initially required optical correction. It cannot observe every spectral band or replace all ground observatories.","motif":"hubble","source":"NASA · Hubble History Timeline","url":"https://science.nasa.gov/mission/hubble/overview/hubble-timeline/hubble-history-timeline-full-text/","artDescription":"A cylindrical telescope-like spacecraft with attached structures."},{"id":"exoplanet","year":1995,"date":"1995","short":"51 Pegasi b confirms another kind of system","era":"multimensageiro","classification":"registro","place":"Europe and international collaboration","title":"A planet orbiting a Sun-like star","what":"Michel Mayor and Didier Queloz announced 51 Pegasi b, the first confirmed exoplanet orbiting a Sun-like main-sequence star, with independent confirmation.","impact":"The discovery strengthened exoplanet research using indirect techniques such as radial velocity.","caution":"Two planets around pulsar PSR B1257+12 were reported in 1992. 51 Pegasi b was the first confirmed planet around a Sun-like main-sequence star, not the first exoplanet of any kind.","motif":"planet","source":"NASA · Will the Real First Exoplanet Please Stand Up?","url":"https://science.nasa.gov/universe/exoplanets/will-the-real-first-exoplanet-please-stand-up/","artDescription":"A star-like circle, an orbital ring and a separate planet-like body."},{"id":"gravitational","year":2015,"date":"2015 (announced 2016)","short":"Gravitational waves are detected","era":"multimensageiro","classification":"registro","place":"LIGO detectors, USA","title":"Beyond light: disturbances in spacetime","what":"LIGO detected GW150914 on 14 September 2015, a signal from the merger of two black holes. The result provided the first direct detection of gravitational waves predicted by general relativity.","impact":"New instruments allowed cosmic events to be investigated through signals other than electromagnetic radiation.","caution":"The signal is not sound propagating in vacuum. Audible versions are sonifications of data. The announcement was made in 2016.","motif":"waves","source":"LIGO Scientific Collaboration · Observation of gravitational waves from a binary black hole merger","url":"https://ligo.org/science-summaries/gw150914/","artDescription":"A stylised wave trace with changing amplitude, not the measured GW150914 waveform."},{"id":"black-hole","year":2019,"date":"2019","short":"Image of the shadow of M87*","era":"multimensageiro","classification":"registro","place":"Global Event Horizon Telescope network","title":"Planet-scale radio interferometry","what":"The Event Horizon Telescope combined 2017 radio observations from multiple countries to reconstruct the first image of the region around a black hole, in M87, released in 2019.","impact":"The data revealed a bright emission ring and central brightness depression consistent with general relativity predictions.","caution":"The reconstructed radio image shows emission around M87* and a central brightness depression associated with its shadow, not a solid surface or a direct image of the event horizon.","motif":"blackhole","source":"Event Horizon Telescope · First image of a black hole (2019)","url":"https://eventhorizontelescope.org/press-release-april-10-2019-astronomers-capture-first-image-black-hole","artDescription":"Tilted nested rings surround a dark central region, symbolising a black hole image."},{"id":"webb","year":2022,"date":"2022","short":"Webb releases its first science images","era":"multimensageiro","classification":"instrumento","place":"Space observatory near Sun–Earth L2","title":"Infrared investigates the cosmos","what":"Webb launched in December 2021. Its first full-colour science image was unveiled on 11 July 2022, followed by the first set of images and spectra on 12 July, through NASA, ESA, CSA and international collaboration.","impact":"Infrared observations expanded studies of distant galaxies, star formation and exoplanet atmospheres.","caution":"Light travel time lets astronomers study earlier epochs, not all of cosmic history. Webb observes infrared wavelengths, and the visible colours of published images are mappings of those data.","motif":"webb","source":"NASA · Webb Mission Timeline","url":"https://science.nasa.gov/mission/webb/webb-mission-timeline/","artDescription":"A cluster of hexagonal mirror segments represents Webb's primary mirror."}],"models":[{"id":"geocentric","name":"Historical geocentric model","caption":"Earth at the centre of the diagram","description":"An arrangement used in ancient traditions and systematised by Ptolemy to calculate apparent positions. Epicycles and deferents made the model useful in its context.","status":"Superseded physical model","caution":"The concentric drawing omits actual deferents, epicycles and the equant. Geocentric coordinates can still be useful for describing apparent positions, without implying geocentric physics."},{"id":"heliocentric","name":"Circular heliocentrism","caption":"The Sun organises the planets","description":"Copernicus placed the planets in orbits around the Sun while retaining circular motions. This reorganised the problem but was not a complete dynamical theory.","status":"Precursor model, subsequently refined","caution":"Real motion is not a set of perfect circles around a single geometric centre."},{"id":"kepler","name":"Elliptical orbits","caption":"Conceptual ellipse with a displaced Sun marker","description":"Kepler's laws describe elliptical orbits and varying orbital speeds. Newtonian gravitation explained much of this motion, later refined by relativity.","status":"Empirically supported orbital laws within stated limits","caution":"The Sun marker in this preserved schematic is not at the mathematical focus. For an ellipse with semimajor axis a and semiminor axis b, each focus lies sqrt(a² − b²) from the centre. Real planetary orbits may be nearly circular and are perturbed by other bodies."}],"signals":[{"id":"visible","name":"Visible light","kind":"Electromagnetic radiation","description":"Telescopes and spectrographs measure emitted, absorbed or reflected visible radiation. With calibration and models, measurements can reveal motion, temperature and composition.","caution":"A striking image alone does not establish distance, mass or age."},{"id":"radio","name":"Radio waves","kind":"Electromagnetic radiation","description":"Antennas and interferometer networks measure radio radiation from cosmic sources. The EHT combined these signals to reconstruct the structure around M87*.","caution":"Radio maps may use representative colours and are not visible-light photographs."},{"id":"infrared","name":"Infrared","kind":"Electromagnetic radiation","description":"Detectors such as Webb's measure infrared wavelengths and can help observe dust-obscured regions and distant sources.","caution":"Infrared image colours map wavelengths invisible to human eyes; not all dust is transparent at every infrared wavelength."},{"id":"gravity","name":"Gravitational waves","kind":"Disturbance in spacetime","description":"Laser interferometers such as LIGO measure strain: minute relative changes in the lengths of perpendicular arms caused by passing gravitational waves.","caution":"These are not light, radio waves or sound propagating through vacuum. Audible chirps are sonifications of data."}],"quiz":[{"id":"q1","question":"Which is an example of a superseded historical physical model?","options":["Geocentric geometry as a physical description of planetary orbits","The observable existence of Jupiter's moons","Detection of radio waves from cosmic sources"],"answer":0,"feedback":"Ptolemaic geocentrism was useful for calculating apparent positions but was superseded as a physical account of planetary orbits. Earth-centred coordinates remain useful for some observations."},{"id":"q2","question":"Why were Tycho Brahe's observations important?","options":["They removed the need for calculations entirely","They supplied measurements Kepler used to test orbits","They directly proved general relativity"],"answer":1,"feedback":"Kepler compared models with observed positions; Tycho Brahe's measurements helped reveal elliptical trajectories."},{"id":"q3","question":"Which contribution by Henrietta Leavitt influenced the cosmic distance scale?","options":["The first image of a black hole","Identification of Uranus","The relation between Cepheid periods and luminosity"],"answer":2,"feedback":"Cepheid pulsation periods relate to luminosity, enabling distance estimates after calibration."},{"id":"q4","question":"What does the image released by the EHT in 2019 represent?","options":["An emission ring and inferred shadow around M87*, reconstructed through radio interferometry","A visible photograph of a solid black hole surface","A recording of sound propagating through vacuum"],"answer":0,"feedback":"The EHT reconstructed radio emission from calibrated interferometric measurements. The central brightness depression is associated with the shadow, not a solid surface or a direct picture of the event horizon."},{"id":"q5","question":"Which signal opened a different observational window from electromagnetic light?","options":["Infrared light","Gravitational waves detected by LIGO","Starlight observed by Galileo"],"answer":1,"feedback":"Gravitational waves are disturbances in spacetime, not electromagnetic waves."},{"id":"q6","question":"Which conclusion about Webb is scientifically careful?","options":["It directly sees the entire past of the universe","Its infrared observations eliminate the need for other telescopes","It observes infrared radiation from distant sources, interpreted using physical models"],"answer":2,"feedback":"Webb collects infrared data to investigate distant objects. Interpretation requires calibration and analysis, and other instruments remain relevant."}]};
 const events=data.events,models=data.models,signals=data.signals,questions=data.quiz;
@@ -499,7 +575,9 @@ const byId=id=>document.getElementById(id);
 const state={filter:"all",event:events[0].id,seen:new Set([events[0].id]),model:"geocentric",signal:"visible",answers:new Map()};
 const visible=()=>events.filter(e=>state.filter==="all"||e.era===state.filter);
 function drawFilters(){
- const host=byId("filters");host.replaceChildren();
+ const host=byId("filters");
+ if(syncTimelinePressed(host,categories,state.filter))return;
+ host.replaceChildren();
  categories.forEach(c=>{
   const b=document.createElement("button");b.type="button";b.className="filter";b.textContent=c.label;
   b.setAttribute("aria-pressed",String(state.filter===c.id));
@@ -507,7 +585,9 @@ function drawFilters(){
  });
 }
 function drawTimeline(){
- const host=byId("timeline"),list=visible();host.replaceChildren();
+ const host=byId("timeline"),list=visible();
+ if(syncTimelineCards(host,list,state.event,state.seen,"visited"))return;
+ host.replaceChildren();
  list.forEach((e,index)=>{
   const b=document.createElement("button");b.type="button";b.className="stop";b.dataset.eventId=e.id;
   b.classList.toggle("visited",state.seen.has(e.id));
@@ -568,7 +648,9 @@ function filterTo(id){
 byId("previous").addEventListener("click",()=>{const list=visible(),index=list.findIndex(x=>x.id===state.event);if(index>0){selectEvent(list[index-1].id);if(byId("previous").disabled)byId("timeline").querySelectorAll(".stop")[index-1].focus();}});
 byId("next").addEventListener("click",()=>{const list=visible(),index=list.findIndex(x=>x.id===state.event);if(index>=0&&index<list.length-1){selectEvent(list[index+1].id);if(byId("next").disabled)byId("timeline").querySelectorAll(".stop")[index+1].focus();}});
 function drawModelControls(){
- const host=byId("model-controls");host.replaceChildren();
+ const host=byId("model-controls");
+ if(syncTimelinePressed(host,models,state.model))return;
+ host.replaceChildren();
  models.forEach(m=>{
   const b=document.createElement("button");b.type="button";b.textContent=m.name;
   b.setAttribute("aria-pressed",String(m.id===state.model));
@@ -591,7 +673,9 @@ function selectModel(id){
  byId("models-art-title").textContent=m.name;
 }
 function drawSignalControls(){
- const host=byId("signal-controls");host.replaceChildren();
+ const host=byId("signal-controls");
+ if(syncTimelinePressed(host,signals,state.signal))return;
+ host.replaceChildren();
  signals.forEach(s=>{
   const b=document.createElement("button");b.type="button";b.textContent=s.name;
   b.setAttribute("aria-pressed",String(s.id===state.signal));

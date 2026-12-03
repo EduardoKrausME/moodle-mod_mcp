@@ -209,6 +209,34 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
 
 .timeline-photo[hidden]{display:none!important}
 
+
+/* BEGIN SHARED TIMELINE CSS */
+/* Shared timeline image and layout rules. Inline for portable Moodle activities. */
+main .timeline-gallery .timeline-event img.timeline-thumb,
+main .timeline-gallery.timeline-space .timeline-event img.timeline-thumb,
+main .timeline-gallery.timeline-astrology .timeline-event img.timeline-thumb{
+    display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+    aspect-ratio:16/9;object-fit:contain;object-position:center;background:var(--tl-card)!important;
+}
+main .timeline-gallery.timeline-space{grid-template-rows:repeat(3,minmax(178px,auto))!important}
+.timeline-photo{max-width:100%;height:auto;object-fit:contain}
+.timeline-photo[hidden],.history-illustration[hidden]{display:none!important}
+.timeline-photo--type{width:100%;min-width:0}
+.timeline-photo--hero{width:min(100%,240px)}
+.timeline-gallery{overscroll-behavior-inline:contain}
+.timeline-gallery.timeline-astrology{overscroll-behavior-block:contain}
+.timeline-gallery .timeline-event{min-width:0;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event img{image-rendering:auto}
+.timeline-image-caution{font-size:.875rem;line-height:1.5;margin:8px 0 0;color:inherit;max-width:75ch}
+@media(max-width:700px){
+    main .timeline-gallery.timeline-space{grid-template-rows:repeat(3,minmax(165px,auto))!important}
+    .timeline-photo--hero:not([hidden]){display:block!important;max-width:220px;margin-inline:auto}
+    .timeline-toolbar{flex-wrap:wrap}
+    .timeline-toolbar>div:first-child{min-width:0}
+    .history-thumb{object-fit:contain}
+}
+@media(prefers-reduced-motion:reduce){.timeline-gallery,.timeline-gallery *{scroll-behavior:auto!important}}
+/* END SHARED TIMELINE CSS */
 </style>
 </head><body>
 <main class="page">
@@ -276,28 +304,55 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
 <section class="quiz" aria-labelledby="quiz-title"><h2 id="quiz-title">Scientific tasting notebook</h2><p>Answer the three questions and receive explanations. Assessment is formative; no grades or data are recorded in Moodle.</p><div class="question-grid" id="questions"></div><button type="button" id="reset-questions" class="reset">Restart questions</button></section>
 <p class="disclaimer">For additional historical context, see <a href="https://doi.org/10.1038/S41598-024-53010-6" target="_blank" rel="noopener noreferrer">Lanaud et al. (2024), cacao domestication and archaeogenomics</a>. This experience presents selected historical milestones and industrial stages schematically. Ancient dates are approximate (BCE means Before Common Era; CE means Common Era). The sequence represents one common processing route, not a universal manufacturing protocol. Real recipes, times and temperatures depend on validated technical protocols and food safety controls. AI-generated illustrations and embedded fallback drawings are not exact depictions of equipment. Progress and answers remain in page memory only.</p>
 <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+<aside class="timeline-image-caution" aria-label="Limits of the images"><p><strong>About the images: </strong>The images interpret historical and industrial stages; they are not machine documentation, operating procedures or food-safety specifications.</p></aside>
 </main>
 <script>
 "use strict";
 
 const timelineImageIds = new Set(["abertura","africa","barra","casas","colheita","concha","desafios","descasque","equador","europa","fermentacao","formulacao","leite","maia","meso","mexica","moagem","nome","origem","prensa","secagem","temperagem","torra"]);
+const timelineAssetRoot = "../../pt_br/timeline/images/do-cacau-ao-chocolate/";
+const timelineOptimized = false;
+const timelineEmbedded = null;
+const timelineLabels = {"previous":"View previous milestones","next":"View next milestones"};
+const timelineAlt = {"abertura":"Illustration of opening a cacao pod to remove seeds and pulp.","africa":"Historical illustration of cacao cultivation in West Africa.","barra":"Illustration of historical manufacture of solid chocolate bars.","casas":"Illustration of a European chocolate house and consumption of the drink.","colheita":"Illustration of harvesting ripe cacao pods.","concha":"Illustration of the conching machine and chocolate processing.","desafios":"Illustration of modern cacao traceability and sustainability challenges.","descasque":"Illustration of breaking roasted beans and separating husks from nibs.","equador":"Artistic depiction of ancestral cacao use in Ecuador's Amazon region.","europa":"Illustration of historical Atlantic cacao transport.","fermentacao":"Illustration of fermentation of cacao seeds with pulp.","formulacao":"Illustration of ingredient mixing and chocolate refining.","leite":"Historical illustration of milk chocolate production.","maia":"Illustration of a Maya ceremonial context associated with cacao.","meso":"Illustration of cacao beverage preparation in Mesoamerica.","mexica":"Historical illustration of cacao trade and use among the Mexica.","moagem":"Illustration of grinding nibs to produce cocoa mass.","nome":"Illustration of the botanical classification of cacao.","origem":"Illustration of cacao trees and diversity in their environments of origin.","prensa":"Illustration of pressing cocoa mass to separate butter and solids.","secagem":"Illustration of drying cacao beans after fermentation.","temperagem":"Illustration of chocolate tempering and bar moulding.","torra":"Illustration of roasting cacao beans."};
+
+/* BEGIN SHARED TIMELINE RUNTIME */
 function timelineImagePath(id){
-    return timelineImageIds.has(id) ? "../../pt_br/timeline/images/do-cacau-ao-chocolate/"+id+".webp" : "";
+    if(!timelineImageIds.has(id))return "";
+    return timelineEmbedded?.[id]||timelineAssetRoot+id+".webp";
 }
 function makeTimelineImage(id,alt,className){
     const path=timelineImagePath(id);
     if(!path)return null;
     const photo=document.createElement("img");
-    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.className=className;photo.alt=alt?(timelineAlt[id]||alt):"";photo.decoding="async";
+    photo.dataset.timelineId=id;
     photo.width=1672;photo.height=941;
     photo.dataset.timelineSource=path;
     return photo;
+}
+function startTimelineImage(photo){
+    const id=photo.dataset.timelineId;
+    const source=photo.dataset.timelineSource;
+    if(timelineOptimized&&!timelineEmbedded&&timelineImageIds.has(id)){
+        const thumb=photo.classList.contains("timeline-thumb")||photo.classList.contains("history-thumb");
+        photo.sizes=thumb?"(max-width: 700px) 180px, 220px":"(max-width: 700px) 100vw, 720px";
+        const stem=timelineAssetRoot+"_optimized/"+id;
+        photo.addEventListener("error",event=>{
+            if(!photo.hasAttribute("srcset"))return;
+            event.stopImmediatePropagation();
+            photo.removeAttribute("srcset");photo.removeAttribute("sizes");
+            photo.src=source;
+        },{capture:true,once:true});
+        photo.srcset=stem+"-400.webp 400w, "+stem+"-800.webp 800w"+(thumb?"":", "+source+" 1672w");
+        photo.src=stem+(thumb?"-400.webp":"-800.webp");
+    }else photo.src=source;
 }
 function replaceTimelineArtwork(svg,id,alt,extraClass){
     if(!svg)return;
     const previous=svg.previousElementSibling;
     if(previous&&previous.classList.contains("timeline-photo")){
-        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===(alt?(timelineAlt[id]||alt):""))return;
         previous.remove();
     }
     svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
@@ -312,19 +367,15 @@ function replaceTimelineArtwork(svg,id,alt,extraClass){
         if(!photo.isConnected)return;
         photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
     },{once:true});
-    svg.before(photo);photo.src=photo.dataset.timelineSource;
+    svg.before(photo);startTimelineImage(photo);
 }
+
 function showTimelineArtwork(useId,item){
     const use=document.getElementById(useId);
-    const title=item.name||item.short||item.title||item.id;
-    replaceTimelineArtwork(use&&use.closest("svg"),item.id,"AI-generated educational illustration: "+title,
+    const id=item.art&&timelineImageIds.has(item.art)?item.art:item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),id,timelineAlt[id]||item.name||item.short||item.title||id,
         useId==="type-art-use"?"timeline-photo--type":"");
 }
-
-
-
-replaceTimelineArtwork(document.querySelector(".hero > svg"),"colheita","", "timeline-photo--hero");
-
 function decorate(button,item,symbolId,context,index){
     const ns="http://www.w3.org/2000/svg";
     const symbol=document.getElementById(symbolId);
@@ -336,12 +387,13 @@ function decorate(button,item,symbolId,context,index){
     const use=document.createElementNS(ns,"use");
     use.setAttribute("href","#"+symbolId);thumb.append(use);
     button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
+    const id=item.art&&timelineImageIds.has(item.art)?item.art:item.id;button.dataset.timelineKey=id;
     button.prepend(thumb);
-    const photo=makeTimelineImage(item.id,"","timeline-thumb");
+    const photo=makeTimelineImage(id,"","timeline-thumb");
     if(photo){
         photo.setAttribute("aria-hidden","true");photo.loading="lazy";
         photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
-        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+        thumb.replaceWith(photo);startTimelineImage(photo);
     }
     if(context){
         const meta=document.createElement("span");meta.className="timeline-context";
@@ -353,7 +405,8 @@ function centerTimeline(host,card,behavior){
     host.scrollTo({left:Math.max(0,host.scrollLeft+target.left-frame.left-(host.clientWidth-target.width)/2),top:Math.max(0,host.scrollTop+target.top-frame.top-(host.clientHeight-target.height)/2),behavior});
 }
 function setupGallery(id,label,note,vertical){
-    const host=document.getElementById(id),toolbar=document.createElement("div");
+    const host=document.getElementById(id);if(!host||host.dataset.timelineReady)return;
+    host.dataset.timelineReady="true";const toolbar=document.createElement("div");
     toolbar.className="timeline-toolbar";
     const text=document.createElement("div"),heading=document.createElement("h2"),hint=document.createElement("p");
     heading.textContent=label;hint.textContent=note;text.append(heading,hint);toolbar.append(text);
@@ -362,7 +415,7 @@ function setupGallery(id,label,note,vertical){
         for(const direction of [-1,1]){
             const button=document.createElement("button");button.type="button";
             button.textContent=vertical?(direction<0?"↑":"↓"):(direction<0?"←":"→");
-            button.setAttribute("aria-label",direction<0?"View previous milestones":"View next milestones");button.setAttribute("aria-controls",id);
+            button.setAttribute("aria-label",direction<0?timelineLabels.previous:timelineLabels.next);button.setAttribute("aria-controls",id);
             button.addEventListener("click",()=>{
                 const distance=Math.max(100,(vertical?host.clientHeight:host.clientWidth)*.8);
                 const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
@@ -398,6 +451,28 @@ function moveBefore(target,selectors){
     const detail=document.querySelector(target);
     for(const selector of selectors){detail.parentNode.insertBefore(document.querySelector(selector),detail);}
 }
+/** Keep the actual buttons alive when only the active/visited state changes. */
+function syncTimelineCards(host,items,active,visited,visitedClass="visited",attribute="aria-current"){
+    const cards=Array.from(host.children);
+    if(cards.length!==items.length||cards.some((card,i)=>card.dataset.timelineKey!==items[i].id))return false;
+    cards.forEach((card,i)=>{
+        const id=items[i].id;card.setAttribute(attribute,String(id===active));
+        if(visited)card.classList.toggle(visitedClass,visited.has(id));
+    });
+    return true;
+}
+
+/** Stable controls for immutable filter, comparison and model lists. */
+function syncTimelinePressed(host,items,active){
+    const controls=Array.from(host.children);
+    if(controls.length!==items.length||controls.some(node=>node.tagName!=="BUTTON"))return false;
+    controls.forEach((node,i)=>node.setAttribute("aria-pressed",String((Array.isArray(items[i])?items[i][0]:items[i].id)===active)));
+    return true;
+}
+/* END SHARED TIMELINE RUNTIME */
+
+replaceTimelineArtwork(document.querySelector(".hero > svg"),"colheita","", "timeline-photo--hero");
+
 
 const records=[
   {
@@ -792,14 +867,18 @@ function showMode(name){
  get("announcement").textContent=name==="history"?"Showing historical timeline.":"Showing the pod-to-bar laboratory.";
 }
 function renderFilters(){
- const host=get("filters");host.replaceChildren();
+ const host=get("filters");
+ if(syncTimelinePressed(host,filters,state.filter))return;
+ host.replaceChildren();
  for(const [id,label] of filters){
   const btn=document.createElement("button");btn.type="button";btn.className="filter";btn.textContent=label;btn.setAttribute("aria-pressed",String(id===state.filter));
   btn.addEventListener("click",()=>applyFilter(id));host.append(btn);
  }
 }
 function renderTimeline(){
- const host=get("timeline"),visible=filtered();host.replaceChildren();
+ const host=get("timeline"),visible=filtered();
+ if(syncTimelineCards(host,visible,state.active,state.visited,"visited"))return;
+ host.replaceChildren();
  visible.forEach((r,index)=>{
   const btn=document.createElement("button");btn.type="button";btn.className="stop";btn.dataset.recordId=r.id;
   btn.setAttribute("aria-current",String(r.id===state.active));
@@ -861,7 +940,9 @@ function applyFilter(id){
  get("announcement").textContent="Filter "+filters.find(([key])=>key===id)[1]+": "+list.length+" records.";
 }
 function renderPhaseList(){
- const host=get("process-steps");host.replaceChildren();
+ const host=get("process-steps");
+ if(syncTimelineCards(host,phases,phases[state.phase].id,null,"visited"))return;
+ host.replaceChildren();
  phases.forEach((phase,i)=>{
   const btn=document.createElement("button");btn.type="button";btn.className="step";
   btn.setAttribute("aria-current",String(state.phase===i));

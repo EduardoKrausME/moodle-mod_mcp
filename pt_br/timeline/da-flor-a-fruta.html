@@ -205,6 +205,34 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
 @media(max-width:700px){.timeline-photo--hero{display:none!important}.timeline-photo{max-width:100%}}
 
 .timeline-photo[hidden]{display:none!important}
+
+/* BEGIN SHARED TIMELINE CSS */
+/* Shared timeline image and layout rules. Inline for portable Moodle activities. */
+main .timeline-gallery .timeline-event img.timeline-thumb,
+main .timeline-gallery.timeline-space .timeline-event img.timeline-thumb,
+main .timeline-gallery.timeline-astrology .timeline-event img.timeline-thumb{
+    display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+    aspect-ratio:16/9;object-fit:contain;object-position:center;background:var(--tl-card)!important;
+}
+main .timeline-gallery.timeline-space{grid-template-rows:repeat(3,minmax(178px,auto))!important}
+.timeline-photo{max-width:100%;height:auto;object-fit:contain}
+.timeline-photo[hidden],.history-illustration[hidden]{display:none!important}
+.timeline-photo--type{width:100%;min-width:0}
+.timeline-photo--hero{width:min(100%,240px)}
+.timeline-gallery{overscroll-behavior-inline:contain}
+.timeline-gallery.timeline-astrology{overscroll-behavior-block:contain}
+.timeline-gallery .timeline-event{min-width:0;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event img{image-rendering:auto}
+.timeline-image-caution{font-size:.875rem;line-height:1.5;margin:8px 0 0;color:inherit;max-width:75ch}
+@media(max-width:700px){
+    main .timeline-gallery.timeline-space{grid-template-rows:repeat(3,minmax(165px,auto))!important}
+    .timeline-photo--hero:not([hidden]){display:block!important;max-width:220px;margin-inline:auto}
+    .timeline-toolbar{flex-wrap:wrap}
+    .timeline-toolbar>div:first-child{min-width:0}
+    .history-thumb{object-fit:contain}
+}
+@media(prefers-reduced-motion:reduce){.timeline-gallery,.timeline-gallery *{scroll-behavior:auto!important}}
+/* END SHARED TIMELINE CSS */
 </style></head>
 <body>
 <a class="skip" href="#stage-panel">Ir para o conteúdo da etapa</a>
@@ -271,29 +299,56 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
 <section class="quiz" aria-labelledby="quiz-heading"><h2 id="quiz-heading">Caderno de investigação</h2><p>Quatro perguntas para verificar as diferenças entre polinização, fecundação e tipos de fruto. O resultado é apenas formativo.</p><div class="question-grid" id="questions"></div><button type="button" class="reset" id="reset-quiz">Reiniciar perguntas</button></section>
 <p class="note">As imagens didáticas são geradas por IA; os diagramas e desenhos esquemáticos são sem escala. Não há um prazo universal entre polinização e amadurecimento; a reprodução das angiospermas possui exceções, como a partenocarpia. Esta atividade não salva respostas ou notas no Moodle, não carrega recursos remotos e não coleta dados pessoais.</p>
 <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+<aside class="timeline-image-caution" aria-label="Limites das imagens"><p><strong>Sobre as imagens: </strong>As imagens de tubo polínico, dupla fecundação e semente em formação são modelos visuais conceituais, não micrografias; escalas, núcleos e organização celular não devem ser identificados apenas pelas imagens. O corte de pêssego ilustra um tipo de pericarpo, não todos os frutos.</p></aside>
 </main>
 <script>
 "use strict";
 
 // Images are stored beside this example. Embedded vector artwork remains an offline/error fallback.
 const timelineImageIds = new Set(["abacaxi","abertura","botao","dispersao","dupla","estames","estigma","feijao","maca","maduracao","morango","ovario","pericarpo","pessego","semente","tomate","transporte","tubo"]);
+const timelineAssetRoot = "images/da-flor-a-fruta/";
+const timelineOptimized = false;
+const timelineEmbedded = null;
+const timelineLabels = {"previous":"Ver marcos anteriores","next":"Ver próximos marcos"};
+const timelineAlt = {"abacaxi":"Abacaxi cortado longitudinalmente, mostrando a polpa e o eixo central.","abertura":"Flor rosa aberta com pétalas, estames amarelos e estruturas centrais.","botao":"Botão floral fechado, protegido por estruturas verdes.","dispersao":"Sementes sobre o solo e plântulas em estágios de germinação.","dupla":"Representação conceitual de um óvulo com tubo polínico e estruturas celulares internas; não é micrografia.","estames":"Anteras em macro, com grãos de pólen dispersos.","estigma":"Grãos de pólen amarelos depositados na superfície do estigma.","feijao":"Vagem verde aberta mostrando sementes de feijão.","maca":"Maçã cortada transversalmente, mostrando o miolo e sementes.","maduracao":"Tomates no ramo em diferentes estágios de maturação, do verde ao vermelho.","morango":"Morangos inteiros e cortados com aquênios visíveis na superfície.","ovario":"Flor com pétalas murchando e ovário verde em crescimento.","pericarpo":"Corte de fruto carnoso com casca, polpa e região endurecida ao redor da semente.","pessego":"Pêssego aberto expondo a polpa e o caroço.","semente":"Corte didático de estrutura vegetal verde mostrando semente em formação.","tomate":"Tomate em corte transversal, com cavidades e sementes na polpa.","transporte":"Abelha pousada em uma flor, com pólen aderido ao corpo.","tubo":"Corte ilustrativo de pistilo, com estigma, estilete e caminho do tubo polínico até o ovário."};
+
+/* BEGIN SHARED TIMELINE RUNTIME */
 function timelineImagePath(id){
-    return timelineImageIds.has(id) ? "images/da-flor-a-fruta/"+id+".webp" : "";
+    if(!timelineImageIds.has(id))return "";
+    return timelineEmbedded?.[id]||timelineAssetRoot+id+".webp";
 }
 function makeTimelineImage(id,alt,className){
     const path=timelineImagePath(id);
     if(!path)return null;
     const photo=document.createElement("img");
-    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.className=className;photo.alt=alt?(timelineAlt[id]||alt):"";photo.decoding="async";
+    photo.dataset.timelineId=id;
     photo.width=1672;photo.height=941;
     photo.dataset.timelineSource=path;
     return photo;
+}
+function startTimelineImage(photo){
+    const id=photo.dataset.timelineId;
+    const source=photo.dataset.timelineSource;
+    if(timelineOptimized&&!timelineEmbedded&&timelineImageIds.has(id)){
+        const thumb=photo.classList.contains("timeline-thumb")||photo.classList.contains("history-thumb");
+        photo.sizes=thumb?"(max-width: 700px) 180px, 220px":"(max-width: 700px) 100vw, 720px";
+        const stem=timelineAssetRoot+"_optimized/"+id;
+        photo.addEventListener("error",event=>{
+            if(!photo.hasAttribute("srcset"))return;
+            event.stopImmediatePropagation();
+            photo.removeAttribute("srcset");photo.removeAttribute("sizes");
+            photo.src=source;
+        },{capture:true,once:true});
+        photo.srcset=stem+"-400.webp 400w, "+stem+"-800.webp 800w"+(thumb?"":", "+source+" 1672w");
+        photo.src=stem+(thumb?"-400.webp":"-800.webp");
+    }else photo.src=source;
 }
 function replaceTimelineArtwork(svg,id,alt,extraClass){
     if(!svg)return;
     const previous=svg.previousElementSibling;
     if(previous&&previous.classList.contains("timeline-photo")){
-        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===(alt?(timelineAlt[id]||alt):""))return;
         previous.remove();
     }
     svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
@@ -308,19 +363,15 @@ function replaceTimelineArtwork(svg,id,alt,extraClass){
         if(!photo.isConnected)return;
         photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
     },{once:true});
-    svg.before(photo);photo.src=photo.dataset.timelineSource;
+    svg.before(photo);startTimelineImage(photo);
 }
+
 function showTimelineArtwork(useId,item){
     const use=document.getElementById(useId);
-    const title=item.name||item.short||item.title||item.id;
-    replaceTimelineArtwork(use&&use.closest("svg"),item.id,"Ilustração didática gerada por IA: "+title,
+    const id=item.art&&timelineImageIds.has(item.art)?item.art:item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),id,timelineAlt[id]||item.name||item.short||item.title||id,
         useId==="type-art-use"?"timeline-photo--type":"");
 }
-
-
-
-replaceTimelineArtwork(document.querySelector(".hero > svg"),"abertura","", "timeline-photo--hero");
-
 function decorate(button,item,symbolId,context,index){
     const ns="http://www.w3.org/2000/svg";
     const symbol=document.getElementById(symbolId);
@@ -332,12 +383,13 @@ function decorate(button,item,symbolId,context,index){
     const use=document.createElementNS(ns,"use");
     use.setAttribute("href","#"+symbolId);thumb.append(use);
     button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
+    const id=item.art&&timelineImageIds.has(item.art)?item.art:item.id;button.dataset.timelineKey=id;
     button.prepend(thumb);
-    const photo=makeTimelineImage(item.id,"","timeline-thumb");
+    const photo=makeTimelineImage(id,"","timeline-thumb");
     if(photo){
         photo.setAttribute("aria-hidden","true");photo.loading="lazy";
         photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
-        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+        thumb.replaceWith(photo);startTimelineImage(photo);
     }
     if(context){
         const meta=document.createElement("span");meta.className="timeline-context";
@@ -349,7 +401,8 @@ function centerTimeline(host,card,behavior){
     host.scrollTo({left:Math.max(0,host.scrollLeft+target.left-frame.left-(host.clientWidth-target.width)/2),top:Math.max(0,host.scrollTop+target.top-frame.top-(host.clientHeight-target.height)/2),behavior});
 }
 function setupGallery(id,label,note,vertical){
-    const host=document.getElementById(id),toolbar=document.createElement("div");
+    const host=document.getElementById(id);if(!host||host.dataset.timelineReady)return;
+    host.dataset.timelineReady="true";const toolbar=document.createElement("div");
     toolbar.className="timeline-toolbar";
     const text=document.createElement("div"),heading=document.createElement("h2"),hint=document.createElement("p");
     heading.textContent=label;hint.textContent=note;text.append(heading,hint);toolbar.append(text);
@@ -358,7 +411,7 @@ function setupGallery(id,label,note,vertical){
         for(const direction of [-1,1]){
             const button=document.createElement("button");button.type="button";
             button.textContent=vertical?(direction<0?"↑":"↓"):(direction<0?"←":"→");
-            button.setAttribute("aria-label",direction<0?"Ver marcos anteriores":"Ver próximos marcos");button.setAttribute("aria-controls",id);
+            button.setAttribute("aria-label",direction<0?timelineLabels.previous:timelineLabels.next);button.setAttribute("aria-controls",id);
             button.addEventListener("click",()=>{
                 const distance=Math.max(100,(vertical?host.clientHeight:host.clientWidth)*.8);
                 const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
@@ -394,6 +447,28 @@ function moveBefore(target,selectors){
     const detail=document.querySelector(target);
     for(const selector of selectors){detail.parentNode.insertBefore(document.querySelector(selector),detail);}
 }
+/** Keep the actual buttons alive when only the active/visited state changes. */
+function syncTimelineCards(host,items,active,visited,visitedClass="visited",attribute="aria-current"){
+    const cards=Array.from(host.children);
+    if(cards.length!==items.length||cards.some((card,i)=>card.dataset.timelineKey!==items[i].id))return false;
+    cards.forEach((card,i)=>{
+        const id=items[i].id;card.setAttribute(attribute,String(id===active));
+        if(visited)card.classList.toggle(visitedClass,visited.has(id));
+    });
+    return true;
+}
+
+/** Stable controls for immutable filter, comparison and model lists. */
+function syncTimelinePressed(host,items,active){
+    const controls=Array.from(host.children);
+    if(controls.length!==items.length||controls.some(node=>node.tagName!=="BUTTON"))return false;
+    controls.forEach((node,i)=>node.setAttribute("aria-pressed",String((Array.isArray(items[i])?items[i][0]:items[i].id)===active)));
+    return true;
+}
+/* END SHARED TIMELINE RUNTIME */
+
+replaceTimelineArtwork(document.querySelector(".hero > svg"),"abertura","", "timeline-photo--hero");
+
 
 const model={"stages":[{"id":"botao","group":"flor","n":"01","title":"Botão floral","subtitle":"Proteção antes da abertura","description":"No botão floral, as peças da flor ainda estão em desenvolvimento; sépalas frequentemente protegem suas estruturas.","importance":"Os órgãos reprodutivos se formam e se preparam para a antese.","caution":"Botões não são iguais em todas as espécies; algumas flores são muito reduzidas.","motif":"bud","source":"OpenStax · Angiospermas e reprodução","url":"https://openstax.org/books/biology/pages/26-3-angiosperms"},{"id":"abertura","group":"flor","n":"02","title":"A flor se abre","subtitle":"Antese","description":"A abertura floral expõe estruturas reprodutivas. Em algumas espécies, pétalas, aromas e néctar atraem polinizadores.","importance":"A forma da flor influencia as maneiras possíveis de transportar pólen.","caution":"Muitas plantas dependem de vento, e nem todas têm pétalas vistosas.","motif":"flower","source":"OpenStax · Angiospermas e reprodução","url":"https://openstax.org/books/biology/pages/26-3-angiosperms"},{"id":"estames","group":"flor","n":"03","title":"Produção de pólen","subtitle":"Anteras e estames","description":"Anteras produzem e liberam grãos de pólen, que carregam o gametófito masculino das plantas com flores.","importance":"A produção de pólen é essencial para a reprodução sexuada em angiospermas.","caution":"Grão de pólen não é semente e antera não é estigma.","motif":"stamen","source":"OpenStax · Angiospermas e reprodução","url":"https://openstax.org/books/biology/pages/26-3-angiosperms"},{"id":"transporte","group":"polinizacao","n":"04","title":"O pólen é transportado","subtitle":"Animais, vento e outros vetores","description":"Grãos de pólen podem deslocar-se entre flores ou dentro da mesma flor por animais, vento e outros mecanismos.","importance":"O transporte pode conectar o pólen à superfície receptiva adequada.","caution":"Uma visita de inseto não garante a deposição de pólen compatível.","motif":"bee","source":"USA National Phenology Network · Botany Primer","url":"https://usanpn.org/files/education/usa-npn_botany-primer-2018.pdf"},{"id":"estigma","group":"polinizacao","n":"05","title":"Polinização no estigma","subtitle":"Pólen encontra a superfície receptiva","description":"Polinização é a deposição do pólen no estigma. Dependendo da espécie, pode haver autofecundação ou cruzamento posterior.","importance":"O pólen chega à estrutura que permite iniciar a etapa de germinação.","caution":"Polinização não é fecundação: a união dos gametas ainda não ocorreu.","motif":"stigma","source":"OpenStax Biology 2e · Pollination and Fertilization","url":"https://openstax.org/books/biology-2e/pages/32-2-pollination-and-fertilization"},{"id":"tubo","group":"polinizacao","n":"06","title":"Tubo polínico","subtitle":"Crescimento pelo estilete","description":"Quando compatível, o grão de pólen pode germinar e formar um tubo que cresce pelo estilete na direção do óvulo.","importance":"O tubo leva células espermáticas até a região onde ocorrerá fecundação.","caution":"Nem todo pólen que alcança o estigma germina ou completa o percurso.","motif":"tube","source":"OpenStax Biology 2e · Pollination and Fertilization","url":"https://openstax.org/books/biology-2e/pages/32-2-pollination-and-fertilization"},{"id":"dupla","group":"fecundacao","n":"07","title":"Dupla fecundação","subtitle":"Dois encontros celulares","description":"Nas angiospermas, uma célula espermática se une à oosfera, formando o zigoto; outra participa da formação do endosperma.","importance":"O processo dá origem ao embrião e contribui para seu tecido nutritivo.","caution":"O modelo ilustrado simplifica mecanismos celulares; existem variações entre linhagens.","motif":"fertilization","source":"OpenStax · Angiospermas e reprodução","url":"https://openstax.org/books/biology/pages/26-3-angiosperms"},{"id":"semente","group":"fecundacao","n":"08","title":"O óvulo vira semente","subtitle":"Embrião e envoltórios","description":"Após fecundação, um óvulo pode originar uma semente que contém embrião e tecidos protetores, com reservas de distribuição variável.","importance":"A semente protege uma nova geração e pode germinar quando houver condições adequadas.","caution":"Há frutos partenocárpicos que se desenvolvem sem fecundação, podendo não formar sementes viáveis.","motif":"seed","source":"Journal of Experimental Botany · Parthenocarpy","url":"https://academic.oup.com/jxb/article/69/5/955/4796817"},{"id":"ovario","group":"fruto","n":"09","title":"O ovário cresce","subtitle":"Formação do fruto","description":"Em geral, o ovário aumenta de tamanho e a parede ovariana passa por mudanças que originam o pericarpo.","importance":"Essa estrutura envolve e protege sementes durante o desenvolvimento.","caution":"Em frutos acessórios, receptáculo e outras peças florais também contribuem.","motif":"ovary","source":"OpenStax · Angiospermas e reprodução","url":"https://openstax.org/books/biology/pages/26-3-angiosperms"},{"id":"pericarpo","group":"fruto","n":"10","title":"Camadas se diferenciam","subtitle":"Pericarpo carnoso ou seco","description":"A parede do ovário pode formar regiões externas, médias e internas com texturas diferentes, suculentas ou secas.","importance":"As formas do pericarpo colaboram na proteção e na dispersão.","caution":"Nem todo fruto tem polpa doce: tomate e vagem são frutos muito diferentes.","motif":"pericarp","source":"University of Minnesota · Fruit Morphology","url":"https://open.lib.umn.edu/horticulture/chapter/8-1-fruit-morphology/"},{"id":"maduracao","group":"fruto","n":"11","title":"O fruto amadurece","subtitle":"Cor, aroma e consistência","description":"Dependendo da espécie, a maturação envolve alterações de pigmentos, textura, aroma e composição do fruto.","importance":"A maturação pode influenciar relações com animais e estratégias de dispersão.","caution":"Nem todos os frutos mudam de cor ou amadurecem no mesmo ritmo.","motif":"ripe","source":"Oregon State University · Reproductive Plant Parts","url":"https://extension.oregonstate.edu/catalog/em-9900-reproductive-plant-parts"},{"id":"dispersao","group":"fruto","n":"12","title":"Dispersão e novo ciclo","subtitle":"Vento, água, animais e mecanismos próprios","description":"Frutos e sementes podem ser deslocados por vento, água, animais ou mecanismos de abertura; algumas sementes germinam em ambiente favorável.","importance":"A dispersão pode conectar novas gerações a locais onde poderão se estabelecer.","caution":"Dispersar não garante germinação; espécies partenocárpicas podem ter frutos sem sementes viáveis.","motif":"disperse","source":"OpenStax · Angiospermas e reprodução","url":"https://openstax.org/books/biology/pages/26-3-angiosperms"}],"types":[{"id":"tomate","title":"Tomate","kind":"Baga · simples e carnoso","origin":"Um ovário de uma flor","description":"Tomate é baga na classificação botânica: desenvolve-se de um ovário e contém sementes internas.","caution":"É usado como hortaliça na cozinha, mas isso não altera a origem botânica.","motif":"tomato","source":"University of Minnesota · Fruit Morphology","url":"https://open.lib.umn.edu/horticulture/chapter/8-1-fruit-morphology/"},{"id":"pessego","title":"Pêssego","kind":"Drupa · simples e carnoso","origin":"Um ovário, com endocarpo endurecido","description":"A parte dura do caroço corresponde ao endocarpo, que envolve a semente.","caution":"O caroço inteiro não é a mesma coisa que a semente.","motif":"peach","source":"University of Minnesota · Fruit Morphology","url":"https://open.lib.umn.edu/horticulture/chapter/8-1-fruit-morphology/"},{"id":"morango","title":"Morango","kind":"Agregado e acessório","origin":"Uma flor com vários ovários; receptáculo carnoso","description":"Cada pequeno aquênio na superfície é um fruto; a parte vermelha comestível deriva principalmente do receptáculo.","caution":"O morango não é uma baga verdadeira; as sementes ficam no interior dos aquênios.","motif":"strawberry","source":"University of Minnesota · Fruit Morphology","url":"https://open.lib.umn.edu/horticulture/chapter/8-1-fruit-morphology/"},{"id":"abacaxi","title":"Abacaxi","kind":"Múltiplo · infrutescência","origin":"Muitas flores de uma inflorescência","description":"Vários conjuntos florais contribuem para uma estrutura composta reconhecida como abacaxi.","caution":"Múltiplo usa várias flores; agregado envolve vários ovários de uma só flor.","motif":"pineapple","source":"University of Minnesota · Fruit Morphology","url":"https://open.lib.umn.edu/horticulture/chapter/8-1-fruit-morphology/"},{"id":"maca","title":"Maçã","kind":"Acessório · pomo","origin":"Ovário e tecidos florais adicionais","description":"Grande parte da região carnosa resulta de tecidos ligados ao hipanto ou receptáculo; o ovário abriga as sementes.","caution":"O termo acessório descreve a origem do tecido, não qualidade alimentar inferior.","motif":"apple","source":"University of Minnesota · Fruit Morphology","url":"https://open.lib.umn.edu/horticulture/chapter/8-1-fruit-morphology/"},{"id":"feijao","title":"Vagem de feijão","kind":"Simples seco · legume","origin":"Um ovário que pode abrir na maturidade","description":"A vagem é um fruto seco que abriga as sementes de feijão.","caution":"Fruto e semente são estruturas diferentes, embora ambos possam fazer parte do alimento.","motif":"pod","source":"University of Minnesota · Fruit Morphology","url":"https://open.lib.umn.edu/horticulture/chapter/8-1-fruit-morphology/"}],"anatomy":[{"id":"estigma","label":"Estigma","description":"Superfície que recebe pólen compatível. Receber pólen é polinização; a fecundação pode ocorrer depois."},{"id":"estilete","label":"Estilete","description":"Liga estigma e ovário em muitas flores e permite o crescimento do tubo polínico."},{"id":"antera","label":"Antera","description":"Parte do estame onde grãos de pólen são produzidos e liberados."},{"id":"ovario","label":"Ovário","description":"Estrutura do carpelo que abriga óvulos e cuja parede normalmente origina o pericarpo do fruto."},{"id":"ovulo","label":"Óvulo","description":"Estrutura que pode transformar-se em semente após a fecundação."}],"quiz":[{"question":"O que distingue polinização de fecundação?","options":["Polinização deposita pólen no estigma; fecundação une células reprodutivas.","São nomes diferentes para o mesmo evento.","Fecundação sempre vem antes de o pólen alcançar o estigma."],"answer":0,"feedback":"Depositar pólen no estigma é polinização. O tubo polínico e a fecundação normalmente vêm depois."},{"question":"Qual estrutura da flor pode originar uma semente?","options":["Uma pétala.","O óvulo.","A antera."],"answer":1,"feedback":"O óvulo pode desenvolver-se em semente, enquanto a parede do ovário normalmente participa da formação do fruto."},{"question":"Que fruto deriva da contribuição de várias flores?","options":["Tomate.","Pêssego.","Abacaxi."],"answer":2,"feedback":"O abacaxi é uma infrutescência formada a partir de várias flores. Morango é agregado e acessório."},{"question":"Qual fenômeno permite que alguns frutos se desenvolvam sem fecundação?","options":["Partenocarpia.","Produção de estames.","Queda das pétalas."],"answer":0,"feedback":"A partenocarpia permite o desenvolvimento de frutos sem fecundação, frequentemente sem sementes viáveis."}]};
 const stages=model.stages,types=model.types,anatomy=model.anatomy,quiz=model.quiz;
@@ -403,7 +478,9 @@ const byId=id=>document.getElementById(id);
 const state={filter:"all",stage:stages[0].id,visited:new Set([stages[0].id]),structure:null,type:types[0].id,answers:new Map()};
 const visible=()=>stages.filter(x=>state.filter==="all"||x.group===state.filter);
 function filtersRender(){
- const host=byId("stage-filters");host.replaceChildren();
+ const host=byId("stage-filters");
+ if(syncTimelinePressed(host,categories,state.filter))return;
+ host.replaceChildren();
  for(const [id,label] of categories){
   const button=document.createElement("button");button.type="button";button.className="filter";button.textContent=label;
   button.setAttribute("aria-pressed",String(state.filter===id));
@@ -411,7 +488,9 @@ function filtersRender(){
  }
 }
 function stepsRender(){
- const host=byId("stages"),data=visible();host.replaceChildren();
+ const host=byId("stages"),data=visible();
+ if(syncTimelineCards(host,data,state.stage,state.visited,"visited"))return;
+ host.replaceChildren();
  data.forEach((s,index)=>{
   const b=document.createElement("button");b.type="button";b.className="step";
   b.setAttribute("aria-current",String(s.id===state.stage));
@@ -469,7 +548,9 @@ function applyFilter(id){
 byId("previous").addEventListener("click",()=>{const list=visible(),i=list.findIndex(x=>x.id===state.stage);if(i>0)select(list[i-1].id);});
 byId("next").addEventListener("click",()=>{const list=visible(),i=list.findIndex(x=>x.id===state.stage);if(i>=0&&i<list.length-1)select(list[i+1].id);});
 function anatomyRender(){
- const host=byId("anatomy-buttons");host.replaceChildren();
+ const host=byId("anatomy-buttons");
+ if(syncTimelinePressed(host,anatomy,state.structure))return;
+ host.replaceChildren();
  for(const part of anatomy){
   const button=document.createElement("button");button.type="button";button.textContent=part.label;
   button.setAttribute("aria-pressed",String(state.structure===part.id));
@@ -485,7 +566,9 @@ function choosePart(id){
  host.append(title,explanation);
 }
 function typeRender(){
- const host=byId("type-buttons");host.replaceChildren();
+ const host=byId("type-buttons");
+ if(syncTimelinePressed(host,types,state.type))return;
+ host.replaceChildren();
  for(const t of types){
   const b=document.createElement("button");b.type="button";b.textContent=t.title;b.setAttribute("aria-pressed",String(state.type===t.id));
   b.addEventListener("click",()=>chooseType(t.id));host.append(b);

@@ -189,6 +189,34 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
 @media(max-width:700px){.timeline-photo--hero{display:none!important}.timeline-photo{max-width:100%}}
 
 .timeline-photo[hidden]{display:none!important}
+
+/* BEGIN SHARED TIMELINE CSS */
+/* Shared timeline image and layout rules. Inline for portable Moodle activities. */
+main .timeline-gallery .timeline-event img.timeline-thumb,
+main .timeline-gallery.timeline-space .timeline-event img.timeline-thumb,
+main .timeline-gallery.timeline-astrology .timeline-event img.timeline-thumb{
+    display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+    aspect-ratio:16/9;object-fit:contain;object-position:center;background:var(--tl-card)!important;
+}
+main .timeline-gallery.timeline-space{grid-template-rows:repeat(3,minmax(178px,auto))!important}
+.timeline-photo{max-width:100%;height:auto;object-fit:contain}
+.timeline-photo[hidden],.history-illustration[hidden]{display:none!important}
+.timeline-photo--type{width:100%;min-width:0}
+.timeline-photo--hero{width:min(100%,240px)}
+.timeline-gallery{overscroll-behavior-inline:contain}
+.timeline-gallery.timeline-astrology{overscroll-behavior-block:contain}
+.timeline-gallery .timeline-event{min-width:0;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event img{image-rendering:auto}
+.timeline-image-caution{font-size:.875rem;line-height:1.5;margin:8px 0 0;color:inherit;max-width:75ch}
+@media(max-width:700px){
+    main .timeline-gallery.timeline-space{grid-template-rows:repeat(3,minmax(165px,auto))!important}
+    .timeline-photo--hero:not([hidden]){display:block!important;max-width:220px;margin-inline:auto}
+    .timeline-toolbar{flex-wrap:wrap}
+    .timeline-toolbar>div:first-child{min-width:0}
+    .history-thumb{object-fit:contain}
+}
+@media(prefers-reduced-motion:reduce){.timeline-gallery,.timeline-gallery *{scroll-behavior:auto!important}}
+/* END SHARED TIMELINE CSS */
 </style>
 </head>
 <body>
@@ -232,29 +260,56 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
 <div class="progress"><span id="progress-text">1 de 14 marcos visitados</span><div class="bar" id="progress-bar" role="progressbar" aria-label="Marcos explorados" aria-valuemin="0" aria-valuemax="14" aria-valuenow="1"><div id="progress-fill"></div></div><button type="button" id="reset" class="reset">Reiniciar exploração</button></div>
 <section class="quiz" aria-labelledby="quiz-title"><h2 id="quiz-title">Sala de briefing · teste seus conhecimentos</h2><p>Responda três perguntas com feedback. A avaliação é formativa e não gera nota oficial.</p><div class="questions" id="questions"></div><p class="fineprint">Recorte didático de missões, não uma lista completa. Datas e feitos têm contextos históricos específicos; os desenhos são esquemáticos. O progresso e as respostas existem somente na memória desta página, sem gravação no Moodle.</p></section>
 <p id="live" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+<aside class="timeline-image-caution" aria-label="Limites das imagens"><p><strong>Sobre as imagens: </strong>As imagens de veículos espaciais são interpretações artísticas; dimensões, configurações, posições relativas e trajetórias não são dados de engenharia nem registros das missões.</p></aside>
 </main>
 <script>
 "use strict";
 
 // Images are stored beside this example. Embedded vector artwork remains an offline/error fallback.
 const timelineImageIds = new Set(["apollo","artemis","chandrayaan","hubble","iss","rosetta","rovers","salyut","shuttle","sputnik","tereshkova","vostok","voyager","webb"]);
+const timelineAssetRoot = "images/corrida-espacial/";
+const timelineOptimized = false;
+const timelineEmbedded = null;
+const timelineLabels = {"previous":"Ver marcos anteriores","next":"Ver próximos marcos"};
+const timelineAlt = {"apollo":"Representação artística da missão Apollo 11 e da exploração humana da superfície lunar.","artemis":"Representação artística da nave Orion em sua missão Artemis I sem tripulação.","chandrayaan":"Representação artística do pousador Vikram e do rover Pragyan na Lua.","hubble":"Representação do telescópio espacial Hubble em órbita terrestre.","iss":"Representação da montagem inicial da Estação Espacial Internacional.","rosetta":"Representação da sonda Rosetta e do módulo Philae associados ao cometa 67P.","rovers":"Representação dos rovers Spirit e Opportunity na exploração de Marte.","salyut":"Representação da estação espacial Salyut 1.","shuttle":"Representação do ônibus espacial Columbia na missão STS-1.","sputnik":"Representação do satélite Sputnik 1 e suas antenas.","tereshkova":"Representação da missão Vostok 6 de Valentina Tereshkova.","vostok":"Representação da missão Vostok 1, primeiro voo espacial humano.","voyager":"Representação artística de uma sonda Voyager em exploração interplanetária.","webb":"Representação do lançamento do telescópio James Webb pelo Ariane 5."};
+
+/* BEGIN SHARED TIMELINE RUNTIME */
 function timelineImagePath(id){
-    return timelineImageIds.has(id) ? "images/corrida-espacial/"+id+".webp" : "";
+    if(!timelineImageIds.has(id))return "";
+    return timelineEmbedded?.[id]||timelineAssetRoot+id+".webp";
 }
 function makeTimelineImage(id,alt,className){
     const path=timelineImagePath(id);
     if(!path)return null;
     const photo=document.createElement("img");
-    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.className=className;photo.alt=alt?(timelineAlt[id]||alt):"";photo.decoding="async";
+    photo.dataset.timelineId=id;
     photo.width=1672;photo.height=941;
     photo.dataset.timelineSource=path;
     return photo;
+}
+function startTimelineImage(photo){
+    const id=photo.dataset.timelineId;
+    const source=photo.dataset.timelineSource;
+    if(timelineOptimized&&!timelineEmbedded&&timelineImageIds.has(id)){
+        const thumb=photo.classList.contains("timeline-thumb")||photo.classList.contains("history-thumb");
+        photo.sizes=thumb?"(max-width: 700px) 180px, 220px":"(max-width: 700px) 100vw, 720px";
+        const stem=timelineAssetRoot+"_optimized/"+id;
+        photo.addEventListener("error",event=>{
+            if(!photo.hasAttribute("srcset"))return;
+            event.stopImmediatePropagation();
+            photo.removeAttribute("srcset");photo.removeAttribute("sizes");
+            photo.src=source;
+        },{capture:true,once:true});
+        photo.srcset=stem+"-400.webp 400w, "+stem+"-800.webp 800w"+(thumb?"":", "+source+" 1672w");
+        photo.src=stem+(thumb?"-400.webp":"-800.webp");
+    }else photo.src=source;
 }
 function replaceTimelineArtwork(svg,id,alt,extraClass){
     if(!svg)return;
     const previous=svg.previousElementSibling;
     if(previous&&previous.classList.contains("timeline-photo")){
-        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===(alt?(timelineAlt[id]||alt):""))return;
         previous.remove();
     }
     svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
@@ -269,16 +324,15 @@ function replaceTimelineArtwork(svg,id,alt,extraClass){
         if(!photo.isConnected)return;
         photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
     },{once:true});
-    svg.before(photo);photo.src=photo.dataset.timelineSource;
+    svg.before(photo);startTimelineImage(photo);
 }
+
 function showTimelineArtwork(useId,item){
     const use=document.getElementById(useId);
-    const title=item.name||item.short||item.title||item.id;
-    replaceTimelineArtwork(use&&use.closest("svg"),item.id,"Ilustração didática gerada por IA: "+title,
+    const id=item.art&&timelineImageIds.has(item.art)?item.art:item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),id,timelineAlt[id]||item.name||item.short||item.title||id,
         useId==="type-art-use"?"timeline-photo--type":"");
 }
-
-
 function decorate(button,item,symbolId,context,index){
     const ns="http://www.w3.org/2000/svg";
     const symbol=document.getElementById(symbolId);
@@ -290,12 +344,13 @@ function decorate(button,item,symbolId,context,index){
     const use=document.createElementNS(ns,"use");
     use.setAttribute("href","#"+symbolId);thumb.append(use);
     button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
+    const id=item.art&&timelineImageIds.has(item.art)?item.art:item.id;button.dataset.timelineKey=id;
     button.prepend(thumb);
-    const photo=makeTimelineImage(item.id,"","timeline-thumb");
+    const photo=makeTimelineImage(id,"","timeline-thumb");
     if(photo){
         photo.setAttribute("aria-hidden","true");photo.loading="lazy";
         photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
-        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+        thumb.replaceWith(photo);startTimelineImage(photo);
     }
     if(context){
         const meta=document.createElement("span");meta.className="timeline-context";
@@ -307,7 +362,8 @@ function centerTimeline(host,card,behavior){
     host.scrollTo({left:Math.max(0,host.scrollLeft+target.left-frame.left-(host.clientWidth-target.width)/2),top:Math.max(0,host.scrollTop+target.top-frame.top-(host.clientHeight-target.height)/2),behavior});
 }
 function setupGallery(id,label,note,vertical){
-    const host=document.getElementById(id),toolbar=document.createElement("div");
+    const host=document.getElementById(id);if(!host||host.dataset.timelineReady)return;
+    host.dataset.timelineReady="true";const toolbar=document.createElement("div");
     toolbar.className="timeline-toolbar";
     const text=document.createElement("div"),heading=document.createElement("h2"),hint=document.createElement("p");
     heading.textContent=label;hint.textContent=note;text.append(heading,hint);toolbar.append(text);
@@ -316,7 +372,7 @@ function setupGallery(id,label,note,vertical){
         for(const direction of [-1,1]){
             const button=document.createElement("button");button.type="button";
             button.textContent=vertical?(direction<0?"↑":"↓"):(direction<0?"←":"→");
-            button.setAttribute("aria-label",direction<0?"Ver marcos anteriores":"Ver próximos marcos");button.setAttribute("aria-controls",id);
+            button.setAttribute("aria-label",direction<0?timelineLabels.previous:timelineLabels.next);button.setAttribute("aria-controls",id);
             button.addEventListener("click",()=>{
                 const distance=Math.max(100,(vertical?host.clientHeight:host.clientWidth)*.8);
                 const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
@@ -352,6 +408,26 @@ function moveBefore(target,selectors){
     const detail=document.querySelector(target);
     for(const selector of selectors){detail.parentNode.insertBefore(document.querySelector(selector),detail);}
 }
+/** Keep the actual buttons alive when only the active/visited state changes. */
+function syncTimelineCards(host,items,active,visited,visitedClass="visited",attribute="aria-current"){
+    const cards=Array.from(host.children);
+    if(cards.length!==items.length||cards.some((card,i)=>card.dataset.timelineKey!==items[i].id))return false;
+    cards.forEach((card,i)=>{
+        const id=items[i].id;card.setAttribute(attribute,String(id===active));
+        if(visited)card.classList.toggle(visitedClass,visited.has(id));
+    });
+    return true;
+}
+
+/** Stable controls for immutable filter, comparison and model lists. */
+function syncTimelinePressed(host,items,active){
+    const controls=Array.from(host.children);
+    if(controls.length!==items.length||controls.some(node=>node.tagName!=="BUTTON"))return false;
+    controls.forEach((node,i)=>node.setAttribute("aria-pressed",String((Array.isArray(items[i])?items[i][0]:items[i].id)===active)));
+    return true;
+}
+/* END SHARED TIMELINE RUNTIME */
+
 
 const missions = [{"id":"sputnik","year":1957,"date":"04 out 1957","name":"Sputnik 1","group":"pioneiros","origin":"URSS","kind":"Satélite","title":"Primeiro satélite artificial em órbita","summary":"O Sputnik 1 transmitia sinais de rádio enquanto orbitava a Terra, marcando a entrada da humanidade na era espacial.","impact":"Seu lançamento intensificou a disputa científica e tecnológica entre potências e demonstrou a viabilidade de satélites artificiais.","caveat":"Não tinha câmeras nem tripulantes.","color":"#ffc467"},{"id":"vostok","year":1961,"date":"12 abr 1961","name":"Vostok 1","group":"pioneiros","origin":"URSS","kind":"Voo humano","title":"O primeiro humano alcança o espaço","summary":"Yuri Gagarin realizou uma volta orbital da Terra em um voo de cerca de 108 minutos.","impact":"A missão comprovou a possibilidade de seres humanos viajarem em órbita.","caveat":"Gagarin ejetou da cápsula antes de aterrissar, conforme o plano da missão.","color":"#fba58a"},{"id":"tereshkova","year":1963,"date":"16 jun 1963","name":"Vostok 6","group":"pioneiros","origin":"URSS","kind":"Voo humano","title":"Valentina Tereshkova viaja ao espaço","summary":"Tereshkova tornou-se a primeira mulher no espaço e permaneceu quase três dias em órbita.","impact":"Sua missão foi um marco de representação, embora barreiras para mulheres nos programas espaciais persistissem.","caveat":"Foi a primeira mulher no espaço, não a primeira pessoa.","color":"#e1a8f9"},{"id":"apollo","year":1969,"date":"20 jul 1969","name":"Apollo 11","group":"pioneiros","origin":"EUA","kind":"Missão lunar","title":"O primeiro pouso humano na Lua","summary":"Neil Armstrong e Buzz Aldrin caminharam na Lua; Michael Collins permaneceu em órbita lunar no módulo de comando.","impact":"A missão consolidou capacidades de engenharia, computação, comunicação e navegação em plena Guerra Fria.","caveat":"A Apollo 11 envolveu três astronautas e milhares de profissionais em terra.","color":"#ffe18c"},{"id":"salyut","year":1971,"date":"19 abr 1971","name":"Salyut 1","group":"orbita","origin":"URSS","kind":"Estação orbital","title":"A primeira estação espacial é lançada","summary":"A Salyut 1 foi construída para permitir permanências humanas prolongadas em órbita terrestre.","impact":"A experiência com estações abriu caminho para pesquisas em microgravidade e sistemas de suporte à vida.","caveat":"A tripulação da Soyuz 11, que ocupou a estação, morreu no retorno à Terra.","color":"#a6efca"},{"id":"voyager","year":1977,"date":"ago–set 1977","name":"Voyager 1 e 2","group":"sondas","origin":"EUA","kind":"Sondas","title":"Sondas exploram o Sistema Solar externo","summary":"A Voyager 2 foi lançada em agosto, seguida pela Voyager 1 em setembro, para investigar planetas gigantes e suas luas.","impact":"Os dados transformaram o conhecimento sobre Júpiter, Saturno e, com a Voyager 2, Urano e Netuno.","caveat":"A Voyager 2 foi lançada antes da Voyager 1.","color":"#a2cdff"},{"id":"shuttle","year":1981,"date":"12 abr 1981","name":"STS-1 Columbia","group":"orbita","origin":"EUA","kind":"Ônibus espacial","title":"Começam os voos orbitais do ônibus espacial","summary":"John Young e Robert Crippen realizaram o primeiro voo orbital do ônibus espacial Columbia.","impact":"O orbitador reutilizável viabilizou missões sucessivas, lançamentos e construção de estruturas orbitais.","caveat":"Nem todas as partes do sistema eram reutilizáveis.","color":"#ffb39b"},{"id":"hubble","year":1990,"date":"24 abr 1990","name":"Hubble","group":"observatorios","origin":"NASA / ESA","kind":"Telescópio","title":"O Hubble observa acima da atmosfera","summary":"O telescópio Hubble entrou em órbita terrestre em 1990 e recebeu reparos após a descoberta de um problema óptico.","impact":"Suas observações transformaram estudos sobre galáxias, estrelas e expansão cósmica.","caveat":"O Hubble não foi o primeiro telescópio espacial.","color":"#b3bdf5"},{"id":"iss","year":1998,"date":"nov–dez 1998","name":"ISS","group":"orbita","origin":"Parceria internacional","kind":"Estação orbital","title":"Começa a montagem da ISS","summary":"Zarya e Unity foram os primeiros módulos conectados da Estação Espacial Internacional em 1998.","impact":"A ISS se tornou uma plataforma de pesquisa e cooperação entre agências de vários países.","caveat":"A presença humana contínua só começou em novembro de 2000.","color":"#85e6cb"},{"id":"rovers","year":2004,"date":"jan 2004","name":"Spirit e Opportunity","group":"sondas","origin":"EUA","kind":"Rovers","title":"Robôs investigam o solo de Marte","summary":"Spirit e Opportunity pousaram em Marte e examinaram geologia e vestígios de ambientes antigos associados à água.","impact":"Os rovers ampliaram a investigação científica móvel na superfície marciana.","caveat":"Não foram os primeiros rovers em Marte: Sojourner chegou em 1997.","color":"#ffb180"},{"id":"rosetta","year":2014,"date":"12 nov 2014","name":"Rosetta / Philae","group":"sondas","origin":"ESA","kind":"Cometa","title":"Uma sonda alcança a superfície de um cometa","summary":"Philae foi liberado pela Rosetta e tocou o cometa 67P/Churyumov-Gerasimenko em 2014.","impact":"A missão trouxe dados sobre materiais preservados desde fases antigas do Sistema Solar.","caveat":"Philae quicou e ficou em uma posição desfavorável após o contato.","color":"#cbb6f7"},{"id":"webb","year":2021,"date":"25 dez 2021","name":"James Webb","group":"observatorios","origin":"NASA / ESA / CSA","kind":"Telescópio","title":"O James Webb parte para o espaço","summary":"Lançado em 2021, o telescópio James Webb começou observações científicas divulgadas em 2022, sobretudo no infravermelho.","impact":"Ajuda a estudar galáxias distantes, formação estelar e atmosferas de exoplanetas.","caveat":"Opera perto de Sol–Terra L2, e não em órbita lunar.","color":"#ffdb86"},{"id":"artemis","year":2022,"date":"nov–dez 2022","name":"Artemis I","group":"sondas","origin":"EUA","kind":"Missão lunar","title":"Uma nave não tripulada contorna a Lua","summary":"A Artemis I testou a nave Orion sem astronautas, em uma viagem lunar com retorno à Terra.","impact":"O teste avaliou tecnologias de navegação, reentrada e recuperação para missões futuras.","caveat":"Não pousou na Lua nem levou tripulantes.","color":"#b6c4fa"},{"id":"chandrayaan","year":2023,"date":"23 ago 2023","name":"Chandrayaan-3","group":"sondas","origin":"Índia","kind":"Pouso lunar","title":"A Índia pousa na região polar sul lunar","summary":"A missão Chandrayaan-3, da ISRO, realizou um pouso controlado e liberou o rover Pragyan na superfície da Lua.","impact":"O feito ampliou o grupo de países capazes de realizar pousos lunares suaves.","caveat":"O pouso ocorreu na região polar sul, não exatamente no polo sul geográfico.","color":"#ffc398"}];
 const groups=[["all","Todas"],["pioneiros","Primeiros voos"],["orbita","Naves e estações"],["sondas","Sondas e pousos"],["observatorios","Observatórios"]];
@@ -364,15 +440,19 @@ const el=id=>document.getElementById(id);
 const state={filter:"all",active:missions[0].id,seen:new Set([missions[0].id]),answers:new Map()};
 function visible(){return missions.filter(m=>state.filter==="all"||m.group===state.filter);}
 function renderFilters(){
- const host=el("filters");host.replaceChildren();
+ const host=el("filters");
+ if(syncTimelinePressed(host,groups,state.filter))return;
+ host.replaceChildren();
  groups.forEach(([id,label])=>{
   const b=document.createElement("button");b.type="button";b.className="filter";b.textContent=label;b.setAttribute("aria-pressed",id===state.filter?"true":"false");
   b.addEventListener("click",()=>changeFilter(id));host.append(b);
  });
 }
 function renderTrack(){
- const host=el("track");host.replaceChildren();
+ const host=el("track");
  const list=visible();
+ if(syncTimelineCards(host,list,state.active,state.seen,"visited"))return;
+ host.replaceChildren();
  list.forEach((m,index)=>{
   const b=document.createElement("button");b.type="button";b.className="stop";b.setAttribute("aria-current",m.id===state.active?"true":"false");
   b.setAttribute("aria-label",m.year+", "+m.name+": "+m.kind);b.classList.toggle("visited",state.seen.has(m.id));

@@ -132,6 +132,34 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
 .timeline-photo{display:block;position:relative;z-index:1;width:min(100%,720px);height:auto;aspect-ratio:16/9;object-fit:contain;max-width:100%;border-radius:8px;align-self:center;justify-self:center}
 .timeline-photo[hidden]{display:none!important}
 .timeline-artwork-replaced{position:absolute!important;width:0!important;height:0!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important}
+
+/* BEGIN SHARED TIMELINE CSS */
+/* Shared timeline image and layout rules. Inline for portable Moodle activities. */
+main .timeline-gallery .timeline-event img.timeline-thumb,
+main .timeline-gallery.timeline-space .timeline-event img.timeline-thumb,
+main .timeline-gallery.timeline-astrology .timeline-event img.timeline-thumb{
+    display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+    aspect-ratio:16/9;object-fit:contain;object-position:center;background:var(--tl-card)!important;
+}
+main .timeline-gallery.timeline-space{grid-template-rows:repeat(3,minmax(178px,auto))!important}
+.timeline-photo{max-width:100%;height:auto;object-fit:contain}
+.timeline-photo[hidden],.history-illustration[hidden]{display:none!important}
+.timeline-photo--type{width:100%;min-width:0}
+.timeline-photo--hero{width:min(100%,240px)}
+.timeline-gallery{overscroll-behavior-inline:contain}
+.timeline-gallery.timeline-astrology{overscroll-behavior-block:contain}
+.timeline-gallery .timeline-event{min-width:0;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event img{image-rendering:auto}
+.timeline-image-caution{font-size:.875rem;line-height:1.5;margin:8px 0 0;color:inherit;max-width:75ch}
+@media(max-width:700px){
+    main .timeline-gallery.timeline-space{grid-template-rows:repeat(3,minmax(165px,auto))!important}
+    .timeline-photo--hero:not([hidden]){display:block!important;max-width:220px;margin-inline:auto}
+    .timeline-toolbar{flex-wrap:wrap}
+    .timeline-toolbar>div:first-child{min-width:0}
+    .history-thumb{object-fit:contain}
+}
+@media(prefers-reduced-motion:reduce){.timeline-gallery,.timeline-gallery *{scroll-behavior:auto!important}}
+/* END SHARED TIMELINE CSS */
 </style>
 </head>
 <body>
@@ -188,29 +216,56 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
     <p class="afterword">Este é um recorte didático, não uma classificação de povos por importância. Datas com “c.” são aproximadas, os desenhos são simbólicos e processos históricos longos foram representados por marcos de referência. A exploração fica somente na memória desta página e pode ser reiniciada.</p>
   </section>
   <p class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></p>
+<aside class="timeline-image-caution" aria-label="Limites das imagens"><p><strong>Sobre as imagens: </strong>As imagens são interpretações artísticas, não documentos. A cena de 1945 antecipa o emblema oficial aprovado pela ONU em 1946; a bandeira oficial foi adotada em 1947. A cena lunar usa escala visual artística, inclusive para a Terra. As fortificações, roupas e edifícios antigos não devem ser usados como reconstruções arqueológicas exatas. A cena da Hégira não identifica Maomé. <a href="https://www.un.org/en/about-us/un-emblem-and-flag" target="_blank" rel="noopener noreferrer">História do emblema da ONU</a> · <a href="https://www.nasa.gov/history/apollo-11-mission-overview/" target="_blank" rel="noopener noreferrer">NASA: Apollo 11</a>.</p></aside>
 </main>
 <script>
 "use strict";
 
 // WebP illustrations; SVG remains available when an image cannot load.
 const timelineImageIds = new Set(["atlantic","cities","haiti","hegira","indus","industry","mali","moon","printing","qin","un","web"]);
+const timelineAssetRoot = "images/historia-do-mundo/";
+const timelineOptimized = false;
+const timelineEmbedded = null;
+const timelineLabels = {"previous":"Ver marcos anteriores","next":"Ver próximos marcos"};
+const timelineAlt = {"atlantic":"Navios à vela cruzando o Atlântico em uma reconstrução artística das viagens oceânicas.","cities":"Cidade mesopotâmica imaginada com construções de tijolos, canal, comércio e templo escalonado.","haiti":"Multidão reunida em torno de figuras da independência haitiana, com bandeiras e vestes militares.","hegira":"Caravana de viajantes e camelos atravessando uma paisagem árida; não identifica Maomé.","indus":"Ruas retas entre edifícios de tijolos em uma reconstrução urbana do Vale do Indo.","industry":"Operários trabalham em teares acionados por correias dentro de uma fábrica têxtil.","mali":"Cena imaginada de comércio e poder no Mali, com mercadorias, tecidos e construções de terra.","moon":"Astronautas, módulo lunar e equipamento científico na superfície lunar, com a Terra estilizada ao fundo.","printing":"Trabalhadores organizam tipos e folhas em uma oficina de impressão manual.","qin":"Corte imperial e trabalhadores em uma paisagem fortificada imaginada da China antiga.","un":"Representação artística de delegados reunidos em conferência internacional, com bandeiras e emblema da ONU.","web":"Pessoa usando um computador com monitor CRT e uma página Web em ambiente doméstico dos anos 1990."};
+
+/* BEGIN SHARED TIMELINE RUNTIME */
 function timelineImagePath(id){
-    return timelineImageIds.has(id) ? "images/historia-do-mundo/"+id+".webp" : "";
+    if(!timelineImageIds.has(id))return "";
+    return timelineEmbedded?.[id]||timelineAssetRoot+id+".webp";
 }
 function makeTimelineImage(id,alt,className){
     const path=timelineImagePath(id);
     if(!path)return null;
     const photo=document.createElement("img");
-    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.className=className;photo.alt=alt?(timelineAlt[id]||alt):"";photo.decoding="async";
+    photo.dataset.timelineId=id;
     photo.width=1672;photo.height=941;
     photo.dataset.timelineSource=path;
     return photo;
+}
+function startTimelineImage(photo){
+    const id=photo.dataset.timelineId;
+    const source=photo.dataset.timelineSource;
+    if(timelineOptimized&&!timelineEmbedded&&timelineImageIds.has(id)){
+        const thumb=photo.classList.contains("timeline-thumb")||photo.classList.contains("history-thumb");
+        photo.sizes=thumb?"(max-width: 700px) 180px, 220px":"(max-width: 700px) 100vw, 720px";
+        const stem=timelineAssetRoot+"_optimized/"+id;
+        photo.addEventListener("error",event=>{
+            if(!photo.hasAttribute("srcset"))return;
+            event.stopImmediatePropagation();
+            photo.removeAttribute("srcset");photo.removeAttribute("sizes");
+            photo.src=source;
+        },{capture:true,once:true});
+        photo.srcset=stem+"-400.webp 400w, "+stem+"-800.webp 800w"+(thumb?"":", "+source+" 1672w");
+        photo.src=stem+(thumb?"-400.webp":"-800.webp");
+    }else photo.src=source;
 }
 function replaceTimelineArtwork(svg,id,alt,extraClass){
     if(!svg)return;
     const previous=svg.previousElementSibling;
     if(previous&&previous.classList.contains("timeline-photo")){
-        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===(alt?(timelineAlt[id]||alt):""))return;
         previous.remove();
     }
     svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
@@ -225,16 +280,15 @@ function replaceTimelineArtwork(svg,id,alt,extraClass){
         if(!photo.isConnected)return;
         photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
     },{once:true});
-    svg.before(photo);photo.src=photo.dataset.timelineSource;
+    svg.before(photo);startTimelineImage(photo);
 }
+
 function showTimelineArtwork(useId,item){
     const use=document.getElementById(useId);
-    const title=item.name||item.short||item.title||item.id;
-    replaceTimelineArtwork(use&&use.closest("svg"),item.art,"Ilustração didática gerada por IA: "+title,
+    const id=item.art&&timelineImageIds.has(item.art)?item.art:item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),id,timelineAlt[id]||item.name||item.short||item.title||id,
         useId==="type-art-use"?"timeline-photo--type":"");
 }
-
-
 function decorate(button,item,symbolId,context,index){
     const ns="http://www.w3.org/2000/svg";
     const symbol=document.getElementById(symbolId);
@@ -246,12 +300,13 @@ function decorate(button,item,symbolId,context,index){
     const use=document.createElementNS(ns,"use");
     use.setAttribute("href","#"+symbolId);thumb.append(use);
     button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
+    const id=item.art&&timelineImageIds.has(item.art)?item.art:item.id;button.dataset.timelineKey=id;
     button.prepend(thumb);
-    const photo=makeTimelineImage(item.art,"","timeline-thumb");
+    const photo=makeTimelineImage(id,"","timeline-thumb");
     if(photo){
         photo.setAttribute("aria-hidden","true");photo.loading="lazy";
         photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
-        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+        thumb.replaceWith(photo);startTimelineImage(photo);
     }
     if(context){
         const meta=document.createElement("span");meta.className="timeline-context";
@@ -263,7 +318,8 @@ function centerTimeline(host,card,behavior){
     host.scrollTo({left:Math.max(0,host.scrollLeft+target.left-frame.left-(host.clientWidth-target.width)/2),top:Math.max(0,host.scrollTop+target.top-frame.top-(host.clientHeight-target.height)/2),behavior});
 }
 function setupGallery(id,label,note,vertical){
-    const host=document.getElementById(id),toolbar=document.createElement("div");
+    const host=document.getElementById(id);if(!host||host.dataset.timelineReady)return;
+    host.dataset.timelineReady="true";const toolbar=document.createElement("div");
     toolbar.className="timeline-toolbar";
     const text=document.createElement("div"),heading=document.createElement("h2"),hint=document.createElement("p");
     heading.textContent=label;hint.textContent=note;text.append(heading,hint);toolbar.append(text);
@@ -272,7 +328,7 @@ function setupGallery(id,label,note,vertical){
         for(const direction of [-1,1]){
             const button=document.createElement("button");button.type="button";
             button.textContent=vertical?(direction<0?"↑":"↓"):(direction<0?"←":"→");
-            button.setAttribute("aria-label",direction<0?"Ver marcos anteriores":"Ver próximos marcos");button.setAttribute("aria-controls",id);
+            button.setAttribute("aria-label",direction<0?timelineLabels.previous:timelineLabels.next);button.setAttribute("aria-controls",id);
             button.addEventListener("click",()=>{
                 const distance=Math.max(100,(vertical?host.clientHeight:host.clientWidth)*.8);
                 const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
@@ -308,6 +364,26 @@ function moveBefore(target,selectors){
     const detail=document.querySelector(target);
     for(const selector of selectors){detail.parentNode.insertBefore(document.querySelector(selector),detail);}
 }
+/** Keep the actual buttons alive when only the active/visited state changes. */
+function syncTimelineCards(host,items,active,visited,visitedClass="visited",attribute="aria-current"){
+    const cards=Array.from(host.children);
+    if(cards.length!==items.length||cards.some((card,i)=>card.dataset.timelineKey!==items[i].id))return false;
+    cards.forEach((card,i)=>{
+        const id=items[i].id;card.setAttribute(attribute,String(id===active));
+        if(visited)card.classList.toggle(visitedClass,visited.has(id));
+    });
+    return true;
+}
+
+/** Stable controls for immutable filter, comparison and model lists. */
+function syncTimelinePressed(host,items,active){
+    const controls=Array.from(host.children);
+    if(controls.length!==items.length||controls.some(node=>node.tagName!=="BUTTON"))return false;
+    controls.forEach((node,i)=>node.setAttribute("aria-pressed",String((Array.isArray(items[i])?items[i][0]:items[i].id)===active)));
+    return true;
+}
+/* END SHARED TIMELINE RUNTIME */
+
 
 const milestones = [{"date":"c. 3500 a.C.","sort":-3500,"region":"Ásia Ocidental","short":"Primeiras cidades","title":"As cidades transformam a vida coletiva","subtitle":"Mesopotâmia, entre os rios Tigre e Eufrates","summary":"Centros urbanos como Uruk reuniram agricultura, especialização do trabalho, circulação de bens e estruturas de governo. A urbanização surgiu em ritmos diferentes em outras regiões, e não a partir de uma única cidade que inventou tudo.","impact":"Viver em cidades ampliou a coordenação de obras, trocas e decisões, mas também trouxe disputas por recursos e desigualdades.","nuance":"Data aproximada: não há um único ano de nascimento das cidades. A organização urbana tem histórias independentes pelo planeta.","art":"cities","color":"#79E6DC"},{"date":"c. 2600 a.C.","sort":-2600,"region":"Sul da Ásia","short":"Vale do Indo","title":"O planejamento urbano no Vale do Indo","subtitle":"Harappa e Mohenjo-daro","summary":"Grandes centros da civilização do Indo apresentavam traçados planejados, redes de drenagem e complexas formas de produção e troca. Sua escrita ainda não foi decifrada de modo consensual.","impact":"Essas cidades mostram como infraestrutura e gestão da água já eram desafios centrais da vida urbana muito antes das metrópoles atuais.","nuance":"Não confunda a escrita do Indo com textos já traduzidos: várias interpretações sobre sua organização política continuam em debate.","art":"indus","color":"#FFC98B"},{"date":"221 a.C.","sort":-221,"region":"Leste Asiático","short":"China Qin","title":"A dinastia Qin unifica reinos","subtitle":"Formação do primeiro império Qin","summary":"Após o período dos Reinos Combatentes, Qin Shi Huang consolidou a unificação política de grandes territórios chineses. A padronização de medidas, escrita e administração teve efeitos duradouros.","impact":"A reorganização do território e da administração influenciou instituições imperiais posteriores, embora o governo Qin tenha durado pouco.","nuance":"Unificação política não significou uniformidade cultural, nem ausência de violência e resistência.","art":"qin","color":"#FFB3C7"},{"date":"622 d.C.","sort":622,"region":"Península Arábica","short":"Hégira","title":"A Hégira marca uma nova era","subtitle":"Migração de Maomé de Meca para Medina","summary":"A Hégira, em 622, tornou-se o ponto de referência do calendário islâmico. Nas décadas seguintes, sociedades sob diferentes governos islâmicos desenvolveram importantes redes de intercâmbio cultural, econômico e intelectual.","impact":"Calendários também expressam referências históricas e culturais: a contagem dos anos depende de convenções compartilhadas.","nuance":"O calendário islâmico é lunar; suas datas não correspondem de forma fixa às datas do calendário gregoriano.","art":"hegira","color":"#B4B9FF"},{"date":"c. 1235 d.C.","sort":1235,"region":"África Ocidental","short":"Império do Mali","title":"O Império do Mali ganha força","subtitle":"Rotas comerciais e centros de aprendizagem","summary":"A tradição histórica situa a ascensão de Sundiata Keita no século XIII. O Império do Mali consolidou redes de comércio transaariano, enquanto cidades como Tombuctu se tornaram centros importantes de estudo em períodos posteriores.","impact":"Ouro, sal, livros e ideias circularam em redes africanas e intercontinentais, contrariando a ideia de uma África isolada da história mundial.","nuance":"As datas iniciais do império e alguns episódios da vida de Sundiata variam conforme fontes orais e registros escritos.","art":"mali","color":"#F6D97D"},{"date":"c. 1450 d.C.","sort":1450,"region":"Europa / Ásia","short":"Tipos móveis","title":"Impressão e circulação de ideias","subtitle":"Expansão da imprensa de Gutenberg na Europa","summary":"Na Europa, as técnicas de Gutenberg ampliaram a produção de livros impressos com tipos móveis metálicos. A impressão e os tipos móveis tinham antecedentes importantes na China e na Coreia, que não devem ser apagados dessa história.","impact":"A multiplicação de exemplares favoreceu a circulação de debates e conhecimentos, embora acesso à leitura e poder editorial continuassem desiguais.","nuance":"A data é aproximada e se refere à expansão europeia, não à invenção mundial da impressão.","art":"printing","color":"#A8E9A0"},{"date":"1492 d.C.","sort":1492,"region":"Atlântico / Américas","short":"Atlântico","title":"Travessias atlânticas mudam o planeta","subtitle":"Conquistas, contatos e colonização","summary":"A viagem de Colombo em 1492 integra o avanço europeu pelo Atlântico. Povos indígenas já habitavam as Américas havia milênios; os contatos que se seguiram envolveram intercâmbio biológico e cultural, conquistas, escravização e epidemias.","impact":"As conexões atlânticas reconfiguraram populações, economias e ecossistemas em vários continentes, com efeitos profundamente desiguais.","nuance":"1492 não representa a 'descoberta' de terras vazias. O marco é usado para examinar processos globais e seus custos humanos.","art":"atlantic","color":"#89C6FF"},{"date":"c. 1760 d.C.","sort":1760,"region":"Reino Unido / Mundo","short":"Indústria","title":"Produção mecanizada ganha escala","subtitle":"Primeira Revolução Industrial","summary":"A industrialização britânica acelerou a mecanização de setores como o têxtil, com uso crescente do carvão e da máquina a vapor. O processo se espalhou em tempos e condições diferentes pelo mundo.","impact":"Mudaram as relações de trabalho, as cidades e o consumo de energia, enquanto aumentaram a poluição e diversas formas de exploração laboral.","nuance":"Revolução Industrial é um processo prolongado, não um evento iniciado universalmente em um único ano.","art":"industry","color":"#FFAD89"},{"date":"1804 d.C.","sort":1804,"region":"Caribe","short":"Haiti","title":"O Haiti conquista a independência","subtitle":"Revolução e ruptura com a escravidão colonial","summary":"Em 1804, após uma revolução liderada por pessoas escravizadas e libertas, o Haiti declarou independência da França. Foi um acontecimento central na história do abolicionismo e das lutas anticoloniais.","impact":"A revolução desafiou diretamente o sistema escravista atlântico e transformou debates sobre liberdade e cidadania.","nuance":"A independência não encerrou os desafios: isolamento diplomático, pressões externas e obrigações financeiras marcaram o país.","art":"haiti","color":"#FF9BB5"},{"date":"1945 d.C.","sort":1945,"region":"Mundo","short":"ONU","title":"Guerra mundial termina; ONU é fundada","subtitle":"Reconstrução e cooperação internacional","summary":"A Segunda Guerra Mundial terminou em 1945. No mesmo ano, entrou em vigor a Carta das Nações Unidas, criada com o objetivo de fortalecer a cooperação e a paz internacional após uma catástrofe global.","impact":"O período reorganizou relações entre Estados e impulsionou debates sobre direitos humanos, descolonização e ordem internacional.","nuance":"A fundação da ONU não eliminou guerras, conflitos ou desigualdades entre os países.","art":"un","color":"#8CD8F5"},{"date":"1969 d.C.","sort":1969,"region":"Lua","short":"Chegada à Lua","title":"Pessoas caminham na superfície lunar","subtitle":"Missão Apollo 11","summary":"Em julho de 1969, Neil Armstrong e Buzz Aldrin caminharam na Lua, enquanto Michael Collins permaneceu em órbita lunar. A missão envolveu décadas de pesquisa e grandes equipes de engenharia.","impact":"A exploração espacial mobilizou ciência, tecnologia, comunicação e imaginação coletiva durante a corrida espacial.","nuance":"O feito foi resultado de trabalho coletivo e ocorreu no contexto de disputa geopolítica da Guerra Fria.","art":"moon","color":"#D2BAFF"},{"date":"1991 d.C.","sort":1991,"region":"Redes globais","short":"World Wide Web","title":"A Web começa a se abrir ao mundo","subtitle":"Documentos conectados por hiperlinks","summary":"Tim Berners-Lee propôs a Web em 1989 no CERN, e a tecnologia passou a ser disponibilizada publicamente em 1991. Ela funciona sobre a internet, que já existia antes da Web.","impact":"Páginas ligadas por hiperlinks transformaram publicação, pesquisa, comércio e circulação de informações em escala global.","nuance":"Internet e Web não são sinônimos. O acesso foi desigual e a expansão trouxe novos desafios de privacidade e desinformação.","art":"web","color":"#8BE9C1"}];
 const checks = [

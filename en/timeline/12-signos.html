@@ -228,6 +228,34 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
 .history-illustration .timeline-photo{margin-inline:auto}
 .history-illustration[hidden]{display:none!important}
 
+
+/* BEGIN SHARED TIMELINE CSS */
+/* Shared timeline image and layout rules. Inline for portable Moodle activities. */
+main .timeline-gallery .timeline-event img.timeline-thumb,
+main .timeline-gallery.timeline-space .timeline-event img.timeline-thumb,
+main .timeline-gallery.timeline-astrology .timeline-event img.timeline-thumb{
+    display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+    aspect-ratio:16/9;object-fit:contain;object-position:center;background:var(--tl-card)!important;
+}
+main .timeline-gallery.timeline-space{grid-template-rows:repeat(3,minmax(178px,auto))!important}
+.timeline-photo{max-width:100%;height:auto;object-fit:contain}
+.timeline-photo[hidden],.history-illustration[hidden]{display:none!important}
+.timeline-photo--type{width:100%;min-width:0}
+.timeline-photo--hero{width:min(100%,240px)}
+.timeline-gallery{overscroll-behavior-inline:contain}
+.timeline-gallery.timeline-astrology{overscroll-behavior-block:contain}
+.timeline-gallery .timeline-event{min-width:0;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event img{image-rendering:auto}
+.timeline-image-caution{font-size:.875rem;line-height:1.5;margin:8px 0 0;color:inherit;max-width:75ch}
+@media(max-width:700px){
+    main .timeline-gallery.timeline-space{grid-template-rows:repeat(3,minmax(165px,auto))!important}
+    .timeline-photo--hero:not([hidden]){display:block!important;max-width:220px;margin-inline:auto}
+    .timeline-toolbar{flex-wrap:wrap}
+    .timeline-toolbar>div:first-child{min-width:0}
+    .history-thumb{object-fit:contain}
+}
+@media(prefers-reduced-motion:reduce){.timeline-gallery,.timeline-gallery *{scroll-behavior:auto!important}}
+/* END SHARED TIMELINE CSS */
 </style></head>
 <body>
 <a class="skip" href="#sign-feature">Skip to the sign profile</a>
@@ -340,28 +368,55 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
 </section>
 <p class="note">The twelve names and icons are historical cultural representations, not personality assessments. The constellation diagram is deliberately illustrative: use astronomical coordinates and current sources to locate celestial objects. Further reading: <a href="https://www.metmuseum.org/it/essays/astronomy-and-astrology-in-the-medieval-islamic-world" target="_blank" rel="noopener noreferrer">Metropolitan Museum of Art: zodiac imagery in the medieval Islamic world</a>; <a href="https://doi.org/10.1038/318419a0" target="_blank" rel="noopener noreferrer">Carlson (1985), double-blind astrology test</a>; <a href="https://doi.org/10.1016/j.paid.2005.11.017" target="_blank" rel="noopener noreferrer">Hartmann, Reuter and Nyborg (2006), birth date and personality study</a>. Illustrative images are AI-generated; embedded SVG diagrams remain for comparison and fallback. This demonstration uses no external libraries, personal data, grades or Moodle persistence. BCE means Before Common Era; CE means Common Era.</p>
 <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+<aside class="timeline-image-caution" aria-label="Limits of the images"><p><strong>About the images: </strong>Star patterns, the ornamental wheel and astronomer scenes are artistic depictions, not calibrated sky charts or photographs of IAU meetings. The list of 88 constellations was adopted in 1922; the boundaries were approved in 1928 and published in 1930. <a href="https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx" target="_blank" rel="noopener noreferrer">IAU constellations</a>.</p></aside>
 </main>
 <script>
 "use strict";
 
 const timelineImageIds = new Set(["aquarius","aries","babylon","cancer","capricorn","gemini","hellenic","iau-limits","iau-list","leo","libra","pisces","roda-zodiacal","sagittarius","scorpio","taurus","virgo"]);
+const timelineAssetRoot = "../../pt_br/timeline/images/12-signos/";
+const timelineOptimized = false;
+const timelineEmbedded = null;
+const timelineLabels = {"previous":"View previous milestones","next":"View next milestones"};
+const timelineAlt = {"aquarius":"Mythological water bearer pouring water from an amphora beneath stars.","aries":"Ram with curved horns standing on rocks beneath a starry sky.","babylon":"Babylonian observers, clay tablets and zodiac symbols under an imagined night sky.","cancer":"Crab on coastal rocks beneath the Moon.","capricorn":"Mythological sea-goat with a goat's head and fish tail beside the sea.","gemini":"Two brothers in classical-inspired clothing against a starry sky.","hellenic":"Scholars in a Hellenistic-inspired setting examine a zodiac wheel and manuscripts.","iau-limits":"Astronomers draw boundaries on celestial charts using rulers and compasses.","iau-list":"Group of astronomers gathered around star charts and celestial globes.","leo":"Lion resting on rocks beneath stars.","libra":"Golden two-pan balance in a starry setting.","pisces":"Two intertwined golden fish in a marine and starry setting.","roda-zodiacal":"Ornamental golden wheel with zodiac figures in a starry setting; not an astronomical chart.","sagittarius":"Centaur archer drawing a bow beneath stars.","scorpio":"Scorpion with open pincers and a curved tail in a starry setting.","taurus":"Bull standing on rocky ground beneath the Moon and stars.","virgo":"Female figure holding ears of wheat beneath stars."};
+
+/* BEGIN SHARED TIMELINE RUNTIME */
 function timelineImagePath(id){
-    return timelineImageIds.has(id) ? "../../pt_br/timeline/images/12-signos/"+id+".webp" : "";
+    if(!timelineImageIds.has(id))return "";
+    return timelineEmbedded?.[id]||timelineAssetRoot+id+".webp";
 }
 function makeTimelineImage(id,alt,className){
     const path=timelineImagePath(id);
     if(!path)return null;
     const photo=document.createElement("img");
-    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.className=className;photo.alt=alt?(timelineAlt[id]||alt):"";photo.decoding="async";
+    photo.dataset.timelineId=id;
     photo.width=1672;photo.height=941;
     photo.dataset.timelineSource=path;
     return photo;
+}
+function startTimelineImage(photo){
+    const id=photo.dataset.timelineId;
+    const source=photo.dataset.timelineSource;
+    if(timelineOptimized&&!timelineEmbedded&&timelineImageIds.has(id)){
+        const thumb=photo.classList.contains("timeline-thumb")||photo.classList.contains("history-thumb");
+        photo.sizes=thumb?"(max-width: 700px) 180px, 220px":"(max-width: 700px) 100vw, 720px";
+        const stem=timelineAssetRoot+"_optimized/"+id;
+        photo.addEventListener("error",event=>{
+            if(!photo.hasAttribute("srcset"))return;
+            event.stopImmediatePropagation();
+            photo.removeAttribute("srcset");photo.removeAttribute("sizes");
+            photo.src=source;
+        },{capture:true,once:true});
+        photo.srcset=stem+"-400.webp 400w, "+stem+"-800.webp 800w"+(thumb?"":", "+source+" 1672w");
+        photo.src=stem+(thumb?"-400.webp":"-800.webp");
+    }else photo.src=source;
 }
 function replaceTimelineArtwork(svg,id,alt,extraClass){
     if(!svg)return;
     const previous=svg.previousElementSibling;
     if(previous&&previous.classList.contains("timeline-photo")){
-        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===(alt?(timelineAlt[id]||alt):""))return;
         previous.remove();
     }
     svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
@@ -376,19 +431,15 @@ function replaceTimelineArtwork(svg,id,alt,extraClass){
         if(!photo.isConnected)return;
         photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
     },{once:true});
-    svg.before(photo);photo.src=photo.dataset.timelineSource;
+    svg.before(photo);startTimelineImage(photo);
 }
+
 function showTimelineArtwork(useId,item){
     const use=document.getElementById(useId);
-    const title=item.name||item.short||item.title||item.id;
-    replaceTimelineArtwork(use&&use.closest("svg"),item.id,"AI-generated educational illustration: "+title,
+    const id=item.art&&timelineImageIds.has(item.art)?item.art:item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),id,timelineAlt[id]||item.name||item.short||item.title||id,
         useId==="type-art-use"?"timeline-photo--type":"");
 }
-
-
-
-replaceTimelineArtwork(document.querySelector(".hero > svg"),"roda-zodiacal","", "timeline-photo--hero");
-
 function decorate(button,item,symbolId,context,index){
     const ns="http://www.w3.org/2000/svg";
     const symbol=document.getElementById(symbolId);
@@ -400,12 +451,13 @@ function decorate(button,item,symbolId,context,index){
     const use=document.createElementNS(ns,"use");
     use.setAttribute("href","#"+symbolId);thumb.append(use);
     button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
+    const id=item.art&&timelineImageIds.has(item.art)?item.art:item.id;button.dataset.timelineKey=id;
     button.prepend(thumb);
-    const photo=makeTimelineImage(item.id,"","timeline-thumb");
+    const photo=makeTimelineImage(id,"","timeline-thumb");
     if(photo){
         photo.setAttribute("aria-hidden","true");photo.loading="lazy";
         photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
-        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+        thumb.replaceWith(photo);startTimelineImage(photo);
     }
     if(context){
         const meta=document.createElement("span");meta.className="timeline-context";
@@ -417,7 +469,8 @@ function centerTimeline(host,card,behavior){
     host.scrollTo({left:Math.max(0,host.scrollLeft+target.left-frame.left-(host.clientWidth-target.width)/2),top:Math.max(0,host.scrollTop+target.top-frame.top-(host.clientHeight-target.height)/2),behavior});
 }
 function setupGallery(id,label,note,vertical){
-    const host=document.getElementById(id),toolbar=document.createElement("div");
+    const host=document.getElementById(id);if(!host||host.dataset.timelineReady)return;
+    host.dataset.timelineReady="true";const toolbar=document.createElement("div");
     toolbar.className="timeline-toolbar";
     const text=document.createElement("div"),heading=document.createElement("h2"),hint=document.createElement("p");
     heading.textContent=label;hint.textContent=note;text.append(heading,hint);toolbar.append(text);
@@ -426,7 +479,7 @@ function setupGallery(id,label,note,vertical){
         for(const direction of [-1,1]){
             const button=document.createElement("button");button.type="button";
             button.textContent=vertical?(direction<0?"↑":"↓"):(direction<0?"←":"→");
-            button.setAttribute("aria-label",direction<0?"View previous milestones":"View next milestones");button.setAttribute("aria-controls",id);
+            button.setAttribute("aria-label",direction<0?timelineLabels.previous:timelineLabels.next);button.setAttribute("aria-controls",id);
             button.addEventListener("click",()=>{
                 const distance=Math.max(100,(vertical?host.clientHeight:host.clientWidth)*.8);
                 const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
@@ -462,6 +515,28 @@ function moveBefore(target,selectors){
     const detail=document.querySelector(target);
     for(const selector of selectors){detail.parentNode.insertBefore(document.querySelector(selector),detail);}
 }
+/** Keep the actual buttons alive when only the active/visited state changes. */
+function syncTimelineCards(host,items,active,visited,visitedClass="visited",attribute="aria-current"){
+    const cards=Array.from(host.children);
+    if(cards.length!==items.length||cards.some((card,i)=>card.dataset.timelineKey!==items[i].id))return false;
+    cards.forEach((card,i)=>{
+        const id=items[i].id;card.setAttribute(attribute,String(id===active));
+        if(visited)card.classList.toggle(visitedClass,visited.has(id));
+    });
+    return true;
+}
+
+/** Stable controls for immutable filter, comparison and model lists. */
+function syncTimelinePressed(host,items,active){
+    const controls=Array.from(host.children);
+    if(controls.length!==items.length||controls.some(node=>node.tagName!=="BUTTON"))return false;
+    controls.forEach((node,i)=>node.setAttribute("aria-pressed",String((Array.isArray(items[i])?items[i][0]:items[i].id)===active)));
+    return true;
+}
+/* END SHARED TIMELINE RUNTIME */
+
+replaceTimelineArtwork(document.querySelector(".hero > svg"),"roda-zodiacal","", "timeline-photo--hero");
+
 
 const model={"signs":[{"id":"aries","name":"Aries","latin":"Aries","glyph":"♈","figure":"Ram","element":"Fire","mode":"Cardinal","cultural":"The ram is the conventional figure of Aries in the classical zodiac and its later adaptations. Historical depictions vary across cultures and periods.","astronomy":"Aries is a region of the celestial sphere recognised by the IAU, not a sector of exactly 30°.","motif":"ram","index":1,"start":0,"end":30,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","artDescription":"A frontal ram head with two curling horns."},{"id":"taurus","name":"Taurus","latin":"Taurus","glyph":"♉","figure":"Bull","element":"Earth","mode":"Fixed","cultural":"The bull is the conventional figure of Taurus in the classical zodiac and its later adaptations; bull imagery also appears independently in other cultures.","astronomy":"Taurus contains many stars, and its official area differs in size from other zodiacal constellations.","motif":"bull","index":2,"start":30,"end":60,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","artDescription":"A frontal bull head with two long upward-curving horns."},{"id":"gemini","name":"Gemini","latin":"Gemini","glyph":"♊","figure":"Twins","element":"Air","mode":"Mutable","cultural":"Twins are the historical image associated with Gemini, interpreted in different ways in traditions and myths.","astronomy":"Gemini is an official constellation with boundaries defined by astronomy, not by horoscope months.","motif":"twins","index":3,"start":60,"end":90,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","artDescription":"Two human-like figures stand side by side with linked arms."},{"id":"cancer","name":"Cancer","latin":"Cancer","glyph":"♋","figure":"Crab","element":"Water","mode":"Cardinal","cultural":"Cancer is traditionally represented by a crab; its depiction as a celestial figure belongs to the history of iconography.","astronomy":"Cancer is an astronomical region with official boundaries; the ecliptic span within it is not a 30° sign.","motif":"crab","index":4,"start":90,"end":120,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","artDescription":"An oval-bodied crab with two claws, eyes and legs."},{"id":"leo","name":"Leo","latin":"Leo","glyph":"♌","figure":"Lion","element":"Fire","mode":"Fixed","cultural":"The lion is the traditional figure associated with the Latin name Leo, appearing in classical narratives and sky charts.","astronomy":"Leo can be observed and mapped, but this does not establish a connection with human temperament.","motif":"lion","index":5,"start":120,"end":150,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","artDescription":"A lion's face surrounded by a stylised mane."},{"id":"virgo","name":"Virgo","latin":"Virgo","glyph":"♍","figure":"Maiden","element":"Earth","mode":"Mutable","cultural":"Virgo has traditionally been represented by a female figure, sometimes associated with an ear of grain or the harvest.","astronomy":"Virgo's official astronomical boundaries do not follow exact 30° divisions.","motif":"maiden","index":6,"start":150,"end":180,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","artDescription":"A standing human figure beside a tall leafy stalk."},{"id":"libra","name":"Libra","latin":"Libra","glyph":"♎","figure":"Scales","element":"Air","mode":"Cardinal","cultural":"The Latin name means scales, an image used to represent the sign in zodiacal traditions.","astronomy":"Libra is an official constellation with its own boundaries; the symbol does not demonstrate balance in human personality.","motif":"scales","index":7,"start":180,"end":210,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","artDescription":"A balance with a central stand and two suspended pans."},{"id":"scorpio","name":"Scorpio","latin":"Scorpius","glyph":"♏","figure":"Scorpion","element":"Water","mode":"Fixed","cultural":"The scorpion appears in ancient cultural traditions. The astronomical constellation uses the Latin name Scorpius, whereas the astrological sign is commonly called Scorpio in English.","astronomy":"The official constellation is Scorpius, whereas the conventional sign is commonly called Scorpio. The ecliptic crosses both Scorpius and nearby Ophiuchus.","motif":"scorpion","index":8,"start":210,"end":240,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","artDescription":"A scorpion with pincers, segmented body and curling tail."},{"id":"sagittarius","name":"Sagittarius","latin":"Sagittarius","glyph":"♐","figure":"Archer","element":"Fire","mode":"Mutable","cultural":"The archer is the traditional figure of Sagittarius in classical and later zodiac imagery; depictions include human and hybrid figures.","astronomy":"Sagittarius has its own stars and official boundaries; it is not equivalent to a uniform 30° sector.","motif":"archer","index":9,"start":240,"end":270,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","artDescription":"A stylised archer beside a bow and arrows."},{"id":"capricorn","name":"Capricorn","latin":"Capricornus","glyph":"♑","figure":"Sea-goat","element":"Earth","mode":"Cardinal","cultural":"Capricorn is represented in classical iconography by a goat-fish or sea-goat. Other historical traditions depict a goat. The astronomical Latin name is Capricornus.","astronomy":"The official constellation Capricornus has astronomical boundaries distinct from the sector called Capricorn.","motif":"seagoat","index":10,"start":270,"end":300,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","artDescription":"A horned goat head joined to a curved fish tail."},{"id":"aquarius","name":"Aquarius","latin":"Aquarius","glyph":"♒","figure":"Water bearer","element":"Air","mode":"Fixed","cultural":"Aquarius traditionally depicts a figure pouring water, with narratives that have varied over time.","astronomy":"Aquarius can be located through astronomical observations, but this does not validate predictions associated with the sign.","motif":"waterbearer","index":11,"start":300,"end":330,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","artDescription":"A standing human figure with a vessel and dashed flowing-water lines."},{"id":"pisces","name":"Pisces","latin":"Pisces","glyph":"♓","figure":"Two fish","element":"Water","mode":"Mutable","cultural":"The two fish are associated with classical zodiacal iconography and various traditional narratives.","astronomy":"Pisces is an official region of the sky; its ecliptic span is not a fixed 30° division.","motif":"fish","index":12,"start":330,"end":360,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","artDescription":"Two stylised fish facing opposite directions and linked by a dashed line."}],"history":[{"id":"babylon","date":"c. late 5th century BCE","title":"Twelve sectors become a reference system","detail":"The uniform twelve-sector zodiac developed in Babylonia in the late fifth century BCE, with a standardised coordinate convention around 400 BCE. Its stellar reference enabled celestial calculations. Neither the exact invention date nor any effect on people follows from the division itself.","url":"https://www.maajournal.com/index.php/maa/article/view/652"},{"id":"hellenic","date":"2nd century BCE–2nd century CE","title":"Hellenistic circulation and interpretation","detail":"Hellenistic traditions adapted Babylonian astral methods alongside Greek and Egyptian knowledge; later Arabic and other scholarly traditions also transmitted and adapted the imagery. These exchanges were not a single universal system, and historical documentation does not validate personal predictions.","url":"https://iep.utm.edu/hellenistic-astrology/"},{"id":"iau-list","date":"1922","title":"The IAU agrees on 88 constellations","detail":"At its first General Assembly in Rome, the IAU agreed on a list of 88 constellations and their three-letter abbreviations. This standardisation did not redefine the twelve astrological signs.","url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx"},{"id":"iau-limits","date":"1928–1930","title":"Official astronomical constellation boundaries","detail":"Eugène Delporte proposed coordinate boundaries in 1925. The IAU approved them in 1928, and they were published in 1930. The resulting 88 regions cover the sky, and the ecliptic crosses thirteen, including Ophiuchus. This was standardisation of sky regions, not a change to astrological signs.","url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx"}],"quiz":[{"id":"q-sectors","question":"In the conventional twelve-sign zodiac, what is the angular measure of each sign?","options":["30 degrees","Exactly 30 days","The actual extent of its constellation"],"right":0,"why":"360° divided by twelve gives 30° per conventional sign, in both twelve-sign tropical and sidereal systems. This is angular measure, not a fixed number of days or the span of an IAU constellation."},{"id":"q-ophiuchus","question":"Why does Ophiuchus appear in astronomical studies of the zodiac?","options":["Because the IAU required all horoscopes to change","Because the ecliptic crosses that constellation","Because a thirteenth personality type is scientifically proven"],"right":1,"why":"Ophiuchus is one of the thirteen IAU regions crossed by the ecliptic, the apparent annual path of the Sun. It is not a newly discovered constellation or a mandatory thirteenth astrological sign."},{"id":"q-symbol","question":"What does a historical depiction of Leo demonstrate?","options":["That everyone with that sign has the same personality","That a lion figure was used as a cultural symbol","That all stars in Leo are at the same distance"],"right":1,"why":"Historical depictions provide evidence of symbolic conventions, not effects on personality. The original illustration in this activity is an educational representation, not an ancient source."},{"id":"q-iau","question":"What currently determines whether a celestial object lies in an official constellation?","options":["Being born in a particular month","Alignment with a conventional sign","Being inside the coordinate boundaries defined for that region"],"right":2,"why":"The IAU defines regions by boundaries specified in celestial coordinates; star-pattern drawings do not define membership."},{"id":"q-evidence","question":"Which conclusion respects scientific evidence?","options":["Astronomical calculations exist, but they do not validate astrological predictions about destiny","Repeated horoscopes prove that they predict events","Constellations are physical groups of stars in the same plane"],"right":0,"why":"Astronomy uses testable models. Controlled tests of natal-chart matching and large-scale studies of birth dates and personality have not established the claimed astrological predictive power. Cultural significance does not establish causal effects."}],"sources":{"iau":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","faq":"https://iau.org/IAU/Astronomy-FAQs/FAQs.aspx","nasa":"https://science.nasa.gov/learn/basics-of-space-flight/chapter2-1/","history":"https://iep.utm.edu/hellenistic-astrology/","zodiac":"https://www.iranicaonline.org/articles/zodiac/","astronomy":"https://openstax.org/books/astronomy-2e/pages/2-3-astrology-and-astronomy","precession":"https://openstax.org/books/astronomy-2e/pages/2-2-ancient-astronomy","babylon":"https://www.maajournal.com/index.php/maa/article/view/652","iconography":"https://www.metmuseum.org/it/essays/astronomy-and-astrology-in-the-medieval-islamic-world","empirical":"https://doi.org/10.1038/318419a0","personality":"https://doi.org/10.1016/j.paid.2005.11.017"}};
 const signs=model.signs,history=model.history,quiz=model.quiz;
@@ -559,7 +634,9 @@ const comparisons=[
 const dom=id=>document.getElementById(id);
 const state={index:0,seen:new Set([signs[0].id]),comparison:"signs",history:0,answers:new Map()};
 function renderSigns(){
- const host=dom("sign-list");host.replaceChildren();
+ const host=dom("sign-list");
+ if(syncTimelineCards(host,signs,signs[state.index].id,null,"visited"))return;
+ host.replaceChildren();
  signs.forEach((sign,i)=>{
   const b=document.createElement("button");b.type="button";b.className="sign-button";
   b.setAttribute("aria-current",String(i===state.index));b.setAttribute("aria-label",sign.name+", conventional sector "+sign.start+" to "+sign.end+" degrees");
@@ -621,7 +698,9 @@ function selectSign(i){
 dom("previous").addEventListener("click",()=>{selectSign(state.index-1);if(dom("previous").disabled)dom("sign-list").querySelectorAll(".sign-button")[state.index].focus();});
 dom("next").addEventListener("click",()=>{selectSign(state.index+1);if(dom("next").disabled)dom("sign-list").querySelectorAll(".sign-button")[state.index].focus();});
 function renderCompareButtons(){
- const host=dom("compare-buttons");host.replaceChildren();
+ const host=dom("compare-buttons");
+ if(syncTimelinePressed(host,comparisons,state.comparison))return;
+ host.replaceChildren();
  comparisons.forEach(view=>{
   const b=document.createElement("button");b.type="button";b.textContent=view.label;
   b.setAttribute("aria-pressed",String(state.comparison===view.id));
@@ -662,7 +741,9 @@ function setComparison(id){
  dom("announcement").textContent="Selected comparison: "+view.label+". "+view.title;
 }
 function renderHistory(){
- const host=dom("history-list");host.replaceChildren();
+ const host=dom("history-list");
+ if(syncTimelineCards(host,history,history[state.history].id,null,"visited","aria-pressed"))return;
+ host.replaceChildren();
  history.forEach((item,i)=>{
   const b=document.createElement("button");b.type="button";b.className="history-button";
   b.setAttribute("aria-pressed",String(i===state.history));
@@ -672,9 +753,9 @@ function renderHistory(){
   if(photo){
    photo.loading="lazy";photo.setAttribute("aria-hidden","true");
    photo.addEventListener("error",()=>photo.remove(),{once:true});
-   b.append(photo);photo.src=photo.dataset.timelineSource;
+   b.append(photo);startTimelineImage(photo);
   }
-  b.append(date,title);b.addEventListener("click",()=>chooseHistory(i));host.append(b);
+  b.dataset.timelineKey=item.id;b.append(date,title);b.addEventListener("click",()=>chooseHistory(i));host.append(b);
  });
 }
 function chooseHistory(i){
@@ -683,11 +764,11 @@ function chooseHistory(i){
  dom("history-title").textContent=h.title;dom("history-detail").textContent=h.detail;
  const illustration=dom("history-illustration");
  illustration.replaceChildren();illustration.hidden=true;
- const photo=makeTimelineImage(h.id,"AI-generated historical illustration: "+h.title,"timeline-photo");
+ const photo=makeTimelineImage(h.id,timelineAlt[h.id],"timeline-photo");
  if(photo){
   photo.addEventListener("load",()=>{if(photo.isConnected)illustration.hidden=false;},{once:true});
   photo.addEventListener("error",()=>{if(photo.isConnected){photo.remove();illustration.hidden=true;}},{once:true});
-  illustration.append(photo);photo.src=photo.dataset.timelineSource;
+  illustration.append(photo);startTimelineImage(photo);
  }
  dom("history-source").href=h.url;const controls=dom("history-list").querySelectorAll(".history-button");
  if(controls.length!==history.length)renderHistory();

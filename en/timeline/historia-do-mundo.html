@@ -132,6 +132,34 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
 .timeline-photo[hidden]{display:none!important}
 .timeline-artwork-replaced{position:absolute!important;width:0!important;height:0!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important}
 
+
+/* BEGIN SHARED TIMELINE CSS */
+/* Shared timeline image and layout rules. Inline for portable Moodle activities. */
+main .timeline-gallery .timeline-event img.timeline-thumb,
+main .timeline-gallery.timeline-space .timeline-event img.timeline-thumb,
+main .timeline-gallery.timeline-astrology .timeline-event img.timeline-thumb{
+    display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+    aspect-ratio:16/9;object-fit:contain;object-position:center;background:var(--tl-card)!important;
+}
+main .timeline-gallery.timeline-space{grid-template-rows:repeat(3,minmax(178px,auto))!important}
+.timeline-photo{max-width:100%;height:auto;object-fit:contain}
+.timeline-photo[hidden],.history-illustration[hidden]{display:none!important}
+.timeline-photo--type{width:100%;min-width:0}
+.timeline-photo--hero{width:min(100%,240px)}
+.timeline-gallery{overscroll-behavior-inline:contain}
+.timeline-gallery.timeline-astrology{overscroll-behavior-block:contain}
+.timeline-gallery .timeline-event{min-width:0;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event img{image-rendering:auto}
+.timeline-image-caution{font-size:.875rem;line-height:1.5;margin:8px 0 0;color:inherit;max-width:75ch}
+@media(max-width:700px){
+    main .timeline-gallery.timeline-space{grid-template-rows:repeat(3,minmax(165px,auto))!important}
+    .timeline-photo--hero:not([hidden]){display:block!important;max-width:220px;margin-inline:auto}
+    .timeline-toolbar{flex-wrap:wrap}
+    .timeline-toolbar>div:first-child{min-width:0}
+    .history-thumb{object-fit:contain}
+}
+@media(prefers-reduced-motion:reduce){.timeline-gallery,.timeline-gallery *{scroll-behavior:auto!important}}
+/* END SHARED TIMELINE CSS */
 </style>
 </head>
 <body>
@@ -188,28 +216,55 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
     <p class="afterword">This is an educational selection, not a ranking of peoples by importance. Dates marked “c.” are approximate, the drawings are symbolic, and long historical processes are represented by reference milestones. Exploration stays in this page's memory and can be restarted.</p>
   </section>
   <p class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></p>
+<aside class="timeline-image-caution" aria-label="Limits of the images"><p><strong>About the images: </strong>The images are artistic interpretations, not documents. The 1945 scene anticipates the official UN emblem approved in 1946; the official flag was adopted in 1947. The lunar scene uses artistic scale, including for Earth. Ancient fortifications, clothing and buildings are not exact archaeological reconstructions. The Hijra scene does not identify Muhammad. <a href="https://www.un.org/en/about-us/un-emblem-and-flag" target="_blank" rel="noopener noreferrer">History of the UN emblem</a> · <a href="https://www.nasa.gov/history/apollo-11-mission-overview/" target="_blank" rel="noopener noreferrer">NASA: Apollo 11</a>.</p></aside>
 </main>
 <script>
 "use strict";
 
 const timelineImageIds = new Set(["atlantic","cities","haiti","hegira","indus","industry","mali","moon","printing","qin","un","web"]);
+const timelineAssetRoot = "../../pt_br/timeline/images/historia-do-mundo/";
+const timelineOptimized = false;
+const timelineEmbedded = null;
+const timelineLabels = {"previous":"View previous milestones","next":"View next milestones"};
+const timelineAlt = {"atlantic":"Sailing ships crossing the Atlantic in an artistic reconstruction of ocean voyages.","cities":"Imagined Mesopotamian city with brick buildings, canal, market and stepped temple.","haiti":"Crowd gathered around figures associated with Haitian independence, with flags and military dress.","hegira":"Caravan of travellers and camels crossing an arid landscape; no identification of Muhammad.","indus":"Straight streets between brick buildings in an artistic Indus Valley urban reconstruction.","industry":"Workers operate belt-driven looms inside a textile factory.","mali":"Imagined scene of trade and power in Mali, with goods, textiles and earthen buildings.","moon":"Astronauts, lunar module and scientific equipment on the Moon, with a stylised Earth in the background.","printing":"Workers arrange type and sheets in a hand-printing workshop.","qin":"Imperial court and workers in an imagined fortified landscape of ancient China.","un":"Artistic representation of delegates at an international conference with flags and a UN emblem.","web":"Person using a computer with a CRT monitor and a Web page in a 1990s home setting."};
+
+/* BEGIN SHARED TIMELINE RUNTIME */
 function timelineImagePath(id){
-    return timelineImageIds.has(id) ? "../../pt_br/timeline/images/historia-do-mundo/"+id+".webp" : "";
+    if(!timelineImageIds.has(id))return "";
+    return timelineEmbedded?.[id]||timelineAssetRoot+id+".webp";
 }
 function makeTimelineImage(id,alt,className){
     const path=timelineImagePath(id);
     if(!path)return null;
     const photo=document.createElement("img");
-    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.className=className;photo.alt=alt?(timelineAlt[id]||alt):"";photo.decoding="async";
+    photo.dataset.timelineId=id;
     photo.width=1672;photo.height=941;
     photo.dataset.timelineSource=path;
     return photo;
+}
+function startTimelineImage(photo){
+    const id=photo.dataset.timelineId;
+    const source=photo.dataset.timelineSource;
+    if(timelineOptimized&&!timelineEmbedded&&timelineImageIds.has(id)){
+        const thumb=photo.classList.contains("timeline-thumb")||photo.classList.contains("history-thumb");
+        photo.sizes=thumb?"(max-width: 700px) 180px, 220px":"(max-width: 700px) 100vw, 720px";
+        const stem=timelineAssetRoot+"_optimized/"+id;
+        photo.addEventListener("error",event=>{
+            if(!photo.hasAttribute("srcset"))return;
+            event.stopImmediatePropagation();
+            photo.removeAttribute("srcset");photo.removeAttribute("sizes");
+            photo.src=source;
+        },{capture:true,once:true});
+        photo.srcset=stem+"-400.webp 400w, "+stem+"-800.webp 800w"+(thumb?"":", "+source+" 1672w");
+        photo.src=stem+(thumb?"-400.webp":"-800.webp");
+    }else photo.src=source;
 }
 function replaceTimelineArtwork(svg,id,alt,extraClass){
     if(!svg)return;
     const previous=svg.previousElementSibling;
     if(previous&&previous.classList.contains("timeline-photo")){
-        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===(alt?(timelineAlt[id]||alt):""))return;
         previous.remove();
     }
     svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
@@ -224,16 +279,15 @@ function replaceTimelineArtwork(svg,id,alt,extraClass){
         if(!photo.isConnected)return;
         photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
     },{once:true});
-    svg.before(photo);photo.src=photo.dataset.timelineSource;
+    svg.before(photo);startTimelineImage(photo);
 }
+
 function showTimelineArtwork(useId,item){
     const use=document.getElementById(useId);
-    const title=item.name||item.short||item.title||item.id;
-    replaceTimelineArtwork(use&&use.closest("svg"),item.art,"AI-generated educational illustration: "+title,
+    const id=item.art&&timelineImageIds.has(item.art)?item.art:item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),id,timelineAlt[id]||item.name||item.short||item.title||id,
         useId==="type-art-use"?"timeline-photo--type":"");
 }
-
-
 function decorate(button,item,symbolId,context,index){
     const ns="http://www.w3.org/2000/svg";
     const symbol=document.getElementById(symbolId);
@@ -245,12 +299,13 @@ function decorate(button,item,symbolId,context,index){
     const use=document.createElementNS(ns,"use");
     use.setAttribute("href","#"+symbolId);thumb.append(use);
     button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
+    const id=item.art&&timelineImageIds.has(item.art)?item.art:item.id;button.dataset.timelineKey=id;
     button.prepend(thumb);
-    const photo=makeTimelineImage(item.art,"","timeline-thumb");
+    const photo=makeTimelineImage(id,"","timeline-thumb");
     if(photo){
         photo.setAttribute("aria-hidden","true");photo.loading="lazy";
         photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
-        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+        thumb.replaceWith(photo);startTimelineImage(photo);
     }
     if(context){
         const meta=document.createElement("span");meta.className="timeline-context";
@@ -262,7 +317,8 @@ function centerTimeline(host,card,behavior){
     host.scrollTo({left:Math.max(0,host.scrollLeft+target.left-frame.left-(host.clientWidth-target.width)/2),top:Math.max(0,host.scrollTop+target.top-frame.top-(host.clientHeight-target.height)/2),behavior});
 }
 function setupGallery(id,label,note,vertical){
-    const host=document.getElementById(id),toolbar=document.createElement("div");
+    const host=document.getElementById(id);if(!host||host.dataset.timelineReady)return;
+    host.dataset.timelineReady="true";const toolbar=document.createElement("div");
     toolbar.className="timeline-toolbar";
     const text=document.createElement("div"),heading=document.createElement("h2"),hint=document.createElement("p");
     heading.textContent=label;hint.textContent=note;text.append(heading,hint);toolbar.append(text);
@@ -271,7 +327,7 @@ function setupGallery(id,label,note,vertical){
         for(const direction of [-1,1]){
             const button=document.createElement("button");button.type="button";
             button.textContent=vertical?(direction<0?"↑":"↓"):(direction<0?"←":"→");
-            button.setAttribute("aria-label",direction<0?"View previous milestones":"View next milestones");button.setAttribute("aria-controls",id);
+            button.setAttribute("aria-label",direction<0?timelineLabels.previous:timelineLabels.next);button.setAttribute("aria-controls",id);
             button.addEventListener("click",()=>{
                 const distance=Math.max(100,(vertical?host.clientHeight:host.clientWidth)*.8);
                 const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
@@ -307,6 +363,26 @@ function moveBefore(target,selectors){
     const detail=document.querySelector(target);
     for(const selector of selectors){detail.parentNode.insertBefore(document.querySelector(selector),detail);}
 }
+/** Keep the actual buttons alive when only the active/visited state changes. */
+function syncTimelineCards(host,items,active,visited,visitedClass="visited",attribute="aria-current"){
+    const cards=Array.from(host.children);
+    if(cards.length!==items.length||cards.some((card,i)=>card.dataset.timelineKey!==items[i].id))return false;
+    cards.forEach((card,i)=>{
+        const id=items[i].id;card.setAttribute(attribute,String(id===active));
+        if(visited)card.classList.toggle(visitedClass,visited.has(id));
+    });
+    return true;
+}
+
+/** Stable controls for immutable filter, comparison and model lists. */
+function syncTimelinePressed(host,items,active){
+    const controls=Array.from(host.children);
+    if(controls.length!==items.length||controls.some(node=>node.tagName!=="BUTTON"))return false;
+    controls.forEach((node,i)=>node.setAttribute("aria-pressed",String((Array.isArray(items[i])?items[i][0]:items[i].id)===active)));
+    return true;
+}
+/* END SHARED TIMELINE RUNTIME */
+
 
 const milestones = [{"date":"c. 3500 BCE","sort":-3500,"region":"Western Asia","short":"Early cities","title":"Cities transform collective life","subtitle":"Mesopotamia, between the Tigris and Euphrates rivers","summary":"Urban centres such as Uruk brought together agriculture, specialised labour, the exchange of goods and governing structures. Urbanisation emerged at different rates in other regions, rather than from a single city that invented everything.","impact":"City life expanded the coordination of construction, trade and decisions, but also brought disputes over resources and inequalities.","nuance":"Approximate date: there is no single year in which cities began. Urban organisation has independent histories around the world.","art":"cities","color":"#79E6DC"},{"date":"c. 2600 BCE","sort":-2600,"region":"South Asia","short":"Indus Valley","title":"Urban planning in the Indus Valley","subtitle":"Harappa and Mohenjo-daro","summary":"Major centres of the Indus civilisation featured planned layouts, drainage networks and complex forms of production and exchange. Their script has not yet been deciphered to scholarly consensus.","impact":"These cities show that infrastructure and water management were central challenges of urban life long before today's metropolises.","nuance":"Do not mistake the Indus script for texts that have already been translated: interpretations of its political organisation remain debated.","art":"indus","color":"#FFC98B"},{"date":"221 BCE","sort":-221,"region":"East Asia","short":"Qin China","title":"The Qin dynasty unifies kingdoms","subtitle":"Formation of the first Qin empire","summary":"After the Warring States period, Qin Shi Huang consolidated political unification across large territories of China. Standardising measurements, writing and administration had lasting effects.","impact":"Territorial and administrative reorganisation influenced later imperial institutions, although Qin rule was short-lived.","nuance":"Political unification did not mean cultural uniformity or the absence of violence and resistance.","art":"qin","color":"#FFB3C7"},{"date":"622 CE","sort":622,"region":"Arabian Peninsula","short":"Hijra","title":"The Hijra marks a new era","subtitle":"Muhammad's migration from Mecca to Medina","summary":"The Hijra in 622 became the reference point of the Islamic calendar. In subsequent decades, societies under different Islamic governments developed important networks of cultural, economic and intellectual exchange.","impact":"Calendars also express historical and cultural reference points: the numbering of years depends on shared conventions.","nuance":"The Islamic calendar is lunar; its dates do not have fixed equivalents in the Gregorian calendar.","art":"hegira","color":"#B4B9FF"},{"date":"c. 1235 CE","sort":1235,"region":"West Africa","short":"Mali Empire","title":"The Mali Empire grows in strength","subtitle":"Trade routes and centres of learning","summary":"Historical tradition places the rise of Sundiata Keita in the thirteenth century. The Mali Empire consolidated trans-Saharan trade networks, while cities such as Timbuktu became important centres of scholarship in later periods.","impact":"Gold, salt, books and ideas circulated through African and intercontinental networks, challenging the idea of an Africa isolated from world history.","nuance":"The empire's early dates and some episodes in Sundiata's life vary according to oral traditions and written records.","art":"mali","color":"#F6D97D"},{"date":"c. 1450 CE","sort":1450,"region":"Europe / Asia","short":"Movable type","title":"Printing and the circulation of ideas","subtitle":"Expansion of Gutenberg's printing press in Europe","summary":"In Europe, Gutenberg's techniques expanded the production of books printed with metal movable type. Printing and movable type had important precedents in China and Korea that must not be erased from this history.","impact":"Producing more copies helped debates and knowledge circulate, although access to reading and control over publishing remained unequal.","nuance":"The approximate date refers to European expansion, not the worldwide invention of printing.","art":"printing","color":"#A8E9A0"},{"date":"1492 CE","sort":1492,"region":"Atlantic / Americas","short":"Atlantic","title":"Atlantic crossings change the world","subtitle":"Conquest, contact and colonisation","summary":"Columbus's voyage in 1492 was part of European expansion across the Atlantic. Indigenous peoples had inhabited the Americas for millennia; the contacts that followed involved biological and cultural exchange, conquest, enslavement and epidemics.","impact":"Atlantic connections reshaped populations, economies and ecosystems on several continents, with profoundly unequal effects.","nuance":"1492 does not mark the 'discovery' of empty lands. This milestone is used to examine global processes and their human costs.","art":"atlantic","color":"#89C6FF"},{"date":"c. 1760 CE","sort":1760,"region":"Britain / World","short":"Industry","title":"Mechanised production expands","subtitle":"First Industrial Revolution","summary":"British industrialisation accelerated mechanisation in sectors such as textiles, with increasing use of coal and steam power. The process spread around the world at different times and under different conditions.","impact":"Labour relations, cities and energy consumption changed, while pollution and various forms of labour exploitation increased.","nuance":"The Industrial Revolution was a prolonged process, not an event that began everywhere in one particular year.","art":"industry","color":"#FFAD89"},{"date":"1804 CE","sort":1804,"region":"Caribbean","short":"Haiti","title":"Haiti achieves independence","subtitle":"Revolution and the break with colonial slavery","summary":"In 1804, following a revolution led by enslaved and freed people, Haiti declared independence from France. It was a pivotal event in the history of abolitionism and anticolonial struggles.","impact":"The revolution directly challenged the Atlantic system of slavery and transformed debates about freedom and citizenship.","nuance":"Independence did not end the challenges: diplomatic isolation, external pressure and financial obligations marked the country's history.","art":"haiti","color":"#FF9BB5"},{"date":"1945 CE","sort":1945,"region":"World","short":"UN","title":"World war ends; the UN is founded","subtitle":"Reconstruction and international cooperation","summary":"World War II ended in 1945. That same year, the United Nations Charter entered into force, establishing the organisation to strengthen international cooperation and peace after a global catastrophe.","impact":"The period reorganised relations between states and stimulated debates on human rights, decolonisation and the international order.","nuance":"The founding of the UN did not eliminate war, conflict or inequality between countries.","art":"un","color":"#8CD8F5"},{"date":"1969 CE","sort":1969,"region":"Moon","short":"Moon landing","title":"People walk on the lunar surface","subtitle":"Apollo 11 mission","summary":"In July 1969, Neil Armstrong and Buzz Aldrin walked on the Moon while Michael Collins remained in lunar orbit. The mission involved decades of research and large engineering teams.","impact":"Space exploration mobilised science, technology, communication and the collective imagination during the Space Race.","nuance":"The achievement resulted from collective work and took place amid the geopolitical rivalry of the Cold War.","art":"moon","color":"#D2BAFF"},{"date":"1991 CE","sort":1991,"region":"Global networks","short":"World Wide Web","title":"The Web begins to open to the world","subtitle":"Documents connected by hyperlinks","summary":"Tim Berners-Lee proposed the Web at CERN in 1989, and it began to be made publicly available in 1991. CERN released the Web software into the public domain in 1993. The Web runs on the internet, which predates it.","impact":"Pages connected by hyperlinks transformed publishing, research, commerce and the circulation of information globally.","nuance":"The internet and the Web are not synonyms. Access was unequal, and expansion brought new challenges involving privacy and misinformation.","art":"web","color":"#8BE9C1"}];
 const checks = [

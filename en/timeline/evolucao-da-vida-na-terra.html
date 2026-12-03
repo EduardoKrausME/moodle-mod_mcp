@@ -195,6 +195,34 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
 
 .timeline-photo[hidden]{display:none!important}
 
+
+/* BEGIN SHARED TIMELINE CSS */
+/* Shared timeline image and layout rules. Inline for portable Moodle activities. */
+main .timeline-gallery .timeline-event img.timeline-thumb,
+main .timeline-gallery.timeline-space .timeline-event img.timeline-thumb,
+main .timeline-gallery.timeline-astrology .timeline-event img.timeline-thumb{
+    display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+    aspect-ratio:16/9;object-fit:contain;object-position:center;background:var(--tl-card)!important;
+}
+main .timeline-gallery.timeline-space{grid-template-rows:repeat(3,minmax(178px,auto))!important}
+.timeline-photo{max-width:100%;height:auto;object-fit:contain}
+.timeline-photo[hidden],.history-illustration[hidden]{display:none!important}
+.timeline-photo--type{width:100%;min-width:0}
+.timeline-photo--hero{width:min(100%,240px)}
+.timeline-gallery{overscroll-behavior-inline:contain}
+.timeline-gallery.timeline-astrology{overscroll-behavior-block:contain}
+.timeline-gallery .timeline-event{min-width:0;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event img{image-rendering:auto}
+.timeline-image-caution{font-size:.875rem;line-height:1.5;margin:8px 0 0;color:inherit;max-width:75ch}
+@media(max-width:700px){
+    main .timeline-gallery.timeline-space{grid-template-rows:repeat(3,minmax(165px,auto))!important}
+    .timeline-photo--hero:not([hidden]){display:block!important;max-width:220px;margin-inline:auto}
+    .timeline-toolbar{flex-wrap:wrap}
+    .timeline-toolbar>div:first-child{min-width:0}
+    .history-thumb{object-fit:contain}
+}
+@media(prefers-reduced-motion:reduce){.timeline-gallery,.timeline-gallery *{scroll-behavior:auto!important}}
+/* END SHARED TIMELINE CSS */
 </style>
 </head>
 <body>
@@ -248,28 +276,55 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
 </div>
 <p class="finalnote">The approximate 4.6-billion-year scale is used only as a 24-hour analogy. The coloured time bands represent the Precambrian, Paleozoic, Mesozoic and Cenozoic, with boundaries based on the <a href="https://stratigraphy.org/chart/" target="_blank" rel="noopener noreferrer">International Chronostratigraphic Chart</a> (approximately 538.8, 251.902 and 66 million years ago). “c.” means approximately; biological event ages are estimates and may change with new evidence. No illustration represents an actual fossil or a reconstruction to scale. Nothing is saved to Moodle.</p>
 <p id="announce" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+<aside class="timeline-image-caution" aria-label="Limits of the images"><p><strong>About the images: </strong>Palaeoart interprets evidence; it is not a visual record of the past. Colours, anatomy, species associations and scales should not be treated as validated taxonomic reconstructions.</p></aside>
 </main>
 <script>
 "use strict";
 
 const timelineImageIds = new Set(["aves","cambriano","dinossauros","ediacara","eucariotos","flores","homininios","kpg","mamiferos","microbios","multicelulares","oxigenio","permi","plantas","sapiens","terra","tetrapodes"]);
+const timelineAssetRoot = "../../pt_br/timeline/images/evolucao-da-vida-na-terra/";
+const timelineOptimized = false;
+const timelineEmbedded = null;
+const timelineLabels = {"previous":"View previous milestones","next":"View next milestones"};
+const timelineAlt = {"aves":"Palaeoart of the origin of birds in theropod dinosaur lineages.","cambriano":"Palaeoart of marine animal diversification in the Cambrian.","dinossauros":"Palaeoart of early dinosaurs in the Triassic.","ediacara":"Palaeoart representing organisms of the Ediacaran biota.","eucariotos":"Conceptual illustration of eukaryotic cells with internal structures.","flores":"Palaeoart related to early flowering plants.","homininios":"Artistic reconstruction of hominin diversity.","kpg":"Artistic illustration of the Chicxulub impact and the Cretaceous–Palaeogene boundary environment.","mamiferos":"Palaeoart of early mammals in a Mesozoic environment.","microbios":"Conceptual illustration of early microbial life.","multicelulares":"Conceptual illustration of multicellular organisation.","oxigenio":"Artistic depiction of microbial environments associated with atmospheric oxygenation.","permi":"Palaeoart related to environmental crisis and end-Permian extinction.","plantas":"Palaeoart of early plants in terrestrial environments.","sapiens":"Artistic reconstruction related to early Homo sapiens.","terra":"Artistic depiction of the formation of early Earth.","tetrapodes":"Palaeoart of the transition from aquatic vertebrates to limbed forms."};
+
+/* BEGIN SHARED TIMELINE RUNTIME */
 function timelineImagePath(id){
-    return timelineImageIds.has(id) ? "../../pt_br/timeline/images/evolucao-da-vida-na-terra/"+id+".webp" : "";
+    if(!timelineImageIds.has(id))return "";
+    return timelineEmbedded?.[id]||timelineAssetRoot+id+".webp";
 }
 function makeTimelineImage(id,alt,className){
     const path=timelineImagePath(id);
     if(!path)return null;
     const photo=document.createElement("img");
-    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.className=className;photo.alt=alt?(timelineAlt[id]||alt):"";photo.decoding="async";
+    photo.dataset.timelineId=id;
     photo.width=1672;photo.height=941;
     photo.dataset.timelineSource=path;
     return photo;
+}
+function startTimelineImage(photo){
+    const id=photo.dataset.timelineId;
+    const source=photo.dataset.timelineSource;
+    if(timelineOptimized&&!timelineEmbedded&&timelineImageIds.has(id)){
+        const thumb=photo.classList.contains("timeline-thumb")||photo.classList.contains("history-thumb");
+        photo.sizes=thumb?"(max-width: 700px) 180px, 220px":"(max-width: 700px) 100vw, 720px";
+        const stem=timelineAssetRoot+"_optimized/"+id;
+        photo.addEventListener("error",event=>{
+            if(!photo.hasAttribute("srcset"))return;
+            event.stopImmediatePropagation();
+            photo.removeAttribute("srcset");photo.removeAttribute("sizes");
+            photo.src=source;
+        },{capture:true,once:true});
+        photo.srcset=stem+"-400.webp 400w, "+stem+"-800.webp 800w"+(thumb?"":", "+source+" 1672w");
+        photo.src=stem+(thumb?"-400.webp":"-800.webp");
+    }else photo.src=source;
 }
 function replaceTimelineArtwork(svg,id,alt,extraClass){
     if(!svg)return;
     const previous=svg.previousElementSibling;
     if(previous&&previous.classList.contains("timeline-photo")){
-        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===(alt?(timelineAlt[id]||alt):""))return;
         previous.remove();
     }
     svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
@@ -284,16 +339,15 @@ function replaceTimelineArtwork(svg,id,alt,extraClass){
         if(!photo.isConnected)return;
         photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
     },{once:true});
-    svg.before(photo);photo.src=photo.dataset.timelineSource;
+    svg.before(photo);startTimelineImage(photo);
 }
+
 function showTimelineArtwork(useId,item){
     const use=document.getElementById(useId);
-    const title=item.name||item.short||item.title||item.id;
-    replaceTimelineArtwork(use&&use.closest("svg"),item.id,"AI-generated educational illustration: "+title,
+    const id=item.art&&timelineImageIds.has(item.art)?item.art:item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),id,timelineAlt[id]||item.name||item.short||item.title||id,
         useId==="type-art-use"?"timeline-photo--type":"");
 }
-
-
 function decorate(button,item,symbolId,context,index){
     const ns="http://www.w3.org/2000/svg";
     const symbol=document.getElementById(symbolId);
@@ -305,12 +359,13 @@ function decorate(button,item,symbolId,context,index){
     const use=document.createElementNS(ns,"use");
     use.setAttribute("href","#"+symbolId);thumb.append(use);
     button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
+    const id=item.art&&timelineImageIds.has(item.art)?item.art:item.id;button.dataset.timelineKey=id;
     button.prepend(thumb);
-    const photo=makeTimelineImage(item.id,"","timeline-thumb");
+    const photo=makeTimelineImage(id,"","timeline-thumb");
     if(photo){
         photo.setAttribute("aria-hidden","true");photo.loading="lazy";
         photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
-        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+        thumb.replaceWith(photo);startTimelineImage(photo);
     }
     if(context){
         const meta=document.createElement("span");meta.className="timeline-context";
@@ -322,7 +377,8 @@ function centerTimeline(host,card,behavior){
     host.scrollTo({left:Math.max(0,host.scrollLeft+target.left-frame.left-(host.clientWidth-target.width)/2),top:Math.max(0,host.scrollTop+target.top-frame.top-(host.clientHeight-target.height)/2),behavior});
 }
 function setupGallery(id,label,note,vertical){
-    const host=document.getElementById(id),toolbar=document.createElement("div");
+    const host=document.getElementById(id);if(!host||host.dataset.timelineReady)return;
+    host.dataset.timelineReady="true";const toolbar=document.createElement("div");
     toolbar.className="timeline-toolbar";
     const text=document.createElement("div"),heading=document.createElement("h2"),hint=document.createElement("p");
     heading.textContent=label;hint.textContent=note;text.append(heading,hint);toolbar.append(text);
@@ -331,7 +387,7 @@ function setupGallery(id,label,note,vertical){
         for(const direction of [-1,1]){
             const button=document.createElement("button");button.type="button";
             button.textContent=vertical?(direction<0?"↑":"↓"):(direction<0?"←":"→");
-            button.setAttribute("aria-label",direction<0?"View previous milestones":"View next milestones");button.setAttribute("aria-controls",id);
+            button.setAttribute("aria-label",direction<0?timelineLabels.previous:timelineLabels.next);button.setAttribute("aria-controls",id);
             button.addEventListener("click",()=>{
                 const distance=Math.max(100,(vertical?host.clientHeight:host.clientWidth)*.8);
                 const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
@@ -367,6 +423,26 @@ function moveBefore(target,selectors){
     const detail=document.querySelector(target);
     for(const selector of selectors){detail.parentNode.insertBefore(document.querySelector(selector),detail);}
 }
+/** Keep the actual buttons alive when only the active/visited state changes. */
+function syncTimelineCards(host,items,active,visited,visitedClass="visited",attribute="aria-current"){
+    const cards=Array.from(host.children);
+    if(cards.length!==items.length||cards.some((card,i)=>card.dataset.timelineKey!==items[i].id))return false;
+    cards.forEach((card,i)=>{
+        const id=items[i].id;card.setAttribute(attribute,String(id===active));
+        if(visited)card.classList.toggle(visitedClass,visited.has(id));
+    });
+    return true;
+}
+
+/** Stable controls for immutable filter, comparison and model lists. */
+function syncTimelinePressed(host,items,active){
+    const controls=Array.from(host.children);
+    if(controls.length!==items.length||controls.some(node=>node.tagName!=="BUTTON"))return false;
+    controls.forEach((node,i)=>node.setAttribute("aria-pressed",String((Array.isArray(items[i])?items[i][0]:items[i].id)===active)));
+    return true;
+}
+/* END SHARED TIMELINE RUNTIME */
+
 
 const events = [{"id":"terra","ageMa":4600,"date":"c. 4.6 billion years ago","short":"Earth forms","era":"pre","period":"Hadean","topic":"Young planet","title":"The formation of Earth","body":"Material in the early Solar System accumulated by accretion; the surface underwent intense changes as the planet cooled.","impact":"Meteorites, ancient minerals and radiometric dating allow us to reconstruct part of this history.","care":"Earth formed approximately 4.54 billion years ago. The educational clock uses a rounded span of 4.6 billion years, not an exact formation date.","motif":"planet","source":"USGS · Age of the Earth","url":"https://pubs.usgs.gov/gip/geotime/age.html","artDescription":"A circular globe with latitude and longitude lines and abstract surface markings."},{"id":"microbios","ageMa":3500,"date":"c. 3.5 billion years ago","short":"Evidence of microbial life","era":"pre","period":"Archean","topic":"Early evidence","title":"Microorganisms leave traces in rocks","body":"Structures such as stromatolites and other ancient records provide evidence of very early microbial communities.","impact":"Microscopic life dominated most of Earth's history and gradually altered environments.","care":"These fossils do not necessarily mark the origin of life; interpretations of older traces remain debated.","motif":"microbes","source":"Smithsonian · History of Life on Earth","url":"https://naturalhistory.si.edu/education/teaching-resources/life-science/early-life-earth-animal-origins","artDescription":"Three differently shaped microscopic cells with simple internal lines."},{"id":"oxigenio","ageMa":2400,"date":"c. 2.4 billion years ago","short":"Great Oxidation Event","era":"pre","period":"Proterozoic","topic":"Environmental change","title":"Oxygen transforms the atmosphere","body":"Photosynthetic organisms, including ancestors of present-day cyanobacteria, contributed to the accumulation of atmospheric oxygen.","impact":"This change affected many microorganisms and opened new metabolic possibilities for life.","care":"The process extended over a long interval, involving chemical fluxes as well as biological oxygen production; it was not an instantaneous event.","motif":"oxygen","source":"NASA Astrobiology · Whiffs and the Rise of Oxygen","url":"https://astrobiology.nasa.gov/news/whiffs-and-the-rise-of-oxygen/","artDescription":"Circular symbols with radiating lines above two wavy water lines, representing oxygenation."},{"id":"eucariotos","ageMa":1800,"date":"c. 1.8 billion years ago","short":"Eukaryotic cells","era":"pre","period":"Proterozoic","topic":"Cellular complexity","title":"Cells with nuclei appear in the record","body":"Eukaryotic lineages developed cells with complex internal structures. Their origins involved evolutionary relationships among microorganisms, including endosymbiosis in the origin of mitochondria.","impact":"This cellular organisation enabled the later diversity of protists, fungi, plants and animals.","care":"The fossil record is incomplete; estimates of eukaryotic origins span roughly 1.8 to 2.7 billion years ago in recent research. This date is a representative milestone, not a first appearance.","motif":"cell","source":"Nature · The emerging view on the origin and early evolution of eukaryotic cells","url":"https://www.nature.com/articles/s41586-024-07677-6","artDescription":"A cell outline containing a large circular nucleus and smaller internal structures."},{"id":"multicelulares","ageMa":1000,"date":"c. 1 billion years ago","short":"Multicellular organisms","era":"pre","period":"Proterozoic","topic":"Cellular cooperation","title":"Many cells form an organism","body":"Several lineages independently evolved multicellularity, with cells working together in coordinated ways.","impact":"Cellular cooperation enabled new shapes, sizes and specialised functions.","care":"Multicellularity evolved more than once, including before this illustrative milestone, and does not necessarily imply an animal.","motif":"colony","source":"Natural History Museum · Origin of Life","url":"https://www.nhm.ac.uk/discover/origin-of-life-on-earth.html","artDescription":"Six connected circular cells, illustrating cooperation between cells."},{"id":"ediacara","ageMa":575,"date":"c. 575 million years ago","short":"Ediacaran organisms","era":"pre","period":"Ediacaran","topic":"Marine life","title":"Large bodies appear in the seas","body":"Fossils of macroscopic soft-bodied organisms document Ediacaran communities with body forms unlike many living organisms.","impact":"These communities help investigate the diversification of complex life before the Cambrian.","care":"Not all of these fossils can confidently be classified as direct ancestors of living animals.","motif":"ediacara","source":"Natural History Museum · Origin of Life","url":"https://www.nhm.ac.uk/discover/origin-of-life-on-earth.html","artDescription":"A symmetrical frond-like form with repeated paired branches, suggesting an Ediacaran organism."},{"id":"cambriano","ageMa":539,"date":"c. 539 million years ago","short":"Cambrian diversification","era":"paleo","period":"Cambrian","topic":"Marine ecosystems","title":"Animals diversify in the oceans","body":"Over tens of millions of years, various animal groups diversified, and many left skeletons or mineralised parts in the fossil record.","impact":"The diversity of body forms and ecological interactions increased in marine environments.","care":"The Cambrian explosion was not instantaneous and does not mark the origin of life. The Cambrian boundary is dated to approximately 538.8 million years ago.","motif":"trilobite","source":"National Park Service · Diversification of Life","url":"https://www.nps.gov/subjects/fossils/diversification-of-life.htm","artDescription":"A segmented trilobite-like body with a central axis and paired lateral projections."},{"id":"plantas","ageMa":470,"date":"c. 470 million years ago","short":"Plants on land","era":"paleo","period":"Ordovician","topic":"Colonisation of land","title":"Plant lineages colonise land","body":"Fossil spores provide evidence of early land plants. Their expansion involved adaptations to limit dehydration and reproduce in terrestrial environments.","impact":"Vegetation transformed soils, nutrient cycles and habitats for many other organisms.","care":"Colonisation was gradual; microorganisms and other lineages may have occupied land earlier. The Ordovician evidence is mainly spores, not complete plants with leaves like those in this schematic.","motif":"landplant","source":"Sam Noble Museum · Ordovician terrestrial communities","url":"https://samnoblemuseum.ou.edu/common-fossils-of-oklahoma/paleocommunities/terrestrial-communities/ordovician/","artDescription":"A stylised upright plant with branching leaves and a ground line; not a reconstruction of an Ordovician plant."},{"id":"tetrapodes","ageMa":375,"date":"c. 375 million years ago","short":"Vertebrate transition","era":"paleo","period":"Devonian","topic":"New forms of locomotion","title":"Fins and limbs in shallow-water environments","body":"Among lobe-finned vertebrates, lineages with robust fins gave rise to early tetrapods. Tiktaalik, about 375 million years old, retained fins with limb-like bones; it is one of several fossils documenting the transition.","impact":"Changes to appendages and breathing helped vertebrates exploit water margins and terrestrial environments.","care":"This was not an individual fish deciding to leave the water. It involved populations and many intermediate forms, not a single proven chain of direct ancestors.","motif":"tetrapod","source":"University of Chicago · How fish fins evolved","url":"https://news.uchicago.edu/story/how-fish-fins-evolved-just-transition-land","artDescription":"A fish-like vertebrate with robust appendages above a wavy water line."},{"id":"permi","ageMa":252,"date":"c. 252 million years ago","short":"End-Permian extinction","era":"paleo","period":"Permian–Triassic boundary","topic":"Biodiversity crisis","title":"A mass extinction reorganises the biosphere","body":"Major environmental disruptions associated with extensive volcanism and climatic and oceanic changes accompanied the largest known mass extinction in the geological record.","impact":"Ecosystem recovery created opportunities for later diversification without a predetermined direction.","care":"The Permian–Triassic boundary is dated to about 251.902 million years ago. Estimates of species loss vary by group and method; an exact universal percentage would be misleading.","motif":"extinction","source":"National Park Service · Permian Period","url":"https://www.nps.gov/articles/000/permian-period.htm","artDescription":"Jagged peaks and a fluctuating line representing environmental disturbance and biodiversity loss."},{"id":"dinossauros","ageMa":230,"date":"c. 230 million years ago","short":"Early dinosaurs","era":"meso","period":"Triassic","topic":"Archosaur lineages","title":"Early dinosaur lineages appear","body":"During the Triassic, dinosaurs arose among archosaur reptiles and initially coexisted with many other groups. Recognisable dinosaurs are known from rocks about 230 million years old.","impact":"Through the Mesozoic, dinosaurs diversified into many lifestyles and sizes.","care":"Earlier possible dinosaur fossils are debated, so this date is a representative milestone rather than a precise origin. Not every contemporary reptile was a dinosaur, and not all dinosaurs were giants.","motif":"dinosaur","source":"Natural History Museum · Where did dinosaurs come from?","url":"https://www.nhm.ac.uk/discover/where-did-dinosaurs-come-from.html","artDescription":"A long-tailed dinosaur-like animal standing on two legs."},{"id":"mamiferos","ageMa":210,"date":"c. 210 million years ago","short":"Early mammals","era":"meso","period":"Late Triassic","topic":"Another evolutionary branch","title":"Early mammals coexist with dinosaurs","body":"Among synapsids, early mammalian lineages already showed adaptations such as differentiated teeth and changes in jaws and hearing.","impact":"Mammals diversified throughout the Mesozoic while dinosaurs dominated many terrestrial habitats.","care":"Some fossils assigned to early mammals are older than this illustrative date, and classification is debated. Mammals did not descend from dinosaurs; the lineages coexisted.","motif":"mammal","source":"Natural History Museum · Early mammal fossil tooth records","url":"https://www.nhm.ac.uk/press-office/press-releases/earliest-known-mammal-is-identified-using-fossil-tooth-records.html","artDescription":"A small mammal-like animal with prominent ears and a tail."},{"id":"aves","ageMa":150,"date":"c. 150 million years ago","short":"Early birds","era":"meso","period":"Late Jurassic","topic":"Feathered dinosaurs","title":"Birds evolve within dinosaurs","body":"Fossils such as Archaeopteryx combine feathers, wings, teeth and other features associated with theropod dinosaurs.","impact":"The evolution of feathers and flight opened new ecological opportunities in the lineage leading to modern birds.","care":"Birds are living dinosaurs; feathers did not originate solely for flight.","motif":"bird","source":"Natural History Museum · What were the first birds like?","url":"https://www.nhm.ac.uk/discover/what-were-the-first-birds-like.html","artDescription":"A bird-like animal with outstretched wings and a long central tail."},{"id":"flores","ageMa":130,"date":"c. 130 million years ago","short":"Flowering plants","era":"meso","period":"Cretaceous","topic":"Plant reproduction","title":"Angiosperms diversify","body":"Flowering plants appear in the Cretaceous fossil record and diversify, developing varied relationships with pollinators, seed dispersers and terrestrial ecosystems.","impact":"Flowers and fruits transformed many food webs and interactions with animals.","care":"The precise time and place of angiosperm origins remain under investigation; land plants existed long before flowering plants.","motif":"flower","source":"National Park Service · Diversification of Life","url":"https://www.nps.gov/subjects/fossils/diversification-of-life.htm","artDescription":"A flower with four petals, a circular centre, a stem and two leaves."},{"id":"kpg","ageMa":66,"date":"66 million years ago","short":"End-Cretaceous extinction","era":"ceno","period":"K–Pg boundary","topic":"Impact and extinction","title":"Non-avian dinosaurs disappear","body":"The Chicxulub asteroid impact and the resulting global environmental disruptions are strongly linked to the Cretaceous–Paleogene mass extinction.","impact":"Surviving birds and several mammalian groups diversified in new environments throughout the Cenozoic.","care":"Not all dinosaurs disappeared: birds are the surviving dinosaur lineage.","motif":"impact","source":"National Park Service · Mass Extinctions Through Geologic Time","url":"https://www.nps.gov/subjects/fossils/mass-extinctions-through-geologic-time.htm","artDescription":"A diagonal arrow points towards a globe with a marked impact site."},{"id":"homininios","ageMa":6,"date":"c. 6 million years ago","short":"Hominin lineage","era":"ceno","period":"Neogene","topic":"Branching evolution","title":"The hominin branch diversifies","body":"Around the divergence of lineages leading to present-day humans and chimpanzees, early hominins appeared with different combinations of traits.","impact":"Human evolutionary history includes multiple species, dispersals and adaptations, not a march from one species to the next.","care":"Genetic evidence places the divergence of human and chimpanzee lineages roughly 8 to 6 million years ago. Humans did not descend from present-day chimpanzees; the lineages share common ancestors.","motif":"hominin","source":"Smithsonian · Introduction to Human Evolution","url":"https://humanorigins.si.edu/education/introduction-human-evolution","artDescription":"An upright figure beside upward-pointing arrows, symbolising bipedal locomotion rather than evolutionary progress."},{"id":"sapiens","ageMa":0.3,"date":"c. 300,000 years ago","short":"Homo sapiens","era":"ceno","period":"Quaternary","topic":"Our species","title":"Homo sapiens emerges in Africa","body":"Fossil and genetic evidence places the origin of Homo sapiens in Africa, through a complex population history spanning hundreds of thousands of years.","impact":"Cumulative culture and the transmission of knowledge expanded possibilities for adaptation across regions.","care":"Our species occupies only a tiny fraction of geological time and is not evolution's ultimate goal.","motif":"human","source":"Smithsonian · Human Origins","url":"https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens","artDescription":"A standing human figure with curved dotted marks to either side."}];
 const ERAS=[
@@ -459,7 +535,9 @@ function dayTime(ageMa){
  return [h,m,s].map(n=>String(n).padStart(2,"0")).join(":");
 }
 function renderFilters(){
- const host=el("era-filters");host.replaceChildren();
+ const host=el("era-filters");
+ if(syncTimelinePressed(host,ERAS,state.filter))return;
+ host.replaceChildren();
  ERAS.forEach(era=>{
   const button=document.createElement("button");button.type="button";button.className="era-filter";button.textContent=era.label;
   button.setAttribute("aria-pressed",String(state.filter===era.id));
@@ -467,7 +545,9 @@ function renderFilters(){
  });
 }
 function renderList(){
- const host=el("strata-list"),list=visible();host.replaceChildren();
+ const host=el("strata-list"),list=visible();
+ if(syncTimelineCards(host,list,state.active,state.seen,"seen"))return;
+ host.replaceChildren();
  list.forEach((event,index)=>{
   const button=document.createElement("button");button.type="button";button.className="stratum";
   const era=ERAS.find(e=>e.id===event.era);
@@ -542,7 +622,9 @@ function navigate(delta,button){
 el("previous").addEventListener("click",()=>navigate(-1,el("previous")));
 el("next").addEventListener("click",()=>navigate(1,el("next")));
 function renderBranches(){
- const host=el("branch-choices");host.replaceChildren();
+ const host=el("branch-choices");
+ if(syncTimelinePressed(host,BRANCHES,state.branch))return;
+ host.replaceChildren();
  BRANCHES.forEach(branch=>{
   const button=document.createElement("button");button.type="button";button.textContent=branch.name;
   button.setAttribute("aria-pressed",String(state.branch===branch.id));

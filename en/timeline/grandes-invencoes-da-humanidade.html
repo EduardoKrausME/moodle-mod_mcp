@@ -192,6 +192,34 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
 
 .timeline-photo[hidden]{display:none!important}
 
+
+/* BEGIN SHARED TIMELINE CSS */
+/* Shared timeline image and layout rules. Inline for portable Moodle activities. */
+main .timeline-gallery .timeline-event img.timeline-thumb,
+main .timeline-gallery.timeline-space .timeline-event img.timeline-thumb,
+main .timeline-gallery.timeline-astrology .timeline-event img.timeline-thumb{
+    display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+    aspect-ratio:16/9;object-fit:contain;object-position:center;background:var(--tl-card)!important;
+}
+main .timeline-gallery.timeline-space{grid-template-rows:repeat(3,minmax(178px,auto))!important}
+.timeline-photo{max-width:100%;height:auto;object-fit:contain}
+.timeline-photo[hidden],.history-illustration[hidden]{display:none!important}
+.timeline-photo--type{width:100%;min-width:0}
+.timeline-photo--hero{width:min(100%,240px)}
+.timeline-gallery{overscroll-behavior-inline:contain}
+.timeline-gallery.timeline-astrology{overscroll-behavior-block:contain}
+.timeline-gallery .timeline-event{min-width:0;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event img{image-rendering:auto}
+.timeline-image-caution{font-size:.875rem;line-height:1.5;margin:8px 0 0;color:inherit;max-width:75ch}
+@media(max-width:700px){
+    main .timeline-gallery.timeline-space{grid-template-rows:repeat(3,minmax(165px,auto))!important}
+    .timeline-photo--hero:not([hidden]){display:block!important;max-width:220px;margin-inline:auto}
+    .timeline-toolbar{flex-wrap:wrap}
+    .timeline-toolbar>div:first-child{min-width:0}
+    .history-thumb{object-fit:contain}
+}
+@media(prefers-reduced-motion:reduce){.timeline-gallery,.timeline-gallery *{scroll-behavior:auto!important}}
+/* END SHARED TIMELINE CSS */
 </style>
 </head>
 <body>
@@ -236,28 +264,55 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
  <p class="disclaimer">This is an educational selection, not a list of isolated inventors or exact dates for every invention. Processes are collective and many technologies emerged in different places. Challenge results remain in memory only and are not sent to Moodle.</p>
 </section>
 <p id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+<aside class="timeline-image-caution" aria-label="Limits of the images"><p><strong>About the images: </strong>Historical and technological illustrations are neither engineering drawings nor replicas of equipment; the Transformer is a conceptual visualisation, not a validated architecture diagram.</p></aside>
 </main>
 <script>
 "use strict";
 
 const timelineImageIds = new Set(["aviao","bussola","escrita","imprensa","lampada","papel","roda","telegrafo","tipos","transformer","transistor","vacina","vapor","web"]);
+const timelineAssetRoot = "../../pt_br/timeline/images/grandes-invencoes-da-humanidade/";
+const timelineOptimized = false;
+const timelineEmbedded = null;
+const timelineLabels = {"previous":"View previous milestones","next":"View next milestones"};
+const timelineAlt = {"aviao":"Historical illustration of early powered aircraft flights.","bussola":"Illustration of the Chinese maritime compass and magnetic navigation.","escrita":"Illustration of early written record-keeping on tablets.","imprensa":"Illustration of a printing workshop with press and type.","lampada":"Illustration of an electric lamp and incandescent lighting.","papel":"Illustration of historical papermaking from plant fibres.","roda":"Illustration of early wheel use and transport mechanisms.","telegrafo":"Illustration of an electric telegraph and long-distance communication.","tipos":"Illustration of movable-type printing in Asia.","transformer":"Conceptual illustration of the Transformer architecture; not a validated technical diagram.","transistor":"Historical illustration of the transistor and early electronic components.","vacina":"Illustration of historical vaccination practice in the eighteenth century.","vapor":"Illustration of an atmospheric steam engine used to pump water from mines.","web":"Illustration of early computers and development of the World Wide Web at CERN."};
+
+/* BEGIN SHARED TIMELINE RUNTIME */
 function timelineImagePath(id){
-    return timelineImageIds.has(id) ? "../../pt_br/timeline/images/grandes-invencoes-da-humanidade/"+id+".webp" : "";
+    if(!timelineImageIds.has(id))return "";
+    return timelineEmbedded?.[id]||timelineAssetRoot+id+".webp";
 }
 function makeTimelineImage(id,alt,className){
     const path=timelineImagePath(id);
     if(!path)return null;
     const photo=document.createElement("img");
-    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.className=className;photo.alt=alt?(timelineAlt[id]||alt):"";photo.decoding="async";
+    photo.dataset.timelineId=id;
     photo.width=1672;photo.height=941;
     photo.dataset.timelineSource=path;
     return photo;
+}
+function startTimelineImage(photo){
+    const id=photo.dataset.timelineId;
+    const source=photo.dataset.timelineSource;
+    if(timelineOptimized&&!timelineEmbedded&&timelineImageIds.has(id)){
+        const thumb=photo.classList.contains("timeline-thumb")||photo.classList.contains("history-thumb");
+        photo.sizes=thumb?"(max-width: 700px) 180px, 220px":"(max-width: 700px) 100vw, 720px";
+        const stem=timelineAssetRoot+"_optimized/"+id;
+        photo.addEventListener("error",event=>{
+            if(!photo.hasAttribute("srcset"))return;
+            event.stopImmediatePropagation();
+            photo.removeAttribute("srcset");photo.removeAttribute("sizes");
+            photo.src=source;
+        },{capture:true,once:true});
+        photo.srcset=stem+"-400.webp 400w, "+stem+"-800.webp 800w"+(thumb?"":", "+source+" 1672w");
+        photo.src=stem+(thumb?"-400.webp":"-800.webp");
+    }else photo.src=source;
 }
 function replaceTimelineArtwork(svg,id,alt,extraClass){
     if(!svg)return;
     const previous=svg.previousElementSibling;
     if(previous&&previous.classList.contains("timeline-photo")){
-        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===(alt?(timelineAlt[id]||alt):""))return;
         previous.remove();
     }
     svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
@@ -272,16 +327,15 @@ function replaceTimelineArtwork(svg,id,alt,extraClass){
         if(!photo.isConnected)return;
         photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
     },{once:true});
-    svg.before(photo);photo.src=photo.dataset.timelineSource;
+    svg.before(photo);startTimelineImage(photo);
 }
+
 function showTimelineArtwork(useId,item){
     const use=document.getElementById(useId);
-    const title=item.name||item.short||item.title||item.id;
-    replaceTimelineArtwork(use&&use.closest("svg"),item.id,"AI-generated educational illustration: "+title,
+    const id=item.art&&timelineImageIds.has(item.art)?item.art:item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),id,timelineAlt[id]||item.name||item.short||item.title||id,
         useId==="type-art-use"?"timeline-photo--type":"");
 }
-
-
 function decorate(button,item,symbolId,context,index){
     const ns="http://www.w3.org/2000/svg";
     const symbol=document.getElementById(symbolId);
@@ -293,12 +347,13 @@ function decorate(button,item,symbolId,context,index){
     const use=document.createElementNS(ns,"use");
     use.setAttribute("href","#"+symbolId);thumb.append(use);
     button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
+    const id=item.art&&timelineImageIds.has(item.art)?item.art:item.id;button.dataset.timelineKey=id;
     button.prepend(thumb);
-    const photo=makeTimelineImage(item.id,"","timeline-thumb");
+    const photo=makeTimelineImage(id,"","timeline-thumb");
     if(photo){
         photo.setAttribute("aria-hidden","true");photo.loading="lazy";
         photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
-        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+        thumb.replaceWith(photo);startTimelineImage(photo);
     }
     if(context){
         const meta=document.createElement("span");meta.className="timeline-context";
@@ -310,7 +365,8 @@ function centerTimeline(host,card,behavior){
     host.scrollTo({left:Math.max(0,host.scrollLeft+target.left-frame.left-(host.clientWidth-target.width)/2),top:Math.max(0,host.scrollTop+target.top-frame.top-(host.clientHeight-target.height)/2),behavior});
 }
 function setupGallery(id,label,note,vertical){
-    const host=document.getElementById(id),toolbar=document.createElement("div");
+    const host=document.getElementById(id);if(!host||host.dataset.timelineReady)return;
+    host.dataset.timelineReady="true";const toolbar=document.createElement("div");
     toolbar.className="timeline-toolbar";
     const text=document.createElement("div"),heading=document.createElement("h2"),hint=document.createElement("p");
     heading.textContent=label;hint.textContent=note;text.append(heading,hint);toolbar.append(text);
@@ -319,7 +375,7 @@ function setupGallery(id,label,note,vertical){
         for(const direction of [-1,1]){
             const button=document.createElement("button");button.type="button";
             button.textContent=vertical?(direction<0?"↑":"↓"):(direction<0?"←":"→");
-            button.setAttribute("aria-label",direction<0?"View previous milestones":"View next milestones");button.setAttribute("aria-controls",id);
+            button.setAttribute("aria-label",direction<0?timelineLabels.previous:timelineLabels.next);button.setAttribute("aria-controls",id);
             button.addEventListener("click",()=>{
                 const distance=Math.max(100,(vertical?host.clientHeight:host.clientWidth)*.8);
                 const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
@@ -355,6 +411,26 @@ function moveBefore(target,selectors){
     const detail=document.querySelector(target);
     for(const selector of selectors){detail.parentNode.insertBefore(document.querySelector(selector),detail);}
 }
+/** Keep the actual buttons alive when only the active/visited state changes. */
+function syncTimelineCards(host,items,active,visited,visitedClass="visited",attribute="aria-current"){
+    const cards=Array.from(host.children);
+    if(cards.length!==items.length||cards.some((card,i)=>card.dataset.timelineKey!==items[i].id))return false;
+    cards.forEach((card,i)=>{
+        const id=items[i].id;card.setAttribute(attribute,String(id===active));
+        if(visited)card.classList.toggle(visitedClass,visited.has(id));
+    });
+    return true;
+}
+
+/** Stable controls for immutable filter, comparison and model lists. */
+function syncTimelinePressed(host,items,active){
+    const controls=Array.from(host.children);
+    if(controls.length!==items.length||controls.some(node=>node.tagName!=="BUTTON"))return false;
+    controls.forEach((node,i)=>node.setAttribute("aria-pressed",String((Array.isArray(items[i])?items[i][0]:items[i].id)===active)));
+    return true;
+}
+/* END SHARED TIMELINE RUNTIME */
+
 
 const inventions = [{"id":"roda","year":-3500,"when":"c. 3500 BCE","short":"Wheel and axle","phase":"origens","region":"Eurasia","label":"Mechanics","title":"Moving loads with a wheel and axle","problem":"Moving heavy loads over land required great effort with sledges and direct traction.","solution":"A rotating wheel combined with an axle can reduce resistance compared with dragging a load on a suitable surface. Early wheels also had uses in pottery.","impact":"Carts, wagons, mechanisms and transmission systems gained new ways to produce motion.","careful":"The earliest evidence comes from regions of Eurasia in the fourth millennium BCE; there is no consensus on a single inventor or date. Wheels are not equally suitable for every terrain.","source":"Museum and Galleries of Ljubljana · The Wheel: 5,200 Years","url":"https://mgml.si/en/city-museum/exhibitions/211/the-wheel-5200-years/","motif":"wheel"},{"id":"escrita","year":-3400,"when":"c. 3400 BCE","short":"Writing","phase":"origens","region":"Mesopotamia and other centres","label":"Communication","title":"Recording information beyond memory","problem":"Growing cities and trade increased the need to record quantities, responsibilities and agreements.","solution":"Systems of graphic signs developed in Mesopotamia and independently in other regions, enabling administrative records and later complex texts.","impact":"Writing transformed administration, the transmission of knowledge and the recording of laws and narratives.","careful":"The earliest systems were not modern alphabets; different peoples created independent writing traditions. The Mesopotamian date is approximate.","source":"Getty · Mesopotamia: Civilization Begins","url":"https://www.getty.edu/art/exhibitions/mesopotamia/explore.html","motif":"writing"},{"id":"papel","year":105,"when":"105 CE","short":"Paper","phase":"conhecimento","region":"China","label":"Material","title":"Refining a lightweight writing surface","problem":"Writing surfaces such as wood, silk and other materials could be expensive, heavy or impractical.","solution":"Techniques for making sheets from plant fibres existed in China before the Common Era. Written tradition records the refinement and presentation of a process associated with Cai Lun in 105 CE.","impact":"Paper facilitated administration, education, the circulation of texts and later the spread of printing technologies.","careful":"Cai Lun should not be described as the sole inventor of paper: archaeological evidence predates 105 CE.","source":"University of Oxford · Origins of Paper","url":"https://www.cabinet.ox.ac.uk/node/7013","motif":"paper"},{"id":"tipos","year":1040,"when":"c. 1040 CE","short":"Movable type","phase":"conhecimento","region":"China","label":"Reproduction","title":"Reusing characters to print texts","problem":"Carving entire wooden blocks for each page required a new, inflexible printing matrix.","solution":"Bi Sheng developed a system of movable clay type in China in the eleventh century, using individual characters that could be rearranged for new pages.","impact":"Reusable printing units opened technical possibilities for typesetting and reproducing texts.","careful":"Block printing already existed in Asia; metal movable type was also developed in Korea before Gutenberg. Adoption varied with writing systems and costs.","source":"Columbia University · Song Dynasty Printing","url":"https://afe.easia.columbia.edu/songdynasty-module/tech-printing.html","motif":"type"},{"id":"bussola","year":1100,"when":"11th–12th centuries","short":"Mariner's compass","phase":"conhecimento","region":"China","label":"Navigation","title":"Navigating with magnetism","problem":"Clouds, open seas and poor visibility limited navigation by stars, coastlines and other natural signs.","solution":"Chinese knowledge of magnetism was applied to oriented needles and, during the Song dynasty, to the mariner's compass.","impact":"The technique contributed to longer and safer maritime routes when combined with charts and observation.","careful":"Magnetism was known long before maritime use. A compass does not replace other instruments and does not indicate true north precisely without correction.","source":"Columbia University · Song Dynasty Compass","url":"https://afe.easia.columbia.edu/songdynasty-module/tech-compass.html","motif":"compass"},{"id":"imprensa","year":1450,"when":"c. 1450 CE","short":"European printing press","phase":"conhecimento","region":"Mainz, Europe","label":"Reproduction","title":"Producing books on a much larger scale","problem":"Copying books by hand or preparing extensive printing matrices limited reproduction speed and access to copies.","solution":"In fifteenth-century Europe, Gutenberg combined metal type, suitable ink, a mould and a press into a commercial printing system.","impact":"Works and debates circulated more widely, transforming publishing, scholarship and communication.","careful":"Printing and movable type already existed in Asia. The date around 1450 describes a European system innovation, not the world's first printing.","source":"Smarthistory · Printmaking in Europe","url":"https://smarthistory.org/printmaking-europe-14001800/","motif":"press"},{"id":"vapor","year":1712,"when":"1712","short":"Steam engine","phase":"industrial","region":"Great Britain","label":"Energy","title":"Converting heat into mechanical work","problem":"Removing water from deep mines required more powerful pumping than conventional methods could provide.","solution":"Thomas Newcomen installed an atmospheric steam engine to drive pumps. Later improvements, including James Watt's, increased efficiency.","impact":"Heat engines contributed to mining, industrial development and new ways of using energy.","careful":"Newcomen's engine was not a locomotive or the first human experiment with steam; it was a milestone in practical application.","source":"ASME · Newcomen Engine","url":"https://www.asme.org/about-asme/engineering-history/landmarks/70-newcomen-engine","motif":"steam"},{"id":"vacina","year":1796,"when":"1796","short":"Vaccination","phase":"industrial","region":"Europe; global precedents","label":"Health","title":"Preventing smallpox with a new method","problem":"Smallpox caused deaths and lasting harm, and earlier variolation practices involved substantial risks.","solution":"Edward Jenner conducted a historic experiment in 1796 using material associated with cowpox. This helped advance the development of vaccination.","impact":"Vaccines became essential preventive technologies and, through generations of collective effort, helped eradicate smallpox. The World Health Assembly endorsed eradication in 1980.","careful":"Variolation had been practised in Asia and Africa long before Jenner. The historical experiment involving a child and exposure to disease is not an ethical model for modern medicine.","source":"WHO · History of Smallpox Vaccination","url":"https://www.who.int/news-room/spotlight/history-of-vaccination/history-of-smallpox-vaccination","motif":"vaccine"},{"id":"telegrafo","year":1844,"when":"24 May 1844","short":"Electric telegraph","phase":"industrial","region":"United States; global networks","label":"Communication","title":"Sending electrical messages over long distances","problem":"Messages carried by messengers or ships took hours, days or weeks to cross great distances.","solution":"Electric telegraph systems encoded messages as signals transmitted through wires. In 1844 a public demonstration connected Washington and Baltimore.","impact":"Rapid news transmission changed trade, journalism, transport coordination and public services.","careful":"Numerous researchers and inventors contributed to the telegraph. Morse and Alfred Vail were not the only people involved in its development.","source":"Library of Congress · Morse Papers","url":"https://www.loc.gov/collections/samuel-morse-papers/articles-and-essays/collection-highlights/invention-of-the-telegraph/","motif":"telegraph"},{"id":"lampada","year":1879,"when":"1878–1879","short":"Incandescent light bulb","phase":"industrial","region":"Europe and United States","label":"Energy","title":"Making electric lighting more practical","problem":"Lighting relied on flames or costly electrical systems poorly suited to smaller spaces.","solution":"Inventors including Joseph Swan and Thomas Edison developed and demonstrated more practical incandescent lamps in the late 1870s.","impact":"Lighting and electricity distribution networks changed workplaces, public spaces and nightlife.","careful":"Edison did not invent all electric lighting alone. Progress also depended on generators, distribution, materials and numerous teams.","source":"US Department of Energy · History of the Light Bulb","url":"https://www.energy.gov/articles/history-light-bulb","motif":"lamp"},{"id":"aviao","year":1903,"when":"17 Dec 1903","short":"Powered aeroplane","phase":"industrial","region":"United States; global pioneers","label":"Transport","title":"Flying with propulsion and control","problem":"Keeping a heavier-than-air vehicle aloft required solving lift, propulsion and control together.","solution":"The Wright brothers achieved powered, controlled and sustained flights near Kitty Hawk in 1903, building on earlier glider experiments.","impact":"Aviation opened new possibilities for transport, observation, communication and warfare.","careful":"Many pioneers contributed, including Santos-Dumont, whose public aeroplane flights took place in 1906. Criteria for demonstration and historical recognition differ.","source":"Smithsonian NASM · Flight Before the Airplane","url":"https://airandspace.si.edu/explore/stories/flight-airplane","motif":"airplane"},{"id":"transistor","year":1947,"when":"Dec 1947","short":"Transistor","phase":"digital","region":"United States","label":"Electronics","title":"Controlling signals with semiconductors","problem":"Vacuum tubes took up space, consumed energy and made equipment miniaturisation difficult.","solution":"John Bardeen and Walter Brattain demonstrated a germanium point-contact transistor at Bell Labs; William Shockley participated in the research programme and later developments.","impact":"The transistor enabled the evolution of compact electronic circuits and subsequently microprocessors.","careful":"The 1947 device was not a modern silicon transistor. Industrial transformation required many other inventions and refinements.","source":"Computer History Museum · Silicon Engine","url":"https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/","motif":"transistor"},{"id":"web","year":1989,"when":"1989–1991","short":"World Wide Web","phase":"digital","region":"CERN, Europe; global network","label":"Information","title":"Connecting documents with hyperlinks","problem":"Sharing information across computers and research teams was fragmented and complicated.","solution":"Tim Berners-Lee proposed a network of hyperlinked documents in 1989. Browsers and servers began operating at CERN by the end of 1990 and the Web began spreading publicly in 1991.","impact":"The Web facilitated decentralised publishing and access to documents, encouraging services and new forms of communication.","careful":"The internet existed before the Web. They are distinct but related technologies. CERN released the Web software into the public domain in 1993.","source":"CERN · A Short History of the Web","url":"https://home.cern/science/computing/the-birth-of-the-web/short-history-web/","motif":"web"},{"id":"transformer","year":2017,"when":"2017","short":"Transformer architecture","phase":"digital","region":"International research","label":"Computing","title":"Attention transforms sequence processing","problem":"Language and translation models faced challenges in capturing relationships across long sequences and training efficiently.","solution":"The paper 'Attention Is All You Need' introduced the Transformer, an architecture based on attention mechanisms rather than recurrence or convolution in its sequence model, marking a shift in machine learning research.","impact":"The architecture helped underpin several families of language models and modern AI applications.","careful":"AI did not begin in 2017, and Transformer is not synonymous with all AI. Decades of research preceded it and many developments followed.","source":"Google Research · Attention Is All You Need","url":"https://research.google/pubs/attention-is-all-you-need/","motif":"transformer"}];
 const groups=[["all","All"],["origens","Origins"],["conhecimento","Knowledge"],["industrial","Machines and health"],["digital","Digital world"]];
@@ -364,7 +440,9 @@ const el=id=>document.getElementById(id);
 const state={filter:"all",active:inventions[0].id,tab:"problem",visited:new Set([inventions[0].id]),order:["web","papel","transistor","vapor"]};
 const visible=()=>inventions.filter(item=>state.filter==="all"||item.phase===state.filter);
 function drawFilters(){
- const host=el("filters");host.replaceChildren();
+ const host=el("filters");
+ if(syncTimelinePressed(host,groups,state.filter))return;
+ host.replaceChildren();
  for(const [id,title] of groups){
   const button=document.createElement("button");button.className="filter";button.type="button";button.textContent=title;
   button.setAttribute("aria-pressed",id===state.filter?"true":"false");
@@ -373,6 +451,8 @@ function drawFilters(){
 }
 function drawNavigation(){
  const host=el("timeline"),items=visible();
+ 
+ if(syncTimelineCards(host,items,state.active,state.visited,"visited"))return;
  host.replaceChildren();
  items.forEach((item,i)=>{
   const button=document.createElement("button");button.type="button";button.className="entry";button.setAttribute("aria-current",state.active===item.id?"true":"false");

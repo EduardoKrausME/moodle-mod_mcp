@@ -201,6 +201,34 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
 @media(max-width:700px){.timeline-photo--hero{display:none!important}.timeline-photo{max-width:100%}}
 
 .timeline-photo[hidden]{display:none!important}
+
+/* BEGIN SHARED TIMELINE CSS */
+/* Shared timeline image and layout rules. Inline for portable Moodle activities. */
+main .timeline-gallery .timeline-event img.timeline-thumb,
+main .timeline-gallery.timeline-space .timeline-event img.timeline-thumb,
+main .timeline-gallery.timeline-astrology .timeline-event img.timeline-thumb{
+    display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+    aspect-ratio:16/9;object-fit:contain;object-position:center;background:var(--tl-card)!important;
+}
+main .timeline-gallery.timeline-space{grid-template-rows:repeat(3,minmax(178px,auto))!important}
+.timeline-photo{max-width:100%;height:auto;object-fit:contain}
+.timeline-photo[hidden],.history-illustration[hidden]{display:none!important}
+.timeline-photo--type{width:100%;min-width:0}
+.timeline-photo--hero{width:min(100%,240px)}
+.timeline-gallery{overscroll-behavior-inline:contain}
+.timeline-gallery.timeline-astrology{overscroll-behavior-block:contain}
+.timeline-gallery .timeline-event{min-width:0;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event img{image-rendering:auto}
+.timeline-image-caution{font-size:.875rem;line-height:1.5;margin:8px 0 0;color:inherit;max-width:75ch}
+@media(max-width:700px){
+    main .timeline-gallery.timeline-space{grid-template-rows:repeat(3,minmax(165px,auto))!important}
+    .timeline-photo--hero:not([hidden]){display:block!important;max-width:220px;margin-inline:auto}
+    .timeline-toolbar{flex-wrap:wrap}
+    .timeline-toolbar>div:first-child{min-width:0}
+    .history-thumb{object-fit:contain}
+}
+@media(prefers-reduced-motion:reduce){.timeline-gallery,.timeline-gallery *{scroll-behavior:auto!important}}
+/* END SHARED TIMELINE CSS */
 </style>
 </head>
 <body>
@@ -268,29 +296,56 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
 <section class="review" aria-labelledby="review-title"><h2 id="review-title">Caderno de observação</h2><p>Três questões sobre botânica, diversidade e fitossanidade. A correção é somente formativa e não grava notas.</p><div class="questions" id="questions"></div></section>
 <p class="note">Esta é uma seleção didática, com datas aproximadas onde indicado. Imagens didáticas geradas por IA e desenhos SVG incorporados como alternativa e apoio, nenhuma biblioteca externa, nenhuma coleta de dados de alunos e nenhum registro de nota no Moodle. Ao reiniciar, respostas e progresso são apagados da memória desta página.</p>
 <p class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></p>
+<aside class="timeline-image-caution" aria-label="Limites das imagens"><p><strong>Sobre as imagens: </strong>O mapa artístico não documenta itinerários, e as imagens de doenças e fiscalização não são registros de surtos nem diagnóstico fitossanitário. Use as fontes e o mapa conceitual interativo.</p></aside>
 </main>
 <script>
 "use strict";
 
 // Images are stored beside this example. Embedded vector artwork remains an offline/error fallback.
 const timelineImageIds = new Set(["africa","atlantic","cavendish","coldship","colombia","expo","future","genebank","hybrids","india","kuk","mapa-dispersao","panama","peru","tr4","trade"]);
+const timelineAssetRoot = "images/historia-da-banana-pelo-mundo/";
+const timelineOptimized = false;
+const timelineEmbedded = null;
+const timelineLabels = {"previous":"Ver marcos anteriores","next":"Ver próximos marcos"};
+const timelineAlt = {"africa":"Representação histórica do cultivo e da circulação de bananas na África.","atlantic":"Representação das rotas atlânticas de dispersão da banana.","cavendish":"Representação do cultivo de bananeira Cavendish em uma estufa britânica.","coldship":"Representação de transporte marítimo refrigerado de bananas.","colombia":"Representação de fiscalização fitossanitária relacionada à detecção de TR4 na Colômbia.","expo":"Representação de bananas em uma exposição comercial do século XIX.","future":"Representação da diversidade de bananas e alternativas para o futuro da cultura.","genebank":"Representação de uma coleção de germoplasma de bananeiras em laboratório.","hybrids":"Representação de bananas silvestres, sementes e diversidade genética.","india":"Representação do cultivo e da circulação de bananas no sul da Ásia.","kuk":"Representação de cultivo antigo de plantas na Nova Guiné.","mapa-dispersao":"Mapa artístico das conexões históricas de dispersão da banana; não representa rotas geográficas comprovadas.","panama":"Representação do impacto da doença-do-Panamá na produção comercial.","peru":"Representação de fiscalização fitossanitária relacionada ao TR4 no Peru.","tr4":"Representação da ameaça fitossanitária do TR4 às bananeiras Cavendish.","trade":"Representação das trocas comerciais pelo oceano Índico."};
+
+/* BEGIN SHARED TIMELINE RUNTIME */
 function timelineImagePath(id){
-    return timelineImageIds.has(id) ? "images/historia-da-banana-pelo-mundo/"+id+".webp" : "";
+    if(!timelineImageIds.has(id))return "";
+    return timelineEmbedded?.[id]||timelineAssetRoot+id+".webp";
 }
 function makeTimelineImage(id,alt,className){
     const path=timelineImagePath(id);
     if(!path)return null;
     const photo=document.createElement("img");
-    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.className=className;photo.alt=alt?(timelineAlt[id]||alt):"";photo.decoding="async";
+    photo.dataset.timelineId=id;
     photo.width=1672;photo.height=941;
     photo.dataset.timelineSource=path;
     return photo;
+}
+function startTimelineImage(photo){
+    const id=photo.dataset.timelineId;
+    const source=photo.dataset.timelineSource;
+    if(timelineOptimized&&!timelineEmbedded&&timelineImageIds.has(id)){
+        const thumb=photo.classList.contains("timeline-thumb")||photo.classList.contains("history-thumb");
+        photo.sizes=thumb?"(max-width: 700px) 180px, 220px":"(max-width: 700px) 100vw, 720px";
+        const stem=timelineAssetRoot+"_optimized/"+id;
+        photo.addEventListener("error",event=>{
+            if(!photo.hasAttribute("srcset"))return;
+            event.stopImmediatePropagation();
+            photo.removeAttribute("srcset");photo.removeAttribute("sizes");
+            photo.src=source;
+        },{capture:true,once:true});
+        photo.srcset=stem+"-400.webp 400w, "+stem+"-800.webp 800w"+(thumb?"":", "+source+" 1672w");
+        photo.src=stem+(thumb?"-400.webp":"-800.webp");
+    }else photo.src=source;
 }
 function replaceTimelineArtwork(svg,id,alt,extraClass){
     if(!svg)return;
     const previous=svg.previousElementSibling;
     if(previous&&previous.classList.contains("timeline-photo")){
-        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===(alt?(timelineAlt[id]||alt):""))return;
         previous.remove();
     }
     svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
@@ -305,28 +360,15 @@ function replaceTimelineArtwork(svg,id,alt,extraClass){
         if(!photo.isConnected)return;
         photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
     },{once:true});
-    svg.before(photo);photo.src=photo.dataset.timelineSource;
+    svg.before(photo);startTimelineImage(photo);
 }
+
 function showTimelineArtwork(useId,item){
     const use=document.getElementById(useId);
-    const title=item.name||item.short||item.title||item.id;
-    replaceTimelineArtwork(use&&use.closest("svg"),item.id,"Ilustração didática gerada por IA: "+title,
+    const id=item.art&&timelineImageIds.has(item.art)?item.art:item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),id,timelineAlt[id]||item.name||item.short||item.title||id,
         useId==="type-art-use"?"timeline-photo--type":"");
 }
-
-
-
-const routeArt=document.querySelector(".route-graphic");
-const routePhoto=makeTimelineImage("mapa-dispersao","Ilustração artística das grandes conexões históricas da dispersão da banana.","timeline-photo");
-if(routeArt&&routePhoto){
-    const figure=document.createElement("figure");figure.className="timeline-map-image";figure.hidden=true;
-    const caption=document.createElement("figcaption");caption.textContent="Imagem gerada por IA, de caráter ilustrativo. Consulte o diagrama interativo para explorar as conexões históricas.";
-    figure.append(routePhoto,caption);routeArt.before(figure);
-    routePhoto.addEventListener("load",()=>{figure.hidden=false;},{once:true});
-    routePhoto.addEventListener("error",()=>figure.remove(),{once:true});
-    routePhoto.src=routePhoto.dataset.timelineSource;
-}
-
 function decorate(button,item,symbolId,context,index){
     const ns="http://www.w3.org/2000/svg";
     const symbol=document.getElementById(symbolId);
@@ -338,12 +380,13 @@ function decorate(button,item,symbolId,context,index){
     const use=document.createElementNS(ns,"use");
     use.setAttribute("href","#"+symbolId);thumb.append(use);
     button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
+    const id=item.art&&timelineImageIds.has(item.art)?item.art:item.id;button.dataset.timelineKey=id;
     button.prepend(thumb);
-    const photo=makeTimelineImage(item.id,"","timeline-thumb");
+    const photo=makeTimelineImage(id,"","timeline-thumb");
     if(photo){
         photo.setAttribute("aria-hidden","true");photo.loading="lazy";
         photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
-        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+        thumb.replaceWith(photo);startTimelineImage(photo);
     }
     if(context){
         const meta=document.createElement("span");meta.className="timeline-context";
@@ -355,7 +398,8 @@ function centerTimeline(host,card,behavior){
     host.scrollTo({left:Math.max(0,host.scrollLeft+target.left-frame.left-(host.clientWidth-target.width)/2),top:Math.max(0,host.scrollTop+target.top-frame.top-(host.clientHeight-target.height)/2),behavior});
 }
 function setupGallery(id,label,note,vertical){
-    const host=document.getElementById(id),toolbar=document.createElement("div");
+    const host=document.getElementById(id);if(!host||host.dataset.timelineReady)return;
+    host.dataset.timelineReady="true";const toolbar=document.createElement("div");
     toolbar.className="timeline-toolbar";
     const text=document.createElement("div"),heading=document.createElement("h2"),hint=document.createElement("p");
     heading.textContent=label;hint.textContent=note;text.append(heading,hint);toolbar.append(text);
@@ -364,7 +408,7 @@ function setupGallery(id,label,note,vertical){
         for(const direction of [-1,1]){
             const button=document.createElement("button");button.type="button";
             button.textContent=vertical?(direction<0?"↑":"↓"):(direction<0?"←":"→");
-            button.setAttribute("aria-label",direction<0?"Ver marcos anteriores":"Ver próximos marcos");button.setAttribute("aria-controls",id);
+            button.setAttribute("aria-label",direction<0?timelineLabels.previous:timelineLabels.next);button.setAttribute("aria-controls",id);
             button.addEventListener("click",()=>{
                 const distance=Math.max(100,(vertical?host.clientHeight:host.clientWidth)*.8);
                 const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
@@ -400,6 +444,37 @@ function moveBefore(target,selectors){
     const detail=document.querySelector(target);
     for(const selector of selectors){detail.parentNode.insertBefore(document.querySelector(selector),detail);}
 }
+/** Keep the actual buttons alive when only the active/visited state changes. */
+function syncTimelineCards(host,items,active,visited,visitedClass="visited",attribute="aria-current"){
+    const cards=Array.from(host.children);
+    if(cards.length!==items.length||cards.some((card,i)=>card.dataset.timelineKey!==items[i].id))return false;
+    cards.forEach((card,i)=>{
+        const id=items[i].id;card.setAttribute(attribute,String(id===active));
+        if(visited)card.classList.toggle(visitedClass,visited.has(id));
+    });
+    return true;
+}
+
+/** Stable controls for immutable filter, comparison and model lists. */
+function syncTimelinePressed(host,items,active){
+    const controls=Array.from(host.children);
+    if(controls.length!==items.length||controls.some(node=>node.tagName!=="BUTTON"))return false;
+    controls.forEach((node,i)=>node.setAttribute("aria-pressed",String((Array.isArray(items[i])?items[i][0]:items[i].id)===active)));
+    return true;
+}
+/* END SHARED TIMELINE RUNTIME */
+
+const routeArt=document.querySelector(".route-graphic");
+const routePhoto=makeTimelineImage("mapa-dispersao","Ilustração artística das grandes conexões históricas da dispersão da banana.","timeline-photo");
+if(routeArt&&routePhoto){
+    const figure=document.createElement("figure");figure.className="timeline-map-image";figure.hidden=true;
+    const caption=document.createElement("figcaption");caption.textContent="Imagem gerada por IA, de caráter ilustrativo. Consulte o diagrama interativo para explorar as conexões históricas.";
+    figure.append(routePhoto,caption);routeArt.before(figure);
+    routePhoto.addEventListener("load",()=>{figure.hidden=false;},{once:true});
+    routePhoto.addEventListener("error",()=>figure.remove(),{once:true});
+    startTimelineImage(routePhoto);
+}
+
 
 const events=[{"id":"kuk","year":-5000,"date":"c. 5000–4500 a.C.","title":"Pistas de cultivo na Nova Guiné","short":"Kuk: cultivo antigo","region":"Terras altas da Nova Guiné","chapter":"origens","subject":"domesticação","motif":"swamp","route":"pacifico","what":"No sítio arqueológico de Kuk, evidências de manejo agrícola indicam o cultivo de plantas, incluindo bananeiras, há cerca de sete mil anos. Agricultores de diferentes gerações transformaram o ambiente para produzir alimentos.","change":"A relação entre agricultores e plantas do gênero Musa iniciou uma longa história de seleção e propagação, sem a participação de um inventor único.","care":"Cultivo, domesticação e origem biológica da banana não são o mesmo evento. A data é aproximada e interpretações arqueológicas continuam sendo refinadas.","source":"Antiquity · Agricultura antiga na Nova Guiné","url":"https://www.cambridge.org/core/journals/antiquity/article/abs/new-evidence-and-revised-interpretations-of-early-agriculture-in-highland-new-guinea/ED9F4A5DE31A96D8273A6B41E96F1BC3"},{"id":"hybrids","year":-3000,"date":"Ao longo do 3º–2º milênios a.C.","title":"O encontro de parentes silvestres","short":"Diversidade genética","region":"Sudeste Asiático e ilhas","chapter":"origens","subject":"genética","motif":"seed","route":"pacifico","what":"Bananas cultivadas resultaram de seleção humana e de cruzamentos e recombinações entre linhagens silvestres, principalmente Musa acuminata e Musa balbisiana. Diferentes combinações genéticas deram origem a frutos e usos variados.","change":"A seleção de frutos com pouca ou nenhuma semente favoreceu o consumo e a multiplicação vegetativa de plantas apreciadas por comunidades locais.","care":"As combinações genéticas não surgiram em um ano definido. Esta posição cronológica apenas representa processos prolongados, cuja sequência exata ainda é pesquisada.","source":"CGIAR Genebanks · Diversidade genética de banana","url":"https://genebanks.cgiar.org/resources/crops/banana/"},{"id":"india","year":-500,"date":"c. século V a.C.","title":"A banana integra cultivos no sul da Ásia","short":"Cultivo no sul da Ásia","region":"Sul da Ásia","chapter":"rotas","subject":"alimentação","motif":"basket","route":"indico","what":"A banana fazia parte de tradições agrícolas e alimentares em regiões do sul da Ásia. Ao longo de muitos séculos, tipos de banana se espalharam e foram adaptados a ambientes e preparações diferentes.","change":"A fruta e as variedades de cozimento passaram a compor dietas, sistemas agrícolas e usos culturais diversos.","care":"A referência a aproximadamente 500 a.C. não é a primeira chegada comprovada a toda a Índia; variedades e regiões possuem histórias diferentes.","source":"FAO · Origens e distribuição das bananas","url":"https://www.fao.org/4/t0207e/T0207E01.htm"},{"id":"africa","year":600,"date":"1º milênio d.C. (recorte)","title":"As rotas do Índico e a África","short":"Caminhos até a África","region":"Oceano Índico e África","chapter":"rotas","subject":"migração de cultivos","motif":"sail","route":"indico","what":"Bananas e outras plantas do Sudeste Asiático circularam por redes humanas ligadas ao oceano Índico. Pesquisas arqueobotânicas e genéticas investigam como cultivares chegaram a regiões da África e a Madagascar.","change":"Em diferentes regiões africanas, bananas de cozinhar e de sobremesa tornaram-se parte importante da alimentação e de sistemas de cultivo.","care":"Não existe uma rota única nem uma data consensual para todas as introduções. A posição aqui serve como janela histórica, e há hipóteses de dispersões anteriores ou posteriores.","source":"Journal of Archaeological Research · Dispersão de cultivos asiáticos na África","url":"https://link.springer.com/article/10.1007/s10963-019-09136-x"},{"id":"atlantic","year":1500,"date":"séculos XV–XVI","title":"Bananas cruzam o Atlântico","short":"Travessias atlânticas","region":"Atlântico e Américas","chapter":"rotas","subject":"disseminação","motif":"ship","route":"atlantico","what":"A expansão das navegações, das colônias e das trocas transatlânticas levou bananeiras a regiões das Américas. Cultivos tropicais passaram a integrar paisagens e economias locais em circunstâncias coloniais.","change":"Bananas foram adaptadas às condições de várias partes das Américas, onde coexistem hoje muitas variedades e práticas alimentares.","care":"O processo esteve ligado ao colonialismo e ao trabalho coercitivo em diversos territórios. Não foi uma viagem isolada de uma única variedade.","source":"FAO · Origens e distribuição","url":"https://www.fao.org/4/t0207e/T0207E01.htm"},{"id":"cavendish","year":1835,"date":"década de 1830","title":"Uma banana ganha nome na horticultura britânica","short":"Origem da Cavendish","region":"Reino Unido / circulação colonial","chapter":"comercio","subject":"cultivar","motif":"greenhouse","route":"atlantico","what":"Bananeiras relacionadas ao grupo Cavendish foram cultivadas em coleções botânicas britânicas no século XIX, incluindo a propriedade associada ao nome Cavendish. O grupo já tinha ancestrais agrícolas asiáticos.","change":"Décadas depois, bananas desse grupo ganhariam destaque em cadeias comerciais por características agronômicas e tolerância a uma linhagem importante da doença-do-Panamá.","care":"O nome europeu não significa que a banana tenha sido domesticada na Europa, nem que Cavendish corresponda a uma única planta geneticamente idêntica em todo o mundo.","source":"UCSC · Modern History of the Banana","url":"https://humwp.ucsc.edu/cwh/bananas/Site/Modern%20History%20of%20the%20Banana.html"},{"id":"expo","year":1876,"date":"1876","title":"A banana aparece em uma grande exposição","short":"Bananas em exposição","region":"Filadélfia / Estados Unidos","chapter":"comercio","subject":"mercado","motif":"display","route":"atlantico","what":"Durante a exposição internacional de Filadélfia, bananas fizeram parte do contato de novos consumidores norte-americanos com frutas tropicais. O comércio ainda enfrentava dificuldades de transporte e conservação.","change":"A procura por frutas tropicais cresceu à medida que redes comerciais e técnicas logísticas se expandiram.","care":"Exposições ajudam a contar a história do consumo, mas não representam a primeira vez que bananas chegaram à América do Norte.","source":"Yale National Initiative · A história da banana","url":"https://teachers.yale.edu/curriculum/units/2022/2/1/3"},{"id":"trade","year":1899,"date":"1899","title":"Grandes empresas controlam cadeias de exportação","short":"Comércio em larga escala","region":"Caribe e América Central","chapter":"comercio","subject":"economia","motif":"crates","route":"atlantico","what":"No fim do século XIX, a indústria de exportação se concentrou em empresas com controle sobre terras, transporte e distribuição. A United Fruit Company surgiu em 1899, em um contexto de forte poder empresarial.","change":"Bananas se tornaram uma mercadoria internacional de grande escala, mas a expansão esteve ligada a assimetrias de poder, conflitos trabalhistas e impactos socioambientais.","care":"O aumento do comércio não significou benefícios igualmente distribuídos para trabalhadores, populações locais e governos.","source":"FAO · The World Banana Economy","url":"https://www.fao.org/4/y5102e/y5102e09.htm"},{"id":"coldship","year":1910,"date":"início do século XX","title":"Vapor e refrigeração ampliam as viagens","short":"Navios refrigerados","region":"Rotas marítimas globais","chapter":"comercio","subject":"logística","motif":"cold","route":"atlantico","what":"Navios a vapor, logística organizada e transporte refrigerado permitiram levar grandes volumes de bananas por distâncias maiores com menor perda de qualidade.","change":"O abastecimento de mercados distantes ficou mais regular, transformando a fruta em produto frequente nos centros urbanos importadores.","care":"A refrigeração não surgiu em um único ano nem foi adotada ao mesmo tempo em todas as frotas.","source":"FAO · Banana trade and transportation","url":"https://www.fao.org/4/y5102e/y5102e09.htm"},{"id":"panama","year":1950,"date":"meados do século XX","title":"Doença-do-Panamá muda as plantações","short":"Crise da Gros Michel","region":"América Central e Caribe","chapter":"saude","subject":"fitossanidade","motif":"fungus","route":"atlantico","what":"A murcha de Fusarium, conhecida como doença-do-Panamá, devastou muitas plantações de Gros Michel (AAA). O setor exportador ampliou o uso de bananas Cavendish, resistentes à chamada raça 1 do fungo.","change":"A mudança de cultivar mostrou como monocultivos geneticamente semelhantes podem ser vulneráveis a doenças.","care":"A Gros Michel não desapareceu do planeta; o que mudou foi seu papel dominante no mercado de exportação. Resistência à raça 1 não significa resistência a todas as variantes.","source":"FAO · Manual sobre murcha de Fusarium","url":"https://www.fao.org/fileadmin/templates/banana/documents/Docs_Resources_2015/13ManualFusarium.pdf"},{"id":"genebank","year":1985,"date":"décadas finais do século XX","title":"Bancos de germoplasma ajudam a preservar Musa","short":"Conservação de variedades","region":"Redes internacionais","chapter":"futuro","subject":"biodiversidade","motif":"lab","route":"pacifico","what":"Coleções de germoplasma e técnicas de cultivo in vitro foram ampliadas para conservar variedades, espécies silvestres e material genético de bananeiras, apoiando estudos e melhoramento.","change":"A conservação ex situ protege recursos genéticos úteis para alimentos, pesquisa e resposta a doenças.","care":"O marco temporal é ilustrativo do fortalecimento de redes e técnicas, não da criação de um único banco em 1985. Conservação em fazendas e territórios também importa.","source":"CGIAR Genebanks · Banana","url":"https://genebanks.cgiar.org/resources/crops/banana/"},{"id":"tr4","year":1990,"date":"desde a década de 1990","title":"Uma nova ameaça atinge a Cavendish","short":"Fusarium TR4","region":"Ásia e expansão posterior","chapter":"saude","subject":"fitossanidade","motif":"spores","route":"pacifico","what":"A variante Tropical Race 4 (TR4) do fungo causador da murcha de Fusarium se espalhou a partir de focos na Ásia, afetando cultivares do grupo Cavendish e outras bananas.","change":"O risco impulsiona vigilância, quarentena, diversificação agrícola e pesquisas sobre cultivares e resistência.","care":"TR4 é um patógeno do solo e não equivale a um risco de contaminação alimentar para quem consome bananas. Seu controle exige medidas fitossanitárias.","source":"FAO · Fusarium Wilt and TR4","url":"https://www.fao.org/fileadmin/templates/banana/documents/Docs_Resources_2015/13ManualFusarium.pdf"},{"id":"colombia","year":2019,"date":"2019","title":"TR4 é confirmado na América Latina","short":"Alerta na Colômbia","region":"Colômbia","chapter":"saude","subject":"vigilância","motif":"shield","route":"atlantico","what":"Autoridades confirmaram em 2019 a presença de TR4 na Colômbia, um marco para o monitoramento sanitário das plantações de banana na América Latina.","change":"A identificação reforçou medidas de prevenção e cooperação regional para diminuir a dispersão de solo e materiais vegetais contaminados.","care":"Uma detecção em uma região não significa que todas as plantações do continente estejam infectadas.","source":"ProMusa · Tropical race 4","url":"https://www.promusa.org/Tropical%20race%204%20-%20TR4"},{"id":"peru","year":2021,"date":"2021","title":"O alerta fitossanitário alcança o Peru","short":"TR4 no Peru","region":"Peru","chapter":"saude","subject":"vigilância","motif":"field","route":"atlantico","what":"A FAO publicou um alerta após a confirmação da presença de TR4 em plantações no Peru, destacando a necessidade de fortalecer a cooperação e os sistemas de vigilância.","change":"A cadeia de produção depende tanto de medidas preventivas como de pesquisas agronômicas e organização dos produtores.","care":"Respostas devem ser guiadas por órgãos oficiais e medidas locais; a doença é problema agronômico, não motivo para evitar o consumo da fruta.","source":"FAO · Alerta fitossanitário TR4 no Peru","url":"https://www.fao.org/world-banana-forum/news/detail-events/en/c/1400204/"},{"id":"future","year":2025,"date":"década de 2020","title":"Diversidade genética para um futuro resiliente","short":"Cultivares e pesquisa","region":"Cooperação mundial","chapter":"futuro","subject":"biodiversidade","motif":"diversity","route":"pacifico","what":"Equipes de pesquisa investigam variedades tradicionais, parentes silvestres, novos sistemas de cultivo e técnicas genéticas para reduzir vulnerabilidades e ampliar opções alimentares.","change":"Uma produção mais resiliente depende de biodiversidade, manejo do solo, medidas contra patógenos e condições justas de trabalho e comércio.","care":"Não existe uma solução universal ou uma banana única 'imune a tudo'. Tecnologias, políticas e práticas precisam ser avaliadas conforme cada região.","source":"CGIAR · Recursos genéticos de banana","url":"https://genebanks.cgiar.org/resources/crops/banana/"}];
 const chapters=[
@@ -429,7 +504,9 @@ const byId=id=>document.getElementById(id);
 const state={filter:"all",active:events[0].id,seen:new Set([events[0].id]),route:null,cultivar:null,answers:new Map()};
 const visible=()=>events.filter(e=>state.filter==="all"||e.chapter===state.filter);
 function drawFilters(){
- const host=byId("chapters");host.replaceChildren();
+ const host=byId("chapters");
+ if(syncTimelinePressed(host,chapters,state.filter))return;
+ host.replaceChildren();
  for(const chapter of chapters){
   const button=document.createElement("button");button.className="chapter";button.type="button";button.textContent=chapter.label;
   button.setAttribute("aria-pressed",String(chapter.id===state.filter));
@@ -438,7 +515,9 @@ function drawFilters(){
  }
 }
 function drawStops(){
- const host=byId("journey"),list=visible();host.replaceChildren();
+ const host=byId("journey"),list=visible();
+ if(syncTimelineCards(host,list,state.active,state.visited,"seen"))return;
+ host.replaceChildren();
  list.forEach((event,index)=>{
   const button=document.createElement("button");button.type="button";button.className="stop";
   button.classList.toggle("seen",state.seen.has(event.id));
@@ -504,7 +583,9 @@ function filterTo(id){
 byId("previous").addEventListener("click",()=>{const list=visible(),i=list.findIndex(e=>e.id===state.active);if(i>0)select(list[i-1].id);});
 byId("next").addEventListener("click",()=>{const list=visible(),i=list.findIndex(e=>e.id===state.active);if(i>=0&&i<list.length-1)select(list[i+1].id);});
 function drawRoutes(){
- const host=byId("route-buttons");host.replaceChildren();
+ const host=byId("route-buttons");
+ if(syncTimelinePressed(host,routes,state.route))return;
+ host.replaceChildren();
  routes.forEach(route=>{
   const button=document.createElement("button");button.type="button";button.className="route-button";button.textContent=route.label;
   button.setAttribute("aria-pressed",String(state.route===route.id));
@@ -523,7 +604,9 @@ function showRoute(id){
  }
 }
 function drawCultivars(){
- const host=byId("cultivar-buttons");host.replaceChildren();
+ const host=byId("cultivar-buttons");
+ if(syncTimelinePressed(host,cultivars,state.cultivar))return;
+ host.replaceChildren();
  cultivars.forEach((item,index)=>{
   const button=document.createElement("button");button.type="button";button.className="cultivar";
   button.setAttribute("aria-pressed",String(state.cultivar===item.id));
