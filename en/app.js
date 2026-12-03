@@ -142,7 +142,45 @@ async function selectCategory(c){if(!c)return;closePreview(false);active=c;rende
  try{if(!cache.has(c.id)){const data=await readJSON(c.manifest);if(!data||!Array.isArray(data.examples))throw Error("Invalid manifest");cache.set(c.id,data);}if(version!==request)return;entries=cache.get(c.id).examples.filter(i=>i&&typeof i.title==="string"&&pathSafe(i.path)&&(c.id==="games"?/^game-[a-z0-9-]+\/[a-z0-9-]+\.html$/.test(i.path):i.path.startsWith(c.id+"/")));nodes.subtype.replaceChildren(new Option("All games",""));if(c.id==="games"){const types=[...new Set(entries.map(i=>i.subtype).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"en"));for(const s of types)nodes.subtype.add(new Option(s,s));}entriesCategory=c.id;currentPage=pageFromURL();render();syncPreviewFromURL();}catch(error){if(version!==request)return;entries=[];nodes.count.textContent="Unavailable";showState("Unable to load this category. Check the JSON manifest or try reloading the page.");console.error(error);}
 }
 let selectedPrompt="";
+const fullscreenTarget=nodes.dialog.querySelector(".dialog-inner");
+const fullscreenButton=$("fullscreen-preview");
+let fullscreenRequest=0;
+function previewIsFullscreen(){
+ return document.fullscreenElement===fullscreenTarget||nodes.dialog.classList.contains("is-expanded");
+}
+function syncFullscreenButton(){
+ const expanded=previewIsFullscreen();
+ fullscreenButton.setAttribute("aria-pressed",String(expanded));
+ $("fullscreen-label").textContent=expanded?"Exit fullscreen":"Fullscreen";
+ fullscreenButton.querySelector("path").setAttribute("d",expanded?"M3 8h5V3m13 5h-5V3M8 21v-5H3m13 5v-5h5":"M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5");
+}
+function exitPreviewFullscreen(){
+ ++fullscreenRequest;
+ nodes.dialog.classList.remove("is-expanded");
+ if(document.fullscreenElement===fullscreenTarget&&typeof document.exitFullscreen==="function"){
+  try{Promise.resolve(document.exitFullscreen()).catch(()=>syncFullscreenButton());}catch(_){}
+ }
+ syncFullscreenButton();
+}
+async function togglePreviewFullscreen(){
+ if(previewIsFullscreen()){exitPreviewFullscreen();return;}
+ if(!nodes.dialog.open||nodes.preview.hidden)return;
+ const request=++fullscreenRequest;
+ if(typeof fullscreenTarget.requestFullscreen==="function"&&document.fullscreenEnabled!==false){
+  try{
+   await fullscreenTarget.requestFullscreen();
+   if(request!==fullscreenRequest||!nodes.dialog.open||nodes.preview.hidden){exitPreviewFullscreen();return;}
+   if(document.fullscreenElement===fullscreenTarget){syncFullscreenButton();return;}
+  }catch(_){/* Fullscreen unavailable or denied: expand within the viewport. */}
+ }
+ if(request!==fullscreenRequest||!nodes.dialog.open||nodes.preview.hidden)return;
+ nodes.dialog.classList.add("is-expanded");
+ syncFullscreenButton();
+}
+
 function showDialogView(mode){
+ if(mode!=="preview")exitPreviewFullscreen();
+ fullscreenButton.hidden=mode!=="preview";
  nodes.preview.hidden=mode!=="preview";
  nodes.codeView.hidden=mode!=="html";
  $("prompt-view").hidden=mode!=="prompt";
@@ -171,6 +209,7 @@ async function activateDialogTab(mode){
  }
 }
 function closePreview(updateURL=true){
+ exitPreviewFullscreen();
  const closingPath=openedPreviewPath;
  openedPreviewPath=null;
  if(nodes.dialog.open){
@@ -273,6 +312,12 @@ $("copy-code").addEventListener("click",async()=>{
  catch(_){nodes.copyMessage.textContent="Unable to copy. Use View HTML and select the source code.";}
 });
 $("close-dialog").addEventListener("click",()=>closePreview());
+fullscreenButton.addEventListener("click",togglePreviewFullscreen);
+document.addEventListener("fullscreenchange",syncFullscreenButton);
+nodes.dialog.addEventListener("cancel",event=>{
+ if(previewIsFullscreen()){event.preventDefault();exitPreviewFullscreen();fullscreenButton.focus();}
+});
+syncFullscreenButton();
 nodes.dialog.addEventListener("close",()=>{if(!nodes.dialog.open)closePreview();});
 nodes.dialog.addEventListener("click",e=>{if(e.target===nodes.dialog)closePreview();});
 function resetPagination(){currentPage=1;writePageURL(1);render();}
