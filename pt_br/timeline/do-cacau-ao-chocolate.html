@@ -196,6 +196,19 @@ html,body{background:#f7eee1}
 
 main .timeline-process .timeline-event:not(:last-child)::after{bottom:calc(50% - 10px)!important;left:calc(100% + 8px)!important}
 @media(max-width:700px){main .timeline-process .timeline-event:not(:last-child)::after{left:calc(100% + 6px)!important}}
+
+/* Timeline illustration assets: responsive images with embedded SVG fallbacks. */
+img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
+.timeline-photo{display:block;position:relative;z-index:1;width:min(100%,720px);height:auto;aspect-ratio:16/9;object-fit:contain;max-width:100%;border-radius:8px}
+.timeline-photo--hero{width:100%;max-width:240px;align-self:center;justify-self:center}
+.timeline-photo--type{width:100%;max-width:100%;min-width:0}
+.timeline-artwork-replaced{position:absolute!important;width:0!important;height:0!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important}
+.timeline-map-image{margin:12px 0;min-width:0}
+.timeline-map-image[hidden]{display:none!important}
+.timeline-map-image figcaption{font-size:.8125rem;line-height:1.4;margin-top:6px}
+@media(max-width:700px){.timeline-photo--hero{display:none!important}.timeline-photo{max-width:100%}}
+
+.timeline-photo[hidden]{display:none!important}
 </style>
 </head><body>
 <main class="page">
@@ -242,7 +255,7 @@ main .timeline-process .timeline-event:not(:last-child)::after{bottom:calc(50% -
  </aside>
  <article class="story-card" aria-labelledby="history-title">
  <div class="story-intro"><div class="folio"><span id="folio">DOCUMENTO 01 / 14</span><strong id="place">Alta Amazônia</strong></div><h2 id="history-title">A semente já tinha história</h2><p class="story-date" id="history-date">c. 3300 a.C.</p></div>
- <div class="illustration"><span class="illus-label">DESENHO DE CAMPO</span><svg viewBox="0 0 400 260" role="img" aria-labelledby="history-art-title history-art-desc"><title id="history-art-title">Desenho da etapa histórica</title><desc id="history-art-desc">Ilustração esquemática original.</desc><use id="history-use" href="#cacao-origin"></use></svg><span class="illus-label">VETOR ORIGINAL · NÃO É FOTOGRAFIA</span></div>
+ <div class="illustration"><span class="illus-label">DESENHO DE CAMPO</span><svg viewBox="0 0 400 260" role="img" aria-labelledby="history-art-title history-art-desc"><title id="history-art-title">Desenho da etapa histórica</title><desc id="history-art-desc">Ilustração esquemática original.</desc><use id="history-use" href="#cacao-origin"></use></svg><span class="illus-label">ILUSTRAÇÃO DIDÁTICA · NÃO É REGISTRO REAL</span></div>
  <div class="story-details"><p id="history-description"></p><div class="fact-grid"><div class="fact"><b>Por que importa</b><p id="history-impact"></p></div><div class="fact risk"><b>Precisão histórica</b><p id="history-caveat"></p></div></div>
  <p class="source">Referência para aprofundar: <a id="history-source" href="https://www.nature.com/articles/s41559-018-0697-x" target="_blank" rel="noopener noreferrer">Fonte histórica</a></p>
  <div class="story-actions"><button type="button" id="history-prev">← Anterior</button><button type="button" id="history-next">Próximo marco →</button></div>
@@ -260,11 +273,57 @@ main .timeline-process .timeline-event:not(:last-child)::after{bottom:calc(50% -
  </div>
 </section>
 <section class="quiz" aria-labelledby="quiz-title"><h2 id="quiz-title">Caderno de degustação científica</h2><p>Responda às três questões e receba explicações. A avaliação é formativa; não produz nota nem grava dados no Moodle.</p><div class="question-grid" id="questions"></div><button type="button" id="reset-questions" class="reset">Recomeçar perguntas</button></section>
-<p class="disclaimer">Esta experiência apresenta recortes históricos e etapas industriais de forma esquemática. Datas antigas são aproximadas e receitas, tempos e temperaturas reais dependem de protocolos técnicos e controle sanitário. As ilustrações são SVG originais, não representações exatas de equipamentos. Progresso e respostas permanecem apenas em memória, sem persistência.</p>
+<p class="disclaimer">Esta experiência apresenta recortes históricos e etapas industriais de forma esquemática. Datas antigas são aproximadas e receitas, tempos e temperaturas reais dependem de protocolos técnicos e controle sanitário. As ilustrações são geradas por IA, com desenhos SVG como alternativa, e não são representações exatas de equipamentos. Progresso e respostas permanecem apenas em memória, sem persistência.</p>
 <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
 </main>
 <script>
 "use strict";
+
+// Images are stored beside this example. Embedded vector artwork remains an offline/error fallback.
+const timelineImageIds = new Set(["abertura","africa","barra","casas","colheita","concha","desafios","descasque","equador","europa","fermentacao","formulacao","leite","maia","meso","mexica","moagem","nome","origem","prensa","secagem","temperagem","torra"]);
+function timelineImagePath(id){
+    return timelineImageIds.has(id) ? "images/do-cacau-ao-chocolate/"+id+".webp" : "";
+}
+function makeTimelineImage(id,alt,className){
+    const path=timelineImagePath(id);
+    if(!path)return null;
+    const photo=document.createElement("img");
+    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.width=1672;photo.height=941;
+    photo.dataset.timelineSource=path;
+    return photo;
+}
+function replaceTimelineArtwork(svg,id,alt,extraClass){
+    if(!svg)return;
+    const previous=svg.previousElementSibling;
+    if(previous&&previous.classList.contains("timeline-photo")){
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        previous.remove();
+    }
+    svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    const photo=makeTimelineImage(id,alt,"timeline-photo"+(extraClass?" "+extraClass:""));
+    if(!photo)return;
+    photo.hidden=true;
+    photo.addEventListener("load",()=>{
+        if(!photo.isConnected)return;
+        photo.hidden=false;svg.classList.add("timeline-artwork-replaced");svg.setAttribute("aria-hidden","true");
+    },{once:true});
+    photo.addEventListener("error",()=>{
+        if(!photo.isConnected)return;
+        photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    },{once:true});
+    svg.before(photo);photo.src=photo.dataset.timelineSource;
+}
+function showTimelineArtwork(useId,item){
+    const use=document.getElementById(useId);
+    const title=item.name||item.short||item.title||item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),item.id,"Ilustração didática gerada por IA: "+title,
+        useId==="type-art-use"?"timeline-photo--type":"");
+}
+
+
+
+replaceTimelineArtwork(document.querySelector(".hero > svg"),"colheita","", "timeline-photo--hero");
 
 function decorate(button,item,symbolId,context,index){
     const ns="http://www.w3.org/2000/svg";
@@ -278,6 +337,12 @@ function decorate(button,item,symbolId,context,index){
     use.setAttribute("href","#"+symbolId);thumb.append(use);
     button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
     button.prepend(thumb);
+    const photo=makeTimelineImage(item.id,"","timeline-thumb");
+    if(photo){
+        photo.setAttribute("aria-hidden","true");photo.loading="lazy";
+        photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
+        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+    }
     if(context){
         const meta=document.createElement("span");meta.className="timeline-context";
         meta.textContent=context;button.append(meta);
@@ -401,6 +466,7 @@ function chooseRecord(id){
  for(const [key,value] of Object.entries(values))get(key).textContent=value;
  get("history-source").href=r.sourceUrl;
  get("history-use").setAttribute("href","#cacao-"+r.motif);
+ showTimelineArtwork("history-use",r);
  get("history-prev").disabled=index===0;
  get("history-next").disabled=index===list.length-1;
  get("history-progress").setAttribute("aria-valuenow",String(state.visited.size));
@@ -453,6 +519,7 @@ function choosePhase(i){
  "process-art-desc":"Desenho vetorial esquemático da etapa "+p.name+", sem escala."};
  for(const [key,value] of Object.entries(fields))get(key).textContent=value;
  get("process-use").setAttribute("href","#cacao-"+p.motif);
+ showTimelineArtwork("process-use",p);
  get("process-prev").disabled=i===0;
  get("process-next").disabled=i===phases.length-1;
  renderPhaseList();

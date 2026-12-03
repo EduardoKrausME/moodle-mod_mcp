@@ -190,6 +190,19 @@ html,body{background:#17172a}
 .plate svg{color:#f2d5a2!important;filter:none!important}
 .plate{background:radial-gradient(ellipse at 70% 23%,#51435d,transparent 70%),linear-gradient(145deg,#302a47,#4b3d5a)!important}
 .plate-label{color:#f2d5a2!important}main .timeline-astrology{grid-auto-rows:minmax(124px,auto)!important;max-height:460px!important;gap:12px 34px!important;padding:10px 12px!important}main .timeline-astrology .timeline-event{grid-template-columns:105px minmax(0,1fr)!important;min-height:124px!important;column-gap:12px!important}main .timeline-astrology .timeline-event .timeline-thumb{height:100px!important}main .timeline-astrology .timeline-event::after{top:50%!important;bottom:auto!important;left:auto!important;right:-24px!important;transform:translateY(-50%)!important}main .timeline-astrology .timeline-event:nth-child(even)::after{left:-24px!important;right:auto!important}@media(max-width:700px){main .timeline-astrology{grid-template-columns:1fr!important;padding-left:22px!important;background:linear-gradient(90deg,#a196b0 6px,transparent 6px)!important}main .timeline-astrology .timeline-event{grid-template-columns:82px minmax(0,1fr)!important}main .timeline-astrology .timeline-event .timeline-thumb{height:82px!important}main .timeline-astrology .timeline-event::after,main .timeline-astrology .timeline-event:nth-child(even)::after{left:-21px!important;right:auto!important}}
+
+/* Timeline illustration assets: responsive images with embedded SVG fallbacks. */
+img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
+.timeline-photo{display:block;position:relative;z-index:1;width:min(100%,720px);height:auto;aspect-ratio:16/9;object-fit:contain;max-width:100%;border-radius:8px}
+.timeline-photo--hero{width:100%;max-width:240px;align-self:center;justify-self:center}
+.timeline-photo--type{width:100%;max-width:100%;min-width:0}
+.timeline-artwork-replaced{position:absolute!important;width:0!important;height:0!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important}
+.timeline-map-image{margin:12px 0;min-width:0}
+.timeline-map-image[hidden]{display:none!important}
+.timeline-map-image figcaption{font-size:.8125rem;line-height:1.4;margin-top:6px}
+@media(max-width:700px){.timeline-photo--hero{display:none!important}.timeline-photo{max-width:100%}}
+
+.timeline-photo[hidden]{display:none!important}
 </style></head>
 <body>
 <a class="skip" href="#archive">Pular para a ficha histórica</a>
@@ -205,7 +218,7 @@ html,body{background:#17172a}
 </aside>
 <article id="archive" class="archive" aria-labelledby="archive-title" tabindex="-1">
 <div class="archive-head"><div class="archive-top"><span id="archive-index">CÓDICE 01 / 16</span><span class="geo" id="archive-place">Mesopotâmia</span></div><h2 id="archive-title">Observação e adivinhação</h2><p id="archive-date" class="archive-date">c. 2º milênio a.C.</p></div>
-<div class="plate"><span class="plate-label">GRAVURA ORIGINAL</span><svg viewBox="0 0 440 300" role="img" aria-labelledby="art-title art-desc"><title id="art-title">Ilustração histórica</title><desc id="art-desc">Ilustração esquemática, não reprodução de fonte arqueológica real.</desc><defs>
+<div class="plate"><span class="plate-label">ILUSTRAÇÃO HISTÓRICA</span><svg viewBox="0 0 440 300" role="img" aria-labelledby="art-title art-desc"><title id="art-title">Ilustração histórica</title><desc id="art-desc">Ilustração esquemática, não reprodução de fonte arqueológica real.</desc><defs>
 <symbol id="astro-tablet" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><rect x="110" y="27" width="222" height="238" rx="25" fill="#c39354" fill-opacity=".24"/><path d="M149 90l24-24 20 22m31-22 23 25m34-19 26 22M150 132l34-12 16 18m36-20 20 27m32-30 16 20M149 185l18-22 27 24m30-16 26 22m25-26 25 18M159 220l34-11m49 0 34 11"/></g></symbol>
 <symbol id="astro-crescent" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M259 37q-75 35-68 110 10 74 94 96-84 31-149-40-57-72-10-138Q175 6 259 37z" fill="#a28aba" fill-opacity=".24"/><path d="M291 48l10 24 25 7-25 10-10 25-9-25-25-10 25-7zM338 162l8 22 21 8-21 9-8 22-8-22-21-9 21-8z"/><circle cx="137" cy="67" r="5" fill="#83afb1" fill-opacity=".24"/><circle cx="104" cy="241" r="5" fill="#c39354" fill-opacity=".24"/></g></symbol>
 <symbol id="astro-zodiac" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="4"><circle cx="220" cy="150" r="117"/><circle cx="220" cy="150" r="88"/><circle cx="220" cy="150" r="39"/><path d="M220 33v78m0 78v78M103 150h78m78 0h78M137 67l55 55m56 56 55 55M303 67l-55 55m-56 56-55 55M161 49l40 68m38 66 40 68M279 49l-40 68m-38 66-40 68"/><path d="M220 132l7 13 15 2-11 10 2 15-13-8-13 8 2-15-11-10 15-2z" fill="#83afb1" fill-opacity=".24"/></g></symbol>
@@ -245,11 +258,54 @@ html,body{background:#17172a}
 <div class="claims" id="claims"></div>
 <button class="reset" type="button" id="reset-claims">Reiniciar classificações</button>
 </section>
-<p class="note">Material didático com datas aproximadas e fontes para leitura adicional. Uma previsão astrológica não se torna científica por usar cálculos astronômicos; o valor histórico de uma crença não confirma sua eficácia causal. Nenhum dado pessoal, mapa natal real, classificação ou progresso é armazenado no Moodle. Imagens SVG são originais, sem recursos remotos.</p>
+<p class="note">Material didático com datas aproximadas e fontes para leitura adicional. Uma previsão astrológica não se torna científica por usar cálculos astronômicos; o valor histórico de uma crença não confirma sua eficácia causal. Nenhum dado pessoal, mapa natal real, classificação ou progresso é armazenado no Moodle. As imagens didáticas são geradas por IA; os diagramas e desenhos SVG incorporados permanecem como apoio e alternativa.</p>
 <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
 </main>
 <script>
 "use strict";
+
+// Images are stored beside this example. Embedded vector artwork remains an offline/error fallback.
+const timelineImageIds = new Set(["abumashar","baghdad","critical","digital","hellenistic","india-transfer","natal","newspapers","omen","omen-corpus","ptolemy","renaissance","separation","toledo","varahamihira","zodiac"]);
+function timelineImagePath(id){
+    return timelineImageIds.has(id) ? "images/historia-da-astrologia/"+id+".webp" : "";
+}
+function makeTimelineImage(id,alt,className){
+    const path=timelineImagePath(id);
+    if(!path)return null;
+    const photo=document.createElement("img");
+    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.width=1672;photo.height=941;
+    photo.dataset.timelineSource=path;
+    return photo;
+}
+function replaceTimelineArtwork(svg,id,alt,extraClass){
+    if(!svg)return;
+    const previous=svg.previousElementSibling;
+    if(previous&&previous.classList.contains("timeline-photo")){
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        previous.remove();
+    }
+    svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    const photo=makeTimelineImage(id,alt,"timeline-photo"+(extraClass?" "+extraClass:""));
+    if(!photo)return;
+    photo.hidden=true;
+    photo.addEventListener("load",()=>{
+        if(!photo.isConnected)return;
+        photo.hidden=false;svg.classList.add("timeline-artwork-replaced");svg.setAttribute("aria-hidden","true");
+    },{once:true});
+    photo.addEventListener("error",()=>{
+        if(!photo.isConnected)return;
+        photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    },{once:true});
+    svg.before(photo);photo.src=photo.dataset.timelineSource;
+}
+function showTimelineArtwork(useId,item){
+    const use=document.getElementById(useId);
+    const title=item.name||item.short||item.title||item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),item.id,"Ilustração didática gerada por IA: "+title,
+        useId==="type-art-use"?"timeline-photo--type":"");
+}
+
 
 function decorate(button,item,symbolId,context,index){
     const ns="http://www.w3.org/2000/svg";
@@ -263,6 +319,12 @@ function decorate(button,item,symbolId,context,index){
     use.setAttribute("href","#"+symbolId);thumb.append(use);
     button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
     button.prepend(thumb);
+    const photo=makeTimelineImage(item.id,"","timeline-thumb");
+    if(photo){
+        photo.setAttribute("aria-hidden","true");photo.loading="lazy";
+        photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
+        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+    }
     if(context){
         const meta=document.createElement("span");meta.className="timeline-context";
         meta.textContent=context;button.append(meta);
@@ -373,6 +435,7 @@ function choose(id){
  };
  for(const [key,value] of Object.entries(values))byId(key).textContent=value;
  byId("archive-source").href=item.url;byId("art-use").setAttribute("href","#astro-"+item.motif);
+ showTimelineArtwork("art-use",item);
  byId("prev").disabled=index===0;byId("next").disabled=index===list.length-1;
  byId("visited-meter").setAttribute("aria-valuenow",String(state.visited.size));
  byId("visited-fill").style.width=state.visited.size/milestones.length*100+"%";

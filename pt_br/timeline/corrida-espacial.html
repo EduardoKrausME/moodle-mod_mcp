@@ -176,6 +176,19 @@ body{color:#edf7ff!important}.shell header .seal{background:#1f3e5d!important;co
 
 main .quiz .option[aria-pressed="true"]{background:#d0ecdf!important;color:#17372d!important;border-color:#509a79!important;box-shadow:inset 0 0 0 2px #509a79!important}
 main .quiz .option:focus-visible{outline-color:#a4ecff!important}
+
+/* Timeline illustration assets: responsive images with embedded SVG fallbacks. */
+img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
+.timeline-photo{display:block;position:relative;z-index:1;width:min(100%,720px);height:auto;aspect-ratio:16/9;object-fit:contain;max-width:100%;border-radius:8px}
+.timeline-photo--hero{width:100%;max-width:240px;align-self:center;justify-self:center}
+.timeline-photo--type{width:100%;max-width:100%;min-width:0}
+.timeline-artwork-replaced{position:absolute!important;width:0!important;height:0!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important}
+.timeline-map-image{margin:12px 0;min-width:0}
+.timeline-map-image[hidden]{display:none!important}
+.timeline-map-image figcaption{font-size:.8125rem;line-height:1.4;margin-top:6px}
+@media(max-width:700px){.timeline-photo--hero{display:none!important}.timeline-photo{max-width:100%}}
+
+.timeline-photo[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -201,7 +214,7 @@ main .quiz .option:focus-visible{outline-color:#a4ecff!important}
 <symbol id="ship-webb" viewBox="0 0 380 270"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="m190 39 34 19v39l-34 20-34-20V58zm-34 19-34-19-34 19v39l34 20 34-20m68-39 34-19 34 19v39l-34 20-34-20m-102 20v39l34 20 34-20v-39m0 0v39l34 20 34-20v-39m-102 59v39l34 20 34-20v-39M84 224q105 37 212 0l-23 26H107z"/></g></symbol>
 <symbol id="ship-artemis" viewBox="0 0 380 270"><g fill="none" stroke="currentColor" stroke-width="5"><path d="m190 22 36 53 18 103H136l18-103zM151 178h78l16 44H135zM157 117h65m-31 105v34m-47-34-20 32m111-32 20 32M111 155H81l-22 53h44m166-53h30l22 53h-44"/><circle cx="190" cy="100" r="13" fill="#54b6e0" fill-opacity=".24"/></g></symbol>
 <symbol id="ship-chandrayaan" viewBox="0 0 380 270"><g fill="none" stroke="currentColor" stroke-width="5"><path d="M135 110h110v81H135zM156 110V79h69v31M143 191l-28 41m130-41 28 41M97 232h51m93 0h51M135 132H43v48h92m110-48h92v48h-92M86 132v48m208-48v48m-104-101V44"/><circle cx="190" cy="159" r="17" fill="#d7a65a" fill-opacity=".24"/><path d="M62 251q121-34 256 0"/></g></symbol></defs><use id="craft-use" href="#ship-sputnik"></use></svg></div>
-   <div class="artnotes"><strong id="counter">01 / 14</strong><span id="origin">URSS</span><p>Ilustrações SVG originais e simbólicas; não representam projetos técnicos em escala.</p></div>
+   <div class="artnotes"><strong id="counter">01 / 14</strong><span id="origin">URSS</span><p>Ilustrações didáticas geradas por IA ou desenhos esquemáticos; não representam projetos técnicos em escala.</p></div>
   </div>
   <article class="content">
    <div class="meta"><span id="date">04 out 1957</span><strong id="year">1957</strong><span id="number">MISSÃO 01</span></div>
@@ -223,6 +236,49 @@ main .quiz .option:focus-visible{outline-color:#a4ecff!important}
 <script>
 "use strict";
 
+// Images are stored beside this example. Embedded vector artwork remains an offline/error fallback.
+const timelineImageIds = new Set(["apollo","artemis","chandrayaan","hubble","iss","rosetta","rovers","salyut","shuttle","sputnik","tereshkova","vostok","voyager","webb"]);
+function timelineImagePath(id){
+    return timelineImageIds.has(id) ? "images/corrida-espacial/"+id+".webp" : "";
+}
+function makeTimelineImage(id,alt,className){
+    const path=timelineImagePath(id);
+    if(!path)return null;
+    const photo=document.createElement("img");
+    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.width=1672;photo.height=941;
+    photo.dataset.timelineSource=path;
+    return photo;
+}
+function replaceTimelineArtwork(svg,id,alt,extraClass){
+    if(!svg)return;
+    const previous=svg.previousElementSibling;
+    if(previous&&previous.classList.contains("timeline-photo")){
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        previous.remove();
+    }
+    svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    const photo=makeTimelineImage(id,alt,"timeline-photo"+(extraClass?" "+extraClass:""));
+    if(!photo)return;
+    photo.hidden=true;
+    photo.addEventListener("load",()=>{
+        if(!photo.isConnected)return;
+        photo.hidden=false;svg.classList.add("timeline-artwork-replaced");svg.setAttribute("aria-hidden","true");
+    },{once:true});
+    photo.addEventListener("error",()=>{
+        if(!photo.isConnected)return;
+        photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    },{once:true});
+    svg.before(photo);photo.src=photo.dataset.timelineSource;
+}
+function showTimelineArtwork(useId,item){
+    const use=document.getElementById(useId);
+    const title=item.name||item.short||item.title||item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),item.id,"Ilustração didática gerada por IA: "+title,
+        useId==="type-art-use"?"timeline-photo--type":"");
+}
+
+
 function decorate(button,item,symbolId,context,index){
     const ns="http://www.w3.org/2000/svg";
     const symbol=document.getElementById(symbolId);
@@ -235,6 +291,12 @@ function decorate(button,item,symbolId,context,index){
     use.setAttribute("href","#"+symbolId);thumb.append(use);
     button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
     button.prepend(thumb);
+    const photo=makeTimelineImage(item.id,"","timeline-thumb");
+    if(photo){
+        photo.setAttribute("aria-hidden","true");photo.loading="lazy";
+        photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
+        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+    }
     if(context){
         const meta=document.createElement("span");meta.className="timeline-context";
         meta.textContent=context;button.append(meta);
@@ -338,6 +400,7 @@ function select(id){
  const values={date:m.date,year:String(m.year),number:"MISSÃO "+String(missions.indexOf(m)+1).padStart(2,"0"),"mission-title":m.title,subtitle:m.name+" · "+m.kind,summary:m.summary,impact:m.impact,caveat:m.caveat,"visual-kind":m.kind.toUpperCase(),origin:m.origin.toUpperCase(),counter:String(missions.indexOf(m)+1).padStart(2,"0")+" / "+missions.length,"craft-title":m.name+" – ilustração","craft-desc":"Desenho vetorial original e esquemático da missão "+m.name+". Não está em escala."};
  Object.entries(values).forEach(([key,text])=>el(key).textContent=text);
  el("craft-use").setAttribute("href","#ship-"+m.id);
+ showTimelineArtwork("craft-use",m);
  el("prev").disabled=index===0;el("next").disabled=index===list.length-1;
  el("progress-text").textContent=state.seen.size+" de "+missions.length+" marcos visitados";
  el("progress-bar").setAttribute("aria-valuenow",String(state.seen.size));

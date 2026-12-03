@@ -182,6 +182,19 @@ html,body{background:#f0f4e9}
 .specimen svg{color:#173d39!important;filter:none!important}
 .specimen{background:radial-gradient(ellipse at 70% 23%,#f5ebd0,transparent 70%),linear-gradient(145deg,#dce9d7,#b7c9a7)!important}
 .specimen-label{color:#173d39!important}.clockarea{margin:0 0 14px!important;padding:clamp(14px,2vw,24px)!important}.clockhead strong{font-size:clamp(1.1rem,3vw,1.5rem)!important}main .timeline-life .timeline-event .timeline-thumb{background:linear-gradient(0deg,#c9b99a 0 13%,#dcd1b3 13% 23%,#c7d3b6 23% 31%,#e3ebd9 31%)!important}main .timeline-life .timeline-event:nth-child(3n+2) .timeline-thumb{background:linear-gradient(145deg,#dcebe3,#b5cebe)!important}
+
+/* Timeline illustration assets: responsive images with embedded SVG fallbacks. */
+img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
+.timeline-photo{display:block;position:relative;z-index:1;width:min(100%,720px);height:auto;aspect-ratio:16/9;object-fit:contain;max-width:100%;border-radius:8px}
+.timeline-photo--hero{width:100%;max-width:240px;align-self:center;justify-self:center}
+.timeline-photo--type{width:100%;max-width:100%;min-width:0}
+.timeline-artwork-replaced{position:absolute!important;width:0!important;height:0!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important}
+.timeline-map-image{margin:12px 0;min-width:0}
+.timeline-map-image[hidden]{display:none!important}
+.timeline-map-image figcaption{font-size:.8125rem;line-height:1.4;margin-top:6px}
+@media(max-width:700px){.timeline-photo--hero{display:none!important}.timeline-photo{max-width:100%}}
+
+.timeline-photo[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -218,7 +231,7 @@ html,body{background:#f0f4e9}
 <symbol id="life-impact" viewBox="0 0 420 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="206" cy="177" r="89"/><path d="M45 35l115 114m-75-14 80 14-13-75M206 88v178M119 177h176M154 108l103 140m0-140L154 248M48 268h323"/><circle cx="206" cy="177" r="20" fill="#59888b" fill-opacity=".24"/></g></symbol>
 <symbol id="life-hominin" viewBox="0 0 420 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="214" cy="73" r="34"/><path d="M207 107l-8 91m-1-45-59 43m59-44 56 47m-56-1-39 74m39-74 63 74M74 274h280"/><path d="M320 70v122m-34-68 34-43 32 43m-66 24 34-40 34 40"/></g></symbol>
 <symbol id="life-human" viewBox="0 0 420 300"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="210" cy="67" r="32"/><path d="M210 100v103m0-82-72 60m72-60 72 60m-72 22-45 72m45-72 45 72M80 276h260"/><path d="M122 69q-36 22-39 58m213-58q36 23 39 58" stroke-dasharray="8 10"/></g></symbol>
-</defs><use id="specimen-use" href="#life-planet"></use></svg><span class="specimen-label end">SVG ORIGINAL · SEM ESCALA</span></div>
+</defs><use id="specimen-use" href="#life-planet"></use></svg><span class="specimen-label end">ILUSTRAÇÃO DIDÁTICA · SEM ESCALA</span></div>
  <div class="facts"><p class="description" id="fossil-description"></p><div class="factpair"><div class="fact"><b>Por que foi importante</b><p id="fossil-impact"></p></div><div class="fact"><b>O que ainda não sabemos ou não devemos simplificar</b><p id="fossil-limits"></p></div></div>
  <p class="source">Para aprofundar: <a id="fossil-source" href="https://www.nhm.ac.uk/" target="_blank" rel="noopener noreferrer">Fonte científica</a></p>
  <div class="actions"><button type="button" id="previous">← Marco anterior</button><button type="button" id="next">Próximo marco →</button></div>
@@ -239,6 +252,49 @@ html,body{background:#f0f4e9}
 <script>
 "use strict";
 
+// Images are stored beside this example. Embedded vector artwork remains an offline/error fallback.
+const timelineImageIds = new Set(["aves","cambriano","dinossauros","ediacara","eucariotos","flores","homininios","kpg","mamiferos","microbios","multicelulares","oxigenio","permi","plantas","sapiens","terra","tetrapodes"]);
+function timelineImagePath(id){
+    return timelineImageIds.has(id) ? "images/evolucao-da-vida-na-terra/"+id+".webp" : "";
+}
+function makeTimelineImage(id,alt,className){
+    const path=timelineImagePath(id);
+    if(!path)return null;
+    const photo=document.createElement("img");
+    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.width=1672;photo.height=941;
+    photo.dataset.timelineSource=path;
+    return photo;
+}
+function replaceTimelineArtwork(svg,id,alt,extraClass){
+    if(!svg)return;
+    const previous=svg.previousElementSibling;
+    if(previous&&previous.classList.contains("timeline-photo")){
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        previous.remove();
+    }
+    svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    const photo=makeTimelineImage(id,alt,"timeline-photo"+(extraClass?" "+extraClass:""));
+    if(!photo)return;
+    photo.hidden=true;
+    photo.addEventListener("load",()=>{
+        if(!photo.isConnected)return;
+        photo.hidden=false;svg.classList.add("timeline-artwork-replaced");svg.setAttribute("aria-hidden","true");
+    },{once:true});
+    photo.addEventListener("error",()=>{
+        if(!photo.isConnected)return;
+        photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    },{once:true});
+    svg.before(photo);photo.src=photo.dataset.timelineSource;
+}
+function showTimelineArtwork(useId,item){
+    const use=document.getElementById(useId);
+    const title=item.name||item.short||item.title||item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),item.id,"Ilustração didática gerada por IA: "+title,
+        useId==="type-art-use"?"timeline-photo--type":"");
+}
+
+
 function decorate(button,item,symbolId,context,index){
     const ns="http://www.w3.org/2000/svg";
     const symbol=document.getElementById(symbolId);
@@ -251,6 +307,12 @@ function decorate(button,item,symbolId,context,index){
     use.setAttribute("href","#"+symbolId);thumb.append(use);
     button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
     button.prepend(thumb);
+    const photo=makeTimelineImage(item.id,"","timeline-thumb");
+    if(photo){
+        photo.setAttribute("aria-hidden","true");photo.loading="lazy";
+        photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
+        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+    }
     if(context){
         const meta=document.createElement("span");meta.className="timeline-context";
         meta.textContent=context;button.append(meta);
@@ -385,6 +447,7 @@ function select(id){
  Object.entries(fields).forEach(([id,value])=>el(id).textContent=value);
  el("fossil-source").href=e.url;
  el("specimen-use").setAttribute("href","#life-"+e.motif);
+ showTimelineArtwork("specimen-use",e);
  const progress=((4600-e.ageMa)/4600*100);
  el("timebar").style.setProperty("--position",progress+"%");
  el("timebar").setAttribute("aria-label","Acontecimento "+e.short+" em "+dayTime(e.ageMa)+" de um dia equivalente à história da Terra.");
