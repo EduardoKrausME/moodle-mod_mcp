@@ -92,6 +92,123 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
 @media(max-width:920px){.workspace,.process-workspace{grid-template-columns:1fr}.timeline{display:flex;overflow-x:auto;overflow-y:hidden;max-height:none;scroll-snap-type:x proximity;padding-bottom:13px}.stop{flex:0 0 165px;scroll-snap-align:start}.steps{display:flex;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity}.step{flex:0 0 147px;scroll-snap-align:start}}
 @media(max-width:650px){.page{padding:12px}.hero{grid-template-columns:1fr;border-radius:14px}.hero svg{width:135px;height:100px}.hero h1{font-size:2.4rem}.mode-nav button{flex:1;padding:11px 10px}.story-intro,.story-details{padding:18px}.illustration{min-height:220px}.illustration svg{height:205px}.fact-grid,.lab-facts,.question-grid{grid-template-columns:1fr}.lab-body{padding:17px}.story-actions button,.lab-actions button{padding:11px 10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.steps,.timeline{scroll-snap-type:none}}
+html,body{min-width:0}
+.timeline-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 12px}
+.timeline-toolbar h2{font:800 1.1rem/1.3 system-ui;margin:0 0 4px!important;color:inherit!important}
+.timeline-toolbar p{font:.8125rem/1.5 system-ui;margin:0!important;color:inherit!important;max-width:70ch}
+.timeline-arrows{display:flex;gap:7px;flex:none}.timeline-arrows button{width:44px;height:44px;border:1px solid currentColor;border-radius:50%;font:700 1.25rem system-ui;background:transparent;color:inherit;cursor:pointer}
+.timeline-gallery{display:flex!important;position:relative;align-items:stretch!important;gap:14px!important;min-width:0;max-width:100%;max-height:none!important;overflow:auto hidden!important;padding:8px 5px 28px!important;scroll-snap-type:none!important;scrollbar-width:thin;overscroll-behavior-x:contain;isolation:isolate}
+.timeline-gallery::before{display:none!important}
+.timeline-dragging,.timeline-dragging *{cursor:grabbing!important;user-select:none}
+.timeline-gallery .timeline-event{position:relative;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:flex-start!important;gap:5px!important;flex:0 0 clamp(145px,16vw,190px)!important;width:auto!important;min-width:0!important;max-width:none!important;min-height:0!important;margin:0!important;padding:8px!important;text-align:left;background:var(--tl-card)!important;color:var(--tl-text)!important;border:1px solid var(--tl-edge)!important;border-radius:12px!important;box-shadow:none!important;scroll-snap-align:none!important;overflow:visible!important;white-space:normal}
+.timeline-gallery .timeline-event:before{content:none!important}
+.timeline-gallery .timeline-event:after{content:""!important;display:block!important;position:absolute!important;left:50%!important;top:auto!important;bottom:-17px!important;width:10px!important;height:10px!important;border:2px solid var(--tl-edge)!important;border-radius:50%!important;background:var(--tl-card)!important;transform:translateX(-50%);z-index:2}
+.timeline-gallery .timeline-event[aria-current="true"]{border-color:var(--tl-selected)!important;box-shadow:inset 0 0 0 2px var(--tl-selected)!important}
+.timeline-gallery .timeline-event[aria-current="true"]:after{background:var(--tl-selected)!important;border-color:var(--tl-selected)!important}
+.timeline-gallery .timeline-event:focus-visible{outline:3px solid var(--tl-focus)!important;outline-offset:2px!important;z-index:3}
+.timeline-gallery .timeline-event:hover{border-color:var(--tl-selected)!important}
+.timeline-gallery .timeline-event .timeline-thumb{display:block!important;flex:none;width:100%!important;height:90px!important;max-width:none!important;max-height:none!important;overflow:hidden;border-radius:7px;color:var(--tl-art);background:radial-gradient(ellipse at 75% 22%,var(--tl-light) 0 13%,transparent 37%),linear-gradient(150deg,var(--tl-sky),var(--tl-ground));pointer-events:none}
+.timeline-gallery .timeline-event .timeline-context{font:600 .8125rem/1.35 system-ui!important;color:var(--tl-text)!important;opacity:.85;margin-top:auto;padding-top:3px;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event time,.timeline-gallery .timeline-event .when,.timeline-gallery .timeline-event .age,.timeline-gallery .timeline-event .year,.timeline-gallery .timeline-event .stamp,.timeline-gallery .timeline-event .stop-date,.timeline-gallery .timeline-event .num,.timeline-gallery .timeline-event .number{font-size:.8125rem!important;line-height:1.35!important;min-width:0!important;margin:0!important;padding:0!important;color:var(--tl-text)!important;opacity:.85}
+.timeline-gallery .timeline-event b,.timeline-gallery .timeline-event .name,.timeline-gallery .timeline-event .label,.timeline-gallery .timeline-event .short,.timeline-gallery .timeline-event .stop-name{font-size:.85rem!important;line-height:1.35!important;font-weight:800!important;margin:0!important;min-height:0!important;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event small{font-size:.8125rem!important;color:var(--tl-text)!important;margin:0!important}
+.timeline-gallery:not(.timeline-space):not(.timeline-inventions):not(.timeline-astrology):not(.timeline-zodiac) .timeline-event:not(:last-child)::before{content:""!important;display:block!important;position:absolute!important;top:auto!important;bottom:-12px!important;left:50%!important;width:calc(100% + 14px)!important;height:2px!important;border:0!important;background:var(--tl-edge)!important;z-index:1}
+@media(max-width:600px){.timeline-toolbar{align-items:flex-start;gap:8px}.timeline-toolbar h2{font-size:1rem}.timeline-toolbar p{font-size:.8125rem}.timeline-gallery .timeline-event{flex-basis:138px!important}.timeline-gallery .timeline-event .timeline-thumb{height:76px!important}}
+@media(prefers-reduced-motion:reduce){.timeline-gallery,.timeline-gallery *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+:root{--tl-sky:#efcfaa;--tl-ground:#bd8258;--tl-art:#613b2e;--tl-light:#fff3d8;--tl-card:#fffdf7;--tl-text:#263d40;--tl-edge:#a9b8af;--tl-selected:#236b58;--tl-focus:#115d87}
+.hero{min-height:0!important;padding:14px!important;margin-bottom:12px!important}.hero h1{font-size:clamp(1.8rem,3.8vw,3rem)!important;line-height:1.12!important}.hero p{margin:7px 0!important;line-height:1.5!important}
+.workspace,.process-workspace{display:block!important;min-width:0;overflow:visible!important}.workspace > aside,.process-workspace > aside{width:auto!important;border-right:0!important;margin:0 0 16px;padding:14px!important;min-width:0}.hero{min-height:0!important}.hero>svg{max-height:140px!important}.hero h1 br{display:none}.hero-seal{display:none!important}.illustration,.lab-art{min-height:0!important}.illustration svg,.lab-art svg{max-height:310px!important}.timeline-process .timeline-event:not(:last-child)::after,.timeline-flower .timeline-event:not(:last-child)::after{content:"→"!important;font:700 1.1rem system-ui!important;line-height:18px!important;width:20px!important;height:20px!important;bottom:-23px!important;border:0!important;border-radius:0!important;background:transparent!important;color:var(--tl-art)!important}
+
+
+/* Accessible visual finish: native fonts, readable metadata and clear interaction states. */
+:root{font-size:100%;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-synthesis:none;line-height:1.55}
+body{min-width:0;overflow-wrap:break-word;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+main{width:100%;max-width:1440px;padding:clamp(12px,2.4vw,32px);margin-inline:auto}
+main h1,main h2,main h3{overflow-wrap:break-word;text-wrap:balance}
+main h1{font-size:clamp(1.75rem,3.5vw,2.25rem)!important;line-height:1.18!important;letter-spacing:-.035em!important;font-weight:750!important}
+main h2{line-height:1.3!important;letter-spacing:-.02em!important}
+main h3{font-size:clamp(1.125rem,1.7vw,1.375rem);line-height:1.35}
+main p,main li{line-height:1.65}
+main .summary,main .description,main .cultural,main .lab-description,main .story-details>p:first-child,main .details>p:first-child,main .explanation p{font-size:1rem!important;line-height:1.7!important;max-width:78ch}
+main button,main select{font-size:.9375rem;line-height:1.35}
+main button:not(.timeline-event){min-height:44px}
+main button:focus-visible,main a:focus-visible,main [tabindex]:focus-visible{outline:3px solid var(--tl-focus);outline-offset:3px}
+main a{text-underline-offset:.2em;text-decoration-thickness:1.5px;overflow-wrap:anywhere}
+main .timeline-toolbar{padding:12px 3px 14px;gap:12px}
+main .timeline-toolbar h2{font-size:clamp(1.125rem,2vw,1.375rem)!important;font-weight:750!important;line-height:1.3!important}
+main .timeline-toolbar p{font-size:.875rem!important;line-height:1.55!important;max-width:76ch}
+main .timeline-arrows button{background:var(--tl-card);color:var(--tl-text);border:1px solid var(--tl-edge);border-radius:9px;min-width:44px;box-shadow:0 2px 5px #00000012}
+main .timeline-arrows button:hover{border-color:var(--tl-selected);box-shadow:0 0 0 1px var(--tl-selected)}
+main .timeline-arrows button:focus-visible{outline-color:var(--tl-focus)}
+main .timeline-gallery{gap:16px!important;padding:8px 6px 28px!important;scrollbar-color:var(--tl-edge) transparent;scrollbar-width:auto}
+main .timeline-gallery .timeline-event{flex-basis:clamp(160px,17vw,212px)!important;gap:6px!important;padding:10px!important;border-radius:10px!important;box-shadow:0 1px 3px #00000012!important;border-color:var(--tl-edge)!important;transition:border-color .18s,box-shadow .18s,background-color .18s!important}
+main .timeline-gallery .timeline-event .timeline-thumb{height:108px!important;border-radius:5px;flex-shrink:0;color:var(--tl-art)!important;background:radial-gradient(ellipse at 72% 22%,var(--tl-light),transparent 65%),linear-gradient(155deg,var(--tl-sky),var(--tl-ground))!important}
+main .timeline-gallery .timeline-event time,main .timeline-gallery .timeline-event .when,main .timeline-gallery .timeline-event .age,main .timeline-gallery .timeline-event .year,main .timeline-gallery .timeline-event .stamp,main .timeline-gallery .timeline-event .stop-date,main .timeline-gallery .timeline-event .num,main .timeline-gallery .timeline-event .number,main .timeline-gallery .timeline-event .range{font-size:.875rem!important;font-weight:700!important;font-family:system-ui,sans-serif!important;font-variant-numeric:tabular-nums;color:var(--tl-muted)!important;opacity:1!important;line-height:1.35!important}
+main .timeline-gallery .timeline-event b,main .timeline-gallery .timeline-event .name,main .timeline-gallery .timeline-event .label,main .timeline-gallery .timeline-event .short,main .timeline-gallery .timeline-event .stop-name,main .timeline-gallery .timeline-event .sign-name{font-family:system-ui,sans-serif!important;font-size:1rem!important;line-height:1.32!important;font-weight:700!important;letter-spacing:-.015em!important;overflow-wrap:anywhere}
+main .timeline-gallery .timeline-event small,main .timeline-gallery .timeline-event .timeline-context{font-family:system-ui,sans-serif!important;font-size:.8125rem!important;line-height:1.4!important;font-weight:550!important;opacity:1!important;color:var(--tl-muted)!important}
+main .timeline-gallery .timeline-event[aria-current="true"]{border-color:var(--tl-selected)!important;box-shadow:inset 0 0 0 2px var(--tl-selected),0 3px 12px #00000018!important}
+main .timeline-gallery .timeline-event[aria-current="true"] .timeline-thumb{outline:2px solid var(--tl-selected);outline-offset:-2px;filter:none!important}
+main .timeline-gallery .timeline-event[aria-current="true"]::after{background:var(--tl-selected)!important;border-color:var(--tl-selected)!important}
+main .timeline-gallery .timeline-event:focus-visible{outline:3px solid var(--tl-focus)!important;outline-offset:3px!important}
+main .timeline-gallery:not(.timeline-space):not(.timeline-inventions):not(.timeline-astrology):not(.timeline-zodiac) .timeline-event:not(:last-child)::before{width:calc(100% + 16px)!important}
+main .timeline-gallery .timeline-event::after{width:12px!important;height:12px!important;bottom:-20px!important}
+main .timeline-gallery:not(.timeline-space):not(.timeline-inventions):not(.timeline-astrology):not(.timeline-zodiac) .timeline-event:not(:last-child)::before{bottom:-15px!important}
+main .timeline-gallery .timeline-event:hover:not([aria-current="true"]){border-color:var(--tl-selected)!important;box-shadow:inset 0 0 0 1px var(--tl-selected)!important}
+main .filters,main .era-filters,main .chapters,main .mode-nav,main .actions,main .nav-actions,main .step-actions,main .story-actions,main .lab-actions{flex-wrap:wrap}
+main .filters button,main .era-filters button,main .chapters button,main .mode-nav button{font-size:.875rem!important;padding:8px 13px!important;min-height:44px!important}
+main .filter[aria-pressed="true"],main .era-filter[aria-pressed="true"],main .chapter[aria-pressed="true"],main .mode-nav button[aria-pressed="true"]{background:var(--tl-selected)!important;color:var(--tl-selected-ink)!important;border-color:var(--tl-selected)!important;box-shadow:0 0 0 1px var(--tl-selected)}
+main .fact b,main .insight small,main .note b,main .critical b{font-size:.875rem!important;letter-spacing:.025em!important;text-transform:none!important}
+main .source,main .reference,main .references,main .meta-source,main .context-note,main .fineprint,main .afterword,main .diagram-caution{font-size:.875rem!important;line-height:1.6!important}
+main .figure-marker,main .specimen-label,main .plate-label,main .illus-label,main .scene-label,main .plate-id,main .plate .corner{font-family:system-ui,sans-serif!important;font-size:.8125rem!important;line-height:1.4!important;letter-spacing:.015em!important;font-weight:650!important;max-width:calc(100% - 24px)}
+main .timeline-process .timeline-event:not(:last-child)::after,main .timeline-flower .timeline-event:not(:last-child)::after{content:"→"!important;background:none!important;border:0!important;border-radius:0!important;color:var(--tl-selected)!important;font-size:1.25rem!important;line-height:20px!important;height:20px!important;width:20px!important;bottom:-24px!important;left:calc(100% + 8px)!important;transform:translateX(-50%)!important}
+main .timeline-process .timeline-event:not(:last-child)::before,main .timeline-flower .timeline-event:not(:last-child)::before{display:none!important}
+main .timeline-process .timeline-event:last-child::after,main .timeline-flower .timeline-event:last-child::after{display:none!important}
+@media(max-width:700px){
+ main{padding:12px!important}
+ main h1{font-size:1.75rem!important}
+ main .timeline-gallery .timeline-event{flex-basis:158px!important}
+ main .timeline-gallery .timeline-event .timeline-thumb{height:88px!important}
+ main .timeline-toolbar h2{font-size:1.125rem!important}
+ main .timeline-toolbar p{font-size:.875rem!important}
+ main .timeline-toolbar{align-items:flex-start}
+ main .timeline-gallery{gap:12px!important;padding-inline:5px!important}
+ main .timeline-gallery:not(.timeline-space):not(.timeline-inventions):not(.timeline-astrology):not(.timeline-zodiac) .timeline-event:not(:last-child)::before{width:calc(100% + 12px)!important}
+ main .timeline-process .timeline-event:not(:last-child)::after,main .timeline-flower .timeline-event:not(:last-child)::after{left:calc(100% + 6px)!important}
+ main .actions button,main .nav-actions button,main .step-actions button,main .story-actions button,main .lab-actions button{flex:1 1 140px;min-width:0}
+ main .figure-marker,main .specimen-label,main .plate-label,main .illus-label,main .scene-label,main .plate-id,main .plate .corner{position:static!important;align-self:center;justify-self:center;text-align:center;padding:4px 8px;max-width:100%;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){html,body,main,main *,main *::before,main *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(forced-colors:active){main button:focus-visible,main a:focus-visible{outline:3px solid Highlight!important}main .timeline-gallery .timeline-event[aria-current="true"]{border:3px solid Highlight!important;box-shadow:none!important}main .timeline-gallery .timeline-event[aria-current="true"] .timeline-thumb{outline:2px solid Highlight!important}}
+
+
+:root{color-scheme:light;--tl-card:#fffaf2;--tl-text:#492b21;--tl-muted:#705344;--tl-edge:#967b69;--tl-selected:#805039;--tl-focus:#175a87;--tl-selected-ink:#ffffff;--tl-sky:#f8e6d0;--tl-ground:#deb995;--tl-art:#49291f;--tl-light:#fff3db}
+html,body{background:#f7eee1}
+.hero{position:relative;isolation:isolate;border-radius:14px!important;min-height:0!important;padding:clamp(16px,2.6vw,28px)!important;margin-bottom:14px!important;overflow:hidden;box-shadow:none!important;background:#39221c!important;color:#f9f2e6!important}
+.hero::before,.hero::after{pointer-events:none}
+.hero h1{font-family:Georgia,serif!important;color:#fff8e9!important}
+.hero p{font-family:system-ui,sans-serif!important;color:#ebeee9!important;font-size:1rem!important;line-height:1.55!important;max-width:80ch;margin-top:8px!important}
+.hero .eyebrow,.hero .kicker{font-size:.8125rem!important;letter-spacing:.09em!important;font-weight:700!important}
+.story-card h2,.lab-body h2{font-family:Georgia,serif!important;font-size:clamp(1.5rem,2.7vw,1.875rem)!important;line-height:1.25!important;font-weight:750!important;letter-spacing:-.025em!important}
+.illustration svg,.lab-art svg{color:#49291f!important;filter:none!important}
+.illustration,.lab-art{background:radial-gradient(ellipse at 70% 23%,#fff3db,transparent 70%),linear-gradient(145deg,#f8e6d0,#deb995)!important}
+.illus-label{color:#49291f!important}.hero{grid-template-columns:minmax(0,1fr) minmax(100px,160px)!important}main .timeline-process .timeline-event .timeline-thumb{background:linear-gradient(145deg,#faebcd,#ddbc9b)!important}main .timeline-process .timeline-event:nth-child(n+5) .timeline-thumb{background:linear-gradient(145deg,#ecd7bc,#d7af8b)!important}.story-card,.lab-body{box-shadow:none!important}@media(max-width:700px){.hero{grid-template-columns:1fr!important}.hero>svg{display:none!important}}
+
+main .timeline-process .timeline-event:not(:last-child)::after{bottom:calc(50% - 10px)!important;left:calc(100% + 8px)!important}
+@media(max-width:700px){main .timeline-process .timeline-event:not(:last-child)::after{left:calc(100% + 6px)!important}}
+
+/* Timeline illustration assets: responsive images with embedded SVG fallbacks. */
+img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
+.timeline-photo{display:block;position:relative;z-index:1;width:min(100%,720px);height:auto;aspect-ratio:16/9;object-fit:contain;max-width:100%;border-radius:8px}
+.timeline-photo--hero{width:100%;max-width:240px;align-self:center;justify-self:center}
+.timeline-photo--type{width:100%;max-width:100%;min-width:0}
+.timeline-artwork-replaced{position:absolute!important;width:0!important;height:0!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important}
+.timeline-map-image{margin:12px 0;min-width:0}
+.timeline-map-image[hidden]{display:none!important}
+.timeline-map-image figcaption{font-size:.8125rem;line-height:1.4;margin-top:6px}
+@media(max-width:700px){.timeline-photo--hero{display:none!important}.timeline-photo{max-width:100%}}
+
+.timeline-photo[hidden]{display:none!important}
+
 </style>
 </head><body>
 <main class="page">
@@ -101,29 +218,29 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
  <p>Explore cacao cultures and then travel through an imaginary factory, following the seed through fermentation, roasting and the making of a chocolate bar. A collective story of science, labour and transformation.</p>
  <span class="hero-seal">14 HISTORICAL MILESTONES · 9 PROCESSING STAGES</span></div>
  <svg viewBox="0 0 400 260" role="img" aria-label="Original illustration of a stylised cacao pod"><use href="#cacao-pod"></use><defs>
-<symbol id="cacao-origin" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M50 224h300M145 221V72m0 58q-60-64-93-28 41 34 93 28zm0-33q63-68 97-32-45 36-97 32"/><path d="M141 177q-52-27-54 24 5 46 57 42 53-1 53-48-12-39-56-18z"/><path d="M141 173v70m-20-67 8 63m36-63-8 63m-28-112 17-36"/><path d="M243 223q30-56 64-25m-5-38 40 41"/></g></symbol>
+<symbol id="cacao-origin" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M50 224h300M145 221V72m0 58q-60-64-93-28 41 34 93 28zm0-33q63-68 97-32-45 36-97 32"/><path d="M141 177q-52-27-54 24 5 46 57 42 53-1 53-48-12-39-56-18z" fill="#b46c39" fill-opacity=".24"/><path d="M141 173v70m-20-67 8 63m36-63-8 63m-28-112 17-36"/><path d="M243 223q30-56 64-25m-5-38 40 41"/></g></symbol>
 <symbol id="cacao-cup" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M91 106h188v100q0 34-87 34t-101-34zM280 132h43q35 2 25 31-8 23-62 22M72 242h241"/><path d="M126 82q-24-24 0-45m61 45q-25-24 0-45m60 45q-23-24 0-45M90 116q92 20 187 0"/></g></symbol>
-<symbol id="cacao-maya" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M88 226h222M121 226V110h155v116M100 110h196l-25-23H125zM145 138h109m-109 28h109m-109 28h109M173 87V43h53v44"/><circle cx="198" cy="61" r="8"/></g></symbol>
-<symbol id="cacao-market" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M51 108h296l-32-53H85zM78 108v126m242-126v126M50 234h298M104 138h189v71H104zM143 138v71m111-71v71M94 108l29-53m23 53 16-53m22 53 13-53m26 53 15-53m19 53 26-53"/><circle cx="192" cy="179" r="17"/></g></symbol>
+<symbol id="cacao-maya" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M88 226h222M121 226V110h155v116M100 110h196l-25-23H125zM145 138h109m-109 28h109m-109 28h109M173 87V43h53v44"/><circle cx="198" cy="61" r="8" fill="#799252" fill-opacity=".24"/></g></symbol>
+<symbol id="cacao-market" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M51 108h296l-32-53H85zM78 108v126m242-126v126M50 234h298M104 138h189v71H104zM143 138v71m111-71v71M94 108l29-53m23 53 16-53m22 53 13-53m26 53 15-53m19 53 26-53"/><circle cx="192" cy="179" r="17" fill="#b46c39" fill-opacity=".24"/></g></symbol>
 <symbol id="cacao-ship" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M46 201h308l-49 40H95zM96 166h201v35H96M197 166V32m-15 17L90 156h92zm30 10 99 97h-99zM39 250q45-21 90 0t90 0t90 0t49 0"/></g></symbol>
 <symbol id="cacao-pot" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M113 98h167l-9 113q-66 46-149 0zM281 122h39q22 0 21 28-3 32-65 27M101 91h191m-128-10q-19-26 0-47m41 47q-21-26 0-47m40 47q-20-26 0-47M99 242h198"/></g></symbol>
 <symbol id="cacao-leaf" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M202 221V60M202 132Q115 34 72 105q44 91 130 27zm0-23q91-98 141-28-43 91-141 28M202 173q-73-46-105 10 43 48 105-10zm0-32q58-48 103 4-48 39-103-4zM202 60 178 29"/></g></symbol>
 <symbol id="cacao-press" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"><path d="M93 233V60h213v173M84 233h232M124 143h155m-155 18h155M201 60v78M164 45h73m-37 0V23M146 180h111l-16 40h-79zM201 220v17M70 233h260"/></g></symbol>
-<symbol id="cacao-bar" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><rect x="72" y="50" width="255" height="165" rx="9"/><path d="M157 50v165m85-165v165M72 105h255m-255 55h255"/><path d="M118 50q6-21 34-22"/></g></symbol>
+<symbol id="cacao-bar" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><rect x="72" y="50" width="255" height="165" rx="9" fill="#799252" fill-opacity=".24"/><path d="M157 50v165m85-165v165M72 105h255m-255 55h255"/><path d="M118 50q6-21 34-22"/></g></symbol>
 <symbol id="cacao-milk" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M79 69h104v162H79zM79 69l51-35 53 35m-53-35v54m-51-19 51 19 53-19M222 89h114v143H222zM260 89v143m37-143v143m-75-72h114"/><path d="M79 232h257"/></g></symbol>
 <symbol id="cacao-conche" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M61 108h277v107H61zM101 89h198v19M196 65v126M159 65h74M196 65V29M98 143q26 20 52 0t52 0t52 0t50 0M95 180q26 20 52 0t52 0t52 0t51 0M101 214v28m199-28v28"/></g></symbol>
 <symbol id="cacao-farm" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M55 242h290M118 242V82m0 60q-74-63-85-19 50 31 85 19zm0-31q62-72 101-34-47 37-101 34M273 241V77m0 61q-60-65-93-27 53 28 93 27zm0-27q66-65 99-29-49 33-99 29M148 242l-15-51m170 51 18-58"/></g></symbol>
-<symbol id="cacao-trace" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M101 67h194v150H101zM136 67V37h124v30M132 111h124m-124 31h83m-83 30h121M71 231h260"/><circle cx="273" cy="175" r="28"/><path d="m261 176 10 10 17-22"/></g></symbol>
+<symbol id="cacao-trace" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M101 67h194v150H101zM136 67V37h124v30M132 111h124m-124 31h83m-83 30h121M71 231h260"/><circle cx="273" cy="175" r="28" fill="#b46c39" fill-opacity=".24"/><path d="m261 176 10 10 17-22"/></g></symbol>
 <symbol id="cacao-forest" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M64 238h277M124 235V78m0 72q-65-77-96-34 50 41 96 34zm0-28q81-75 105-28-58 37-105 28M269 235V87m0 66q-63-66-89-26 47 36 89 26zm0-31q70-80 103-33-56 46-103 33M124 83q-20-40 1-52m144 54q-18-38 1-53"/></g></symbol>
 <symbol id="cacao-pod" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M106 159q0-103 96-117 101 19 95 117-9 74-95 83-86-9-96-83zM202 44v198m-58-170q-30 101 0 145m114-145q31 97 0 145m-74-174q-23 114 0 187m36-186q21 112 0 186M202 43l-6-25"/></g></symbol>
-<symbol id="cacao-seeds" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M69 223q18-63 74-71t84 42q46-70 91-31t29 60z"/><ellipse cx="133" cy="126" rx="35" ry="52" transform="rotate(-18 133 126)"/><ellipse cx="208" cy="110" rx="33" ry="50"/><ellipse cx="285" cy="124" rx="36" ry="50" transform="rotate(14 285 124)"/><path d="M133 77v96m75-112v96m77-84v100"/></g></symbol>
+<symbol id="cacao-seeds" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M69 223q18-63 74-71t84 42q46-70 91-31t29 60z" fill="#b46c39" fill-opacity=".24"/><ellipse cx="133" cy="126" rx="35" ry="52" transform="rotate(-18 133 126)"/><ellipse cx="208" cy="110" rx="33" ry="50"/><ellipse cx="285" cy="124" rx="36" ry="50" transform="rotate(14 285 124)"/><path d="M133 77v96m75-112v96m77-84v100"/></g></symbol>
 <symbol id="cacao-ferment" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M73 134h252l-20 100H94zM73 134l34-25h184l34 25M105 164q38-35 76 0t75 0t62 0M115 201q41-33 84 0t85 0M143 91q-25-31 0-58m56 58q-24-31 0-58m56 58q-24-31 0-58M54 239h292"/></g></symbol>
 <symbol id="cacao-sun" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="288" cy="68" r="35"/><path d="M288 12v15m0 83v15m-57-57h16m83 0h16m-98-41-11-11m93 93 12 12M244 110l-12 12m95-95 11-11M45 221h306M64 191h285v30H64zM87 191l18-45h201l20 45M115 170h167m-137 50v23m136-23v23"/></g></symbol>
-<symbol id="cacao-roast" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><rect x="66" y="89" width="269" height="149" rx="13"/><path d="M85 180h232m-210 58v20m194-20v20M131 90V52m67 38V40m70 50V52"/><ellipse cx="139" cy="149" rx="20" ry="13"/><ellipse cx="201" cy="147" rx="20" ry="13"/><ellipse cx="261" cy="149" rx="20" ry="13"/></g></symbol>
+<symbol id="cacao-roast" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><rect x="66" y="89" width="269" height="149" rx="13" fill="#b46c39" fill-opacity=".24"/><path d="M85 180h232m-210 58v20m194-20v20M131 90V52m67 38V40m70 50V52"/><ellipse cx="139" cy="149" rx="20" ry="13" fill="#8d4937" fill-opacity=".24"/><ellipse cx="201" cy="147" rx="20" ry="13" fill="#799252" fill-opacity=".24"/><ellipse cx="261" cy="149" rx="20" ry="13" fill="#b46c39" fill-opacity=".24"/></g></symbol>
 <symbol id="cacao-nibs" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M61 230q60-45 121 0t112 0 46 0"/><path d="M101 88q31-41 63 0l-32 59zM223 65q36-33 67 14l-28 54zM151 160q29-28 55 18l-46 46zM279 161q34-35 64 17l-51 44z"/><path d="m132 95 0 42m126-59 0 45m-92 59 4 30"/></g></symbol>
-<symbol id="cacao-grind" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><circle cx="183" cy="143" r="75"/><circle cx="183" cy="143" r="27"/><path d="M184 68v149M108 143h150M125 90l116 106M240 90 125 196M259 183h61l-17 49h-45zM320 183l20-25M64 242h278"/></g></symbol>
+<symbol id="cacao-grind" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><circle cx="183" cy="143" r="75"/><circle cx="183" cy="143" r="27" fill="#799252" fill-opacity=".24"/><path d="M184 68v149M108 143h150M125 90l116 106M240 90 125 196M259 183h61l-17 49h-45zM320 183l20-25M64 242h278"/></g></symbol>
 <symbol id="cacao-mix" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M91 136h219l-20 103H112zM205 136V37m-43-7h87m-86 109q42 37 84 0M129 180q30 32 62 0t57 0 44 0M73 242h260"/></g></symbol>
-<symbol id="cacao-mold" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><rect x="66" y="65" width="268" height="167" rx="12"/><path d="M155 65v167m90-167v167M66 121h268m-268 56h268M79 246h242"/></g></symbol>
+<symbol id="cacao-mold" viewBox="0 0 400 260"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><rect x="66" y="65" width="268" height="167" rx="12" fill="#8d4937" fill-opacity=".24"/><path d="M155 65v167m90-167v167M66 121h268m-268 56h268M79 246h242"/></g></symbol>
 </defs></svg>
 </header>
 <div id="mode-buttons" class="mode-nav" role="group" aria-label="Choose activity mode">
@@ -133,12 +250,12 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
 <section id="history-view" class="mode is-active" aria-label="Historical timeline">
  <div class="workspace"><aside class="timeline-sidebar"><h2>Cacao archive</h2><p class="muted">Filter by period and choose a milestone. Use arrow keys, Home and End to navigate the list.</p>
  <div id="filters" class="filters" role="group" aria-label="Filter historical milestones"></div>
- <nav id="timeline" class="timeline" aria-label="Cacao timeline"></nav>
+ <nav id="timeline" class="timeline timeline-gallery timeline-cacao" aria-label="Cacao timeline"></nav>
  <div class="progress"><span id="progress-label">1 of 14 milestones visited</span><div class="meter" role="progressbar" id="history-progress" aria-label="Historical progress" aria-valuemin="0" aria-valuemax="14" aria-valuenow="1"><span id="progress-fill"></span></div><button type="button" class="reset" id="reset-history">Restart history</button></div>
  </aside>
  <article class="story-card" aria-labelledby="history-title">
  <div class="story-intro"><div class="folio"><span id="folio">DOCUMENT 01 / 14</span><strong id="place">Upper Amazon</strong></div><h2 id="history-title">The seed already had a history</h2><p class="story-date" id="history-date">c. 3300 BCE</p></div>
- <div class="illustration"><span class="illus-label">FIELD DRAWING</span><svg viewBox="0 0 400 260" role="img" aria-labelledby="history-art-title history-art-desc"><title id="history-art-title">Illustration of the historical milestone</title><desc id="history-art-desc">Original schematic illustration.</desc><use id="history-use" href="#cacao-origin"></use></svg><span class="illus-label">ORIGINAL VECTOR ART · NOT A PHOTOGRAPH</span></div>
+ <div class="illustration"><span class="illus-label">HISTORICAL ILLUSTRATION</span><svg viewBox="0 0 400 260" role="img" aria-labelledby="history-art-title history-art-desc"><title id="history-art-title">Illustration of the historical milestone</title><desc id="history-art-desc">Original schematic illustration.</desc><use id="history-use" href="#cacao-origin"></use></svg><span class="illus-label">EDUCATIONAL ILLUSTRATION · NOT A HISTORICAL RECORD</span></div>
  <div class="story-details"><p id="history-description"></p><div class="fact-grid"><div class="fact"><b>Why it matters</b><p id="history-impact"></p></div><div class="fact risk"><b>Historical accuracy</b><p id="history-caveat"></p></div></div>
  <p class="source">Further reading: <a id="history-source" href="https://www.nature.com/articles/s41559-018-0697-x" target="_blank" rel="noopener noreferrer">Historical source</a></p>
  <div class="story-actions"><button type="button" id="history-prev">← Previous</button><button type="button" id="history-next">Next milestone →</button></div>
@@ -147,7 +264,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
 <section id="process-view" class="mode" aria-label="Processing laboratory" hidden>
  <div class="process-workspace">
  <aside class="lab-sidebar"><h2>Transformation trail</h2><p class="muted">Nine educational stages from pod to bar. Select by touch, mouse or keyboard (arrow keys, Home and End).</p>
- <nav id="process-steps" class="steps" aria-label="Cacao processing stages"></nav>
+ <nav id="process-steps" class="steps timeline-gallery timeline-process" aria-label="Cacao processing stages"></nav>
  <button type="button" class="reset" id="reset-process">Restart laboratory</button></aside>
  <article class="lab-body" aria-labelledby="process-title"><div class="lab-top"><span id="process-index">STAGE 01 / 09</span><span>SCIENCE AND PROCESS</span></div><h2 id="process-title">Harvesting</h2><p id="process-subtitle" class="subtitle">Pod and cultivation</p>
  <div class="lab-art"><svg viewBox="0 0 400 260" role="img" aria-labelledby="process-art-title process-art-desc"><title id="process-art-title">Stage illustration</title><desc id="process-art-desc">Original illustration, not to scale.</desc><use id="process-use" href="#cacao-pod"></use></svg></div>
@@ -157,11 +274,131 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
  </div>
 </section>
 <section class="quiz" aria-labelledby="quiz-title"><h2 id="quiz-title">Scientific tasting notebook</h2><p>Answer the three questions and receive explanations. Assessment is formative; no grades or data are recorded in Moodle.</p><div class="question-grid" id="questions"></div><button type="button" id="reset-questions" class="reset">Restart questions</button></section>
-<p class="disclaimer">For additional historical context, see <a href="https://doi.org/10.1038/S41598-024-53010-6" target="_blank" rel="noopener noreferrer">Lanaud et al. (2024), cacao domestication and archaeogenomics</a>. This experience presents selected historical milestones and industrial stages schematically. Ancient dates are approximate (BCE means Before Common Era; CE means Common Era). The sequence represents one common processing route, not a universal manufacturing protocol. Real recipes, times and temperatures depend on validated technical protocols and food safety controls. The original SVG illustrations are not exact depictions of equipment. Progress and answers remain in page memory only.</p>
+<p class="disclaimer">For additional historical context, see <a href="https://doi.org/10.1038/S41598-024-53010-6" target="_blank" rel="noopener noreferrer">Lanaud et al. (2024), cacao domestication and archaeogenomics</a>. This experience presents selected historical milestones and industrial stages schematically. Ancient dates are approximate (BCE means Before Common Era; CE means Common Era). The sequence represents one common processing route, not a universal manufacturing protocol. Real recipes, times and temperatures depend on validated technical protocols and food safety controls. AI-generated illustrations and embedded fallback drawings are not exact depictions of equipment. Progress and answers remain in page memory only.</p>
 <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
 </main>
 <script>
 "use strict";
+
+const timelineImageIds = new Set(["abertura","africa","barra","casas","colheita","concha","desafios","descasque","equador","europa","fermentacao","formulacao","leite","maia","meso","mexica","moagem","nome","origem","prensa","secagem","temperagem","torra"]);
+function timelineImagePath(id){
+    return timelineImageIds.has(id) ? "../../pt_br/timeline/images/do-cacau-ao-chocolate/"+id+".webp" : "";
+}
+function makeTimelineImage(id,alt,className){
+    const path=timelineImagePath(id);
+    if(!path)return null;
+    const photo=document.createElement("img");
+    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.width=1672;photo.height=941;
+    photo.dataset.timelineSource=path;
+    return photo;
+}
+function replaceTimelineArtwork(svg,id,alt,extraClass){
+    if(!svg)return;
+    const previous=svg.previousElementSibling;
+    if(previous&&previous.classList.contains("timeline-photo")){
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        previous.remove();
+    }
+    svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    const photo=makeTimelineImage(id,alt,"timeline-photo"+(extraClass?" "+extraClass:""));
+    if(!photo)return;
+    photo.hidden=true;
+    photo.addEventListener("load",()=>{
+        if(!photo.isConnected)return;
+        photo.hidden=false;svg.classList.add("timeline-artwork-replaced");svg.setAttribute("aria-hidden","true");
+    },{once:true});
+    photo.addEventListener("error",()=>{
+        if(!photo.isConnected)return;
+        photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    },{once:true});
+    svg.before(photo);photo.src=photo.dataset.timelineSource;
+}
+function showTimelineArtwork(useId,item){
+    const use=document.getElementById(useId);
+    const title=item.name||item.short||item.title||item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),item.id,"AI-generated educational illustration: "+title,
+        useId==="type-art-use"?"timeline-photo--type":"");
+}
+
+
+
+replaceTimelineArtwork(document.querySelector(".hero > svg"),"colheita","", "timeline-photo--hero");
+
+function decorate(button,item,symbolId,context,index){
+    const ns="http://www.w3.org/2000/svg";
+    const symbol=document.getElementById(symbolId);
+    if(!symbol){throw new Error("Missing timeline artwork: "+symbolId);}
+    const thumb=document.createElementNS(ns,"svg");
+    thumb.setAttribute("viewBox",symbol.getAttribute("viewBox")||"0 0 420 300");
+    thumb.setAttribute("aria-hidden","true");thumb.setAttribute("focusable","false");
+    thumb.classList.add("timeline-thumb");
+    const use=document.createElementNS(ns,"use");
+    use.setAttribute("href","#"+symbolId);thumb.append(use);
+    button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
+    button.prepend(thumb);
+    const photo=makeTimelineImage(item.id,"","timeline-thumb");
+    if(photo){
+        photo.setAttribute("aria-hidden","true");photo.loading="lazy";
+        photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
+        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+    }
+    if(context){
+        const meta=document.createElement("span");meta.className="timeline-context";
+        meta.textContent=context;button.append(meta);
+    }
+}
+function centerTimeline(host,card,behavior){
+    const frame=host.getBoundingClientRect(),target=card.getBoundingClientRect();
+    host.scrollTo({left:Math.max(0,host.scrollLeft+target.left-frame.left-(host.clientWidth-target.width)/2),top:Math.max(0,host.scrollTop+target.top-frame.top-(host.clientHeight-target.height)/2),behavior});
+}
+function setupGallery(id,label,note,vertical){
+    const host=document.getElementById(id),toolbar=document.createElement("div");
+    toolbar.className="timeline-toolbar";
+    const text=document.createElement("div"),heading=document.createElement("h2"),hint=document.createElement("p");
+    heading.textContent=label;hint.textContent=note;text.append(heading,hint);toolbar.append(text);
+    if(id!=="sign-list"){
+        const controls=document.createElement("div");controls.className="timeline-arrows";
+        for(const direction of [-1,1]){
+            const button=document.createElement("button");button.type="button";
+            button.textContent=vertical?(direction<0?"↑":"↓"):(direction<0?"←":"→");
+            button.setAttribute("aria-label",direction<0?"View previous milestones":"View next milestones");button.setAttribute("aria-controls",id);
+            button.addEventListener("click",()=>{
+                const distance=Math.max(100,(vertical?host.clientHeight:host.clientWidth)*.8);
+                const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+                host.scrollBy(vertical?{top:direction*distance,behavior}:{left:direction*distance,behavior});
+            });
+            controls.append(button);
+        }
+        toolbar.append(controls);
+        let drag=null,suppress=false;
+        host.addEventListener("pointerdown",e=>{
+            if(e.pointerType!=="mouse"||e.button!==0){return;}
+            suppress=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:host.scrollLeft,top:host.scrollTop,moved:false};
+        });
+        host.addEventListener("pointermove",e=>{
+            if(!drag||drag.id!==e.pointerId||!(e.buttons&1)){return;}
+            const delta=vertical?e.clientY-drag.y:e.clientX-drag.x;
+            if(!drag.moved&&Math.abs(delta)<7){return;}
+            if(!drag.moved){drag.moved=true;host.setPointerCapture(e.pointerId);host.classList.add("timeline-dragging");}
+            if(vertical){host.scrollTop=drag.top-delta;}else{host.scrollLeft=drag.left-delta;}
+            e.preventDefault();
+        });
+        const finish=e=>{
+            if(!drag||drag.id!==e.pointerId){return;}
+            suppress=drag.moved;drag=null;host.classList.remove("timeline-dragging");
+            if(host.hasPointerCapture(e.pointerId)){host.releasePointerCapture(e.pointerId);}
+        };
+        host.addEventListener("pointerup",finish);host.addEventListener("pointercancel",finish);host.addEventListener("lostpointercapture",finish);
+        host.addEventListener("click",e=>{if(suppress&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();suppress=false;}},true);
+    }
+    host.parentNode.insertBefore(toolbar,host);
+}
+function moveBefore(target,selectors){
+    const detail=document.querySelector(target);
+    for(const selector of selectors){detail.parentNode.insertBefore(document.querySelector(selector),detail);}
+}
+
 const records=[
   {
     "id": "equador",
@@ -571,6 +808,7 @@ function renderTimeline(){
   const date=document.createElement("span");date.className="record-date";date.textContent=r.date;
   const title=document.createElement("b");title.textContent=r.short;
   btn.append(date,title);
+  decorate(btn,r,"cacao-"+r.motif,r.place,index);
   btn.addEventListener("click",()=>chooseRecord(r.id));
   btn.addEventListener("keydown",event=>{
    let target=null;
@@ -599,6 +837,7 @@ function chooseRecord(id){
  for(const [key,value] of Object.entries(values))get(key).textContent=value;
  get("history-source").href=r.sourceUrl;
  get("history-use").setAttribute("href","#cacao-"+r.motif);
+ showTimelineArtwork("history-use",r);
  get("history-prev").disabled=index===0;
  get("history-next").disabled=index===list.length-1;
  get("history-progress").setAttribute("aria-valuenow",String(state.visited.size));
@@ -609,8 +848,7 @@ function chooseRecord(id){
  const host=get("timeline"),btn=host.querySelectorAll(".stop")[index];
  if(btn&&!get("history-view").hidden){
   const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
-  if(window.matchMedia("(max-width:920px)").matches)host.scrollTo({left:Math.max(0,btn.offsetLeft-host.offsetLeft-host.clientWidth/2+btn.clientWidth/2),behavior});
-  else host.scrollTo({top:Math.max(0,btn.offsetTop-host.offsetTop-host.clientHeight/2+btn.clientHeight/2),behavior});
+  centerTimeline(host,btn,behavior);
  }
  get("announcement").textContent="Document "+(records.indexOf(r)+1)+": "+r.short+", "+r.date;
 }
@@ -631,6 +869,7 @@ function renderPhaseList(){
   const n=document.createElement("span");n.className="number";n.textContent=phase.n;
   const title=document.createElement("b");title.textContent=phase.name;
   btn.append(n,title);
+  decorate(btn,phase,"cacao-"+phase.motif,"",i);
   btn.addEventListener("click",()=>choosePhase(i));
   btn.addEventListener("keydown",event=>{
     let target=null;
@@ -653,6 +892,7 @@ function choosePhase(i){
  "process-art-desc":p.artDescription+" Original schematic; not to scale."};
  for(const [key,value] of Object.entries(fields))get(key).textContent=value;
  get("process-use").setAttribute("href","#cacao-"+p.motif);
+ showTimelineArtwork("process-use",p);
  get("process-source").textContent=p.sourceLabel;
  get("process-source").href=p.sourceUrl;
  get("process-prev").disabled=i===0;
@@ -661,7 +901,7 @@ function choosePhase(i){
  if(controls.length!==phases.length)renderPhaseList();
  else controls.forEach((b,j)=>b.setAttribute("aria-current",String(i===j)));
  const host=get("process-steps"),target=host.querySelectorAll(".step")[i];
- if(target&&!get("process-view").hidden&&window.matchMedia("(max-width:920px)").matches)host.scrollTo({left:Math.max(0,target.offsetLeft-host.offsetLeft-host.clientWidth/2+target.clientWidth/2),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+ if(target&&!get("process-view").hidden)centerTimeline(host,target,window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth");
  get("announcement").textContent="Stage "+p.n+" of 09: "+p.name;
 }
 function drawQuestions(){
@@ -703,5 +943,8 @@ get("reset-history").addEventListener("click",()=>{
 get("reset-process").addEventListener("click",()=>{choosePhase(0);get("announcement").textContent="Laboratory restarted.";});
 get("reset-questions").addEventListener("click",()=>{state.answers.clear();drawQuestions();get("announcement").textContent="Questions restarted.";});
 renderFilters();choosePhase(0);drawQuestions();showMode("history");
+
+setupGallery("timeline","History of cacao","Explore the dates or switch to the sequence from fruit to chocolate bar.",false);
+setupGallery("process-steps","From fruit to chocolate bar","The order represents educational stages, not fixed durations.",false);
 </script>
 </body></html>

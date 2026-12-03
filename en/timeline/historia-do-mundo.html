@@ -27,6 +27,111 @@ button{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid #f8dc
 @media(max-width:850px){.panorama{grid-template-columns:1fr}.art-side{min-height:275px}.artwork{max-height:175px}.masthead{flex-direction:column;gap:8px}.masthead .stamp{margin:0}.questions{grid-template-columns:1fr}.story{min-height:370px}}
 @media(max-width:500px){.atlas{padding:14px}.panorama{border-radius:15px}.story{padding:22px 17px}.art-side{min-height:230px}.artwork{max-height:135px}.story h2{font-size:1.85rem}.timeline-heading{align-items:flex-start;flex-direction:column;gap:6px}.stop{min-width:132px;max-width:132px}.actions .action{padding:10px 13px}.stamp{font-size:.72rem}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.track{scroll-snap-type:none}}
+html,body{min-width:0}
+.timeline-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 12px}
+.timeline-toolbar h2{font:800 1.1rem/1.3 system-ui;margin:0 0 4px!important;color:inherit!important}
+.timeline-toolbar p{font:.8125rem/1.5 system-ui;margin:0!important;color:inherit!important;max-width:70ch}
+.timeline-arrows{display:flex;gap:7px;flex:none}.timeline-arrows button{width:44px;height:44px;border:1px solid currentColor;border-radius:50%;font:700 1.25rem system-ui;background:transparent;color:inherit;cursor:pointer}
+.timeline-gallery{display:flex!important;position:relative;align-items:stretch!important;gap:14px!important;min-width:0;max-width:100%;max-height:none!important;overflow:auto hidden!important;padding:8px 5px 28px!important;scroll-snap-type:none!important;scrollbar-width:thin;overscroll-behavior-x:contain;isolation:isolate}
+.timeline-gallery::before{display:none!important}
+.timeline-dragging,.timeline-dragging *{cursor:grabbing!important;user-select:none}
+.timeline-gallery .timeline-event{position:relative;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:flex-start!important;gap:5px!important;flex:0 0 clamp(145px,16vw,190px)!important;width:auto!important;min-width:0!important;max-width:none!important;min-height:0!important;margin:0!important;padding:8px!important;text-align:left;background:var(--tl-card)!important;color:var(--tl-text)!important;border:1px solid var(--tl-edge)!important;border-radius:12px!important;box-shadow:none!important;scroll-snap-align:none!important;overflow:visible!important;white-space:normal}
+.timeline-gallery .timeline-event:before{content:none!important}
+.timeline-gallery .timeline-event:after{content:""!important;display:block!important;position:absolute!important;left:50%!important;top:auto!important;bottom:-17px!important;width:10px!important;height:10px!important;border:2px solid var(--tl-edge)!important;border-radius:50%!important;background:var(--tl-card)!important;transform:translateX(-50%);z-index:2}
+.timeline-gallery .timeline-event[aria-current="true"]{border-color:var(--tl-selected)!important;box-shadow:inset 0 0 0 2px var(--tl-selected)!important}
+.timeline-gallery .timeline-event[aria-current="true"]:after{background:var(--tl-selected)!important;border-color:var(--tl-selected)!important}
+.timeline-gallery .timeline-event:focus-visible{outline:3px solid var(--tl-focus)!important;outline-offset:2px!important;z-index:3}
+.timeline-gallery .timeline-event:hover{border-color:var(--tl-selected)!important}
+.timeline-gallery .timeline-event .timeline-thumb{display:block!important;flex:none;width:100%!important;height:90px!important;max-width:none!important;max-height:none!important;overflow:hidden;border-radius:7px;color:var(--tl-art);background:radial-gradient(ellipse at 75% 22%,var(--tl-light) 0 13%,transparent 37%),linear-gradient(150deg,var(--tl-sky),var(--tl-ground));pointer-events:none}
+.timeline-gallery .timeline-event .timeline-context{font:600 .8125rem/1.35 system-ui!important;color:var(--tl-text)!important;opacity:.85;margin-top:auto;padding-top:3px;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event time,.timeline-gallery .timeline-event .when,.timeline-gallery .timeline-event .age,.timeline-gallery .timeline-event .year,.timeline-gallery .timeline-event .stamp,.timeline-gallery .timeline-event .stop-date,.timeline-gallery .timeline-event .num,.timeline-gallery .timeline-event .number{font-size:.8125rem!important;line-height:1.35!important;min-width:0!important;margin:0!important;padding:0!important;color:var(--tl-text)!important;opacity:.85}
+.timeline-gallery .timeline-event b,.timeline-gallery .timeline-event .name,.timeline-gallery .timeline-event .label,.timeline-gallery .timeline-event .short,.timeline-gallery .timeline-event .stop-name{font-size:.85rem!important;line-height:1.35!important;font-weight:800!important;margin:0!important;min-height:0!important;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event small{font-size:.8125rem!important;color:var(--tl-text)!important;margin:0!important}
+.timeline-gallery:not(.timeline-space):not(.timeline-inventions):not(.timeline-astrology):not(.timeline-zodiac) .timeline-event:not(:last-child)::before{content:""!important;display:block!important;position:absolute!important;top:auto!important;bottom:-12px!important;left:50%!important;width:calc(100% + 14px)!important;height:2px!important;border:0!important;background:var(--tl-edge)!important;z-index:1}
+@media(max-width:600px){.timeline-toolbar{align-items:flex-start;gap:8px}.timeline-toolbar h2{font-size:1rem}.timeline-toolbar p{font-size:.8125rem}.timeline-gallery .timeline-event{flex-basis:138px!important}.timeline-gallery .timeline-event .timeline-thumb{height:76px!important}}
+@media(prefers-reduced-motion:reduce){.timeline-gallery,.timeline-gallery *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+:root{--tl-sky:#e8c79d;--tl-ground:#a97c57;--tl-art:#233a50;--tl-light:#fff0bb;--tl-card:#172c41;--tl-text:#f2f6fa;--tl-edge:#67849d;--tl-selected:#f2ce85;--tl-focus:#f7df9c}
+.masthead{min-height:0!important;padding:14px!important;margin-bottom:12px!important}.masthead h1{font-size:clamp(1.8rem,3.8vw,3rem)!important;line-height:1.12!important}.masthead p{margin:7px 0!important;line-height:1.5!important}.timeline-heading{display:none!important}.masthead .stamp{display:none}.panorama{min-height:0!important}.art-side{min-height:250px!important}.artwork{max-height:300px}.progress-area{margin:6px 0 18px!important}.timeline-world .timeline-thumb{height:110px!important}
+
+
+/* Accessible visual finish: native fonts, readable metadata and clear interaction states. */
+:root{font-size:100%;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-synthesis:none;line-height:1.55}
+body{min-width:0;overflow-wrap:break-word;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+main{width:100%;max-width:1440px;padding:clamp(12px,2.4vw,32px);margin-inline:auto}
+main h1,main h2,main h3{overflow-wrap:break-word;text-wrap:balance}
+main h1{font-size:clamp(1.75rem,3.5vw,2.25rem)!important;line-height:1.18!important;letter-spacing:-.035em!important;font-weight:750!important}
+main h2{line-height:1.3!important;letter-spacing:-.02em!important}
+main h3{font-size:clamp(1.125rem,1.7vw,1.375rem);line-height:1.35}
+main p,main li{line-height:1.65}
+main .summary,main .description,main .cultural,main .lab-description,main .story-details>p:first-child,main .details>p:first-child,main .explanation p{font-size:1rem!important;line-height:1.7!important;max-width:78ch}
+main button,main select{font-size:.9375rem;line-height:1.35}
+main button:not(.timeline-event){min-height:44px}
+main button:focus-visible,main a:focus-visible,main [tabindex]:focus-visible{outline:3px solid var(--tl-focus);outline-offset:3px}
+main a{text-underline-offset:.2em;text-decoration-thickness:1.5px;overflow-wrap:anywhere}
+main .timeline-toolbar{padding:12px 3px 14px;gap:12px}
+main .timeline-toolbar h2{font-size:clamp(1.125rem,2vw,1.375rem)!important;font-weight:750!important;line-height:1.3!important}
+main .timeline-toolbar p{font-size:.875rem!important;line-height:1.55!important;max-width:76ch}
+main .timeline-arrows button{background:var(--tl-card);color:var(--tl-text);border:1px solid var(--tl-edge);border-radius:9px;min-width:44px;box-shadow:0 2px 5px #00000012}
+main .timeline-arrows button:hover{border-color:var(--tl-selected);box-shadow:0 0 0 1px var(--tl-selected)}
+main .timeline-arrows button:focus-visible{outline-color:var(--tl-focus)}
+main .timeline-gallery{gap:16px!important;padding:8px 6px 28px!important;scrollbar-color:var(--tl-edge) transparent;scrollbar-width:auto}
+main .timeline-gallery .timeline-event{flex-basis:clamp(160px,17vw,212px)!important;gap:6px!important;padding:10px!important;border-radius:10px!important;box-shadow:0 1px 3px #00000012!important;border-color:var(--tl-edge)!important;transition:border-color .18s,box-shadow .18s,background-color .18s!important}
+main .timeline-gallery .timeline-event .timeline-thumb{height:108px!important;border-radius:5px;flex-shrink:0;color:var(--tl-art)!important;background:radial-gradient(ellipse at 72% 22%,var(--tl-light),transparent 65%),linear-gradient(155deg,var(--tl-sky),var(--tl-ground))!important}
+main .timeline-gallery .timeline-event time,main .timeline-gallery .timeline-event .when,main .timeline-gallery .timeline-event .age,main .timeline-gallery .timeline-event .year,main .timeline-gallery .timeline-event .stamp,main .timeline-gallery .timeline-event .stop-date,main .timeline-gallery .timeline-event .num,main .timeline-gallery .timeline-event .number,main .timeline-gallery .timeline-event .range{font-size:.875rem!important;font-weight:700!important;font-family:system-ui,sans-serif!important;font-variant-numeric:tabular-nums;color:var(--tl-muted)!important;opacity:1!important;line-height:1.35!important}
+main .timeline-gallery .timeline-event b,main .timeline-gallery .timeline-event .name,main .timeline-gallery .timeline-event .label,main .timeline-gallery .timeline-event .short,main .timeline-gallery .timeline-event .stop-name,main .timeline-gallery .timeline-event .sign-name{font-family:system-ui,sans-serif!important;font-size:1rem!important;line-height:1.32!important;font-weight:700!important;letter-spacing:-.015em!important;overflow-wrap:anywhere}
+main .timeline-gallery .timeline-event small,main .timeline-gallery .timeline-event .timeline-context{font-family:system-ui,sans-serif!important;font-size:.8125rem!important;line-height:1.4!important;font-weight:550!important;opacity:1!important;color:var(--tl-muted)!important}
+main .timeline-gallery .timeline-event[aria-current="true"]{border-color:var(--tl-selected)!important;box-shadow:inset 0 0 0 2px var(--tl-selected),0 3px 12px #00000018!important}
+main .timeline-gallery .timeline-event[aria-current="true"] .timeline-thumb{outline:2px solid var(--tl-selected);outline-offset:-2px;filter:none!important}
+main .timeline-gallery .timeline-event[aria-current="true"]::after{background:var(--tl-selected)!important;border-color:var(--tl-selected)!important}
+main .timeline-gallery .timeline-event:focus-visible{outline:3px solid var(--tl-focus)!important;outline-offset:3px!important}
+main .timeline-gallery:not(.timeline-space):not(.timeline-inventions):not(.timeline-astrology):not(.timeline-zodiac) .timeline-event:not(:last-child)::before{width:calc(100% + 16px)!important}
+main .timeline-gallery .timeline-event::after{width:12px!important;height:12px!important;bottom:-20px!important}
+main .timeline-gallery:not(.timeline-space):not(.timeline-inventions):not(.timeline-astrology):not(.timeline-zodiac) .timeline-event:not(:last-child)::before{bottom:-15px!important}
+main .timeline-gallery .timeline-event:hover:not([aria-current="true"]){border-color:var(--tl-selected)!important;box-shadow:inset 0 0 0 1px var(--tl-selected)!important}
+main .filters,main .era-filters,main .chapters,main .mode-nav,main .actions,main .nav-actions,main .step-actions,main .story-actions,main .lab-actions{flex-wrap:wrap}
+main .filters button,main .era-filters button,main .chapters button,main .mode-nav button{font-size:.875rem!important;padding:8px 13px!important;min-height:44px!important}
+main .filter[aria-pressed="true"],main .era-filter[aria-pressed="true"],main .chapter[aria-pressed="true"],main .mode-nav button[aria-pressed="true"]{background:var(--tl-selected)!important;color:var(--tl-selected-ink)!important;border-color:var(--tl-selected)!important;box-shadow:0 0 0 1px var(--tl-selected)}
+main .fact b,main .insight small,main .note b,main .critical b{font-size:.875rem!important;letter-spacing:.025em!important;text-transform:none!important}
+main .source,main .reference,main .references,main .meta-source,main .context-note,main .fineprint,main .afterword,main .diagram-caution{font-size:.875rem!important;line-height:1.6!important}
+main .figure-marker,main .specimen-label,main .plate-label,main .illus-label,main .scene-label,main .plate-id,main .plate .corner{font-family:system-ui,sans-serif!important;font-size:.8125rem!important;line-height:1.4!important;letter-spacing:.015em!important;font-weight:650!important;max-width:calc(100% - 24px)}
+main .timeline-process .timeline-event:not(:last-child)::after,main .timeline-flower .timeline-event:not(:last-child)::after{content:"→"!important;background:none!important;border:0!important;border-radius:0!important;color:var(--tl-selected)!important;font-size:1.25rem!important;line-height:20px!important;height:20px!important;width:20px!important;bottom:-24px!important;left:calc(100% + 8px)!important;transform:translateX(-50%)!important}
+main .timeline-process .timeline-event:not(:last-child)::before,main .timeline-flower .timeline-event:not(:last-child)::before{display:none!important}
+main .timeline-process .timeline-event:last-child::after,main .timeline-flower .timeline-event:last-child::after{display:none!important}
+@media(max-width:700px){
+ main{padding:12px!important}
+ main h1{font-size:1.75rem!important}
+ main .timeline-gallery .timeline-event{flex-basis:158px!important}
+ main .timeline-gallery .timeline-event .timeline-thumb{height:88px!important}
+ main .timeline-toolbar h2{font-size:1.125rem!important}
+ main .timeline-toolbar p{font-size:.875rem!important}
+ main .timeline-toolbar{align-items:flex-start}
+ main .timeline-gallery{gap:12px!important;padding-inline:5px!important}
+ main .timeline-gallery:not(.timeline-space):not(.timeline-inventions):not(.timeline-astrology):not(.timeline-zodiac) .timeline-event:not(:last-child)::before{width:calc(100% + 12px)!important}
+ main .timeline-process .timeline-event:not(:last-child)::after,main .timeline-flower .timeline-event:not(:last-child)::after{left:calc(100% + 6px)!important}
+ main .actions button,main .nav-actions button,main .step-actions button,main .story-actions button,main .lab-actions button{flex:1 1 140px;min-width:0}
+ main .figure-marker,main .specimen-label,main .plate-label,main .illus-label,main .scene-label,main .plate-id,main .plate .corner{position:static!important;align-self:center;justify-self:center;text-align:center;padding:4px 8px;max-width:100%;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){html,body,main,main *,main *::before,main *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(forced-colors:active){main button:focus-visible,main a:focus-visible{outline:3px solid Highlight!important}main .timeline-gallery .timeline-event[aria-current="true"]{border:3px solid Highlight!important;box-shadow:none!important}main .timeline-gallery .timeline-event[aria-current="true"] .timeline-thumb{outline:2px solid Highlight!important}}
+
+
+:root{color-scheme:dark;--tl-card:#1c2a3e;--tl-text:#f9ecd5;--tl-muted:#c7d2df;--tl-edge:#9a9eac;--tl-selected:#efc57f;--tl-focus:#ffdf96;--tl-selected-ink:#101d2a;--tl-sky:#f4deb2;--tl-ground:#c7a375;--tl-art:#26344b;--tl-light:#fff4d8}
+html,body{background:#101c2d}
+.masthead{position:relative;isolation:isolate;border-radius:14px!important;min-height:0!important;padding:clamp(16px,2.6vw,28px)!important;margin-bottom:14px!important;overflow:hidden;box-shadow:none!important;background:#233751!important;color:#f9f2e6!important}
+.masthead::before,.masthead::after{pointer-events:none}
+.masthead h1{font-family:Georgia,serif!important;color:#fff8e9!important}
+.masthead p{font-family:system-ui,sans-serif!important;color:#ebeee9!important;font-size:1rem!important;line-height:1.55!important;max-width:80ch;margin-top:8px!important}
+.masthead .eyebrow,.masthead .kicker{font-size:.8125rem!important;letter-spacing:.09em!important;font-weight:700!important}
+.story h2{font-family:Georgia,serif!important;font-size:clamp(1.5rem,2.7vw,1.875rem)!important;line-height:1.25!important;font-weight:750!important;letter-spacing:-.025em!important}
+.art-side .artwork{color:#26344b!important;filter:none!important}
+.art-side{background:radial-gradient(ellipse at 70% 23%,#fff4d8,transparent 70%),linear-gradient(145deg,#f4deb2,#c7a375)!important}
+.art-tag{background:#26344b!important;color:#fff4d8!important;border-color:#26344b!important}.art-footer{color:#26344b!important}.art-side::before{opacity:.09!important}.story .insight small{color:#f2d5a0!important}.masthead{display:block!important}.panorama{border-radius:14px!important}.story{min-height:0!important}.story h2{color:#f9ecd5!important}main .timeline-world .timeline-event:nth-child(3n+2) .timeline-thumb{background:linear-gradient(145deg,#f5e2bf,#c8b39a)!important}
+
+img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
+.timeline-photo{display:block;position:relative;z-index:1;width:min(100%,720px);height:auto;aspect-ratio:16/9;object-fit:contain;max-width:100%;border-radius:8px;align-self:center;justify-self:center}
+.timeline-photo[hidden]{display:none!important}
+.timeline-artwork-replaced{position:absolute!important;width:0!important;height:0!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important}
+
 </style>
 </head>
 <body>
@@ -44,19 +149,19 @@ button{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid #f8dc
           <symbol id="art-cities" viewBox="0 0 420 285"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M39 242h345M63 242V125h70v117m0-85h72v85m0-149h70v149m0-112h80v112M76 103l20-29 22 29M212 73l31-43 27 43"/><path d="M93 153v27m0 14v22m70-43v20m38-58v20m36-40v24m0 23v30m74-37v25m22-32v33"/><path d="M30 245q40 24 80 0t80 0t80 0t80 0"/></g></symbol>
           <symbol id="art-indus" viewBox="0 0 420 285"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M55 225h305V68H55zM55 125h305M55 175h305M125 68v157m83-157v157m85-157v157M37 242h345"/><path d="M74 90h35m38 0h41m41 0h44m34 0h34M76 147h29m41 0h40m45 0h39m45 0h28M75 198h35m38 0h39m41 0h40m41 0h32" opacity=".6"/><path d="M34 260q30-16 60 0t60 0t60 0t60 0t60 0t60 0"/></g></symbol>
           <symbol id="art-qin" viewBox="0 0 420 285"><g stroke="currentColor" stroke-width="5" fill="none" stroke-linejoin="round"><path d="M47 235V126h48v109m230 0V126h48v109M90 142V92h239v50M78 91l16-24h231l17 24M90 142h239v93H90z"/><path d="M173 235v-66a35 35 0 0 1 70 0v66M115 161h26m141 0h25M103 191h40m137 0h40M37 235h344"/><path d="M96 67h226M208 67V34m-13 16h26"/></g></symbol>
-          <symbol id="art-hegira" viewBox="0 0 420 285"><g stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M266 39a57 57 0 1 0 52 80 64 64 0 1 1-52-80z"/><path d="M31 220q50-43 94 0t95-5t169 5M33 249q63-23 124 0t122 0t112 0M154 224q20-40 42-64t53-39"/><circle cx="147" cy="154" r="7"/><path d="M146 166l-6 25m8-17l17 15m-19-17l-14 14"/></g></symbol>
+          <symbol id="art-hegira" viewBox="0 0 420 285"><g stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M266 39a57 57 0 1 0 52 80 64 64 0 1 1-52-80z" fill="#ad5c39" fill-opacity=".24"/><path d="M31 220q50-43 94 0t95-5t169 5M33 249q63-23 124 0t122 0t112 0M154 224q20-40 42-64t53-39"/><circle cx="147" cy="154" r="7" fill="#417d83" fill-opacity=".24"/><path d="M146 166l-6 25m8-17l17 15m-19-17l-14 14"/></g></symbol>
           <symbol id="art-mali" viewBox="0 0 420 285"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="321" cy="79" r="36"/><path d="M28 235q55-40 111 0t111-7t143 7M99 191l9-66 38-17 27 15 27-10 37 29 19 47m-133-56 18 29 34-2 21-18m-83 48-8 46m48-46v46m49-46 9 46m47-46 13 46"/><path d="M244 145l27 4 12 23-11 15-28-10m-112-69q20-35 43 10m-85 55-28 7-18 20"/><path d="M70 236h299"/></g></symbol>
           <symbol id="art-printing" viewBox="0 0 420 285"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M49 86q87-18 161 13 74-31 161-13v150q-90-17-161 14-76-31-161-14zM210 99v151M72 115q60-7 114 10m-114 22q60-8 114 9m-114 24q60-7 114 10m45-65q58-17 114-10m-114 43q58-17 114-10m-114 43q58-17 114-10"/><path d="M141 51h140m-18-15v31m-112-31v31"/></g></symbol>
           <symbol id="art-atlantic" viewBox="0 0 420 285"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M54 218h298l-30 32H92zM207 59v159M202 71l-108 121h107m18-124 91 124h-91M49 257q27-13 54 0t54 0t54 0t54 0t54 0t54 0"/><path d="M207 57l47 13-47 10M66 61q55-30 109 0M298 54q36 22 61 0"/></g></symbol>
           <symbol id="art-industry" viewBox="0 0 420 285"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M39 243V134l79 40v-40l77 40v-40l78 40v-40l87 42v67zM99 136V47h48v101m130-49V41h44v100M87 205h30m26 0h28m25 0h30m22 0h30m22 0h29"/><path d="M115 38q-19-25 12-34m170 25q-17-14 1-26" opacity=".7"/></g></symbol>
           <symbol id="art-haiti" viewBox="0 0 420 285"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><circle cx="210" cy="106" r="49"/><path d="M210 24v14m0 137v14M130 106h-14m188 0h-14m-136-57-12-12m136 137 12 12m0-149-12 12M142 174l12-12"/><path d="M62 215c12-15 35-18 50-4l16 14c14 13 33 13 46 0l15-15m169 5c-12-15-35-18-50-4l-16 14c-14 13-33 13-46 0l-15-15M189 209l-13-19m43 35 13 22M48 255h324"/></g></symbol>
           <symbol id="art-un" viewBox="0 0 420 285"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="211" cy="134" r="94"/><ellipse cx="211" cy="134" rx="42" ry="94"/><path d="M117 134h188M134 81h154M134 187h154M211 41v187"/><path d="M95 80q-61 55 3 145m230-145q62 55-3 145M91 96l-31-10m28 38-27-3m28 38-29 5m37 31-25 12m252-111 31-10m-28 38 27-3m-28 38 29 5m-37 31 25 12"/></g></symbol>
-          <symbol id="art-moon" viewBox="0 0 420 285"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="318" cy="86" r="57"/><circle cx="293" cy="74" r="12"/><circle cx="338" cy="104" r="8"/><path d="M37 243q75-31 143-5t202-5M183 213l8-92 18-35 18 35 9 92zM191 138h36M190 190h45M183 170l-26 39h26m53-39 26 39h-26M208 217l-12 28m21-28 12 28M208 78V57"/></g></symbol>
+          <symbol id="art-moon" viewBox="0 0 420 285"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="318" cy="86" r="57"/><circle cx="293" cy="74" r="12" fill="#417d83" fill-opacity=".24"/><circle cx="338" cy="104" r="8" fill="#b38b40" fill-opacity=".24"/><path d="M37 243q75-31 143-5t202-5M183 213l8-92 18-35 18 35 9 92zM191 138h36M190 190h45M183 170l-26 39h26m53-39 26 39h-26M208 217l-12 28m21-28 12 28M208 78V57"/></g></symbol>
           <symbol id="art-web" viewBox="0 0 420 285"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M75 74 207 141 344 70M75 74l11 142 121-75 122 77 15-148M86 216l243 2M207 141 207 32m0 109 5 104M75 74l132-42 137 38M86 216l126 29 117-27"/><circle cx="75" cy="74" r="16" fill="#0d243a"/><circle cx="207" cy="141" r="23" fill="#0d243a"/><circle cx="344" cy="70" r="16" fill="#0d243a"/><circle cx="86" cy="216" r="16" fill="#0d243a"/><circle cx="329" cy="218" r="16" fill="#0d243a"/><circle cx="207" cy="32" r="11" fill="#0d243a"/><circle cx="212" cy="245" r="11" fill="#0d243a"/></g></symbol>
         </defs>
         <use id="art-use" href="#art-cities"></use>
       </svg>
-      <div class="art-footer"><span>ORIGINAL VECTOR ILLUSTRATION</span><span class="line"></span><span id="art-index">01 / 12</span></div>
+      <div class="art-footer"><span>EDUCATIONAL ILLUSTRATION · NOT A HISTORICAL RECORD</span><span class="line"></span><span id="art-index">01 / 12</span></div>
     </div>
     <article class="story">
       <div class="era"><span class="point" aria-hidden="true"></span><span id="event-date">c. 3500 BCE</span></div>
@@ -74,7 +179,7 @@ button{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid #f8dc
     </article>
   </section>
   <div class="timeline-heading"><h2>Choose a moment in history</h2><p>Use the Left and Right Arrow keys on the timeline to browse the milestones, or Home and End to jump to either end.</p></div>
-  <nav class="track" id="track" aria-label="Historical milestones in chronological order"></nav>
+  <nav class="track timeline-gallery timeline-world" id="track" aria-label="Historical milestones in chronological order"></nav>
   <div class="progress-area"><span id="progress-label">1 of 12 milestones explored</span><div class="meter" role="progressbar" aria-label="Milestones explored" aria-valuemin="0" aria-valuemax="12" aria-valuenow="1" id="meter"><div class="meter-fill" id="meter-fill"></div></div><button type="button" class="reset" id="reset">Restart exploration</button></div>
   <section class="review" aria-labelledby="review-title">
     <h2 id="review-title">Test your connections</h2>
@@ -86,6 +191,123 @@ button{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid #f8dc
 </main>
 <script>
 "use strict";
+
+const timelineImageIds = new Set(["atlantic","cities","haiti","hegira","indus","industry","mali","moon","printing","qin","un","web"]);
+function timelineImagePath(id){
+    return timelineImageIds.has(id) ? "../../pt_br/timeline/images/historia-do-mundo/"+id+".webp" : "";
+}
+function makeTimelineImage(id,alt,className){
+    const path=timelineImagePath(id);
+    if(!path)return null;
+    const photo=document.createElement("img");
+    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.width=1672;photo.height=941;
+    photo.dataset.timelineSource=path;
+    return photo;
+}
+function replaceTimelineArtwork(svg,id,alt,extraClass){
+    if(!svg)return;
+    const previous=svg.previousElementSibling;
+    if(previous&&previous.classList.contains("timeline-photo")){
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        previous.remove();
+    }
+    svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    const photo=makeTimelineImage(id,alt,"timeline-photo"+(extraClass?" "+extraClass:""));
+    if(!photo)return;
+    photo.hidden=true;
+    photo.addEventListener("load",()=>{
+        if(!photo.isConnected)return;
+        photo.hidden=false;svg.classList.add("timeline-artwork-replaced");svg.setAttribute("aria-hidden","true");
+    },{once:true});
+    photo.addEventListener("error",()=>{
+        if(!photo.isConnected)return;
+        photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    },{once:true});
+    svg.before(photo);photo.src=photo.dataset.timelineSource;
+}
+function showTimelineArtwork(useId,item){
+    const use=document.getElementById(useId);
+    const title=item.name||item.short||item.title||item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),item.art,"AI-generated educational illustration: "+title,
+        useId==="type-art-use"?"timeline-photo--type":"");
+}
+
+
+function decorate(button,item,symbolId,context,index){
+    const ns="http://www.w3.org/2000/svg";
+    const symbol=document.getElementById(symbolId);
+    if(!symbol){throw new Error("Missing timeline artwork: "+symbolId);}
+    const thumb=document.createElementNS(ns,"svg");
+    thumb.setAttribute("viewBox",symbol.getAttribute("viewBox")||"0 0 420 300");
+    thumb.setAttribute("aria-hidden","true");thumb.setAttribute("focusable","false");
+    thumb.classList.add("timeline-thumb");
+    const use=document.createElementNS(ns,"use");
+    use.setAttribute("href","#"+symbolId);thumb.append(use);
+    button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
+    button.prepend(thumb);
+    const photo=makeTimelineImage(item.art,"","timeline-thumb");
+    if(photo){
+        photo.setAttribute("aria-hidden","true");photo.loading="lazy";
+        photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
+        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+    }
+    if(context){
+        const meta=document.createElement("span");meta.className="timeline-context";
+        meta.textContent=context;button.append(meta);
+    }
+}
+function centerTimeline(host,card,behavior){
+    const frame=host.getBoundingClientRect(),target=card.getBoundingClientRect();
+    host.scrollTo({left:Math.max(0,host.scrollLeft+target.left-frame.left-(host.clientWidth-target.width)/2),top:Math.max(0,host.scrollTop+target.top-frame.top-(host.clientHeight-target.height)/2),behavior});
+}
+function setupGallery(id,label,note,vertical){
+    const host=document.getElementById(id),toolbar=document.createElement("div");
+    toolbar.className="timeline-toolbar";
+    const text=document.createElement("div"),heading=document.createElement("h2"),hint=document.createElement("p");
+    heading.textContent=label;hint.textContent=note;text.append(heading,hint);toolbar.append(text);
+    if(id!=="sign-list"){
+        const controls=document.createElement("div");controls.className="timeline-arrows";
+        for(const direction of [-1,1]){
+            const button=document.createElement("button");button.type="button";
+            button.textContent=vertical?(direction<0?"↑":"↓"):(direction<0?"←":"→");
+            button.setAttribute("aria-label",direction<0?"View previous milestones":"View next milestones");button.setAttribute("aria-controls",id);
+            button.addEventListener("click",()=>{
+                const distance=Math.max(100,(vertical?host.clientHeight:host.clientWidth)*.8);
+                const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+                host.scrollBy(vertical?{top:direction*distance,behavior}:{left:direction*distance,behavior});
+            });
+            controls.append(button);
+        }
+        toolbar.append(controls);
+        let drag=null,suppress=false;
+        host.addEventListener("pointerdown",e=>{
+            if(e.pointerType!=="mouse"||e.button!==0){return;}
+            suppress=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:host.scrollLeft,top:host.scrollTop,moved:false};
+        });
+        host.addEventListener("pointermove",e=>{
+            if(!drag||drag.id!==e.pointerId||!(e.buttons&1)){return;}
+            const delta=vertical?e.clientY-drag.y:e.clientX-drag.x;
+            if(!drag.moved&&Math.abs(delta)<7){return;}
+            if(!drag.moved){drag.moved=true;host.setPointerCapture(e.pointerId);host.classList.add("timeline-dragging");}
+            if(vertical){host.scrollTop=drag.top-delta;}else{host.scrollLeft=drag.left-delta;}
+            e.preventDefault();
+        });
+        const finish=e=>{
+            if(!drag||drag.id!==e.pointerId){return;}
+            suppress=drag.moved;drag=null;host.classList.remove("timeline-dragging");
+            if(host.hasPointerCapture(e.pointerId)){host.releasePointerCapture(e.pointerId);}
+        };
+        host.addEventListener("pointerup",finish);host.addEventListener("pointercancel",finish);host.addEventListener("lostpointercapture",finish);
+        host.addEventListener("click",e=>{if(suppress&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();suppress=false;}},true);
+    }
+    host.parentNode.insertBefore(toolbar,host);
+}
+function moveBefore(target,selectors){
+    const detail=document.querySelector(target);
+    for(const selector of selectors){detail.parentNode.insertBefore(document.querySelector(selector),detail);}
+}
+
 const milestones = [{"date":"c. 3500 BCE","sort":-3500,"region":"Western Asia","short":"Early cities","title":"Cities transform collective life","subtitle":"Mesopotamia, between the Tigris and Euphrates rivers","summary":"Urban centres such as Uruk brought together agriculture, specialised labour, the exchange of goods and governing structures. Urbanisation emerged at different rates in other regions, rather than from a single city that invented everything.","impact":"City life expanded the coordination of construction, trade and decisions, but also brought disputes over resources and inequalities.","nuance":"Approximate date: there is no single year in which cities began. Urban organisation has independent histories around the world.","art":"cities","color":"#79E6DC"},{"date":"c. 2600 BCE","sort":-2600,"region":"South Asia","short":"Indus Valley","title":"Urban planning in the Indus Valley","subtitle":"Harappa and Mohenjo-daro","summary":"Major centres of the Indus civilisation featured planned layouts, drainage networks and complex forms of production and exchange. Their script has not yet been deciphered to scholarly consensus.","impact":"These cities show that infrastructure and water management were central challenges of urban life long before today's metropolises.","nuance":"Do not mistake the Indus script for texts that have already been translated: interpretations of its political organisation remain debated.","art":"indus","color":"#FFC98B"},{"date":"221 BCE","sort":-221,"region":"East Asia","short":"Qin China","title":"The Qin dynasty unifies kingdoms","subtitle":"Formation of the first Qin empire","summary":"After the Warring States period, Qin Shi Huang consolidated political unification across large territories of China. Standardising measurements, writing and administration had lasting effects.","impact":"Territorial and administrative reorganisation influenced later imperial institutions, although Qin rule was short-lived.","nuance":"Political unification did not mean cultural uniformity or the absence of violence and resistance.","art":"qin","color":"#FFB3C7"},{"date":"622 CE","sort":622,"region":"Arabian Peninsula","short":"Hijra","title":"The Hijra marks a new era","subtitle":"Muhammad's migration from Mecca to Medina","summary":"The Hijra in 622 became the reference point of the Islamic calendar. In subsequent decades, societies under different Islamic governments developed important networks of cultural, economic and intellectual exchange.","impact":"Calendars also express historical and cultural reference points: the numbering of years depends on shared conventions.","nuance":"The Islamic calendar is lunar; its dates do not have fixed equivalents in the Gregorian calendar.","art":"hegira","color":"#B4B9FF"},{"date":"c. 1235 CE","sort":1235,"region":"West Africa","short":"Mali Empire","title":"The Mali Empire grows in strength","subtitle":"Trade routes and centres of learning","summary":"Historical tradition places the rise of Sundiata Keita in the thirteenth century. The Mali Empire consolidated trans-Saharan trade networks, while cities such as Timbuktu became important centres of scholarship in later periods.","impact":"Gold, salt, books and ideas circulated through African and intercontinental networks, challenging the idea of an Africa isolated from world history.","nuance":"The empire's early dates and some episodes in Sundiata's life vary according to oral traditions and written records.","art":"mali","color":"#F6D97D"},{"date":"c. 1450 CE","sort":1450,"region":"Europe / Asia","short":"Movable type","title":"Printing and the circulation of ideas","subtitle":"Expansion of Gutenberg's printing press in Europe","summary":"In Europe, Gutenberg's techniques expanded the production of books printed with metal movable type. Printing and movable type had important precedents in China and Korea that must not be erased from this history.","impact":"Producing more copies helped debates and knowledge circulate, although access to reading and control over publishing remained unequal.","nuance":"The approximate date refers to European expansion, not the worldwide invention of printing.","art":"printing","color":"#A8E9A0"},{"date":"1492 CE","sort":1492,"region":"Atlantic / Americas","short":"Atlantic","title":"Atlantic crossings change the world","subtitle":"Conquest, contact and colonisation","summary":"Columbus's voyage in 1492 was part of European expansion across the Atlantic. Indigenous peoples had inhabited the Americas for millennia; the contacts that followed involved biological and cultural exchange, conquest, enslavement and epidemics.","impact":"Atlantic connections reshaped populations, economies and ecosystems on several continents, with profoundly unequal effects.","nuance":"1492 does not mark the 'discovery' of empty lands. This milestone is used to examine global processes and their human costs.","art":"atlantic","color":"#89C6FF"},{"date":"c. 1760 CE","sort":1760,"region":"Britain / World","short":"Industry","title":"Mechanised production expands","subtitle":"First Industrial Revolution","summary":"British industrialisation accelerated mechanisation in sectors such as textiles, with increasing use of coal and steam power. The process spread around the world at different times and under different conditions.","impact":"Labour relations, cities and energy consumption changed, while pollution and various forms of labour exploitation increased.","nuance":"The Industrial Revolution was a prolonged process, not an event that began everywhere in one particular year.","art":"industry","color":"#FFAD89"},{"date":"1804 CE","sort":1804,"region":"Caribbean","short":"Haiti","title":"Haiti achieves independence","subtitle":"Revolution and the break with colonial slavery","summary":"In 1804, following a revolution led by enslaved and freed people, Haiti declared independence from France. It was a pivotal event in the history of abolitionism and anticolonial struggles.","impact":"The revolution directly challenged the Atlantic system of slavery and transformed debates about freedom and citizenship.","nuance":"Independence did not end the challenges: diplomatic isolation, external pressure and financial obligations marked the country's history.","art":"haiti","color":"#FF9BB5"},{"date":"1945 CE","sort":1945,"region":"World","short":"UN","title":"World war ends; the UN is founded","subtitle":"Reconstruction and international cooperation","summary":"World War II ended in 1945. That same year, the United Nations Charter entered into force, establishing the organisation to strengthen international cooperation and peace after a global catastrophe.","impact":"The period reorganised relations between states and stimulated debates on human rights, decolonisation and the international order.","nuance":"The founding of the UN did not eliminate war, conflict or inequality between countries.","art":"un","color":"#8CD8F5"},{"date":"1969 CE","sort":1969,"region":"Moon","short":"Moon landing","title":"People walk on the lunar surface","subtitle":"Apollo 11 mission","summary":"In July 1969, Neil Armstrong and Buzz Aldrin walked on the Moon while Michael Collins remained in lunar orbit. The mission involved decades of research and large engineering teams.","impact":"Space exploration mobilised science, technology, communication and the collective imagination during the Space Race.","nuance":"The achievement resulted from collective work and took place amid the geopolitical rivalry of the Cold War.","art":"moon","color":"#D2BAFF"},{"date":"1991 CE","sort":1991,"region":"Global networks","short":"World Wide Web","title":"The Web begins to open to the world","subtitle":"Documents connected by hyperlinks","summary":"Tim Berners-Lee proposed the Web at CERN in 1989, and it began to be made publicly available in 1991. CERN released the Web software into the public domain in 1993. The Web runs on the internet, which predates it.","impact":"Pages connected by hyperlinks transformed publishing, research, commerce and the circulation of information globally.","nuance":"The internet and the Web are not synonyms. Access was unequal, and expansion brought new challenges involving privacy and misinformation.","art":"web","color":"#8BE9C1"}];
 const checks = [
   {
@@ -128,6 +350,7 @@ const nodes = milestones.map((item,index)=>{
   const date=document.createElement("span");date.className="stop-date";date.textContent=item.date;
   const name=document.createElement("span");name.className="stop-name";name.textContent=item.short;
   button.append(date,name);
+  decorate(button,item,"art-"+item.art,item.region,index);
   button.setAttribute("aria-label",item.date+": "+item.title);
   button.addEventListener("click",()=>select(index));
   button.addEventListener("keydown",e=>{
@@ -156,6 +379,7 @@ function select(index){
   byId("art-title").textContent="Schematic illustration: "+item.title;
   byId("art-desc").textContent="Original symbolic vector art depicting "+item.short+". It is not a historical reconstruction.";
   byId("art-use").setAttribute("href","#art-"+item.art);
+ showTimelineArtwork("art-use",item);
   byId("art-index").textContent=String(index+1).padStart(2,"0")+" / "+milestones.length;
   byId("previous").disabled=index===0;byId("next").disabled=index===milestones.length-1;
   nodes.forEach((node,i)=>{
@@ -167,7 +391,7 @@ function select(index){
   byId("meter").setAttribute("aria-valuenow",String(state.visited.size));
   byId("meter-fill").style.width=(state.visited.size*100/milestones.length)+"%";
   byId("announcement").textContent="Milestone "+(index+1)+" of "+milestones.length+": "+item.date+", "+item.title;
-  track.scrollTo({left:Math.max(0,nodes[index].offsetLeft-track.offsetLeft-track.clientWidth/2+nodes[index].clientWidth/2),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  centerTimeline(track,nodes[index],window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth");
 }
 function navigate(delta,button){
   select(state.current+delta);
@@ -205,6 +429,9 @@ function showChecks(){
   });
 }
 showChecks();select(0);
+
+moveBefore(".panorama",[".timeline-heading","#track",".progress-area"]);
+setupGallery("track","Historical panorama","Milestones in chronological order, not to proportional scale; compare regions and events.",false);
 </script>
 </body>
 </html>

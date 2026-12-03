@@ -87,6 +87,120 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
 @media(max-width:995px){.main-grid{grid-template-columns:1fr}.journey{display:flex;overflow-x:auto;overflow-y:hidden;max-height:none;padding:10px 3px 16px;scroll-snap-type:x proximity}.stop{flex:0 0 153px;flex-direction:column;align-items:flex-start;justify-content:center;scroll-snap-align:start}.stop:before{display:none}.understory{grid-template-columns:1fr}}
 @media(max-width:640px){.page{padding:12px}.mast{border-radius:14px;padding:23px 18px}.story-head,.body{padding:18px}.story h2{font-size:2rem}.illustration{min-height:200px}.illustration svg{height:195px}.critical{grid-template-columns:1fr}.questions{grid-template-columns:1fr}.actions button{padding:11px 10px}.route-graphic{height:198px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.journey{scroll-snap-type:none}}
+html,body{min-width:0}
+.timeline-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 12px}
+.timeline-toolbar h2{font:800 1.1rem/1.3 system-ui;margin:0 0 4px!important;color:inherit!important}
+.timeline-toolbar p{font:.8125rem/1.5 system-ui;margin:0!important;color:inherit!important;max-width:70ch}
+.timeline-arrows{display:flex;gap:7px;flex:none}.timeline-arrows button{width:44px;height:44px;border:1px solid currentColor;border-radius:50%;font:700 1.25rem system-ui;background:transparent;color:inherit;cursor:pointer}
+.timeline-gallery{display:flex!important;position:relative;align-items:stretch!important;gap:14px!important;min-width:0;max-width:100%;max-height:none!important;overflow:auto hidden!important;padding:8px 5px 28px!important;scroll-snap-type:none!important;scrollbar-width:thin;overscroll-behavior-x:contain;isolation:isolate}
+.timeline-gallery::before{display:none!important}
+.timeline-dragging,.timeline-dragging *{cursor:grabbing!important;user-select:none}
+.timeline-gallery .timeline-event{position:relative;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:flex-start!important;gap:5px!important;flex:0 0 clamp(145px,16vw,190px)!important;width:auto!important;min-width:0!important;max-width:none!important;min-height:0!important;margin:0!important;padding:8px!important;text-align:left;background:var(--tl-card)!important;color:var(--tl-text)!important;border:1px solid var(--tl-edge)!important;border-radius:12px!important;box-shadow:none!important;scroll-snap-align:none!important;overflow:visible!important;white-space:normal}
+.timeline-gallery .timeline-event:before{content:none!important}
+.timeline-gallery .timeline-event:after{content:""!important;display:block!important;position:absolute!important;left:50%!important;top:auto!important;bottom:-17px!important;width:10px!important;height:10px!important;border:2px solid var(--tl-edge)!important;border-radius:50%!important;background:var(--tl-card)!important;transform:translateX(-50%);z-index:2}
+.timeline-gallery .timeline-event[aria-current="true"]{border-color:var(--tl-selected)!important;box-shadow:inset 0 0 0 2px var(--tl-selected)!important}
+.timeline-gallery .timeline-event[aria-current="true"]:after{background:var(--tl-selected)!important;border-color:var(--tl-selected)!important}
+.timeline-gallery .timeline-event:focus-visible{outline:3px solid var(--tl-focus)!important;outline-offset:2px!important;z-index:3}
+.timeline-gallery .timeline-event:hover{border-color:var(--tl-selected)!important}
+.timeline-gallery .timeline-event .timeline-thumb{display:block!important;flex:none;width:100%!important;height:90px!important;max-width:none!important;max-height:none!important;overflow:hidden;border-radius:7px;color:var(--tl-art);background:radial-gradient(ellipse at 75% 22%,var(--tl-light) 0 13%,transparent 37%),linear-gradient(150deg,var(--tl-sky),var(--tl-ground));pointer-events:none}
+.timeline-gallery .timeline-event .timeline-context{font:600 .8125rem/1.35 system-ui!important;color:var(--tl-text)!important;opacity:.85;margin-top:auto;padding-top:3px;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event time,.timeline-gallery .timeline-event .when,.timeline-gallery .timeline-event .age,.timeline-gallery .timeline-event .year,.timeline-gallery .timeline-event .stamp,.timeline-gallery .timeline-event .stop-date,.timeline-gallery .timeline-event .num,.timeline-gallery .timeline-event .number{font-size:.8125rem!important;line-height:1.35!important;min-width:0!important;margin:0!important;padding:0!important;color:var(--tl-text)!important;opacity:.85}
+.timeline-gallery .timeline-event b,.timeline-gallery .timeline-event .name,.timeline-gallery .timeline-event .label,.timeline-gallery .timeline-event .short,.timeline-gallery .timeline-event .stop-name{font-size:.85rem!important;line-height:1.35!important;font-weight:800!important;margin:0!important;min-height:0!important;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event small{font-size:.8125rem!important;color:var(--tl-text)!important;margin:0!important}
+.timeline-gallery:not(.timeline-space):not(.timeline-inventions):not(.timeline-astrology):not(.timeline-zodiac) .timeline-event:not(:last-child)::before{content:""!important;display:block!important;position:absolute!important;top:auto!important;bottom:-12px!important;left:50%!important;width:calc(100% + 14px)!important;height:2px!important;border:0!important;background:var(--tl-edge)!important;z-index:1}
+@media(max-width:600px){.timeline-toolbar{align-items:flex-start;gap:8px}.timeline-toolbar h2{font-size:1rem}.timeline-toolbar p{font-size:.8125rem}.timeline-gallery .timeline-event{flex-basis:138px!important}.timeline-gallery .timeline-event .timeline-thumb{height:76px!important}}
+@media(prefers-reduced-motion:reduce){.timeline-gallery,.timeline-gallery *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+:root{--tl-sky:#f2e9ae;--tl-ground:#a7c387;--tl-art:#315b38;--tl-light:#f9f4d5;--tl-card:#fffdf7;--tl-text:#263d40;--tl-edge:#a9b8af;--tl-selected:#236b58;--tl-focus:#115d87}
+.mast{min-height:0!important;padding:14px!important;margin-bottom:12px!important}.mast h1{font-size:clamp(1.8rem,3.8vw,3rem)!important;line-height:1.12!important}.mast p{margin:7px 0!important;line-height:1.5!important}
+.main-grid{min-width:0;overflow:visible!important}.main-grid > aside{width:auto!important;border-right:0!important;margin:0 0 16px;padding:14px!important;min-width:0}.main-grid{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:14px}.main-grid > aside{grid-column:1/-1;margin-bottom:0!important}.main-grid > .story,.main-grid > .routes{min-width:0}.main-grid > .routes{margin:0!important;align-self:start}.timeline-banana .timeline-event:nth-child(3n+2) .timeline-thumb{background:linear-gradient(150deg,#cfdfbf,#b6cee1)}.illustration{min-height:0!important}.illustration svg{max-height:290px!important}@media(max-width:860px){.main-grid{display:block!important}.main-grid > .story,.main-grid > .routes{margin-top:14px!important}}
+
+
+/* Accessible visual finish: native fonts, readable metadata and clear interaction states. */
+:root{font-size:100%;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-synthesis:none;line-height:1.55}
+body{min-width:0;overflow-wrap:break-word;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+main{width:100%;max-width:1440px;padding:clamp(12px,2.4vw,32px);margin-inline:auto}
+main h1,main h2,main h3{overflow-wrap:break-word;text-wrap:balance}
+main h1{font-size:clamp(1.75rem,3.5vw,2.25rem)!important;line-height:1.18!important;letter-spacing:-.035em!important;font-weight:750!important}
+main h2{line-height:1.3!important;letter-spacing:-.02em!important}
+main h3{font-size:clamp(1.125rem,1.7vw,1.375rem);line-height:1.35}
+main p,main li{line-height:1.65}
+main .summary,main .description,main .cultural,main .lab-description,main .story-details>p:first-child,main .details>p:first-child,main .explanation p{font-size:1rem!important;line-height:1.7!important;max-width:78ch}
+main button,main select{font-size:.9375rem;line-height:1.35}
+main button:not(.timeline-event){min-height:44px}
+main button:focus-visible,main a:focus-visible,main [tabindex]:focus-visible{outline:3px solid var(--tl-focus);outline-offset:3px}
+main a{text-underline-offset:.2em;text-decoration-thickness:1.5px;overflow-wrap:anywhere}
+main .timeline-toolbar{padding:12px 3px 14px;gap:12px}
+main .timeline-toolbar h2{font-size:clamp(1.125rem,2vw,1.375rem)!important;font-weight:750!important;line-height:1.3!important}
+main .timeline-toolbar p{font-size:.875rem!important;line-height:1.55!important;max-width:76ch}
+main .timeline-arrows button{background:var(--tl-card);color:var(--tl-text);border:1px solid var(--tl-edge);border-radius:9px;min-width:44px;box-shadow:0 2px 5px #00000012}
+main .timeline-arrows button:hover{border-color:var(--tl-selected);box-shadow:0 0 0 1px var(--tl-selected)}
+main .timeline-arrows button:focus-visible{outline-color:var(--tl-focus)}
+main .timeline-gallery{gap:16px!important;padding:8px 6px 28px!important;scrollbar-color:var(--tl-edge) transparent;scrollbar-width:auto}
+main .timeline-gallery .timeline-event{flex-basis:clamp(160px,17vw,212px)!important;gap:6px!important;padding:10px!important;border-radius:10px!important;box-shadow:0 1px 3px #00000012!important;border-color:var(--tl-edge)!important;transition:border-color .18s,box-shadow .18s,background-color .18s!important}
+main .timeline-gallery .timeline-event .timeline-thumb{height:108px!important;border-radius:5px;flex-shrink:0;color:var(--tl-art)!important;background:radial-gradient(ellipse at 72% 22%,var(--tl-light),transparent 65%),linear-gradient(155deg,var(--tl-sky),var(--tl-ground))!important}
+main .timeline-gallery .timeline-event time,main .timeline-gallery .timeline-event .when,main .timeline-gallery .timeline-event .age,main .timeline-gallery .timeline-event .year,main .timeline-gallery .timeline-event .stamp,main .timeline-gallery .timeline-event .stop-date,main .timeline-gallery .timeline-event .num,main .timeline-gallery .timeline-event .number,main .timeline-gallery .timeline-event .range{font-size:.875rem!important;font-weight:700!important;font-family:system-ui,sans-serif!important;font-variant-numeric:tabular-nums;color:var(--tl-muted)!important;opacity:1!important;line-height:1.35!important}
+main .timeline-gallery .timeline-event b,main .timeline-gallery .timeline-event .name,main .timeline-gallery .timeline-event .label,main .timeline-gallery .timeline-event .short,main .timeline-gallery .timeline-event .stop-name,main .timeline-gallery .timeline-event .sign-name{font-family:system-ui,sans-serif!important;font-size:1rem!important;line-height:1.32!important;font-weight:700!important;letter-spacing:-.015em!important;overflow-wrap:anywhere}
+main .timeline-gallery .timeline-event small,main .timeline-gallery .timeline-event .timeline-context{font-family:system-ui,sans-serif!important;font-size:.8125rem!important;line-height:1.4!important;font-weight:550!important;opacity:1!important;color:var(--tl-muted)!important}
+main .timeline-gallery .timeline-event[aria-current="true"]{border-color:var(--tl-selected)!important;box-shadow:inset 0 0 0 2px var(--tl-selected),0 3px 12px #00000018!important}
+main .timeline-gallery .timeline-event[aria-current="true"] .timeline-thumb{outline:2px solid var(--tl-selected);outline-offset:-2px;filter:none!important}
+main .timeline-gallery .timeline-event[aria-current="true"]::after{background:var(--tl-selected)!important;border-color:var(--tl-selected)!important}
+main .timeline-gallery .timeline-event:focus-visible{outline:3px solid var(--tl-focus)!important;outline-offset:3px!important}
+main .timeline-gallery:not(.timeline-space):not(.timeline-inventions):not(.timeline-astrology):not(.timeline-zodiac) .timeline-event:not(:last-child)::before{width:calc(100% + 16px)!important}
+main .timeline-gallery .timeline-event::after{width:12px!important;height:12px!important;bottom:-20px!important}
+main .timeline-gallery:not(.timeline-space):not(.timeline-inventions):not(.timeline-astrology):not(.timeline-zodiac) .timeline-event:not(:last-child)::before{bottom:-15px!important}
+main .timeline-gallery .timeline-event:hover:not([aria-current="true"]){border-color:var(--tl-selected)!important;box-shadow:inset 0 0 0 1px var(--tl-selected)!important}
+main .filters,main .era-filters,main .chapters,main .mode-nav,main .actions,main .nav-actions,main .step-actions,main .story-actions,main .lab-actions{flex-wrap:wrap}
+main .filters button,main .era-filters button,main .chapters button,main .mode-nav button{font-size:.875rem!important;padding:8px 13px!important;min-height:44px!important}
+main .filter[aria-pressed="true"],main .era-filter[aria-pressed="true"],main .chapter[aria-pressed="true"],main .mode-nav button[aria-pressed="true"]{background:var(--tl-selected)!important;color:var(--tl-selected-ink)!important;border-color:var(--tl-selected)!important;box-shadow:0 0 0 1px var(--tl-selected)}
+main .fact b,main .insight small,main .note b,main .critical b{font-size:.875rem!important;letter-spacing:.025em!important;text-transform:none!important}
+main .source,main .reference,main .references,main .meta-source,main .context-note,main .fineprint,main .afterword,main .diagram-caution{font-size:.875rem!important;line-height:1.6!important}
+main .figure-marker,main .specimen-label,main .plate-label,main .illus-label,main .scene-label,main .plate-id,main .plate .corner{font-family:system-ui,sans-serif!important;font-size:.8125rem!important;line-height:1.4!important;letter-spacing:.015em!important;font-weight:650!important;max-width:calc(100% - 24px)}
+main .timeline-process .timeline-event:not(:last-child)::after,main .timeline-flower .timeline-event:not(:last-child)::after{content:"→"!important;background:none!important;border:0!important;border-radius:0!important;color:var(--tl-selected)!important;font-size:1.25rem!important;line-height:20px!important;height:20px!important;width:20px!important;bottom:-24px!important;left:calc(100% + 8px)!important;transform:translateX(-50%)!important}
+main .timeline-process .timeline-event:not(:last-child)::before,main .timeline-flower .timeline-event:not(:last-child)::before{display:none!important}
+main .timeline-process .timeline-event:last-child::after,main .timeline-flower .timeline-event:last-child::after{display:none!important}
+@media(max-width:700px){
+ main{padding:12px!important}
+ main h1{font-size:1.75rem!important}
+ main .timeline-gallery .timeline-event{flex-basis:158px!important}
+ main .timeline-gallery .timeline-event .timeline-thumb{height:88px!important}
+ main .timeline-toolbar h2{font-size:1.125rem!important}
+ main .timeline-toolbar p{font-size:.875rem!important}
+ main .timeline-toolbar{align-items:flex-start}
+ main .timeline-gallery{gap:12px!important;padding-inline:5px!important}
+ main .timeline-gallery:not(.timeline-space):not(.timeline-inventions):not(.timeline-astrology):not(.timeline-zodiac) .timeline-event:not(:last-child)::before{width:calc(100% + 12px)!important}
+ main .timeline-process .timeline-event:not(:last-child)::after,main .timeline-flower .timeline-event:not(:last-child)::after{left:calc(100% + 6px)!important}
+ main .actions button,main .nav-actions button,main .step-actions button,main .story-actions button,main .lab-actions button{flex:1 1 140px;min-width:0}
+ main .figure-marker,main .specimen-label,main .plate-label,main .illus-label,main .scene-label,main .plate-id,main .plate .corner{position:static!important;align-self:center;justify-self:center;text-align:center;padding:4px 8px;max-width:100%;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){html,body,main,main *,main *::before,main *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(forced-colors:active){main button:focus-visible,main a:focus-visible{outline:3px solid Highlight!important}main .timeline-gallery .timeline-event[aria-current="true"]{border:3px solid Highlight!important;box-shadow:none!important}main .timeline-gallery .timeline-event[aria-current="true"] .timeline-thumb{outline:2px solid Highlight!important}}
+
+
+:root{color-scheme:light;--tl-card:#fffdf2;--tl-text:#25462e;--tl-muted:#4d664d;--tl-edge:#778b6c;--tl-selected:#30643c;--tl-focus:#215b83;--tl-selected-ink:#ffffff;--tl-sky:#f7edbd;--tl-ground:#c3d3a0;--tl-art:#254b34;--tl-light:#fff6d9}
+html,body{background:#f8f2e5}
+.mast{position:relative;isolation:isolate;border-radius:14px!important;min-height:0!important;padding:clamp(16px,2.6vw,28px)!important;margin-bottom:14px!important;overflow:hidden;box-shadow:none!important;background:#214f32!important;color:#f9f2e6!important}
+.mast::before,.mast::after{pointer-events:none}
+.mast h1{font-family:Georgia,serif!important;color:#fff8e9!important}
+.mast p{font-family:system-ui,sans-serif!important;color:#ebeee9!important;font-size:1rem!important;line-height:1.55!important;max-width:80ch;margin-top:8px!important}
+.mast .eyebrow,.mast .kicker{font-size:.8125rem!important;letter-spacing:.09em!important;font-weight:700!important}
+.story h2{font-family:Georgia,serif!important;font-size:clamp(1.5rem,2.7vw,1.875rem)!important;line-height:1.25!important;font-weight:750!important;letter-spacing:-.025em!important}
+.illustration svg{color:#254b34!important;filter:none!important}
+.illustration{background:radial-gradient(ellipse at 70% 23%,#fff6d9,transparent 70%),linear-gradient(145deg,#f7edbd,#c3d3a0)!important}
+.plate-label{color:#254b34!important}.header-tags span{color:#f7f3dc!important}main .timeline-banana .timeline-event:nth-child(3n+2) .timeline-thumb{background:linear-gradient(145deg,#e6edd5,#bdcfd7)!important}.main-grid>.routes{border-radius:12px!important}.main-grid>.story{border-radius:12px!important;box-shadow:none!important}
+
+/* Timeline illustration assets: responsive images with embedded SVG fallbacks. */
+img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
+.timeline-photo{display:block;position:relative;z-index:1;width:min(100%,720px);height:auto;aspect-ratio:16/9;object-fit:contain;max-width:100%;border-radius:8px}
+.timeline-photo--hero{width:100%;max-width:240px;align-self:center;justify-self:center}
+.timeline-photo--type{width:100%;max-width:100%;min-width:0}
+.timeline-artwork-replaced{position:absolute!important;width:0!important;height:0!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important}
+.timeline-map-image{margin:12px 0;min-width:0}
+.timeline-map-image[hidden]{display:none!important}
+.timeline-map-image figcaption{font-size:.8125rem;line-height:1.4;margin-top:6px}
+@media(max-width:700px){.timeline-photo--hero{display:none!important}.timeline-photo{max-width:100%}}
+
+.timeline-photo[hidden]{display:none!important}
+
 </style>
 </head>
 <body>
@@ -101,27 +215,27 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
  <aside class="index" aria-label="Botanical history index">
   <h2>A bunch of milestones</h2><p>Choose a period or use the arrow keys, Home and End in the list. Filters change the selection without erasing progress.</p>
   <div id="chapters" class="chapters" role="group" aria-label="Filter historical periods"></div>
-  <nav id="journey" class="journey" aria-label="Chronological milestones in banana history"></nav>
+  <nav id="journey" class="journey timeline-gallery timeline-banana" aria-label="Chronological milestones in banana history"></nav>
   <div class="index-bottom"><span class="count" id="count">1 of 15 milestones explored</span><div id="meter" class="bar" role="progressbar" aria-label="Milestones visited" aria-valuemin="0" aria-valuemax="15" aria-valuenow="1"><div class="bar-fill" id="meter-fill"></div></div><button type="button" class="reset" id="reset">Restart exploration</button></div>
  </aside>
  <section class="story" aria-labelledby="event-title">
   <div class="story-head"><div class="overline"><span id="folio">PLATE 01 / 15</span><span class="region" id="region">New Guinea Highlands</span></div><h2 id="event-title">Evidence of cultivation in New Guinea</h2><p id="event-date" class="date">c. 5000–4500 BCE</p></div>
-  <div class="illustration"><span class="plate-label">ORIGINAL BOTANICAL ILLUSTRATION</span><svg viewBox="0 0 420 290" role="img" aria-labelledby="illustration-title illustration-desc"><title id="illustration-title">Illustration of the historical milestone</title><desc id="illustration-desc">Original schematic drawing.</desc><defs>
+  <div class="illustration"><span class="plate-label">EDUCATIONAL ILLUSTRATION</span><svg viewBox="0 0 420 290" role="img" aria-labelledby="illustration-title illustration-desc"><title id="illustration-title">Illustration of the historical milestone</title><desc id="illustration-desc">Original schematic drawing.</desc><defs>
 <symbol id="ban-swamp" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linecap="round"><path d="M46 235q43-25 85 0t85 0t85 0t76 0M55 261q42-18 84 0t84 0t83 0t69 0M199 236V91m0 78q-75-89-110-44 57 42 110 44zm0-15q63-100 116-61-57 40-116 61zM199 110q-32-76-7-88 37 27 7 88zM166 227l-21-45m90 49 20-39"/></g></symbol>
-<symbol id="ban-seed" viewBox="0 0 420 290"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M73 92q70-59 130-22 43 21 30 83-14 44-98 70-50 9-62-32 27-38 0-99zM225 83q91-48 120 8 27 56-31 112-48 36-94 5 30-61 5-125z"/><circle cx="132" cy="137" r="13"/><circle cx="173" cy="166" r="12"/><circle cx="287" cy="128" r="12"/><path d="M67 246h286m-217-23v21m149-41v43"/></g></symbol>
+<symbol id="ban-seed" viewBox="0 0 420 290"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M73 92q70-59 130-22 43 21 30 83-14 44-98 70-50 9-62-32 27-38 0-99zM225 83q91-48 120 8 27 56-31 112-48 36-94 5 30-61 5-125z"/><circle cx="132" cy="137" r="13" fill="#52874b" fill-opacity=".24"/><circle cx="173" cy="166" r="12" fill="#ab7946" fill-opacity=".24"/><circle cx="287" cy="128" r="12" fill="#d3a126" fill-opacity=".24"/><path d="M67 246h286m-217-23v21m149-41v43"/></g></symbol>
 <symbol id="ban-basket" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linejoin="round"><path d="M88 137h240l-32 124H121zM122 137q-20-66 40-91m128 91q-4-75-64-95M107 168h201m-194 38h184m-162-69 17 122m57-122v124m57-124-13 124M147 109q-7-51 30-62m29 72q8-70 43-72"/><path d="M167 42q14-23 27 0m31 7q14-25 26-4"/></g></symbol>
 <symbol id="ban-sail" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M77 197h260l-45 38H116zM201 195V36m-12 17L94 179h95zm24-3 113 130H213zM38 256q42-18 84 0t84 0t84 0t89 0M201 37l38 16-38 9"/><path d="M97 130q-35-11-48 18m277-48q26-13 47 3"/></g></symbol>
 <symbol id="ban-ship" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linejoin="round"><path d="M70 203h281l-45 41H111zM100 167h219v36H100zM133 148h153v19H133zM170 148V51h81v97m-81-58h81M198 51V29M52 262q37-16 74 0t74 0t74 0t94 0"/><path d="M287 82l39-24M93 103 64 83"/></g></symbol>
 <symbol id="ban-greenhouse" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linejoin="round"><path d="M50 253V119l159-83 161 83v134zM209 36v217m-159-134h320M99 95v158m219-158v158M130 253V146h159v107M78 253h275"/><path d="M211 240V133m0 55q-43-70-70-29 26 25 70 29zm0-23q42-68 69-23-25 25-69 23z"/></g></symbol>
-<symbol id="ban-display" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M69 241h280M99 240v-78h222v78M123 163v-19h173v19M106 130q52-8 95-60m-10 60q34-14 57-60m-37 70q58-2 90-50"/><path d="M88 96q51-19 71 30m48-49q42-20 64 29m-80 30q49-24 78-1"/><circle cx="145" cy="112" r="5"/></g></symbol>
+<symbol id="ban-display" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M69 241h280M99 240v-78h222v78M123 163v-19h173v19M106 130q52-8 95-60m-10 60q34-14 57-60m-37 70q58-2 90-50"/><path d="M88 96q51-19 71 30m48-49q42-20 64 29m-80 30q49-24 78-1"/><circle cx="145" cy="112" r="5" fill="#d3a126" fill-opacity=".24"/></g></symbol>
 <symbol id="ban-crates" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linejoin="round"><path d="M68 122h132v114H68zM205 92h147v144H205zM117 58h103v64H117zM68 143h132m-132 68h132m137-99H218m-13 99h147M88 122l91 114m0-114L88 236m141-144 100 144m0-144-100 144"/><path d="M69 253h287"/></g></symbol>
 <symbol id="ban-cold" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M62 203h285l-45 42H108zM100 137h212v66H100zM157 137V64h98v73M147 100h120M195 47v109m-34-81 69 55m0-55-69 55M50 259q39-15 78 0t78 0t79 0t84 0"/></g></symbol>
-<symbol id="ban-fungus" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M210 241V103m0 64q-64-70-97-38 45 40 97 38zm0-23q59-79 95-39-45 38-95 39M210 102q-19-60-44-54m44 54q18-66 48-55M61 246h302"/><circle cx="104" cy="83" r="12"/><circle cx="309" cy="65" r="16"/><circle cx="322" cy="194" r="10"/><circle cx="93" cy="202" r="9"/><path d="M133 83h32m144 30 23 28m-208 37-19-22" stroke-dasharray="8 10"/></g></symbol>
+<symbol id="ban-fungus" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M210 241V103m0 64q-64-70-97-38 45 40 97 38zm0-23q59-79 95-39-45 38-95 39M210 102q-19-60-44-54m44 54q18-66 48-55M61 246h302"/><circle cx="104" cy="83" r="12" fill="#d3a126" fill-opacity=".24"/><circle cx="309" cy="65" r="16" fill="#52874b" fill-opacity=".24"/><circle cx="322" cy="194" r="10" fill="#ab7946" fill-opacity=".24"/><circle cx="93" cy="202" r="9" fill="#d3a126" fill-opacity=".24"/><path d="M133 83h32m144 30 23 28m-208 37-19-22" stroke-dasharray="8 10"/></g></symbol>
 <symbol id="ban-lab" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linejoin="round"><path d="M93 64h234v198H93zM93 115h234M135 118v144m81-144v144m77-144v144M163 58V35h92v23m-91 106v58m0-31q-33-43-43-10 19 19 43 10m0-14q35-41 43-11-16 21-43 11"/><path d="M94 260h233"/></g></symbol>
-<symbol id="ban-spores" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linejoin="round"><path d="M61 243h295m-146-1V112m0 71q-78-75-108-34 50 43 108 34zm0-26q73-88 110-49-45 50-110 49z"/><circle cx="95" cy="67" r="23"/><circle cx="285" cy="63" r="15"/><circle cx="326" cy="211" r="15"/><circle cx="86" cy="210" r="11"/><circle cx="312" cy="137" r="8"/><path d="M173 89 151 57m117 37 21 23m-110 113-24 17"/></g></symbol>
-<symbol id="ban-shield" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linejoin="round"><path d="M210 29q-62 40-133 41v85q3 73 133 120 129-47 133-120V70q-71-1-133-41z"/><path d="M155 151l38 41 78-86M114 98q46-5 90-27m104 27q-40-6-76-23"/></g></symbol>
+<symbol id="ban-spores" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linejoin="round"><path d="M61 243h295m-146-1V112m0 71q-78-75-108-34 50 43 108 34zm0-26q73-88 110-49-45 50-110 49z"/><circle cx="95" cy="67" r="23" fill="#ab7946" fill-opacity=".24"/><circle cx="285" cy="63" r="15" fill="#d3a126" fill-opacity=".24"/><circle cx="326" cy="211" r="15" fill="#52874b" fill-opacity=".24"/><circle cx="86" cy="210" r="11" fill="#ab7946" fill-opacity=".24"/><circle cx="312" cy="137" r="8" fill="#d3a126" fill-opacity=".24"/><path d="M173 89 151 57m117 37 21 23m-110 113-24 17"/></g></symbol>
+<symbol id="ban-shield" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linejoin="round"><path d="M210 29q-62 40-133 41v85q3 73 133 120 129-47 133-120V70q-71-1-133-41z" fill="#d3a126" fill-opacity=".24"/><path d="M155 151l38 41 78-86M114 98q46-5 90-27m104 27q-40-6-76-23"/></g></symbol>
 <symbol id="ban-field" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linecap="round"><path d="M50 253q76-31 153 0t164 0M101 252V101m0 83q-75-88-78-36 28 46 78 36zm0-18q81-96 109-44-35 42-109 44zM311 253V100m0 79q-66-89-87-43 31 49 87 43zm0-19q67-81 94-35-29 37-94 35z"/><path d="M101 101q-10-49-30-49m240 48q-17-49-34-50"/></g></symbol>
-<symbol id="ban-diversity" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linejoin="round"><path d="M209 257V123m0 56q-66-52-100-35 26 43 100 35zm0-38q77-57 110-22-25 42-110 22zM209 123q-32-53-3-85 29 32 3 85zM63 257h294M105 241q-50-55-41-79 50 7 65 70m185 9q39-55 46-82-49 5-66 68"/><circle cx="209" cy="89" r="10"/></g></symbol>
+<symbol id="ban-diversity" viewBox="0 0 420 290"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linejoin="round"><path d="M209 257V123m0 56q-66-52-100-35 26 43 100 35zm0-38q77-57 110-22-25 42-110 22zM209 123q-32-53-3-85 29 32 3 85zM63 257h294M105 241q-50-55-41-79 50 7 65 70m185 9q39-55 46-82-49 5-66 68"/><circle cx="209" cy="89" r="10" fill="#ab7946" fill-opacity=".24"/></g></symbol>
 <symbol id="banana-fruit" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M25 23q-18 48 8 56 33 8 49-46-24 25-45 26-11-11-12-36zM15 19l10 4m57 10 8-7"/></g></symbol>
 </defs><use id="drawing-use" href="#ban-swamp"></use></svg><span class="plate-label end">EDUCATIONAL PLATE · NOT TO SCALE</span></div>
   <div class="body">
@@ -152,11 +266,140 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
 </section>
 </div>
 <section class="review" aria-labelledby="review-title"><h2 id="review-title">Observation notebook</h2><p>Three questions on botany, diversity and plant health. Feedback is formative and no grades are recorded.</p><div class="questions" id="questions"></div></section>
-<p class="note">This is an educational selection, with approximate dates where indicated. Historical disease alerts are not a current outbreak inventory; see the <a href="https://ippc.int/en/news/ippc-pest-alert-fusarium-oxysporum-f-sp-cubense-tropical-race-4/" target="_blank" rel="noopener noreferrer">IPPC alert on Ecuador (December 2025)</a> and the <a href="https://www.fao.org/tr4gn/en/" target="_blank" rel="noopener noreferrer">FAO TR4 Global Network</a> for further information. Original SVG drawings are embedded in the file, with no remote images or libraries, no collection of student data and no Moodle grade recording. Restarting clears answers and progress from this page's memory. BCE means Before Common Era; CE means Common Era.</p>
+<p class="note">This is an educational selection, with approximate dates where indicated. Historical disease alerts are not a current outbreak inventory; see the <a href="https://ippc.int/en/news/ippc-pest-alert-fusarium-oxysporum-f-sp-cubense-tropical-race-4/" target="_blank" rel="noopener noreferrer">IPPC alert on Ecuador (December 2025)</a> and the <a href="https://www.fao.org/tr4gn/en/" target="_blank" rel="noopener noreferrer">FAO TR4 Global Network</a> for further information. AI-generated illustrations are shared with the Portuguese edition, with embedded SVG fallback drawings and no external libraries, no collection of student data and no Moodle grade recording. Restarting clears answers and progress from this page's memory. BCE means Before Common Era; CE means Common Era.</p>
 <p class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></p>
 </main>
 <script>
 "use strict";
+
+const timelineImageIds = new Set(["africa","atlantic","cavendish","coldship","colombia","expo","future","genebank","hybrids","india","kuk","mapa-dispersao","panama","peru","tr4","trade"]);
+function timelineImagePath(id){
+    return timelineImageIds.has(id) ? "../../pt_br/timeline/images/historia-da-banana-pelo-mundo/"+id+".webp" : "";
+}
+function makeTimelineImage(id,alt,className){
+    const path=timelineImagePath(id);
+    if(!path)return null;
+    const photo=document.createElement("img");
+    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.width=1672;photo.height=941;
+    photo.dataset.timelineSource=path;
+    return photo;
+}
+function replaceTimelineArtwork(svg,id,alt,extraClass){
+    if(!svg)return;
+    const previous=svg.previousElementSibling;
+    if(previous&&previous.classList.contains("timeline-photo")){
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        previous.remove();
+    }
+    svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    const photo=makeTimelineImage(id,alt,"timeline-photo"+(extraClass?" "+extraClass:""));
+    if(!photo)return;
+    photo.hidden=true;
+    photo.addEventListener("load",()=>{
+        if(!photo.isConnected)return;
+        photo.hidden=false;svg.classList.add("timeline-artwork-replaced");svg.setAttribute("aria-hidden","true");
+    },{once:true});
+    photo.addEventListener("error",()=>{
+        if(!photo.isConnected)return;
+        photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    },{once:true});
+    svg.before(photo);photo.src=photo.dataset.timelineSource;
+}
+function showTimelineArtwork(useId,item){
+    const use=document.getElementById(useId);
+    const title=item.name||item.short||item.title||item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),item.id,"AI-generated educational illustration: "+title,
+        useId==="type-art-use"?"timeline-photo--type":"");
+}
+
+
+
+const routeArt=document.querySelector(".route-graphic");
+const routePhoto=makeTimelineImage("mapa-dispersao","Artistic illustration of major historical banana dispersal connections.","timeline-photo");
+if(routeArt&&routePhoto){
+    const figure=document.createElement("figure");figure.className="timeline-map-image";figure.hidden=true;
+    const caption=document.createElement("figcaption");caption.textContent="AI-generated illustrative image. Use the interactive diagram to explore historical connections.";
+    figure.append(routePhoto,caption);routeArt.before(figure);
+    routePhoto.addEventListener("load",()=>{figure.hidden=false;},{once:true});
+    routePhoto.addEventListener("error",()=>figure.remove(),{once:true});
+    routePhoto.src=routePhoto.dataset.timelineSource;
+}
+
+function decorate(button,item,symbolId,context,index){
+    const ns="http://www.w3.org/2000/svg";
+    const symbol=document.getElementById(symbolId);
+    if(!symbol){throw new Error("Missing timeline artwork: "+symbolId);}
+    const thumb=document.createElementNS(ns,"svg");
+    thumb.setAttribute("viewBox",symbol.getAttribute("viewBox")||"0 0 420 300");
+    thumb.setAttribute("aria-hidden","true");thumb.setAttribute("focusable","false");
+    thumb.classList.add("timeline-thumb");
+    const use=document.createElementNS(ns,"use");
+    use.setAttribute("href","#"+symbolId);thumb.append(use);
+    button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
+    button.prepend(thumb);
+    const photo=makeTimelineImage(item.id,"","timeline-thumb");
+    if(photo){
+        photo.setAttribute("aria-hidden","true");photo.loading="lazy";
+        photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
+        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+    }
+    if(context){
+        const meta=document.createElement("span");meta.className="timeline-context";
+        meta.textContent=context;button.append(meta);
+    }
+}
+function centerTimeline(host,card,behavior){
+    const frame=host.getBoundingClientRect(),target=card.getBoundingClientRect();
+    host.scrollTo({left:Math.max(0,host.scrollLeft+target.left-frame.left-(host.clientWidth-target.width)/2),top:Math.max(0,host.scrollTop+target.top-frame.top-(host.clientHeight-target.height)/2),behavior});
+}
+function setupGallery(id,label,note,vertical){
+    const host=document.getElementById(id),toolbar=document.createElement("div");
+    toolbar.className="timeline-toolbar";
+    const text=document.createElement("div"),heading=document.createElement("h2"),hint=document.createElement("p");
+    heading.textContent=label;hint.textContent=note;text.append(heading,hint);toolbar.append(text);
+    if(id!=="sign-list"){
+        const controls=document.createElement("div");controls.className="timeline-arrows";
+        for(const direction of [-1,1]){
+            const button=document.createElement("button");button.type="button";
+            button.textContent=vertical?(direction<0?"↑":"↓"):(direction<0?"←":"→");
+            button.setAttribute("aria-label",direction<0?"View previous milestones":"View next milestones");button.setAttribute("aria-controls",id);
+            button.addEventListener("click",()=>{
+                const distance=Math.max(100,(vertical?host.clientHeight:host.clientWidth)*.8);
+                const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+                host.scrollBy(vertical?{top:direction*distance,behavior}:{left:direction*distance,behavior});
+            });
+            controls.append(button);
+        }
+        toolbar.append(controls);
+        let drag=null,suppress=false;
+        host.addEventListener("pointerdown",e=>{
+            if(e.pointerType!=="mouse"||e.button!==0){return;}
+            suppress=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:host.scrollLeft,top:host.scrollTop,moved:false};
+        });
+        host.addEventListener("pointermove",e=>{
+            if(!drag||drag.id!==e.pointerId||!(e.buttons&1)){return;}
+            const delta=vertical?e.clientY-drag.y:e.clientX-drag.x;
+            if(!drag.moved&&Math.abs(delta)<7){return;}
+            if(!drag.moved){drag.moved=true;host.setPointerCapture(e.pointerId);host.classList.add("timeline-dragging");}
+            if(vertical){host.scrollTop=drag.top-delta;}else{host.scrollLeft=drag.left-delta;}
+            e.preventDefault();
+        });
+        const finish=e=>{
+            if(!drag||drag.id!==e.pointerId){return;}
+            suppress=drag.moved;drag=null;host.classList.remove("timeline-dragging");
+            if(host.hasPointerCapture(e.pointerId)){host.releasePointerCapture(e.pointerId);}
+        };
+        host.addEventListener("pointerup",finish);host.addEventListener("pointercancel",finish);host.addEventListener("lostpointercapture",finish);
+        host.addEventListener("click",e=>{if(suppress&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();suppress=false;}},true);
+    }
+    host.parentNode.insertBefore(toolbar,host);
+}
+function moveBefore(target,selectors){
+    const detail=document.querySelector(target);
+    for(const selector of selectors){detail.parentNode.insertBefore(document.querySelector(selector),detail);}
+}
+
 const events=[
   {
     "id": "kuk",
@@ -555,6 +798,7 @@ function drawStops(){
   const stamp=document.createElement("span");stamp.className="stamp";stamp.textContent=event.date;
   const label=document.createElement("span");label.className="label";label.textContent=event.short;
   button.append(stamp,label);
+  decorate(button,event,"ban-"+event.motif,event.region,index);
   button.addEventListener("click",()=>select(event.id));
   button.addEventListener("keydown",e=>{
    let n=null;
@@ -587,6 +831,7 @@ function select(id){
  for(const [id,value] of Object.entries(values))byId(id).textContent=value;
  byId("event-source").href=event.url;
  byId("drawing-use").setAttribute("href","#ban-"+event.motif);
+ showTimelineArtwork("drawing-use",event);
  byId("previous").disabled=index===0;
  byId("next").disabled=index===list.length-1;
  byId("meter").setAttribute("aria-valuenow",String(state.seen.size));
@@ -598,8 +843,7 @@ function select(id){
  const host=byId("journey"),target=host.querySelectorAll(".stop")[index];
  if(target){
   const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
-  if(window.matchMedia("(max-width:995px)").matches)host.scrollTo({left:Math.max(0,target.offsetLeft-host.offsetLeft-host.clientWidth/2+target.clientWidth/2),behavior});
-  else host.scrollTo({top:Math.max(0,target.offsetTop-host.offsetTop-host.clientHeight/2+target.clientHeight/2),behavior});
+  centerTimeline(host,target,behavior);
  }
  byId("announcement").textContent="Milestone "+(events.indexOf(event)+1)+": "+event.short+", "+event.date+".";
 }
@@ -690,6 +934,9 @@ byId("reset").addEventListener("click",()=>{
  byId("announcement").textContent="Exploration restarted; first milestone selected.";
 });
 drawFilters();drawQuestions();drawCultivars();select(events[0].id);
+
+document.querySelector(".main-grid").append(document.querySelector(".routes"));
+setupGallery("journey","Journey across continents","Explore the milestones and the linked conceptual route map. Connections are not proven individual routes.",false);
 </script>
 </body>
 </html>

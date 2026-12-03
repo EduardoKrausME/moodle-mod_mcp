@@ -109,6 +109,125 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,#sign-fe
 @media(max-width:750px){.hero{grid-template-columns:1fr}.hero svg{display:none}.history-list{grid-template-columns:1fr 1fr}.sign-list{grid-template-columns:repeat(3,minmax(0,1fr))}.questions{grid-template-columns:1fr}}
 @media(max-width:550px){.wrap{padding:11px}.hero{padding:24px 18px;border-radius:14px}.hero h1{font-size:2.55rem}.sign-list{grid-template-columns:1fr 1fr}.sign-button{min-height:58px}.feature-head,.feature-body{padding:18px}.feature h2{font-size:2rem}.illumination{min-height:210px}.illumination svg{height:195px}.fact-pair,.wheel-grid{grid-template-columns:1fr}.zodiac-wheel{max-height:275px}.history-list{grid-template-columns:1fr 1fr}.actions button{padding:10px 9px}.history-button{min-height:68px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html,body{min-width:0}
+.timeline-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 12px}
+.timeline-toolbar h2{font:800 1.1rem/1.3 system-ui;margin:0 0 4px!important;color:inherit!important}
+.timeline-toolbar p{font:.8125rem/1.5 system-ui;margin:0!important;color:inherit!important;max-width:70ch}
+.timeline-arrows{display:flex;gap:7px;flex:none}.timeline-arrows button{width:44px;height:44px;border:1px solid currentColor;border-radius:50%;font:700 1.25rem system-ui;background:transparent;color:inherit;cursor:pointer}
+.timeline-gallery{display:flex!important;position:relative;align-items:stretch!important;gap:14px!important;min-width:0;max-width:100%;max-height:none!important;overflow:auto hidden!important;padding:8px 5px 28px!important;scroll-snap-type:none!important;scrollbar-width:thin;overscroll-behavior-x:contain;isolation:isolate}
+.timeline-gallery::before{display:none!important}
+.timeline-dragging,.timeline-dragging *{cursor:grabbing!important;user-select:none}
+.timeline-gallery .timeline-event{position:relative;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:flex-start!important;gap:5px!important;flex:0 0 clamp(145px,16vw,190px)!important;width:auto!important;min-width:0!important;max-width:none!important;min-height:0!important;margin:0!important;padding:8px!important;text-align:left;background:var(--tl-card)!important;color:var(--tl-text)!important;border:1px solid var(--tl-edge)!important;border-radius:12px!important;box-shadow:none!important;scroll-snap-align:none!important;overflow:visible!important;white-space:normal}
+.timeline-gallery .timeline-event:before{content:none!important}
+.timeline-gallery .timeline-event:after{content:""!important;display:block!important;position:absolute!important;left:50%!important;top:auto!important;bottom:-17px!important;width:10px!important;height:10px!important;border:2px solid var(--tl-edge)!important;border-radius:50%!important;background:var(--tl-card)!important;transform:translateX(-50%);z-index:2}
+.timeline-gallery .timeline-event[aria-current="true"]{border-color:var(--tl-selected)!important;box-shadow:inset 0 0 0 2px var(--tl-selected)!important}
+.timeline-gallery .timeline-event[aria-current="true"]:after{background:var(--tl-selected)!important;border-color:var(--tl-selected)!important}
+.timeline-gallery .timeline-event:focus-visible{outline:3px solid var(--tl-focus)!important;outline-offset:2px!important;z-index:3}
+.timeline-gallery .timeline-event:hover{border-color:var(--tl-selected)!important}
+.timeline-gallery .timeline-event .timeline-thumb{display:block!important;flex:none;width:100%!important;height:90px!important;max-width:none!important;max-height:none!important;overflow:hidden;border-radius:7px;color:var(--tl-art);background:radial-gradient(ellipse at 75% 22%,var(--tl-light) 0 13%,transparent 37%),linear-gradient(150deg,var(--tl-sky),var(--tl-ground));pointer-events:none}
+.timeline-gallery .timeline-event .timeline-context{font:600 .8125rem/1.35 system-ui!important;color:var(--tl-text)!important;opacity:.85;margin-top:auto;padding-top:3px;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event time,.timeline-gallery .timeline-event .when,.timeline-gallery .timeline-event .age,.timeline-gallery .timeline-event .year,.timeline-gallery .timeline-event .stamp,.timeline-gallery .timeline-event .stop-date,.timeline-gallery .timeline-event .num,.timeline-gallery .timeline-event .number{font-size:.8125rem!important;line-height:1.35!important;min-width:0!important;margin:0!important;padding:0!important;color:var(--tl-text)!important;opacity:.85}
+.timeline-gallery .timeline-event b,.timeline-gallery .timeline-event .name,.timeline-gallery .timeline-event .label,.timeline-gallery .timeline-event .short,.timeline-gallery .timeline-event .stop-name{font-size:.85rem!important;line-height:1.35!important;font-weight:800!important;margin:0!important;min-height:0!important;overflow-wrap:anywhere}
+.timeline-gallery .timeline-event small{font-size:.8125rem!important;color:var(--tl-text)!important;margin:0!important}
+.timeline-gallery:not(.timeline-space):not(.timeline-inventions):not(.timeline-astrology):not(.timeline-zodiac) .timeline-event:not(:last-child)::before{content:""!important;display:block!important;position:absolute!important;top:auto!important;bottom:-12px!important;left:50%!important;width:calc(100% + 14px)!important;height:2px!important;border:0!important;background:var(--tl-edge)!important;z-index:1}
+@media(max-width:600px){.timeline-toolbar{align-items:flex-start;gap:8px}.timeline-toolbar h2{font-size:1rem}.timeline-toolbar p{font-size:.8125rem}.timeline-gallery .timeline-event{flex-basis:138px!important}.timeline-gallery .timeline-event .timeline-thumb{height:76px!important}}
+@media(prefers-reduced-motion:reduce){.timeline-gallery,.timeline-gallery *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+:root{--tl-sky:#e9d8ef;--tl-ground:#c6a0c1;--tl-art:#5d3d72;--tl-light:#f9edcf;--tl-card:#fffdf7;--tl-text:#263d40;--tl-edge:#a9b8af;--tl-selected:#236b58;--tl-focus:#115d87}
+.hero{min-height:0!important;padding:14px!important;margin-bottom:12px!important}.hero h1{font-size:clamp(1.8rem,3.8vw,3rem)!important;line-height:1.12!important}.hero p{margin:7px 0!important;line-height:1.5!important}.hero>svg{max-height:110px!important}.grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:start!important;gap:14px!important}.grid>.wheel-card{grid-column:1;margin:0!important;min-width:0}.grid>.selector{grid-column:2;margin:0!important;min-width:0}.grid>.feature{grid-column:1/-1;min-width:0}.wheel-card .wheel-grid{display:block!important}.wheel-card .wheel-grid svg{width:min(100%,430px)!important;max-height:430px!important;margin:auto}.timeline-zodiac{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible!important;gap:7px!important;padding:4px!important}.timeline-zodiac .timeline-event{width:100%!important;padding:5px!important;align-items:center!important;text-align:center!important}.timeline-zodiac .timeline-event:after,.timeline-zodiac .timeline-event .glyph{display:none!important}.timeline-zodiac .timeline-event .timeline-thumb{height:48px!important}.timeline-zodiac .timeline-event .range{color:var(--tl-text)!important}.exploration{grid-template-columns:minmax(0,1fr)!important}.illumination{min-height:0!important}.illumination svg{max-height:300px!important}@media(max-width:860px){.grid{display:block!important}.grid>.selector,.grid>.feature{margin-top:14px!important}}
+
+
+/* Accessible visual finish: native fonts, readable metadata and clear interaction states. */
+:root{font-size:100%;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-synthesis:none;line-height:1.55}
+body{min-width:0;overflow-wrap:break-word;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+main{width:100%;max-width:1440px;padding:clamp(12px,2.4vw,32px);margin-inline:auto}
+main h1,main h2,main h3{overflow-wrap:break-word;text-wrap:balance}
+main h1{font-size:clamp(1.75rem,3.5vw,2.25rem)!important;line-height:1.18!important;letter-spacing:-.035em!important;font-weight:750!important}
+main h2{line-height:1.3!important;letter-spacing:-.02em!important}
+main h3{font-size:clamp(1.125rem,1.7vw,1.375rem);line-height:1.35}
+main p,main li{line-height:1.65}
+main .summary,main .description,main .cultural,main .lab-description,main .story-details>p:first-child,main .details>p:first-child,main .explanation p{font-size:1rem!important;line-height:1.7!important;max-width:78ch}
+main button,main select{font-size:.9375rem;line-height:1.35}
+main button:not(.timeline-event){min-height:44px}
+main button:focus-visible,main a:focus-visible,main [tabindex]:focus-visible{outline:3px solid var(--tl-focus);outline-offset:3px}
+main a{text-underline-offset:.2em;text-decoration-thickness:1.5px;overflow-wrap:anywhere}
+main .timeline-toolbar{padding:12px 3px 14px;gap:12px}
+main .timeline-toolbar h2{font-size:clamp(1.125rem,2vw,1.375rem)!important;font-weight:750!important;line-height:1.3!important}
+main .timeline-toolbar p{font-size:.875rem!important;line-height:1.55!important;max-width:76ch}
+main .timeline-arrows button{background:var(--tl-card);color:var(--tl-text);border:1px solid var(--tl-edge);border-radius:9px;min-width:44px;box-shadow:0 2px 5px #00000012}
+main .timeline-arrows button:hover{border-color:var(--tl-selected);box-shadow:0 0 0 1px var(--tl-selected)}
+main .timeline-arrows button:focus-visible{outline-color:var(--tl-focus)}
+main .timeline-gallery{gap:16px!important;padding:8px 6px 28px!important;scrollbar-color:var(--tl-edge) transparent;scrollbar-width:auto}
+main .timeline-gallery .timeline-event{flex-basis:clamp(160px,17vw,212px)!important;gap:6px!important;padding:10px!important;border-radius:10px!important;box-shadow:0 1px 3px #00000012!important;border-color:var(--tl-edge)!important;transition:border-color .18s,box-shadow .18s,background-color .18s!important}
+main .timeline-gallery .timeline-event .timeline-thumb{height:108px!important;border-radius:5px;flex-shrink:0;color:var(--tl-art)!important;background:radial-gradient(ellipse at 72% 22%,var(--tl-light),transparent 65%),linear-gradient(155deg,var(--tl-sky),var(--tl-ground))!important}
+main .timeline-gallery .timeline-event time,main .timeline-gallery .timeline-event .when,main .timeline-gallery .timeline-event .age,main .timeline-gallery .timeline-event .year,main .timeline-gallery .timeline-event .stamp,main .timeline-gallery .timeline-event .stop-date,main .timeline-gallery .timeline-event .num,main .timeline-gallery .timeline-event .number,main .timeline-gallery .timeline-event .range{font-size:.875rem!important;font-weight:700!important;font-family:system-ui,sans-serif!important;font-variant-numeric:tabular-nums;color:var(--tl-muted)!important;opacity:1!important;line-height:1.35!important}
+main .timeline-gallery .timeline-event b,main .timeline-gallery .timeline-event .name,main .timeline-gallery .timeline-event .label,main .timeline-gallery .timeline-event .short,main .timeline-gallery .timeline-event .stop-name,main .timeline-gallery .timeline-event .sign-name{font-family:system-ui,sans-serif!important;font-size:1rem!important;line-height:1.32!important;font-weight:700!important;letter-spacing:-.015em!important;overflow-wrap:anywhere}
+main .timeline-gallery .timeline-event small,main .timeline-gallery .timeline-event .timeline-context{font-family:system-ui,sans-serif!important;font-size:.8125rem!important;line-height:1.4!important;font-weight:550!important;opacity:1!important;color:var(--tl-muted)!important}
+main .timeline-gallery .timeline-event[aria-current="true"]{border-color:var(--tl-selected)!important;box-shadow:inset 0 0 0 2px var(--tl-selected),0 3px 12px #00000018!important}
+main .timeline-gallery .timeline-event[aria-current="true"] .timeline-thumb{outline:2px solid var(--tl-selected);outline-offset:-2px;filter:none!important}
+main .timeline-gallery .timeline-event[aria-current="true"]::after{background:var(--tl-selected)!important;border-color:var(--tl-selected)!important}
+main .timeline-gallery .timeline-event:focus-visible{outline:3px solid var(--tl-focus)!important;outline-offset:3px!important}
+main .timeline-gallery:not(.timeline-space):not(.timeline-inventions):not(.timeline-astrology):not(.timeline-zodiac) .timeline-event:not(:last-child)::before{width:calc(100% + 16px)!important}
+main .timeline-gallery .timeline-event::after{width:12px!important;height:12px!important;bottom:-20px!important}
+main .timeline-gallery:not(.timeline-space):not(.timeline-inventions):not(.timeline-astrology):not(.timeline-zodiac) .timeline-event:not(:last-child)::before{bottom:-15px!important}
+main .timeline-gallery .timeline-event:hover:not([aria-current="true"]){border-color:var(--tl-selected)!important;box-shadow:inset 0 0 0 1px var(--tl-selected)!important}
+main .filters,main .era-filters,main .chapters,main .mode-nav,main .actions,main .nav-actions,main .step-actions,main .story-actions,main .lab-actions{flex-wrap:wrap}
+main .filters button,main .era-filters button,main .chapters button,main .mode-nav button{font-size:.875rem!important;padding:8px 13px!important;min-height:44px!important}
+main .filter[aria-pressed="true"],main .era-filter[aria-pressed="true"],main .chapter[aria-pressed="true"],main .mode-nav button[aria-pressed="true"]{background:var(--tl-selected)!important;color:var(--tl-selected-ink)!important;border-color:var(--tl-selected)!important;box-shadow:0 0 0 1px var(--tl-selected)}
+main .fact b,main .insight small,main .note b,main .critical b{font-size:.875rem!important;letter-spacing:.025em!important;text-transform:none!important}
+main .source,main .reference,main .references,main .meta-source,main .context-note,main .fineprint,main .afterword,main .diagram-caution{font-size:.875rem!important;line-height:1.6!important}
+main .figure-marker,main .specimen-label,main .plate-label,main .illus-label,main .scene-label,main .plate-id,main .plate .corner{font-family:system-ui,sans-serif!important;font-size:.8125rem!important;line-height:1.4!important;letter-spacing:.015em!important;font-weight:650!important;max-width:calc(100% - 24px)}
+main .timeline-process .timeline-event:not(:last-child)::after,main .timeline-flower .timeline-event:not(:last-child)::after{content:"→"!important;background:none!important;border:0!important;border-radius:0!important;color:var(--tl-selected)!important;font-size:1.25rem!important;line-height:20px!important;height:20px!important;width:20px!important;bottom:-24px!important;left:calc(100% + 8px)!important;transform:translateX(-50%)!important}
+main .timeline-process .timeline-event:not(:last-child)::before,main .timeline-flower .timeline-event:not(:last-child)::before{display:none!important}
+main .timeline-process .timeline-event:last-child::after,main .timeline-flower .timeline-event:last-child::after{display:none!important}
+@media(max-width:700px){
+ main{padding:12px!important}
+ main h1{font-size:1.75rem!important}
+ main .timeline-gallery .timeline-event{flex-basis:158px!important}
+ main .timeline-gallery .timeline-event .timeline-thumb{height:88px!important}
+ main .timeline-toolbar h2{font-size:1.125rem!important}
+ main .timeline-toolbar p{font-size:.875rem!important}
+ main .timeline-toolbar{align-items:flex-start}
+ main .timeline-gallery{gap:12px!important;padding-inline:5px!important}
+ main .timeline-gallery:not(.timeline-space):not(.timeline-inventions):not(.timeline-astrology):not(.timeline-zodiac) .timeline-event:not(:last-child)::before{width:calc(100% + 12px)!important}
+ main .timeline-process .timeline-event:not(:last-child)::after,main .timeline-flower .timeline-event:not(:last-child)::after{left:calc(100% + 6px)!important}
+ main .actions button,main .nav-actions button,main .step-actions button,main .story-actions button,main .lab-actions button{flex:1 1 140px;min-width:0}
+ main .figure-marker,main .specimen-label,main .plate-label,main .illus-label,main .scene-label,main .plate-id,main .plate .corner{position:static!important;align-self:center;justify-self:center;text-align:center;padding:4px 8px;max-width:100%;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){html,body,main,main *,main *::before,main *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(forced-colors:active){main button:focus-visible,main a:focus-visible{outline:3px solid Highlight!important}main .timeline-gallery .timeline-event[aria-current="true"]{border:3px solid Highlight!important;box-shadow:none!important}main .timeline-gallery .timeline-event[aria-current="true"] .timeline-thumb{outline:2px solid Highlight!important}}
+
+
+:root{color-scheme:light;--tl-card:#fff8f8;--tl-text:#442e52;--tl-muted:#68546d;--tl-edge:#967e9e;--tl-selected:#705084;--tl-focus:#245a8a;--tl-selected-ink:#ffffff;--tl-sky:#f1e2ed;--tl-ground:#d7bedc;--tl-art:#4b325f;--tl-light:#fff0da}
+html,body{background:#f5ecf0}
+.hero{position:relative;isolation:isolate;border-radius:14px!important;min-height:0!important;padding:clamp(16px,2.6vw,28px)!important;margin-bottom:14px!important;overflow:hidden;box-shadow:none!important;background:#382747!important;color:#f9f2e6!important}
+.hero::before,.hero::after{pointer-events:none}
+.hero h1{font-family:Georgia,serif!important;color:#fff8e9!important}
+.hero p{font-family:system-ui,sans-serif!important;color:#ebeee9!important;font-size:1rem!important;line-height:1.55!important;max-width:80ch;margin-top:8px!important}
+.hero .eyebrow,.hero .kicker{font-size:.8125rem!important;letter-spacing:.09em!important;font-weight:700!important}
+.feature h2{font-family:Georgia,serif!important;font-size:clamp(1.5rem,2.7vw,1.875rem)!important;line-height:1.25!important;font-weight:750!important;letter-spacing:-.025em!important}
+.illumination svg{color:#4b325f!important;filter:none!important}
+.illumination{background:radial-gradient(ellipse at 70% 23%,#fff0da,transparent 70%),linear-gradient(145deg,#f1e2ed,#d7bedc)!important}
+.plate-id{color:#4b325f!important}.hero{grid-template-columns:minmax(0,1fr) minmax(100px,155px)!important}main .timeline-zodiac{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;padding:5px!important}main .timeline-zodiac .timeline-event{padding:7px!important;min-width:0!important;max-width:none!important;width:100%!important;gap:3px!important;align-items:center!important;text-align:center!important}main .timeline-zodiac .timeline-event .timeline-thumb{height:58px!important}main .timeline-zodiac .timeline-event .sign-name{font-size:.9375rem!important}main .timeline-zodiac .timeline-event .range{font-size:.8125rem!important}main .timeline-zodiac .timeline-event::after{display:none!important}.wheel-card,.selector{box-shadow:none!important}.feature{box-shadow:none!important}@media(max-width:700px){.hero{grid-template-columns:1fr!important}.hero>svg{display:none!important}main .timeline-zodiac{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+/* Timeline illustration assets: responsive images with embedded SVG fallbacks. */
+img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
+.timeline-photo{display:block;position:relative;z-index:1;width:min(100%,720px);height:auto;aspect-ratio:16/9;object-fit:contain;max-width:100%;border-radius:8px}
+.timeline-photo--hero{width:100%;max-width:240px;align-self:center;justify-self:center}
+.timeline-photo--type{width:100%;max-width:100%;min-width:0}
+.timeline-artwork-replaced{position:absolute!important;width:0!important;height:0!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important}
+.timeline-map-image{margin:12px 0;min-width:0}
+.timeline-map-image[hidden]{display:none!important}
+.timeline-map-image figcaption{font-size:.8125rem;line-height:1.4;margin-top:6px}
+@media(max-width:700px){.timeline-photo--hero{display:none!important}.timeline-photo{max-width:100%}}
+
+.timeline-photo[hidden]{display:none!important}
+
+.history-button{min-width:0}
+.history-thumb{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:8px}
+.history-illustration{margin:0 0 12px;min-width:0}
+.history-illustration .timeline-photo{margin-inline:auto}
+.history-illustration[hidden]{display:none!important}
+
 </style></head>
 <body>
 <a class="skip" href="#sign-feature">Skip to the sign profile</a>
@@ -121,36 +240,36 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,#sign-fe
 <div class="grid">
 <aside class="selector" aria-label="Catalogue of twelve signs">
 <h2>The twelve figures</h2><p>Choose a sign or use the arrow keys, Home and End. The order follows conventional sectors, not fixed dates of birth. The angular ranges shown use the tropical convention.</p>
-<nav id="sign-list" class="sign-list" aria-label="Select a sign"></nav>
+<nav id="sign-list" class="sign-list timeline-gallery timeline-zodiac" aria-label="Select a sign"></nav>
 <div class="progress"><strong id="visited-label">1 of 12 figures explored</strong><div id="meter" class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="1" aria-label="Figures visited"><span id="meter-fill"></span></div><button class="reset" type="button" id="reset-all">Restart exploration</button></div>
 </aside>
 <section id="sign-feature" class="feature" aria-labelledby="sign-title" tabindex="-1">
 <div class="feature-head"><div class="feature-meta"><span id="sign-index">PLATE 01 / 12</span><span id="sign-figure" class="figure-label">Ram</span></div><h2 id="sign-title">Aries</h2><p id="sign-degrees" class="degrees">Conventional sector: 0°–30°</p></div>
-<div class="illumination"><span class="plate-id">ORIGINAL ILLUSTRATION · CULTURAL SYMBOL</span>
+<div class="illumination"><span class="plate-id">CULTURAL SYMBOL · EDUCATIONAL ILLUSTRATION</span>
 <svg viewBox="0 0 440 300" role="img" aria-labelledby="art-title art-desc"><title id="art-title">Ram, symbol of Aries</title><desc id="art-desc">Artistic illustration of a ram, not an accurate star map.</desc><defs>
 <symbol id="z-ram" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
 <path d="M180 258q-42-40-40-105 2-81 81-89 80 8 79 89 2 65-40 105M192 116q29-23 57 0M193 184q28 18 55 0M220 184v45"/>
 <path d="M179 128q-59 5-87-37-20-48 25-69 42-18 69 17 22 28 1 57-19 27-46 11-17-10-11-29"/>
 <path d="M261 128q59 5 87-37 20-48-25-69-42-18-69 17-22 28-1 57 19 27 46 11 17-10 11-29"/>
-<circle cx="193" cy="145" r="5"/><circle cx="247" cy="145" r="5"/></g></symbol>
+<circle cx="193" cy="145" r="5" fill="#b78361" fill-opacity=".24"/><circle cx="247" cy="145" r="5" fill="#93669f" fill-opacity=".24"/></g></symbol>
 <symbol id="z-bull" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
 <path d="M144 119Q99 110 78 55q-8-32 7-41 24 61 104 69M296 119q45-9 66-64 8-32-7-41-24 61-104 69"/>
 <path d="M137 106q83-61 166 0l18 109q-15 52-101 58-86-6-101-58zM175 185q45-24 90 0M187 226q32 16 66 0"/>
-<circle cx="169" cy="157" r="7"/><circle cx="271" cy="157" r="7"/>
-<ellipse cx="165" cy="216" rx="14" ry="10"/><ellipse cx="275" cy="216" rx="14" ry="10"/></g></symbol>
+<circle cx="169" cy="157" r="7" fill="#93669f" fill-opacity=".24"/><circle cx="271" cy="157" r="7" fill="#7595a5" fill-opacity=".24"/>
+<ellipse cx="165" cy="216" rx="14" ry="10" fill="#b78361" fill-opacity=".24"/><ellipse cx="275" cy="216" rx="14" ry="10" fill="#93669f" fill-opacity=".24"/></g></symbol>
 <symbol id="z-twins" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
 <circle cx="155" cy="79" r="33"/><circle cx="285" cy="79" r="33"/>
 <path d="M155 115v106m-50-69 50-23 50 23m-50 69-37 59m37-59 38 59M285 115v106m-50-69 50-23 50 23m-50 69-37 59m37-59 38 59M195 146l50 0M219 35v29"/>
 <path d="M125 49q30-20 57 1m72-1q30-22 58 1"/></g></symbol>
 <symbol id="z-crab" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
 <ellipse cx="220" cy="164" rx="91" ry="62"/><path d="M148 127l-42-33m41 62-64 0m64 34-52 35m197-98 42-33m-41 62 64 0m-64 34 52 35M193 117l-12-40m63 40 12-40"/>
-<circle cx="181" cy="74" r="12"/><circle cx="256" cy="74" r="12"/>
+<circle cx="181" cy="74" r="12" fill="#b78361" fill-opacity=".24"/><circle cx="256" cy="74" r="12" fill="#93669f" fill-opacity=".24"/>
 <path d="M105 94q-38 5-55-41 41-23 65 8l-9 35M335 94q38 5 55-41-41-23-65 8l9 35"/>
 <path d="M174 175q46 22 92 0"/></g></symbol>
 <symbol id="z-lion" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round">
-<path d="M220 25q36 14 52 5 28 39 55 34 8 47 34 61-10 41 8 68-40 30-45 60-49 4-65 25-50-20-79 0-32-19-65-25-7-34-42-60 19-31 6-68 29-15 34-61 28 5 53-34 33 7 54-5z"/>
+<path d="M220 25q36 14 52 5 28 39 55 34 8 47 34 61-10 41 8 68-40 30-45 60-49 4-65 25-50-20-79 0-32-19-65-25-7-34-42-60 19-31 6-68 29-15 34-61 28 5 53-34 33 7 54-5z" fill="#93669f" fill-opacity=".24"/>
 <path d="M166 106q53-48 108 0l17 99q-36 51-71 51-35 0-71-51zM168 150q18-10 38 0m28 0q18-10 38 0M206 189l14 15 14-15M220 205v20m-21-1 21 9 21-9"/>
-<circle cx="185" cy="153" r="5"/><circle cx="254" cy="153" r="5"/></g></symbol>
+<circle cx="185" cy="153" r="5" fill="#7595a5" fill-opacity=".24"/><circle cx="254" cy="153" r="5" fill="#b78361" fill-opacity=".24"/></g></symbol>
 <symbol id="z-maiden" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
 <circle cx="197" cy="70" r="36"/><path d="M164 49q29-48 70 0M197 111v107m0-88-59 72m59-72 72 45M197 218l-42 58m42-58 53 58"/>
 <path d="M271 265V67m0 60q-40-50-75-28 22 40 75 28zm0-27q46-50 79-27-24 44-79 27zm0 67q-42-50-80-29 27 46 80 29zm0-26q47-50 78-26-27 44-78 26"/>
@@ -158,7 +277,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,#sign-fe
 <symbol id="z-scales" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
 <path d="M220 52v194M130 257h180M165 242h110M113 111h214M220 51l-21-22m21 22 21-22"/>
 <path d="m128 112-56 90 55 0-55 0q-6 28 54 38 59-10 54-38h-108l56-90M312 112l-56 90h108l-52-90m-56 90q-6 28 55 38 60-10 53-38"/>
-<circle cx="220" cy="111" r="13"/></g></symbol>
+<circle cx="220" cy="111" r="13" fill="#b78361" fill-opacity=".24"/></g></symbol>
 <symbol id="z-scorpion" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
 <path d="M220 101q-65 5-62 69 13 72 62 77 49-5 62-77 3-64-62-69zM220 101V49m-34 73-58-46m-17 45 43 26m-43 43 46-21m172-93-58 46m72-1-43 26m43 43-46-21"/>
 <path d="M121 76q-55-40-73 10 4 48 58 51l15-61M319 76q55-40 73 10-4 48-58 51l-15-61"/>
@@ -167,22 +286,22 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,#sign-fe
 <symbol id="z-archer" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
 <path d="M136 40q-73 108 0 220M136 40q85 109 0 220M136 40v220"/>
 <path d="M101 168h236m-20-20 20 20-20 20M136 168l151-111m-25 2 25-2-5 28"/>
-<circle cx="217" cy="139" r="12"/><path d="M220 150l-20 65m20-66 48 23m-68 43-31 48m31-48 37 48"/></g></symbol>
+<circle cx="217" cy="139" r="12" fill="#7595a5" fill-opacity=".24"/><path d="M220 150l-20 65m20-66 48 23m-68 43-31 48m31-48 37 48"/></g></symbol>
 <symbol id="z-seagoat" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
 <path d="M135 122q-37-37-14-81 43-35 69 2 19 28-4 54m71 25q37-37 14-81-43-35-69 2-19 28 4 54"/>
 <path d="M162 118q54-33 104 0l9 74q-29 34-53 41-48-2-68-40zM173 147q48 19 95 0"/>
 <path d="M221 231q2 54 49 46 62-10 79-67-54 23-73-14m73 14q-4 52-27 69"/>
-<circle cx="187" cy="145" r="5"/><circle cx="245" cy="145" r="5"/><path d="M165 188q58 30 108 0"/></g></symbol>
+<circle cx="187" cy="145" r="5" fill="#b78361" fill-opacity=".24"/><circle cx="245" cy="145" r="5" fill="#93669f" fill-opacity=".24"/><path d="M165 188q58 30 108 0"/></g></symbol>
 <symbol id="z-waterbearer" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round">
 <circle cx="168" cy="59" r="32"/><path d="M168 92v101m0-69-51 48m51-48 58 18m-58 51-35 77m35-77 50 77"/>
 <path d="M222 116h80l13 85h-91zM222 116l15-37h46l19 37M235 139h67"/>
 <path d="M278 208q12 17 37 21 26 2 43 24m-91-27q-35 6-49 28m83-13q-41 1-58 33" stroke-dasharray="9 10"/></g></symbol>
 <symbol id="z-fish" viewBox="0 0 440 300"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round">
 <path d="M79 102q77-83 158 0-81 84-158 0zM81 102l-42-39v78zM236 196q77-82 156 0-79 83-156 0zM392 196l41-39v78z"/>
-<circle cx="195" cy="101" r="6"/><circle cx="350" cy="196" r="6"/>
+<circle cx="195" cy="101" r="6" fill="#7595a5" fill-opacity=".24"/><circle cx="350" cy="196" r="6" fill="#b78361" fill-opacity=".24"/>
 <path d="M145 67q7 35 0 70m157 22q7 35 0 72M223 108q53-20 24 35-19 38 22 42" stroke-dasharray="9 9"/>
 <path d="M105 103h70m104 93h72"/></g></symbol>
-</defs><use id="sign-use" href="#z-ram"></use></svg><span class="plate-id end">ORIGINAL DRAWING · NO STAR POSITIONS</span></div>
+</defs><use id="sign-use" href="#z-ram"></use></svg><span class="plate-id end">EDUCATIONAL ILLUSTRATION · NO STAR POSITIONS</span></div>
 <div class="feature-body"><p id="sign-cultural" class="cultural"></p>
 <div class="fact-pair"><div class="fact"><b>Official astronomical name</b><p id="sign-astronomy"></p></div><div class="fact warning"><b>Traditional, not scientific, associations</b><p id="sign-tradition"></p></div></div>
 <p class="source">To explore the recognised constellations: <a id="sign-reference" target="_blank" rel="noopener noreferrer" href="https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx">International Astronomical Union</a>.</p>
@@ -214,16 +333,136 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,#sign-fe
 </section></div>
 <section class="chronicle" aria-labelledby="history-heading"><h2 id="history-heading">Four milestones in the history of ideas</h2><p>How did a cultural representation of the sky relate to astronomical methods? Explore the chronology and consult the sources.</p>
 <div class="history-list" id="history-list" role="group" aria-label="Four historical milestones"></div>
-<div class="history-desc"><b id="history-title">Twelve sectors become a reference system</b><p id="history-detail"></p><a id="history-source" href="https://www.iranicaonline.org/articles/zodiac/" target="_blank" rel="noopener noreferrer">Read historical reference</a></div>
+<div class="history-desc"><div id="history-illustration" class="history-illustration" hidden></div><b id="history-title">Twelve sectors become a reference system</b><p id="history-detail"></p><a id="history-source" href="https://www.iranicaonline.org/articles/zodiac/" target="_blank" rel="noopener noreferrer">Read historical reference</a></div>
 </section>
 <section class="quiz" aria-labelledby="quiz-heading"><h2 id="quiz-heading">Evidence notebook</h2><p>Five questions with explanations to distinguish traditional symbols, angular measurements and astronomical regions, without assigning personal characteristics to learners.</p><div class="score" id="score" role="status" aria-live="polite">0 of 5 answered · 0 correct</div>
 <div id="questions" class="questions"></div><button class="reset" type="button" id="reset-quiz">Restart questions</button>
 </section>
-<p class="note">The twelve names and icons are historical cultural representations, not personality assessments. The constellation diagram is deliberately illustrative: use astronomical coordinates and current sources to locate celestial objects. Further reading: <a href="https://www.metmuseum.org/it/essays/astronomy-and-astrology-in-the-medieval-islamic-world" target="_blank" rel="noopener noreferrer">Metropolitan Museum of Art: zodiac imagery in the medieval Islamic world</a>; <a href="https://doi.org/10.1038/318419a0" target="_blank" rel="noopener noreferrer">Carlson (1985), double-blind astrology test</a>; <a href="https://doi.org/10.1016/j.paid.2005.11.017" target="_blank" rel="noopener noreferrer">Hartmann, Reuter and Nyborg (2006), birth date and personality study</a>. All illustrations are original SVGs; this demonstration uses no libraries, remote images, personal data, grades or Moodle persistence. BCE means Before Common Era; CE means Common Era.</p>
+<p class="note">The twelve names and icons are historical cultural representations, not personality assessments. The constellation diagram is deliberately illustrative: use astronomical coordinates and current sources to locate celestial objects. Further reading: <a href="https://www.metmuseum.org/it/essays/astronomy-and-astrology-in-the-medieval-islamic-world" target="_blank" rel="noopener noreferrer">Metropolitan Museum of Art: zodiac imagery in the medieval Islamic world</a>; <a href="https://doi.org/10.1038/318419a0" target="_blank" rel="noopener noreferrer">Carlson (1985), double-blind astrology test</a>; <a href="https://doi.org/10.1016/j.paid.2005.11.017" target="_blank" rel="noopener noreferrer">Hartmann, Reuter and Nyborg (2006), birth date and personality study</a>. Illustrative images are AI-generated; embedded SVG diagrams remain for comparison and fallback. This demonstration uses no external libraries, personal data, grades or Moodle persistence. BCE means Before Common Era; CE means Common Era.</p>
 <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
 </main>
 <script>
 "use strict";
+
+const timelineImageIds = new Set(["aquarius","aries","babylon","cancer","capricorn","gemini","hellenic","iau-limits","iau-list","leo","libra","pisces","roda-zodiacal","sagittarius","scorpio","taurus","virgo"]);
+function timelineImagePath(id){
+    return timelineImageIds.has(id) ? "../../pt_br/timeline/images/12-signos/"+id+".webp" : "";
+}
+function makeTimelineImage(id,alt,className){
+    const path=timelineImagePath(id);
+    if(!path)return null;
+    const photo=document.createElement("img");
+    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.width=1672;photo.height=941;
+    photo.dataset.timelineSource=path;
+    return photo;
+}
+function replaceTimelineArtwork(svg,id,alt,extraClass){
+    if(!svg)return;
+    const previous=svg.previousElementSibling;
+    if(previous&&previous.classList.contains("timeline-photo")){
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        previous.remove();
+    }
+    svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    const photo=makeTimelineImage(id,alt,"timeline-photo"+(extraClass?" "+extraClass:""));
+    if(!photo)return;
+    photo.hidden=true;
+    photo.addEventListener("load",()=>{
+        if(!photo.isConnected)return;
+        photo.hidden=false;svg.classList.add("timeline-artwork-replaced");svg.setAttribute("aria-hidden","true");
+    },{once:true});
+    photo.addEventListener("error",()=>{
+        if(!photo.isConnected)return;
+        photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    },{once:true});
+    svg.before(photo);photo.src=photo.dataset.timelineSource;
+}
+function showTimelineArtwork(useId,item){
+    const use=document.getElementById(useId);
+    const title=item.name||item.short||item.title||item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),item.id,"AI-generated educational illustration: "+title,
+        useId==="type-art-use"?"timeline-photo--type":"");
+}
+
+
+
+replaceTimelineArtwork(document.querySelector(".hero > svg"),"roda-zodiacal","", "timeline-photo--hero");
+
+function decorate(button,item,symbolId,context,index){
+    const ns="http://www.w3.org/2000/svg";
+    const symbol=document.getElementById(symbolId);
+    if(!symbol){throw new Error("Missing timeline artwork: "+symbolId);}
+    const thumb=document.createElementNS(ns,"svg");
+    thumb.setAttribute("viewBox",symbol.getAttribute("viewBox")||"0 0 420 300");
+    thumb.setAttribute("aria-hidden","true");thumb.setAttribute("focusable","false");
+    thumb.classList.add("timeline-thumb");
+    const use=document.createElementNS(ns,"use");
+    use.setAttribute("href","#"+symbolId);thumb.append(use);
+    button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
+    button.prepend(thumb);
+    const photo=makeTimelineImage(item.id,"","timeline-thumb");
+    if(photo){
+        photo.setAttribute("aria-hidden","true");photo.loading="lazy";
+        photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
+        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+    }
+    if(context){
+        const meta=document.createElement("span");meta.className="timeline-context";
+        meta.textContent=context;button.append(meta);
+    }
+}
+function centerTimeline(host,card,behavior){
+    const frame=host.getBoundingClientRect(),target=card.getBoundingClientRect();
+    host.scrollTo({left:Math.max(0,host.scrollLeft+target.left-frame.left-(host.clientWidth-target.width)/2),top:Math.max(0,host.scrollTop+target.top-frame.top-(host.clientHeight-target.height)/2),behavior});
+}
+function setupGallery(id,label,note,vertical){
+    const host=document.getElementById(id),toolbar=document.createElement("div");
+    toolbar.className="timeline-toolbar";
+    const text=document.createElement("div"),heading=document.createElement("h2"),hint=document.createElement("p");
+    heading.textContent=label;hint.textContent=note;text.append(heading,hint);toolbar.append(text);
+    if(id!=="sign-list"){
+        const controls=document.createElement("div");controls.className="timeline-arrows";
+        for(const direction of [-1,1]){
+            const button=document.createElement("button");button.type="button";
+            button.textContent=vertical?(direction<0?"↑":"↓"):(direction<0?"←":"→");
+            button.setAttribute("aria-label",direction<0?"View previous milestones":"View next milestones");button.setAttribute("aria-controls",id);
+            button.addEventListener("click",()=>{
+                const distance=Math.max(100,(vertical?host.clientHeight:host.clientWidth)*.8);
+                const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+                host.scrollBy(vertical?{top:direction*distance,behavior}:{left:direction*distance,behavior});
+            });
+            controls.append(button);
+        }
+        toolbar.append(controls);
+        let drag=null,suppress=false;
+        host.addEventListener("pointerdown",e=>{
+            if(e.pointerType!=="mouse"||e.button!==0){return;}
+            suppress=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:host.scrollLeft,top:host.scrollTop,moved:false};
+        });
+        host.addEventListener("pointermove",e=>{
+            if(!drag||drag.id!==e.pointerId||!(e.buttons&1)){return;}
+            const delta=vertical?e.clientY-drag.y:e.clientX-drag.x;
+            if(!drag.moved&&Math.abs(delta)<7){return;}
+            if(!drag.moved){drag.moved=true;host.setPointerCapture(e.pointerId);host.classList.add("timeline-dragging");}
+            if(vertical){host.scrollTop=drag.top-delta;}else{host.scrollLeft=drag.left-delta;}
+            e.preventDefault();
+        });
+        const finish=e=>{
+            if(!drag||drag.id!==e.pointerId){return;}
+            suppress=drag.moved;drag=null;host.classList.remove("timeline-dragging");
+            if(host.hasPointerCapture(e.pointerId)){host.releasePointerCapture(e.pointerId);}
+        };
+        host.addEventListener("pointerup",finish);host.addEventListener("pointercancel",finish);host.addEventListener("lostpointercapture",finish);
+        host.addEventListener("click",e=>{if(suppress&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();suppress=false;}},true);
+    }
+    host.parentNode.insertBefore(toolbar,host);
+}
+function moveBefore(target,selectors){
+    const detail=document.querySelector(target);
+    for(const selector of selectors){detail.parentNode.insertBefore(document.querySelector(selector),detail);}
+}
+
 const model={"signs":[{"id":"aries","name":"Aries","latin":"Aries","glyph":"♈","figure":"Ram","element":"Fire","mode":"Cardinal","cultural":"The ram is the conventional figure of Aries in the classical zodiac and its later adaptations. Historical depictions vary across cultures and periods.","astronomy":"Aries is a region of the celestial sphere recognised by the IAU, not a sector of exactly 30°.","motif":"ram","index":1,"start":0,"end":30,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","artDescription":"A frontal ram head with two curling horns."},{"id":"taurus","name":"Taurus","latin":"Taurus","glyph":"♉","figure":"Bull","element":"Earth","mode":"Fixed","cultural":"The bull is the conventional figure of Taurus in the classical zodiac and its later adaptations; bull imagery also appears independently in other cultures.","astronomy":"Taurus contains many stars, and its official area differs in size from other zodiacal constellations.","motif":"bull","index":2,"start":30,"end":60,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","artDescription":"A frontal bull head with two long upward-curving horns."},{"id":"gemini","name":"Gemini","latin":"Gemini","glyph":"♊","figure":"Twins","element":"Air","mode":"Mutable","cultural":"Twins are the historical image associated with Gemini, interpreted in different ways in traditions and myths.","astronomy":"Gemini is an official constellation with boundaries defined by astronomy, not by horoscope months.","motif":"twins","index":3,"start":60,"end":90,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","artDescription":"Two human-like figures stand side by side with linked arms."},{"id":"cancer","name":"Cancer","latin":"Cancer","glyph":"♋","figure":"Crab","element":"Water","mode":"Cardinal","cultural":"Cancer is traditionally represented by a crab; its depiction as a celestial figure belongs to the history of iconography.","astronomy":"Cancer is an astronomical region with official boundaries; the ecliptic span within it is not a 30° sign.","motif":"crab","index":4,"start":90,"end":120,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","artDescription":"An oval-bodied crab with two claws, eyes and legs."},{"id":"leo","name":"Leo","latin":"Leo","glyph":"♌","figure":"Lion","element":"Fire","mode":"Fixed","cultural":"The lion is the traditional figure associated with the Latin name Leo, appearing in classical narratives and sky charts.","astronomy":"Leo can be observed and mapped, but this does not establish a connection with human temperament.","motif":"lion","index":5,"start":120,"end":150,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","artDescription":"A lion's face surrounded by a stylised mane."},{"id":"virgo","name":"Virgo","latin":"Virgo","glyph":"♍","figure":"Maiden","element":"Earth","mode":"Mutable","cultural":"Virgo has traditionally been represented by a female figure, sometimes associated with an ear of grain or the harvest.","astronomy":"Virgo's official astronomical boundaries do not follow exact 30° divisions.","motif":"maiden","index":6,"start":150,"end":180,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","artDescription":"A standing human figure beside a tall leafy stalk."},{"id":"libra","name":"Libra","latin":"Libra","glyph":"♎","figure":"Scales","element":"Air","mode":"Cardinal","cultural":"The Latin name means scales, an image used to represent the sign in zodiacal traditions.","astronomy":"Libra is an official constellation with its own boundaries; the symbol does not demonstrate balance in human personality.","motif":"scales","index":7,"start":180,"end":210,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","artDescription":"A balance with a central stand and two suspended pans."},{"id":"scorpio","name":"Scorpio","latin":"Scorpius","glyph":"♏","figure":"Scorpion","element":"Water","mode":"Fixed","cultural":"The scorpion appears in ancient cultural traditions. The astronomical constellation uses the Latin name Scorpius, whereas the astrological sign is commonly called Scorpio in English.","astronomy":"The official constellation is Scorpius, whereas the conventional sign is commonly called Scorpio. The ecliptic crosses both Scorpius and nearby Ophiuchus.","motif":"scorpion","index":8,"start":210,"end":240,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","artDescription":"A scorpion with pincers, segmented body and curling tail."},{"id":"sagittarius","name":"Sagittarius","latin":"Sagittarius","glyph":"♐","figure":"Archer","element":"Fire","mode":"Mutable","cultural":"The archer is the traditional figure of Sagittarius in classical and later zodiac imagery; depictions include human and hybrid figures.","astronomy":"Sagittarius has its own stars and official boundaries; it is not equivalent to a uniform 30° sector.","motif":"archer","index":9,"start":240,"end":270,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","artDescription":"A stylised archer beside a bow and arrows."},{"id":"capricorn","name":"Capricorn","latin":"Capricornus","glyph":"♑","figure":"Sea-goat","element":"Earth","mode":"Cardinal","cultural":"Capricorn is represented in classical iconography by a goat-fish or sea-goat. Other historical traditions depict a goat. The astronomical Latin name is Capricornus.","astronomy":"The official constellation Capricornus has astronomical boundaries distinct from the sector called Capricorn.","motif":"seagoat","index":10,"start":270,"end":300,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","artDescription":"A horned goat head joined to a curved fish tail."},{"id":"aquarius","name":"Aquarius","latin":"Aquarius","glyph":"♒","figure":"Water bearer","element":"Air","mode":"Fixed","cultural":"Aquarius traditionally depicts a figure pouring water, with narratives that have varied over time.","astronomy":"Aquarius can be located through astronomical observations, but this does not validate predictions associated with the sign.","motif":"waterbearer","index":11,"start":300,"end":330,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","artDescription":"A standing human figure with a vessel and dashed flowing-water lines."},{"id":"pisces","name":"Pisces","latin":"Pisces","glyph":"♓","figure":"Two fish","element":"Water","mode":"Mutable","cultural":"The two fish are associated with classical zodiacal iconography and various traditional narratives.","astronomy":"Pisces is an official region of the sky; its ecliptic span is not a fixed 30° division.","motif":"fish","index":12,"start":330,"end":360,"url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","artDescription":"Two stylised fish facing opposite directions and linked by a dashed line."}],"history":[{"id":"babylon","date":"c. late 5th century BCE","title":"Twelve sectors become a reference system","detail":"The uniform twelve-sector zodiac developed in Babylonia in the late fifth century BCE, with a standardised coordinate convention around 400 BCE. Its stellar reference enabled celestial calculations. Neither the exact invention date nor any effect on people follows from the division itself.","url":"https://www.maajournal.com/index.php/maa/article/view/652"},{"id":"hellenic","date":"2nd century BCE–2nd century CE","title":"Hellenistic circulation and interpretation","detail":"Hellenistic traditions adapted Babylonian astral methods alongside Greek and Egyptian knowledge; later Arabic and other scholarly traditions also transmitted and adapted the imagery. These exchanges were not a single universal system, and historical documentation does not validate personal predictions.","url":"https://iep.utm.edu/hellenistic-astrology/"},{"id":"iau-list","date":"1922","title":"The IAU agrees on 88 constellations","detail":"At its first General Assembly in Rome, the IAU agreed on a list of 88 constellations and their three-letter abbreviations. This standardisation did not redefine the twelve astrological signs.","url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx"},{"id":"iau-limits","date":"1928–1930","title":"Official astronomical constellation boundaries","detail":"Eugène Delporte proposed coordinate boundaries in 1925. The IAU approved them in 1928, and they were published in 1930. The resulting 88 regions cover the sky, and the ecliptic crosses thirteen, including Ophiuchus. This was standardisation of sky regions, not a change to astrological signs.","url":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx"}],"quiz":[{"id":"q-sectors","question":"In the conventional twelve-sign zodiac, what is the angular measure of each sign?","options":["30 degrees","Exactly 30 days","The actual extent of its constellation"],"right":0,"why":"360° divided by twelve gives 30° per conventional sign, in both twelve-sign tropical and sidereal systems. This is angular measure, not a fixed number of days or the span of an IAU constellation."},{"id":"q-ophiuchus","question":"Why does Ophiuchus appear in astronomical studies of the zodiac?","options":["Because the IAU required all horoscopes to change","Because the ecliptic crosses that constellation","Because a thirteenth personality type is scientifically proven"],"right":1,"why":"Ophiuchus is one of the thirteen IAU regions crossed by the ecliptic, the apparent annual path of the Sun. It is not a newly discovered constellation or a mandatory thirteenth astrological sign."},{"id":"q-symbol","question":"What does a historical depiction of Leo demonstrate?","options":["That everyone with that sign has the same personality","That a lion figure was used as a cultural symbol","That all stars in Leo are at the same distance"],"right":1,"why":"Historical depictions provide evidence of symbolic conventions, not effects on personality. The original illustration in this activity is an educational representation, not an ancient source."},{"id":"q-iau","question":"What currently determines whether a celestial object lies in an official constellation?","options":["Being born in a particular month","Alignment with a conventional sign","Being inside the coordinate boundaries defined for that region"],"right":2,"why":"The IAU defines regions by boundaries specified in celestial coordinates; star-pattern drawings do not define membership."},{"id":"q-evidence","question":"Which conclusion respects scientific evidence?","options":["Astronomical calculations exist, but they do not validate astrological predictions about destiny","Repeated horoscopes prove that they predict events","Constellations are physical groups of stars in the same plane"],"right":0,"why":"Astronomy uses testable models. Controlled tests of natal-chart matching and large-scale studies of birth dates and personality have not established the claimed astrological predictive power. Cultural significance does not establish causal effects."}],"sources":{"iau":"https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx","faq":"https://iau.org/IAU/Astronomy-FAQs/FAQs.aspx","nasa":"https://science.nasa.gov/learn/basics-of-space-flight/chapter2-1/","history":"https://iep.utm.edu/hellenistic-astrology/","zodiac":"https://www.iranicaonline.org/articles/zodiac/","astronomy":"https://openstax.org/books/astronomy-2e/pages/2-3-astrology-and-astronomy","precession":"https://openstax.org/books/astronomy-2e/pages/2-2-ancient-astronomy","babylon":"https://www.maajournal.com/index.php/maa/article/view/652","iconography":"https://www.metmuseum.org/it/essays/astronomy-and-astrology-in-the-medieval-islamic-world","empirical":"https://doi.org/10.1038/318419a0","personality":"https://doi.org/10.1016/j.paid.2005.11.017"}};
 const signs=model.signs,history=model.history,quiz=model.quiz;
 const constellations=[
@@ -329,6 +568,7 @@ function renderSigns(){
   const name=document.createElement("span");name.className="sign-name";name.textContent=sign.name;
   const degrees=document.createElement("span");degrees.className="range";degrees.textContent=sign.start+"°–"+sign.end+"°";
   wrapper.append(name,degrees);b.append(symbol,wrapper);
+  decorate(b,sign,"z-"+sign.motif,"",i);
   b.addEventListener("click",()=>selectSign(i));
   b.addEventListener("keydown",event=>{
     let target=null;
@@ -365,6 +605,7 @@ function selectSign(i){
  };
  for(const [id,value] of Object.entries(values))dom(id).textContent=value;
  dom("sign-use").setAttribute("href","#z-"+sign.motif);
+ showTimelineArtwork("sign-use",sign);
  dom("sign-reference").href=sign.url;
  dom("wheel-selected").setAttribute("d",arc(sign.start));
  dom("wheel-desc").textContent="Wheel divided into twelve equal 30-degree sectors. Selected: "+sign.name+" ("+sign.start+" to "+sign.end+" degrees). It does not show actual constellation positions.";
@@ -427,6 +668,12 @@ function renderHistory(){
   b.setAttribute("aria-pressed",String(i===state.history));
   const date=document.createElement("span");date.className="when";date.textContent=item.date;
   const title=document.createElement("b");title.textContent=item.title;
+  const photo=makeTimelineImage(item.id,"","history-thumb");
+  if(photo){
+   photo.loading="lazy";photo.setAttribute("aria-hidden","true");
+   photo.addEventListener("error",()=>photo.remove(),{once:true});
+   b.append(photo);photo.src=photo.dataset.timelineSource;
+  }
   b.append(date,title);b.addEventListener("click",()=>chooseHistory(i));host.append(b);
  });
 }
@@ -434,6 +681,14 @@ function chooseHistory(i){
  if(i<0||i>=history.length)return;
  state.history=i;const h=history[i];
  dom("history-title").textContent=h.title;dom("history-detail").textContent=h.detail;
+ const illustration=dom("history-illustration");
+ illustration.replaceChildren();illustration.hidden=true;
+ const photo=makeTimelineImage(h.id,"AI-generated historical illustration: "+h.title,"timeline-photo");
+ if(photo){
+  photo.addEventListener("load",()=>{if(photo.isConnected)illustration.hidden=false;},{once:true});
+  photo.addEventListener("error",()=>{if(photo.isConnected){photo.remove();illustration.hidden=true;}},{once:true});
+  illustration.append(photo);photo.src=photo.dataset.timelineSource;
+ }
  dom("history-source").href=h.url;const controls=dom("history-list").querySelectorAll(".history-button");
  if(controls.length!==history.length)renderHistory();
  else controls.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
@@ -471,5 +726,8 @@ dom("reset-all").addEventListener("click",()=>{
 });
 selectSign(0);setComparison("signs");chooseHistory(0);renderQuiz();
 dom("announcement").textContent="Sign 1 of twelve: Aries. 0 to 30 degrees.";
+
+document.querySelector(".grid").prepend(document.querySelector(".wheel-card"));
+setupGallery("sign-list","Cycle of twelve sectors","The wheel represents an angular convention, not birth dates or current sky positions.",false);
 </script>
 </body></html>
