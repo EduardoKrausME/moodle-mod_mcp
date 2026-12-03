@@ -222,6 +222,12 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
 @media(max-width:700px){.timeline-photo--hero{display:none!important}.timeline-photo{max-width:100%}}
 
 .timeline-photo[hidden]{display:none!important}
+
+.history-button{min-width:0}
+.history-thumb{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:8px}
+.history-illustration{margin:0 0 12px;min-width:0}
+.history-illustration .timeline-photo{margin-inline:auto}
+.history-illustration[hidden]{display:none!important}
 </style></head>
 <body>
 <a class="skip" href="#sign-feature">Ir para a ficha do signo</a>
@@ -326,7 +332,7 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
 </section></div>
 <section class="chronicle" aria-labelledby="history-heading"><h2 id="history-heading">Quatro marcos na história das ideias</h2><p>Como uma representação cultural do céu se relacionou com métodos astronômicos? Explore a cronologia e consulte as fontes.</p>
 <div class="history-list" id="history-list" role="group" aria-label="Quatro marcos históricos"></div>
-<div class="history-desc"><b id="history-title">Doze setores ganham uso como referência</b><p id="history-detail"></p><a id="history-source" href="https://www.iranicaonline.org/articles/zodiac/" target="_blank" rel="noopener noreferrer">Ler referência histórica</a></div>
+<div class="history-desc"><div id="history-illustration" class="history-illustration" hidden></div><b id="history-title">Doze setores ganham uso como referência</b><p id="history-detail"></p><a id="history-source" href="https://www.iranicaonline.org/articles/zodiac/" target="_blank" rel="noopener noreferrer">Ler referência histórica</a></div>
 </section>
 <section class="quiz" aria-labelledby="quiz-heading"><h2 id="quiz-heading">Caderno de verificação</h2><p>Cinco questões com explicação para diferenciar símbolos tradicionais, medidas angulares e regiões astronômicas, sem atribuir características pessoais aos estudantes.</p><div class="score" id="score" role="status" aria-live="polite">0 de 5 respondidas · 0 acertos</div>
 <div id="questions" class="questions"></div><button class="reset" type="button" id="reset-quiz">Reiniciar questões</button>
@@ -338,7 +344,7 @@ img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
 "use strict";
 
 // Images are stored beside this example. Embedded vector artwork remains an offline/error fallback.
-const timelineImageIds = new Set(["aquarius","aries","cancer","capricorn","gemini","leo","libra","pisces","roda-zodiacal","sagittarius","scorpio","taurus","virgo"]);
+const timelineImageIds = new Set(["aquarius","aries","babylon","cancer","capricorn","gemini","hellenic","iau-limits","iau-list","leo","libra","pisces","roda-zodiacal","sagittarius","scorpio","taurus","virgo"]);
 function timelineImagePath(id){
     return timelineImageIds.has(id) ? "images/12-signos/"+id+".webp" : "";
 }
@@ -580,6 +586,12 @@ function renderHistory(){
   b.setAttribute("aria-pressed",String(i===state.history));
   const date=document.createElement("span");date.className="when";date.textContent=item.date;
   const title=document.createElement("b");title.textContent=item.title;
+  const photo=makeTimelineImage(item.id,"","history-thumb");
+  if(photo){
+   photo.loading="lazy";photo.setAttribute("aria-hidden","true");
+   photo.addEventListener("error",()=>photo.remove(),{once:true});
+   b.append(photo);photo.src=photo.dataset.timelineSource;
+  }
   b.append(date,title);b.addEventListener("click",()=>chooseHistory(i));host.append(b);
  });
 }
@@ -587,6 +599,14 @@ function chooseHistory(i){
  if(i<0||i>=history.length)return;
  state.history=i;const h=history[i];
  dom("history-title").textContent=h.title;dom("history-detail").textContent=h.detail;
+ const illustration=dom("history-illustration");
+ illustration.replaceChildren();illustration.hidden=true;
+ const photo=makeTimelineImage(h.id,"Ilustração histórica gerada por IA: "+h.title,"timeline-photo");
+ if(photo){
+  photo.addEventListener("load",()=>{if(photo.isConnected)illustration.hidden=false;},{once:true});
+  photo.addEventListener("error",()=>{if(photo.isConnected){photo.remove();illustration.hidden=true;}},{once:true});
+  illustration.append(photo);photo.src=photo.dataset.timelineSource;
+ }
  dom("history-source").href=h.url;renderHistory();
 }
 function renderQuiz(){

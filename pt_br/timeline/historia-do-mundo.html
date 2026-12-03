@@ -127,6 +127,11 @@ html,body{background:#101c2d}
 .art-side .artwork{color:#26344b!important;filter:none!important}
 .art-side{background:radial-gradient(ellipse at 70% 23%,#fff4d8,transparent 70%),linear-gradient(145deg,#f4deb2,#c7a375)!important}
 .art-tag{background:#26344b!important;color:#fff4d8!important;border-color:#26344b!important}.art-footer{color:#26344b!important}.art-side::before{opacity:.09!important}.story .insight small{color:#f2d5a0!important}.masthead{display:block!important}.panorama{border-radius:14px!important}.story{min-height:0!important}.story h2{color:#f9ecd5!important}main .timeline-world .timeline-event:nth-child(3n+2) .timeline-thumb{background:linear-gradient(145deg,#f5e2bf,#c8b39a)!important}
+
+img.timeline-thumb{object-fit:cover;object-position:center;aspect-ratio:16/9}
+.timeline-photo{display:block;position:relative;z-index:1;width:min(100%,720px);height:auto;aspect-ratio:16/9;object-fit:contain;max-width:100%;border-radius:8px;align-self:center;justify-self:center}
+.timeline-photo[hidden]{display:none!important}
+.timeline-artwork-replaced{position:absolute!important;width:0!important;height:0!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important}
 </style>
 </head>
 <body>
@@ -156,7 +161,7 @@ html,body{background:#101c2d}
         </defs>
         <use id="art-use" href="#art-cities"></use>
       </svg>
-      <div class="art-footer"><span>ILUSTRAÇÃO VETORIAL ORIGINAL</span><span class="line"></span><span id="art-index">01 / 12</span></div>
+      <div class="art-footer"><span>ILUSTRAÇÃO DIDÁTICA · NÃO É REGISTRO HISTÓRICO</span><span class="line"></span><span id="art-index">01 / 12</span></div>
     </div>
     <article class="story">
       <div class="era"><span class="point" aria-hidden="true"></span><span id="event-date">c. 3500 a.C.</span></div>
@@ -187,6 +192,49 @@ html,body{background:#101c2d}
 <script>
 "use strict";
 
+// WebP illustrations; SVG remains available when an image cannot load.
+const timelineImageIds = new Set(["atlantic","cities","haiti","hegira","indus","industry","mali","moon","printing","qin","un","web"]);
+function timelineImagePath(id){
+    return timelineImageIds.has(id) ? "images/historia-do-mundo/"+id+".webp" : "";
+}
+function makeTimelineImage(id,alt,className){
+    const path=timelineImagePath(id);
+    if(!path)return null;
+    const photo=document.createElement("img");
+    photo.className=className;photo.alt=alt;photo.decoding="async";
+    photo.width=1672;photo.height=941;
+    photo.dataset.timelineSource=path;
+    return photo;
+}
+function replaceTimelineArtwork(svg,id,alt,extraClass){
+    if(!svg)return;
+    const previous=svg.previousElementSibling;
+    if(previous&&previous.classList.contains("timeline-photo")){
+        if(previous.dataset.timelineSource===timelineImagePath(id)&&previous.alt===alt)return;
+        previous.remove();
+    }
+    svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    const photo=makeTimelineImage(id,alt,"timeline-photo"+(extraClass?" "+extraClass:""));
+    if(!photo)return;
+    photo.hidden=true;
+    photo.addEventListener("load",()=>{
+        if(!photo.isConnected)return;
+        photo.hidden=false;svg.classList.add("timeline-artwork-replaced");svg.setAttribute("aria-hidden","true");
+    },{once:true});
+    photo.addEventListener("error",()=>{
+        if(!photo.isConnected)return;
+        photo.remove();svg.classList.remove("timeline-artwork-replaced");svg.removeAttribute("aria-hidden");
+    },{once:true});
+    svg.before(photo);photo.src=photo.dataset.timelineSource;
+}
+function showTimelineArtwork(useId,item){
+    const use=document.getElementById(useId);
+    const title=item.name||item.short||item.title||item.id;
+    replaceTimelineArtwork(use&&use.closest("svg"),item.art,"Ilustração didática gerada por IA: "+title,
+        useId==="type-art-use"?"timeline-photo--type":"");
+}
+
+
 function decorate(button,item,symbolId,context,index){
     const ns="http://www.w3.org/2000/svg";
     const symbol=document.getElementById(symbolId);
@@ -199,6 +247,12 @@ function decorate(button,item,symbolId,context,index){
     use.setAttribute("href","#"+symbolId);thumb.append(use);
     button.classList.add("timeline-event");button.dataset.ordinal=String(index+1);
     button.prepend(thumb);
+    const photo=makeTimelineImage(item.art,"","timeline-thumb");
+    if(photo){
+        photo.setAttribute("aria-hidden","true");photo.loading="lazy";
+        photo.addEventListener("error",()=>{if(photo.isConnected)photo.replaceWith(thumb);},{once:true});
+        thumb.replaceWith(photo);photo.src=photo.dataset.timelineSource;
+    }
     if(context){
         const meta=document.createElement("span");meta.className="timeline-context";
         meta.textContent=context;button.append(meta);
@@ -299,6 +353,7 @@ function select(index){
   byId("art-title").textContent="Ilustração esquemática: "+item.title;
   byId("art-desc").textContent="Arte vetorial simbólica original referente a "+item.short+". Não representa uma reconstrução histórica.";
   byId("art-use").setAttribute("href","#art-"+item.art);
+  showTimelineArtwork("art-use",item);
   byId("art-index").textContent=String(index+1).padStart(2,"0")+" / "+milestones.length;
   byId("previous").disabled=index===0;byId("next").disabled=index===milestones.length-1;
   nodes.forEach((node,i)=>{
