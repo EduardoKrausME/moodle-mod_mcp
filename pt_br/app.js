@@ -178,7 +178,21 @@ async function togglePreviewFullscreen(){
  syncFullscreenButton();
 }
 
+const deviceControls=$("device-controls");
+function setPreviewDevice(device){
+ if(!["desktop","tablet","mobile"].includes(device))return;
+ nodes.dialog.dataset.device=device;
+ for(const button of deviceControls.querySelectorAll("[data-device]")){
+  button.setAttribute("aria-pressed",String(button.dataset.device===device));
+ }
+}
+deviceControls.addEventListener("click",event=>{
+ const button=event.target.closest("button[data-device]");
+ if(button&&deviceControls.contains(button))setPreviewDevice(button.dataset.device);
+});
+
 function showDialogView(mode){
+ deviceControls.hidden=mode!=="preview";
  if(mode!=="preview")exitPreviewFullscreen();
  fullscreenButton.hidden=mode!=="preview";
  nodes.preview.hidden=mode!=="preview";
@@ -234,6 +248,7 @@ function openPreview(item,updateURL=true){
   if(catalog.some(c=>url.hash==="#"+c.id))url.hash="";
   if(url.href!==location.href)history.pushState(null,"",url);
  }
+ if(openedPreviewPath!==item.path)setPreviewDevice("desktop");
  openedPreviewPath=item.path;
  nodes.dialog.querySelector("#dialog-title").textContent=item.title;
  $("dialog-description").textContent=item.description;
