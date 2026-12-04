@@ -176,7 +176,7 @@ function restoreState(value){if(!validState(value,DATA))return false;state={row:
 function announce(message,kind="neutral"){$("feedback").className="feedback"+(kind==="good"?" good":kind==="warn"?" warn":"");$("feedback-heading").textContent=kind==="good"?"Muito bem!":kind==="warn"?"Confira":"Orientação";$("feedback-text").textContent=message;}
 const DIRLABEL={up:"Cima",down:"Baixo",left:"Esquerda",right:"Direita"},DIRARROW={up:"↑",down:"↓",left:"←",right:"→"};
 function describe(dir){
- const [dr,dc]=DIRS[dir],r=state.row+dr,c=state.col+dc;if(!passable(DATA,r,c))return "Parede: não é possível avançar";
+ const [dr,dc]=DIRS[dir],r=state.row+dr,c=state.col+dc;if(!passable(DATA,r,c))return "Não é possível avançar através da parede";
  const gate=gateAt(DATA,r,c);if(gate)return state.unlocked.includes(gate.id)?"Portão liberado":"Portão com pergunta";
  if(DATA.grid[r][c]==="E")return "Saída do labirinto";
  if(DATA.grid[r][c]==="S")return "Entrada do labirinto";
