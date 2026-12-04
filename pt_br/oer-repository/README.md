@@ -6,4 +6,4 @@ Cada categoria tem um index.html e examples.json. As atividades disponíveis sã
 
 Os registros U não têm autorização de adaptação confirmada, por isso não incluem reprodução de texto ou mídia. As origens e autores são extraídos de correspondências verificáveis de nome de arquivo e título no manifesto e dos metadados; quando não há identificação inequívoca, o inventário aponta o repositório ou candidatos e sinaliza a ausência. Não atribuir autoria institucional por inferência. Para ampliar o catálogo, confirme autorização e direitos de mídias, leia os JSONs completos, faça adaptação em português, valide pedagogia e acessibilidade, publique o HTML e atualize os manifests e contadores. Não usar o catálogo como nota ou conclusão acadêmica no Moodle.
 
-Abra index.html pelo GitHub Pages ou servidor HTTP estático. A galeria principal não é modificada por este lote.
+Abra index.html pelo GitHub Pages ou servidor HTTP estático. A galeria principal em pt-BR possui um link para este repositório.
