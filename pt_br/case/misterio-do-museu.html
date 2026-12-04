@@ -113,7 +113,7 @@ summary{cursor:pointer;font-weight:800}
       </svg>
     </div>
   </section>
-  <p class="disclaimer">Caso inteiramente fictício, com documentos simulados. Atividade formativa no navegador: não registra notas, respostas ou conclusões oficiais no Moodle.</p>
+  <p class="disclaimer">Caso inteiramente fictício, com documentos simulados. Esta atividade formativa no navegador não registra notas, respostas ou conclusões oficiais no Moodle.</p>
 
   <div class="steps" aria-label="Etapas da atividade">
     <span id="step1" class="step active">01 · Examinar</span><span class="rule" aria-hidden="true"></span>
@@ -238,7 +238,7 @@ function renderReport(hypothesis,refs,action){
  feedback.append(item("h3","Fontes selecionadas"));
  const list=document.createElement("ul");
  refs.forEach(id=>list.append(item("li",evidence[id].title+": "+evidence[id].fact)));
- feedback.append(list,item("p","Conclusão provisória: conferir presencialmente a caixa Q-12 e o lacre 842. Uma ficha preenchida não substitui a verificação do objeto."));
+ feedback.append(list,item("p","A conclusão provisória indica a necessidade de conferir presencialmente a caixa Q-12 e o lacre 842. Uma ficha preenchida não substitui a verificação do objeto."));
 }
 document.querySelectorAll("[data-source]").forEach(button=>button.addEventListener("click",()=>openEvidence(button.dataset.source)));
 $("continue").addEventListener("click",()=>{if(seen.size<4)return;references();navigate(2);});

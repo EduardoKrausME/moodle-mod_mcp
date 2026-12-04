@@ -158,7 +158,7 @@ h3{font-size:1.07rem;margin:0 0 10px}
  <div class="actions"><button type="button" class="primary" id="advance">Avançar 30 minutos</button><button type="button" class="secondary" id="undo" disabled>Desfazer última ação</button><button type="button" class="secondary" id="restart">Reiniciar</button></div>
  <div class="confirm" id="confirm" hidden><p>Descartar todas as decisões e reiniciar a crise?</p><div class="actions"><button type="button" class="secondary" id="cancel">Cancelar</button><button type="button" class="primary" id="approve">Sim, reiniciar</button></div></div>
  <h3 style="margin-top:23px">Registro de decisões</h3><ol id="log" class="log"><li>Nenhuma decisão registrada.</li></ol>
- <p class="small">Metas fictícias: hospital ≥70; água ≥65; trânsito ≥55; média dos bairros ≥50; exposição ≤205. Situação crítica: hospital abaixo de 28, água abaixo de 26 ou exposição acima de 245. Não são limites técnicos ou médicos reais.</p>
+ <p class="small">As metas fictícias são hospital ≥70, água ≥65, trânsito ≥55, média dos bairros ≥50 e exposição ≤205. A situação é crítica quando o hospital fica abaixo de 28, a água abaixo de 26 ou a exposição acima de 245. Não são limites técnicos ou médicos reais.</p>
  </aside>
 </div>
 <section class="panel report" id="report" hidden aria-labelledby="report-title">
@@ -200,7 +200,7 @@ function replay(actions){
    }
    if(s.turn===3&&s.values.rede<100){
     s.values.transito=clamp(s.values.transito-11);s.values.mercado=clamp(s.values.mercado-7);
-    notices.push("Nova oscilação na rede: perdas adicionais no trânsito e no centro.");
+    notices.push("Uma nova oscilação na rede provoca perdas adicionais no trânsito e no centro.");
    }
    const v=s.values,bonus=v.rede===100?2:0;
    for(const [key,limit,loss] of [["hospital",75,5],["agua",75,4],["transito",65,4],["aurora",60,3],["colina",60,3],["mercado",60,3]]){
