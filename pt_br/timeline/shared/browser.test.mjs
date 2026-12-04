@@ -24,6 +24,12 @@ before(async()=>{
   browser=await chromium.launch({headless:true});
 });
 after(async()=>{await browser?.close();if(server)await new Promise(resolve=>server.close(resolve));});
+const filterHosts={
+  'corrida-espacial':'filters','da-flor-a-fruta':'stage-filters','do-cacau-ao-chocolate':'filters',
+  'evolucao-da-vida-na-terra':'era-filters','grandes-invencoes-da-humanidade':'filters',
+  'historia-da-astrologia':'filters','historia-da-astronomia':'filters',
+  'historia-da-banana-pelo-mundo':'chapters','12-signos':'compare-buttons'
+};
 for(const lang of ['pt_br','en'])for(const name of Object.keys(catalogue)){
   test(lang+'/'+name+' gallery, keyboard, filters, review, images and breakpoints',{timeout:90000},async()=>{
     const page=await browser.newPage({viewport:{width:1280,height:850},reducedMotion:'reduce'});
@@ -44,21 +50,25 @@ for(const lang of ['pt_br','en'])for(const name of Object.keys(catalogue)){
       const thumb=cards.nth(1).locator('img.timeline-thumb');
       await thumb.waitFor();await thumb.evaluate(node=>node.decode());
       assert.ok(await thumb.evaluate(node=>node.naturalWidth>0));
-      const filters=page.locator('.filter,.era-filter,.chapter');
-      if(await filters.count()>1){
+      if(filterHosts[name]){
+        const filters=page.locator('#'+filterHosts[name]+' button');
+        assert.ok(await filters.count()>1,'expected filter or comparison controls');
         await filters.nth(1).click();
         assert.equal(await filters.nth(1).getAttribute('aria-pressed'),'true');
         assert.ok(await cards.count()>0);
         assert.ok(await filters.nth(1).evaluate(node=>document.activeElement===node),'filter focus lost');
       }
-      const questions=page.locator('#questions button:visible,#quiz-questions button:visible,#claims button:visible,#quiz button:visible');
-      if(await questions.count()){
+      if(name==='grandes-invencoes-da-humanidade'){
+        await page.locator('#check-order').click();
+        assert.ok((await page.locator('#order-feedback').textContent()).trim());
+      }else{
+        const questions=page.locator('#questions button:visible,#claims button:visible');
+        assert.ok(await questions.count()>1,'missing quiz controls');
         await questions.first().click();
         assert.equal(await questions.first().getAttribute('aria-pressed'),'true');
-      }else if(name==='grandes-invencoes-da-humanidade'){
-        const verify=page.locator('#check-order');
-        if(await verify.count())await verify.click();
-        assert.ok(await page.locator('#order-feedback').count());
+        await questions.nth(1).click();
+        assert.equal(await questions.first().getAttribute('aria-pressed'),'false');
+        assert.equal(await questions.nth(1).getAttribute('aria-pressed'),'true');
       }
       for(const width of [1280,768,360]){
         await page.setViewportSize({width,height:850});
@@ -70,17 +80,17 @@ for(const lang of ['pt_br','en'])for(const name of Object.keys(catalogue)){
     }finally{await page.close();}
   });
 }
-for(const lang of ['pt_br','en'])test(lang+' embedded HTML works offline',{timeout:90000},async()=>{
+for(const lang of ['pt_br','en'])for(const name of Object.keys(catalogue))test(lang+'/'+name+' embedded HTML works offline',{timeout:90000},async()=>{
   const page=await browser.newPage();
   try{
-    const url=base+'/'+lang+'/timeline/historia-do-mundo.html';
+    const url=base+'/'+lang+'/timeline/'+name+'.html';
     await page.goto(url);
     const html=await page.evaluate(async ({url,exporter})=>{
       const make=new Function(exporter+';return makePortableTimeline;')();
       return make(await (await fetch(url)).text(),url);
     },{url,exporter});
     assert.match(html,/const timelineEmbedded = \{/);
-    assert.equal((html.match(/data:image\//g)||[]).length,12);
+    assert.equal((html.match(/data:image\//g)||[]).length,Object.keys(catalogue[name]).length);
     const offline=await browser.newPage();
     try{
       await offline.route('**/*',route=>route.abort());
@@ -88,6 +98,7 @@ for(const lang of ['pt_br','en'])test(lang+' embedded HTML works offline',{timeo
       const image=offline.locator('.timeline-gallery img.timeline-thumb').first();
       await image.waitFor();await image.evaluate(node=>node.decode());
       assert.ok((await image.getAttribute('src')).startsWith('data:image/'));
+      assert.equal(await image.getAttribute('srcset'),null);
       await offline.locator('.timeline-gallery .timeline-event').nth(1).click();
       assert.equal(await offline.locator('.timeline-gallery .timeline-event').nth(1).getAttribute('aria-current'),'true');
     }finally{await offline.close();}

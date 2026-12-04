@@ -33,10 +33,24 @@ async function timelineExportImage(blob){
         if(objectURL)URL.revokeObjectURL(objectURL);
     }
 }
+/** Retry the original when a responsive variant is missing, corrupt or unreachable. */
+async function timelineFetchExportImage(assetRoot,id,optimized){
+    const candidates=optimized?["_optimized/"+id+"-800.webp",id+".webp"]:[id+".webp"];
+    let failure;
+    for(const path of candidates){
+        try{
+            const response=await fetch(new URL(path,assetRoot));
+            if(!response.ok)throw new Error("HTTP "+response.status);
+            return await timelineExportImage(await response.blob());
+        }catch(error){failure=error;}
+    }
+    throw new Error("Unable to export timeline image: "+id,{cause:failure});
+}
 async function makePortableTimeline(html,sourceURL){
     const config=html.match(/const timelineImageIds = new Set\((\[[^\n]+\])\);/);
     const root=html.match(/const timelineAssetRoot = ("[^"\n]+");/);
-    if(!config||!root||!html.includes("const timelineEmbedded = null;"))return html;
+    if(!html.includes("const timelineEmbedded = null;"))return html;
+    if(!config||!root)throw new Error("Incomplete timeline image configuration");
     const ids=JSON.parse(config[1]),relative=JSON.parse(root[1]);
     if(!Array.isArray(ids)||new Set(ids).size!==ids.length||ids.some(id=>typeof id!=="string"||!/^[a-z0-9-]+$/.test(id)))throw new Error("Invalid timeline image inventory");
     if(!/^(?:images\/|\.\.\/\.\.\/pt_br\/timeline\/images\/)[a-z0-9-]+\/$/.test(relative))throw new Error("Invalid timeline image root");
@@ -47,11 +61,7 @@ async function makePortableTimeline(html,sourceURL){
     async function worker(){
         while(next<ids.length){
             const id=ids[next++];
-            let response;
-            if(optimized)response=await fetch(new URL("_optimized/"+id+"-800.webp",assetRoot));
-            if(!response||!response.ok)response=await fetch(new URL(id+".webp",assetRoot));
-            if(!response.ok)throw new Error("Missing timeline image: "+id);
-            embedded[id]=await timelineExportImage(await response.blob());
+            embedded[id]=await timelineFetchExportImage(assetRoot,id,optimized);
         }
     }
     await Promise.all(Array.from({length:Math.min(4,ids.length)},worker));

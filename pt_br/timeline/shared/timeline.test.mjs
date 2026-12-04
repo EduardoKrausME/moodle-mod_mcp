@@ -62,3 +62,28 @@ test('171 shared originals',async()=>{
   assert.equal(count,171);
   assert.equal(Object.values(catalogue).reduce((n,x)=>n+Object.keys(x).length,0),171);
 });
+
+test('portable export retries missing, corrupt and unreachable responsive variants',async()=>{
+  const create=(fetch,decode)=>new Function('fetch','URL','timelineExportImage',exporter.slice(exporter.indexOf('async function timelineFetchExportImage'))+';return makePortableTimeline;')(fetch,URL,decode);
+  const html='const timelineImageIds = new Set(["sample"]);\nconst timelineAssetRoot = "images/demo/";\nconst timelineEmbedded = null;\nconst timelineOptimized = true;';
+  for(const mode of ['http','network','decode']){
+    const calls=[];
+    const make=create(async url=>{
+      calls.push(url.pathname);
+      if(url.pathname.includes('_optimized')){
+        if(mode==='network')throw Error('network error');
+        if(mode==='http')return {ok:false,status:404};
+        return {ok:true,blob:async()=>({corrupt:true})};
+      }
+      return {ok:true,blob:async()=>({corrupt:false})};
+    },async blob=>{if(blob.corrupt)throw Error('corrupt image');return 'data:image/webp;base64,AA==';});
+    const result=await make(html,'https://example.test/pt_br/timeline/demo.html');
+    assert.deepEqual(calls,['/pt_br/timeline/images/demo/_optimized/sample-800.webp','/pt_br/timeline/images/demo/sample.webp']);
+    assert.match(result,/const timelineEmbedded = \{"sample":"data:image\/webp;base64,AA=="\};/);
+    assert.match(result,/const timelineOptimized = false;/);
+  }
+  const failing=create(async()=>({ok:false,status:404}),async()=>{throw Error('unexpected decode');});
+  await assert.rejects(failing(html,'https://example.test/pt_br/timeline/demo.html'),/Unable to export timeline image: sample/);
+  await assert.rejects(failing('const timelineEmbedded = null;','https://example.test/'),/Incomplete timeline image configuration/);
+  assert.equal(await failing('<p>Not a timeline</p>','https://example.test/'),'<p>Not a timeline</p>');
+});

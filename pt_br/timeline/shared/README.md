@@ -7,3 +7,5 @@ The 63 distinct originals recovered from four ZIPs were matched to Git hash pref
 References: https://www.un.org/en/about-us/un-emblem-and-flag ; https://www.nasa.gov/history/apollo-11-mission-overview/ ; https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx .
 
 The portable export embeds image data. Real Moodle activity content-size limits and data-URL policies still require validation on the deployed Moodle installation.
+
+The browser suite requires every applicable filter and quiz to be exercised and exports every one of the 20 pages for offline use. The portable exporter retries the original if the responsive variant is unavailable or fails to decode, and rejects incomplete exports instead of silently returning broken HTML. The regression suite is available locally; the previously removed GitHub Actions workflow is not recreated.
