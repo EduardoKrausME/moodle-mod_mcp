@@ -261,7 +261,7 @@ function handleAction(action){
 }
 function destroy(){disposed=true;controller.abort();if($("gate-dialog").open)$("gate-dialog").close();}
 async function init(container,data){
- if(!container||!validate(data)){announce("Dados inválidos: verifique saídas, paredes e portões.","warn");return;}
+ if(!container||!validate(data)){announce("Os dados são inválidos. Verifique saídas, paredes e portões.","warn");return;}
  state=initialState(data);render();
  if(progress)try{const saved=await progress.load();if(disposed)return;remote=saved;
   if(!modified&&saved.data?.[storageKey]&&restoreState(saved.data[storageKey]))announce("Progresso recuperado. Continue o labirinto.");
