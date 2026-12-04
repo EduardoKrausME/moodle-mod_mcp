@@ -104,7 +104,7 @@ h1{font-size:clamp(29px,4.2vw,43px);line-height:1.14;letter-spacing:-.85px;margi
   <li>Escolha uma peça disponível e examine seus dois lados. Você pode girá-la, invertendo esquerda e direita.</li>
   <li>À esquerda, a metade direita da nova peça precisa combinar com a ponta esquerda atual; à direita, a metade esquerda precisa combinar com a ponta direita atual.</li>
   <li>Quando o encaixe falha, a peça permanece no estoque, sem consumir tentativas ou desmanchar a cadeia.</li>
-  <li>Se quiser corrigir, retire somente o último encaixe: a peça retorna à seleção com a orientação preservada.</li>
+  <li>Se quiser corrigir, retire somente o último encaixe, pois a peça retorna à seleção com a orientação preservada.</li>
   <li>Encaixe as sete peças restantes e feche o ciclo. As duas extremidades devem voltar ao mesmo conceito.</li>
  </ol>
  <div class="help"><strong>O objetivo é associar significados</strong><p>Uma metade pode mostrar o nome de um processo, como "Condensação", enquanto a metade correspondente em outra peça traz sua definição. O jogo relaciona IDs semânticos, não a igualdade literal dos rótulos.</p></div>
@@ -246,7 +246,7 @@ function transition(s,action,data){
  if(action?.type==="flip"){
   if(!s.selected)return {state:s,changed:false,kind:"warn",message:"Selecione uma peça antes de girá-la."};
   if(!data.settings.allowFlip)return {state:s,changed:false,kind:"warn",message:"Girar está desabilitado nesta atividade."};
-  return {state:{...s,selected:{...s.selected,flipped:!s.selected.flipped}},changed:true,persist:false,kind:"neutral",message:"Peça girada: as duas extremidades trocaram de lado."};
+  return {state:{...s,selected:{...s.selected,flipped:!s.selected.flipped}},changed:true,persist:false,kind:"neutral",message:"Ao girar a peça, as duas extremidades trocaram de lado."};
  }
  if(action?.type==="removeLast"){
   if(!s.placed.length)return {state:s,changed:false,kind:"neutral",message:"Não há encaixes para desfazer."};
@@ -332,7 +332,7 @@ function renderBank(){
   button.append(parts,node("span","caption",state.selected?.id===id?"Selecionada"+(state.selected.flipped?" · girada":""):"Selecionar peça"));
   bank.append(button);
  }
- if(stock===0)bank.append(node("p","bank-empty","Nenhuma peça restante: a cadeia está completa."));
+ if(stock===0)bank.append(node("p","bank-empty","A cadeia está completa e não restam peças."));
  $("stock-count").textContent=String(stock);
  if(previous){const current=[...bank.querySelectorAll("button[data-tile]")].find(b=>b.dataset.tile===previous);current?.focus({preventScroll:true});}
 }
@@ -347,7 +347,7 @@ function renderSelection(){
  if(!s)return;
  const face=oriented(tileById(DATA,s.id),s.flipped);
  $("selected-label").textContent="Peça escolhida: "+face.left.label+" | "+face.right.label;
- $("selected-orientation").textContent=s.flipped?"Girou 180°: as extremidades estão invertidas.":"Orientação original: gire antes de encaixar, se precisar.";
+ $("selected-orientation").textContent=s.flipped?"A peça girou 180° e suas extremidades estão invertidas.":"A peça está na orientação original, mas pode ser girada antes do encaixe.";
 }
 function render(){
  if(!state||disposed)return;

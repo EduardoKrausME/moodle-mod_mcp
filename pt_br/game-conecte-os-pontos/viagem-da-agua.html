@@ -208,7 +208,7 @@ function handleAction(action){
 }
 function destroy(){disposed=true;abort.abort();}
 async function init(container,data){
- if(!container||!validate(data)){announce("Dados inválidos: confira as coordenadas e a rota.","warn");return;}
+ if(!container||!validate(data)){announce("Os dados são inválidos. Confira as coordenadas e a rota.","warn");return;}
  state=initialState();setZoom(100);render();
  if(progress)try{
   const saved=await progress.load();if(disposed)return;remote=saved;

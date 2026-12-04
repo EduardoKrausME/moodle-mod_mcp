@@ -166,7 +166,7 @@ function transition(s,action,data){
  if(action?.type==="reveal"){
   if(!data.settings.allowReveal)return {state:s,changed:false,kind:"warn",message:"Revelar solução está desativado."};
   const revealed=[...s.revealed];revealed[s.index]=true;
-  return {state:{...s,revealed},changed:true,kind:"warn",message:"Solução revelada: os erros não encontrados ficam marcados como não identificados. Compare o antes e o depois para aprender."};
+  return {state:{...s,revealed},changed:true,kind:"warn",message:"Ao revelar a solução, os erros não encontrados ficam marcados como não identificados. Compare o antes e o depois para aprender."};
  }
  return {state:s,changed:false,kind:"neutral",message:"Selecione as linhas que contêm erros."};
 }
@@ -286,7 +286,7 @@ function handleAction(action){
 }
 function destroy(){disposed=true;controller.abort();}
 async function init(container,data){
- if(!container||!validate(data)){announce("Configuração inválida: revise linhas, IDs e correções.","warn");return;}
+ if(!container||!validate(data)){announce("A configuração é inválida. Revise linhas, IDs e correções.","warn");return;}
  state=initialState(data);render();
  if(progress)try{
   const snapshot=await progress.load();if(disposed)return;remote=snapshot;
