@@ -335,7 +335,7 @@ function renderReport(sim){
  const steps=$("report-steps");steps.replaceChildren();
  sim.history.forEach(({phase,choice,after})=>{
   const li=document.createElement("li");
-  li.append(make("strong",phase.title+" — "+choice.title),make("p",choice.consequence),make("span","Após a decisão: oxigênio "+after.oxygen+", energia "+after.power+", comunicação "+after.signal+"."));
+  li.append(make("strong",phase.title+", "+choice.title),make("p",choice.consequence),make("span","Após a decisão: oxigênio "+after.oxygen+", energia "+after.power+", comunicação "+after.signal+"."));
   steps.append(li);
  });
  $("status").textContent="Fim da simulação: "+result.title+". Oxigênio "+sim.values.oxygen+", energia "+sim.values.power+", comunicação "+sim.values.signal+".";

@@ -186,7 +186,7 @@ function replay(actions){
    if(s.busy.some(b=>b.team===task.team))throw Error("Equipe ocupada");
    if(s.turn+task.duration>data.turns)throw Error("Tempo insuficiente");
    s.busy.push({id:task.id,team:task.team,due:s.turn+task.duration});
-   s.events.push(timeLabel(s.turn)+": "+task.title+" — equipe mobilizada");
+   s.events.push(timeLabel(s.turn)+": "+task.title+", equipe mobilizada");
   }else if(a.kind==="advance"){
    if(s.turn>=data.turns)throw Error("Prazo encerrado");
    s.turn++;

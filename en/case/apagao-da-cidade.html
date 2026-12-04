@@ -188,7 +188,7 @@ function replay(actions){
    if(s.busy.some(b=>b.team===task.team))throw Error("Crew busy");
    if(s.turn+task.duration>data.turns)throw Error("Insufficient time");
    s.busy.push({id:task.id,team:task.team,due:s.turn+task.duration});
-   s.events.push(timeLabel(s.turn)+": "+task.title+" — crew dispatched");
+   s.events.push(timeLabel(s.turn)+": "+task.title+", crew dispatched");
   }else if(a.kind==="advance"){
    if(s.turn>=data.turns)throw Error("Deadline reached");
    s.turn++;

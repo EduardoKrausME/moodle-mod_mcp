@@ -131,7 +131,7 @@ function render(){
  });
  q("#ms-error").hidden=ok;
  q("#ms-error").textContent=ok?"":"Check the parameters: enter numbers within the indicated limits and use the specified step for each field.";
- q("#ms-result").textContent=ok?calculate(a).display:"—";
+ q("#ms-result").textContent=ok?calculate(a).display:"-";
  q("#ms-delta").textContent="";
  if(!ok){q("#ms-stats").innerHTML="";q("#ms-viz").innerHTML="";q("#ms-insight").textContent="Correct the inputs to recalculate the results.";return;}
  const result=calculate(a),original=calculate(base),delta=result.value-original.value;

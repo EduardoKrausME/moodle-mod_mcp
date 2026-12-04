@@ -177,7 +177,7 @@ td{font-variant-numeric:tabular-nums}
   <div class="metrics">
    <div class="metric" id="cash-metric"><label>Available cash</label><strong id="cash-value">BRL 36,000</strong><small id="cash-sub">Start of the simulation</small></div>
    <div class="metric"><label>Outstanding principal</label><strong id="debt-value">BRL 132,000</strong><small>Interest on debt before monthly principal repayment</small></div>
-   <div class="metric"><label>Last month's revenue</label><strong id="revenue-value">—</strong><small>Operating sales after demand adjustment</small></div>
+   <div class="metric"><label>Last month's revenue</label><strong id="revenue-value">-</strong><small>Operating sales after demand adjustment</small></div>
    <div class="metric"><label>Monthly fixed expenses</label><strong id="fixed-value">BRL 52,000</strong><small>Include wages; exclude variable costs and debt service</small></div>
    <div class="metric"><label>Employees</label><strong id="people-value">14</strong><small>Fictional job count</small></div>
    <div class="metric"><label>Commercial confidence</label><strong id="trust-value">60 / 100</strong><small>Educational index affecting sales</small></div>
@@ -391,7 +391,7 @@ function renderDashboard(result){
  $("cash-sub").textContent=result.months.length? "End of month "+result.months.length:"Opening balance";
  $("cash-metric").classList.toggle("negative",s.cash<0);
  $("debt-value").textContent=moneyFmt(s.debt);
- $("revenue-value").textContent=last?moneyFmt(last.revenue):"—";
+ $("revenue-value").textContent=last?moneyFmt(last.revenue):"-";
  $("fixed-value").textContent=moneyFmt(s.fixed);
  $("people-value").textContent=String(s.employees);
  $("trust-value").textContent=s.trust+" / 100";

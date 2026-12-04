@@ -395,7 +395,7 @@ function assess(a){
    row.append(make("td",points(result.gaps[key])));rows.append(row);
   }
   for(const [label,key] of [["True positives (TP)","tp"],["False positives (FP)","fp"],["False negatives (FN)","fn"],["True negatives (TN)","tn"],["Reference-qualified","qualified"],["Reference-not-qualified","notQualified"]]){
-   const row=make("tr"),head=make("th",label);head.scope="row";row.append(head,make("td",String(result.groups.partner[key])),make("td",String(result.groups.open[key])),make("td","—"));rows.append(row);
+   const row=make("tr"),head=make("th",label);head.scope="row";row.append(head,make("td",String(result.groups.partner[key])),make("td",String(result.groups.open[key])),make("td","-"));rows.append(row);
   }
   $("formula-current").textContent="Simulated score: round(test × 60% + portfolio × 40%) + "+config.bonus+" referral points. Threshold "+config.threshold+".";
   $("gap-summary").textContent="Selection gap Partner − Open: "+points(result.gaps.selection)+". Agreement with the fictional label: "+result.correct+"/"+result.total+" ("+percent(result.accuracy)+").";

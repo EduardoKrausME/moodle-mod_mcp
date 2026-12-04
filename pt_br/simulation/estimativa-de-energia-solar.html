@@ -127,7 +127,7 @@ function render(){
  });
  q("#ms-error").hidden=ok;
  q("#ms-error").textContent=ok?"":"Confira os parâmetros: use números dentro dos limites indicados em cada campo.";
- q("#ms-result").textContent=ok?calculate(a).display:"—";
+ q("#ms-result").textContent=ok?calculate(a).display:"-";
  q("#ms-delta").textContent="";
  if(!ok){q("#ms-stats").innerHTML="";q("#ms-viz").innerHTML="";q("#ms-insight").textContent="Corrija os campos para recalcular os resultados.";return;}
  const result=calculate(a),original=calculate(base),delta=result.value-original.value;
