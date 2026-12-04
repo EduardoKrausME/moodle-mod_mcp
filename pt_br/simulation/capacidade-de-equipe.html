@@ -55,7 +55,7 @@
 </div>
 <section class="ms-panel ms-bottom" aria-labelledby="ms-question-title">
 <h2 id="ms-question-title">Investigue os resultados</h2>
-<p class="ms-muted">Não existe uma resposta única: altere um parâmetro por vez, compare cenários e explique o que mudou.</p>
+<p class="ms-muted">Como não existe uma resposta única, altere um parâmetro por vez, compare cenários e explique o que mudou.</p>
 <p class="ms-question"><strong>Experimente:</strong> Quantos agentes seriam necessários para reduzir a carga individual?</p>
 <details><summary>Ver fórmula, unidades e limites da simulação</summary><p><strong>Como calculamos:</strong> Horas por agente = chamados × minutos por chamado ÷ agentes ÷ 60.</p><p><strong>Limitações:</strong> Modelo de divisão uniforme da demanda, sem pausas, simultaneidade, prioridades, retrabalho ou formação de filas.</p><p>Os valores usados são hipotéticos, e esta atividade não envia parâmetros ao Moodle nem registra notas.</p></details>
 </section>
@@ -97,7 +97,7 @@ function visualize(a,result){
  }
  if(c.model==="water"){
   const height=Math.min(100,result.value/40*100);
-  return '<p class="ms-viz-title">Volume acumulado de água</p><div class="ms-tank-wrap"><div class="ms-tank" role="img" aria-label="Representação visual de '+fmt(result.value,2)+' metros cúbicos; escala ilustrativa até 40 metros cúbicos"><div class="ms-tank-fill" style="height:'+height+'%"></div></div><div class="ms-tank-text"><strong>'+fmt(result.value,2)+' m³</strong><p class="ms-muted">'+fmt(x*y,0)+' litros por dia no grupo, durante '+fmt(z,0)+' dias.</p></div></div><p class="ms-viz-note">Escala ilustrativa do reservatório: 0 a 40 m³; acima disso o desenho fica cheio.</p>';
+  return '<p class="ms-viz-title">Volume acumulado de água</p><div class="ms-tank-wrap"><div class="ms-tank" role="img" aria-label="Representação visual de '+fmt(result.value,2)+' metros cúbicos; escala ilustrativa até 40 metros cúbicos"><div class="ms-tank-fill" style="height:'+height+'%"></div></div><div class="ms-tank-text"><strong>'+fmt(result.value,2)+' m³</strong><p class="ms-muted">'+fmt(x*y,0)+' litros por dia no grupo, durante '+fmt(z,0)+' dias.</p></div></div><p class="ms-viz-note">A escala ilustrativa do reservatório vai de 0 a 40 m³; acima disso o desenho fica cheio.</p>';
  }
  if(c.model==="support"){
   const agents=Math.round(z);
@@ -126,7 +126,7 @@ function render(){
   q("#ms-value-"+i).textContent=good?(x[5]==="R$"?money(a[i]):fmt(a[i],1)+(x[5]?" "+x[5]:"")):"Valor inválido";
  });
  q("#ms-error").hidden=ok;
- q("#ms-error").textContent=ok?"":"Confira os parâmetros: use números dentro dos limites indicados em cada campo.";
+ q("#ms-error").textContent=ok?"":"Ao conferir os parâmetros, use números dentro dos limites indicados em cada campo.";
  q("#ms-result").textContent=ok?calculate(a).display:"-";
  q("#ms-delta").textContent="";
  if(!ok){q("#ms-stats").innerHTML="";q("#ms-viz").innerHTML="";q("#ms-insight").textContent="Corrija os campos para recalcular os resultados.";return;}
