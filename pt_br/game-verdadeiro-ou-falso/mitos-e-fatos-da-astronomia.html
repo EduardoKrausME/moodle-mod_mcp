@@ -183,7 +183,7 @@ function save(){
   if(disposed||!remote||version!==epoch)return;
   const previous=remote.data&&typeof remote.data==="object"&&!Array.isArray(remote.data)?remote.data:{};
   const nextData={...previous,[progressKey]:copy};
-  if(new TextEncoder().encode(JSON.stringify(nextData)).length>12288){feedback("Não foi possível salvar: o estado ultrapassou 12 KiB.","warn");return;}
+  if(new TextEncoder().encode(JSON.stringify(nextData)).length>12288){feedback("Não foi possível salvar porque o estado ultrapassou 12 KiB.","warn");return;}
   remote=await progress.save({version:remote.version,location:"games/true-false-astronomy",data:nextData});
  }).catch(async()=>{
   if(disposed)return;epoch++;

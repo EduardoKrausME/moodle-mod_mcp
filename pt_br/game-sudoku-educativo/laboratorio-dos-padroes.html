@@ -239,7 +239,7 @@ function transition(s,action,data){
  if(action?.type==="mode"){
   if(!["value","note"].includes(action.mode))return {state:s,changed:false,kind:"warn",message:"Modo desconhecido."};
   if(s.mode===action.mode)return {state:s,changed:false,kind:"neutral",message:"O modo já está ativo."};
-  return {state:{...s,mode:action.mode},changed:true,persist:true,kind:"neutral",message:action.mode==="note"?"Modo anotações: os números alternam notas sem substituir o valor definitivo.":"Modo números: uma tecla substitui diretamente o valor existente."};
+  return {state:{...s,mode:action.mode},changed:true,persist:true,kind:"neutral",message:action.mode==="note"?"No modo anotações, os números alternam notas sem substituir o valor definitivo.":"No modo números, uma tecla substitui diretamente o valor existente."};
  }
  if(action?.type==="undo"||action?.type==="redo"){
   const undo=action.type==="undo",source=undo?s.history:s.redo;
@@ -329,7 +329,7 @@ function render(){
  }
  const fixed=!!DATA.givens[sr][sc],locVal=state.values[sr][sc],locNotes=state.notes[sr][sc];
  $("selection").textContent="Linha "+(sr+1)+", coluna "+(sc+1)+(fixed?" · pista fixa":" · editável");
- $("selection-detail").textContent="Valor: "+(locVal?DATA.symbols[locVal-1]:"vazio")+". "+(locNotes.length?"Anotações: "+locNotes.map(v=>DATA.symbols[v-1]).join(", ")+".":"Sem anotações.")+(problems.cells.has(id(sr,sc))?" Atenção: há conflito nesta casa.":"");
+ $("selection-detail").textContent="Valor: "+(locVal?DATA.symbols[locVal-1]:"vazio")+". "+(locNotes.length?"Anotações: "+locNotes.map(v=>DATA.symbols[v-1]).join(", ")+".":"Sem anotações.")+(problems.cells.has(id(sr,sc))?" Há um conflito nesta casa.":"");
  $("note-mode").setAttribute("aria-pressed",String(state.mode==="note"));
  $("note-mode").textContent=state.mode==="note"?"Anotações ativadas":"Ativar anotações";
  for(const b of root.querySelectorAll("[data-number]"))b.disabled=!ready||fixed||state.solved;
@@ -355,7 +355,7 @@ function save(){
   if(disposed)return;versionStamp++;
   try{remote=await progress.load();
    if(remote?.data?.[storageKey]&&restoreState(remote.data[storageKey]))announce("Outra sessão atualizou o jogo. Recuperei o progresso salvo.","warn");
-   else announce("Conflito de progresso: não foi possível conciliar o salvamento. Continue nesta página.","warn");
+   else announce("Não foi possível conciliar o salvamento devido a um conflito de progresso. Continue nesta página.","warn");
   }catch(_){remote=null;announce("Sincronização indisponível; o jogo permanece funcional.","warn");}
  });
 }
@@ -378,7 +378,7 @@ function focusSelected(){
 }
 function destroy(){disposed=true;controller.abort();}
 async function init(container,data){
- if(!container||!validate(data)){announce("Sudoku inválido: confira a grade, os blocos, as pistas e a unicidade da solução.","warn");return;}
+ if(!container||!validate(data)){announce("O sudoku é inválido. Confira a grade, os blocos, as pistas e a unicidade da solução.","warn");return;}
  state=initialState(data);buildBoard();render();
  if(progress)try{
   const snapshot=await progress.load();if(disposed)return;remote=snapshot;

@@ -294,7 +294,7 @@ function handleAction(action){
 }
 function destroy(){disposed=true;controller.abort();}
 async function init(container,data){
- if(!container||!validate(data)){notice("Configuração inválida: verifique ilustrações, opções e IDs.","wrong");return;}
+ if(!container||!validate(data)){notice("A configuração é inválida. Verifique ilustrações, opções e IDs.","wrong");return;}
  state=initialState(data);render();
  if(progress)try{
   const response=await progress.load();if(disposed)return;remote=response;

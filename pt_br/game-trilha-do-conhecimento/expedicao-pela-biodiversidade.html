@@ -204,7 +204,7 @@ function validState(s,data){
  return true;
 }
 function transition(s,action,data){
- if(!validState(s,data))return {state:s,changed:false,kind:"bad",message:"Estado inválido: não foi possível alterar a trilha."};
+ if(!validState(s,data))return {state:s,changed:false,kind:"bad",message:"Não foi possível alterar a trilha porque o estado é inválido."};
  if(action&&action.type==="restart")return {state:initialState(),changed:true,kind:"info",message:"A expedição foi reiniciada. Você pode escolher novas rotas."};
  const id=s.path[s.path.length-1],n=indexNodes(data).get(id),solved=n.question&&s.answers[id]===n.question.correctIndex;
  if(!action||typeof action.type!=="string")return {state:s,changed:false,kind:"info",message:"Escolha uma ação disponível."};
@@ -426,7 +426,7 @@ function askReset(){
 function destroy(){disposed=true;saveStamp++;controller.abort();}
 async function init(container,data){
  if(!container||!validate(data)){
-  const message=make("div","error-box","Os dados da trilha são inválidos: verifique conexões, questões, caminhos e chegada. A atividade não foi iniciada.");
+  const message=make("div","error-box","Os dados da trilha são inválidos. Verifique conexões, questões, caminhos e chegada. A atividade não foi iniciada.");
   if(container)container.replaceChildren(message);return;
  }
  buildMap();render(state);
@@ -437,7 +437,7 @@ async function init(container,data){
     if(!restoreState(loaded.data[storageKey]))announce("O estado salvo não corresponde a esta trilha. A atividade inicia do começo.","bad");
    }
   }catch(error){announce("Não foi possível carregar o progresso remoto. A atividade continua disponível localmente, sem sincronização confirmada.","bad");remote=null;}
- }else announce("Modo independente: o progresso não está sincronizado com o Moodle.","info");
+ }else announce("No modo independente, o progresso não está sincronizado com o Moodle.","info");
  if(disposed)return;ready=true;render(state);
  if(progress&&remote)refreshMessage();
 }

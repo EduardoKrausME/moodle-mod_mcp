@@ -27,7 +27,7 @@
     <div>
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-labelledby="mars-title mars-desc">
   <title id="mars-title">Paisagem marciana com veículo de exploração, antena e helicóptero robótico</title>
-  <desc id="mars-desc">Ilustração vetorial original e estilizada, sem escala real: planeta vermelho no horizonte, céu alaranjado, montes rochosos, um rover de seis rodas com painel e câmera, uma antena de rádio e um helicóptero de exploração no alto. Nenhuma questão exige interpretar a imagem.</desc>
+  <desc id="mars-desc">Ilustração vetorial original e estilizada, sem escala real, que representa o planeta vermelho no horizonte, céu alaranjado, montes rochosos, um rover de seis rodas com painel e câmera, uma antena de rádio e um helicóptero de exploração no alto. Nenhuma questão exige interpretar a imagem.</desc>
   <defs>
     <linearGradient id="marsSky" x1="0" x2="0" y1="0" y2="1">
       <stop stop-color="#493e68"/><stop offset=".47" stop-color="#bb6757"/><stop offset="1" stop-color="#f2bd81"/>
@@ -237,7 +237,7 @@ function validState(s,data){
  return true;
 }
 function transition(s,action,data){
- if(!validState(s,data))return {state:s,changed:false,kind:"bad",message:"Estado inválido: não foi possível alterar a trilha."};
+ if(!validState(s,data))return {state:s,changed:false,kind:"bad",message:"Não foi possível alterar a trilha porque o estado é inválido."};
  if(action&&action.type==="restart")return {state:initialState(),changed:true,kind:"info",message:"A missão foi reiniciada. Você pode escolher novas rotas."};
  const id=s.path[s.path.length-1],n=indexNodes(data).get(id),solved=n.question&&s.answers[id]===n.question.correctIndex;
  if(!action||typeof action.type!=="string")return {state:s,changed:false,kind:"info",message:"Escolha uma ação disponível."};
@@ -337,7 +337,7 @@ function buildChallenge(node,review){
  target.append(make("p","step-heading",review?"Revisão somente leitura · "+node.label:node.label+" · "+node.short));
  const heading=make("h3","",node.id===DATA.start?"Bem-vindo à missão":node.id===DATA.finish?"Você chegou à última casa":review?"O que você aprendeu nesta etapa?":"Responda para avançar");
  heading.id="question-title";heading.tabIndex=-1;target.append(heading);
- if(node.id===DATA.start){target.append(make("p","","Comece a jornada espacial: explore gravidade, atmosfera e tecnologia de pesquisa, escolha entre rover e helicóptero e depois investigue rochas ou gelo. Cada rota permite alcançar a chegada."));return;}
+ if(node.id===DATA.start){target.append(make("p","","Para começar a jornada espacial, explore gravidade, atmosfera e tecnologia de pesquisa, escolha entre rover e helicóptero e depois investigue rochas ou gelo. Cada rota permite alcançar a chegada."));return;}
  if(node.id===DATA.finish){target.append(make("p","","Todos os sete desafios do percurso escolhido foram concluídos. Você pode visitar as casas percorridas para revisar as explicações."));return;}
  target.append(make("p","question-prompt",node.question.prompt));
  if(review){
@@ -459,7 +459,7 @@ function askReset(){
 function destroy(){disposed=true;saveStamp++;controller.abort();}
 async function init(container,data){
  if(!container||!validate(data)){
-  const message=make("div","error-box","Os dados da trilha são inválidos: verifique conexões, questões, caminhos e chegada. A atividade não foi iniciada.");
+  const message=make("div","error-box","Os dados da trilha são inválidos. Verifique conexões, questões, caminhos e chegada. A atividade não foi iniciada.");
   if(container)container.replaceChildren(message);return;
  }
  buildMap();render(state);
@@ -470,7 +470,7 @@ async function init(container,data){
     if(!restoreState(loaded.data[storageKey]))announce("O estado salvo não corresponde a esta trilha. A atividade inicia do começo.","bad");
    }
   }catch(error){announce("Não foi possível carregar o progresso remoto. A atividade continua disponível localmente, sem sincronização confirmada.","bad");remote=null;}
- }else announce("Modo independente: o progresso não está sincronizado com o Moodle.","info");
+ }else announce("No modo independente, o progresso não está sincronizado com o Moodle.","info");
  if(disposed)return;ready=true;render(state);
  if(progress&&remote)refreshMessage();
 }
