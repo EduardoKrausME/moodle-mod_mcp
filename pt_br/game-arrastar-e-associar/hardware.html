@@ -304,7 +304,7 @@ restart.addEventListener("click", () => {
     announce("Atividade reiniciada. Selecione um componente para começar.");
 });
 if (!validate(data)) {
-    announce("Não foi possível iniciar: existem componentes sem destino válido.", "error");
+    announce("Não foi possível iniciar porque existem componentes sem destino válido.", "error");
     restart.disabled = true;
 } else {
     if (data.settings.shuffle) shuffle(sourceOrder);

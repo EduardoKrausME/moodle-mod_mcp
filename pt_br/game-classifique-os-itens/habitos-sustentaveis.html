@@ -84,7 +84,7 @@ h1{font-size:clamp(27px,4vw,39px);letter-spacing:-1px;line-height:1.18;margin:0 
   <div class="stat"><small>Itens classificados</small><strong id="assigned-count">0 / 9</strong></div>
   <div class="stat"><small>Itens corretos</small><strong id="correct-count">A conferir</strong></div>
   <div class="stat"><small>Conferências</small><strong id="attempt-count">0</strong></div>
-  <p class="note">Categorias não são exclusivas: algumas ações possuem dois efeitos diretos.</p>
+  <p class="note">As categorias não são exclusivas, pois algumas ações possuem dois efeitos diretos.</p>
  </div>
  <div id="progress" class="progress" role="progressbar" aria-label="Itens com classificação atribuída" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"><span id="progress-fill"></span></div>
  <div class="layout">
@@ -327,7 +327,7 @@ function handleAction(action){
 }
 function destroy(){disposed=true;controller.abort();$("items").replaceChildren();$("categories").replaceChildren();}
 function init(container,data){
- if(!container||!validConfig(data)){report("Não foi possível iniciar: categorias ou itens inválidos.","warn");return;}
+ if(!container||!validConfig(data)){report("Não foi possível iniciar porque há categorias ou itens inválidos.","warn");return;}
  render();
  (async()=>{
   let note="Selecione um item e escolha uma ou duas categorias. Você também pode arrastá-lo pelo mouse.";

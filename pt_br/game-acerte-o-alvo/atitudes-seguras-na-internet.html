@@ -28,7 +28,7 @@
 <path d="M480 94l55 36 56-36" fill="none" stroke="#ae8563" stroke-width="6" stroke-linejoin="round"/>
 <circle cx="584" cy="143" r="17" fill="#df9378"/><path d="M584 132v14" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="584" cy="152" r="2.5" fill="#fff"/>
 <g fill="none" stroke="#218b72" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M505 206l12 12 23-28"/><path d="M555 220l9 10 20-25"/></g>
-</svg><p class="micro">SVG original: notebook, escudo com cadeado e mensagem suspeita. Ícones dos alvos desenhados em CSS, sem imagens externas.</p></div></section>
+</svg><p class="micro">SVG original que representa um notebook, um escudo com cadeado e uma mensagem suspeita. Ícones dos alvos desenhados em CSS, sem imagens externas.</p></div></section>
 <div class="metrics">
 <div class="metric"><small>Práticas identificadas</small><strong id="hits">0 / 9</strong></div>
 <div class="metric"><small>Escolhas inadequadas</small><strong id="misses">0</strong></div>
@@ -182,7 +182,7 @@ function render(){
   const target=map.get(id),chosen=state.chosen.includes(id),item=E("div","tile"),button=E("button","target"+(chosen?(target.valid?" correct":" wrong"):" active"));
   button.type="button";button.dataset.target=id;button.style.setProperty("--delay",(-index%5)*.25+"s");
   button.disabled=!ready||chosen||done;
-  button.setAttribute("aria-label",target.label+(chosen?(target.valid?". Já selecionado: atitude protetora.":". Já selecionado: atitude inadequada."):"; selecionar como atitude que protege dados."));
+  button.setAttribute("aria-label",target.label+(chosen?(target.valid?". Atitude protetora já selecionada.":". Atitude inadequada já selecionada."):"; selecionar como atitude que protege dados."));
   button.append(E("span","mark"),E("span","",target.label),E("span","status",chosen?(target.valid?"Selecionado · protege dados":"Selecionado · não protege dados"):"Ainda não selecionado"));
   item.append(button);board.append(item);
  }
@@ -257,7 +257,7 @@ function askReset(){
 function destroy(){disposed=true;saveSerial++;controller.abort();}
 async function init(container,data){
  if(!container||!validate(data)){
-  if(container)container.replaceChildren(E("div","error","Dados inválidos: verifique IDs, alvos corretos e incorretos, explicações, ordem e configuração."));
+  if(container)container.replaceChildren(E("div","error","Os dados são inválidos. Verifique IDs, alvos corretos e incorretos, explicações, ordem e configuração."));
   return;
  }
  render();
@@ -287,7 +287,7 @@ root.addEventListener("click",event=>{
  if(button.id==="restart-yes"){$("restart-confirm").hidden=true;handleAction({type:"restart"});return;}
  if(button.id==="restart-no"){$("restart-confirm").hidden=true;$("restart").focus({preventScroll:true});announce("Reinício cancelado. Acertos e erros foram preservados.");}
 },{signal:controller.signal});
-if(media)media.addEventListener("change",event=>{reduced=event.matches;render();announce(reduced?"Preferência por movimento reduzido detectada: alvos estáticos.":"Você pode escolher modo parado ou ativar movimento opcional.");},{signal:controller.signal});
+if(media)media.addEventListener("change",event=>{reduced=event.matches;render();announce(reduced?"Os alvos permanecem estáticos devido à preferência por movimento reduzido.":"Você pode escolher modo parado ou ativar movimento opcional.");},{signal:controller.signal});
 window.addEventListener("pagehide",destroy,{once:true,signal:controller.signal});
 init(root,DATA);
 })();</script></body></html>

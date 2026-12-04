@@ -74,7 +74,7 @@ h1{font-size:clamp(26px,4vw,40px);letter-spacing:-1.2px;line-height:1.15;margin:
    <h2 id="steps-title">Organize as sete etapas</h2>
    <span class="pill">Toque, arraste ou use as setas</span>
   </div>
-  <p class="instructions">A conferência não é automática: você decide quando verificar a resposta, e pode solicitar uma dica sem perder a possibilidade de tentar novamente.</p>
+  <p class="instructions">A conferência não é automática, pois você decide quando verificar a resposta, e pode solicitar uma dica sem perder a possibilidade de tentar novamente.</p>
   <ol id="steps" class="sequence" aria-label="Lista de etapas que podem ser reorganizadas"></ol>
   <div class="score"><span id="progress-label">Confira para ver os acertos</span><span><span id="moves">0</span> movimentos · <span id="checks">0</span> verificações</span></div>
   <div class="track" id="progress" role="progressbar" aria-label="Etapas na posição prevista" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><span id="progress-fill"></span></div>
@@ -320,7 +320,7 @@ function persist(){
  });
 }
 function init(){
- if(!validate(data)){message("O exercício não pôde ser iniciado: configuração inválida.","warning");return;}
+ if(!validate(data)){message("O exercício não pôde ser iniciado devido a uma configuração inválida.","warning");return;}
  state={order:shuffleIds(data),moves:0,checks:0,finished:false,checked:false};
  render();
  message("As etapas já foram embaralhadas. Use ↑ ou ↓ para reposicionar, ou arraste pelo símbolo à direita.");
