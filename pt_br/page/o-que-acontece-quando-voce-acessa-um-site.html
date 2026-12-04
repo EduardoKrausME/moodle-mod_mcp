@@ -231,7 +231,7 @@ select{width:100%;padding:12px 14px;border:1px solid #66858e;background:#102c39;
     <div>
       <span class="kicker">O caminho invisível da Web</span>
       <h1 id="title">Você digitou uma URL. <span class="accent">E agora?</span></h1>
-      <p class="lead">Em frações de segundo, seu navegador pode consultar nomes, negociar uma conexão segura, buscar dados, executar código e montar pixels. Nem sempre faz tudo isso de novo: conexões e caches mudam o percurso. Abra o laboratório e siga uma requisição, etapa por etapa.</p>
+      <p class="lead">Em frações de segundo, seu navegador pode consultar nomes, negociar uma conexão segura, buscar dados, executar código e montar pixels. Nem sempre faz tudo isso de novo, pois conexões e caches mudam o percurso. Abra o laboratório e siga uma requisição, etapa por etapa.</p>
       <div class="keyline" aria-label="Tópicos abordados"><span>DNS</span><span>TCP / QUIC</span><span>TLS</span><span>HTTP</span><span>CACHE</span><span>DOM / CSSOM</span></div>
     </div>
     <figure class="cover-illustration">
@@ -281,7 +281,7 @@ select{width:100%;padding:12px 14px;border:1px solid #66858e;background:#102c39;
  <div class="introtext"><h2 id="intro">Um clique não corresponde, necessariamente, a uma única requisição.</h2>
   <p class="opening">Ao abrir uma página, o navegador precisa obter um documento e, muitas vezes, recursos adicionais como folhas de estilo, scripts, fontes e imagens.</p>
   <p>Antes de procurar um servidor, ele pode encontrar uma resposta recente em cache. Se precisar da rede, resolve um nome para endereços ou endpoints apropriados, estabelece ou reutiliza conexões, envia mensagens HTTP e recebe respostas. Em seguida interpreta HTML, CSS e JavaScript para produzir a interface. Cada recurso externo pode desencadear outras operações.</p>
-  <p>Também existem diferentes trajetos: uma resposta pode vir de um cache de borda, de um proxy reverso, de um aplicativo que consulta banco de dados ou de arquivos estáticos. A sequência que você verá é <strong>um modelo pedagógico de navegação</strong>, não uma captura de tráfego real, e separa cenários que não podem acontecer simultaneamente na mesma requisição.</p>
+  <p>Também existem diferentes trajetos, e uma resposta pode vir de um cache de borda, de um proxy reverso, de um aplicativo que consulta banco de dados ou de arquivos estáticos. A sequência que você verá é <strong>um modelo pedagógico de navegação</strong>, não uma captura de tráfego real, e separa cenários que não podem acontecer simultaneamente na mesma requisição.</p>
  </div>
 </section>
 
@@ -305,7 +305,7 @@ select{width:100%;padding:12px 14px;border:1px solid #66858e;background:#102c39;
       <g class="cluster" id="node-render"><circle cx="131" cy="407" r="65" data-active-shape fill="#6affbd" opacity="0.12"/><rect class="device" x="53" y="360" width="160" height="98" rx="7"/><path class="iconline" d="M55 382 H211 M76 399 H139 M76 418 H188 M76 438 H170"/><text class="node-label" x="131" y="486">RENDER</text><text class="node-note" x="131" y="503">pixels</text></g>
      </svg>
     </div>
-    <p class="diagram-caption">Figura 2. Mapa de serviços abstrato: a posição dos nós não representa topologia física, geografia nem ordem obrigatória. O trecho ativo indica a fase lógica selecionada.</p>
+    <p class="diagram-caption">Figura 2. Neste mapa de serviços abstrato, a posição dos nós não representa topologia física, geografia nem ordem obrigatória. O trecho ativo indica a fase lógica selecionada.</p>
     <div class="trace-pane">
      <div class="trace-heading"><h3>TRACE / ETAPA ATUAL</h3><span class="trace-counter" id="traceCounter">1 / 7</span></div>
      <div class="trace-progress" role="progressbar" aria-label="Progresso da requisição simulada" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="traceProgress"><span id="traceBar"></span></div>
@@ -327,10 +327,10 @@ select{width:100%;padding:12px 14px;border:1px solid #66858e;background:#102c39;
        <option value="notfound">HTTP 404: recurso não encontrado</option>
        <option value="serverfail">HTTP 500: falha na aplicação</option>
       </select>
-      <p class="select-help" id="scenarioHelp">DNS, conexão TCP, TLS, requisição, origem e renderização: uma simplificação da primeira visita HTTPS.</p>
+      <p class="select-help" id="scenarioHelp">DNS, conexão TCP, TLS, requisição, origem e renderização formam uma sequência simplificada da primeira visita HTTPS.</p>
       <div class="notice">Fluxo conceitual, sem consulta DNS, sem HTTP real e sem temporização medida. Uma página costuma buscar vários recursos, não apenas um documento.</div>
     </div>
-    <div class="console-card"><h3>Mensagens ilustrativas</h3><p>O conteúdo muda conforme a etapa: observe como uma falha de conexão difere de uma resposta HTTP com código de erro.</p>
+    <div class="console-card"><h3>Mensagens ilustrativas</h3><p>Como o conteúdo muda conforme a etapa, observe como uma falha de conexão difere de uma resposta HTTP com código de erro.</p>
       <pre class="byte-block" id="wireText" aria-label="Exemplo de mensagem associada à etapa" aria-live="polite">GET /guia HTTP/1.1
 Host: exemplo.test
 
@@ -359,7 +359,7 @@ Host: exemplo.test
    <h3>Nem tudo vai para a rede</h3>
    <p>O navegador considera o esquema, a origem, suas políticas de cache, a existência de conexões já estabelecidas, proxies e outras condições antes de realizar novos pedidos. A presença de <code>https://</code> não obriga que cada clique repita negociação TCP e TLS.</p>
    <p>O <strong>host</strong> identifica o nome lógico solicitado, que pode apontar para um balanceador, rede de distribuição ou múltiplos endereços IPv4/IPv6. O caminho é interpretado pela aplicação que recebe a requisição; o servidor não precisa ter um arquivo com exatamente aquele nome.</p>
-   <p>O texto de consulta (<em>query string</em>) pode orientar filtros ou pesquisa, mas não deve conter segredos: URLs podem aparecer em históricos, logs, compartilhamentos e outras superfícies. Dados sensíveis precisam de tratamento apropriado.</p>
+   <p>O texto de consulta (<em>query string</em>) pode orientar filtros ou pesquisa, mas não deve conter segredos, pois URLs podem aparecer em históricos, logs, compartilhamentos e outras superfícies. Dados sensíveis precisam de tratamento apropriado.</p>
   </div>
  </div>
 </section>
@@ -390,7 +390,7 @@ Host: exemplo.test
     <h3>Uma pergunta distribuída</h3>
     <p>O sistema operacional e o navegador podem manter informações em cache. Na ausência de resposta adequada, normalmente há uma consulta a um <strong>resolvedor recursivo</strong>, que consulta seus próprios caches e, quando necessário, encontra os servidores autoritativos. O tempo de vida de respostas DNS é influenciado por TTL e por políticas do resolvedor.</p>
     <p>Registros <code>A</code> e <code>AAAA</code> são utilizados para endereços IPv4 e IPv6. Registros <code>CNAME</code> podem apontar para nomes alternativos; <code>HTTPS</code>/<code>SVCB</code> podem anunciar parâmetros e alternativas de serviço. O nome resolvido pode representar uma infraestrutura de CDN, não a máquina de aplicação final.</p>
-    <p>DNS não é sinônimo de transporte seguro: consultas tradicionais podem não estar criptografadas. Há mecanismos como DNS-over-HTTPS e DNS-over-TLS, mas a disponibilidade e as configurações variam.</p>
+    <p>DNS não é sinônimo de transporte seguro, pois consultas tradicionais podem não estar criptografadas. Há mecanismos como DNS-over-HTTPS e DNS-over-TLS, mas a disponibilidade e as configurações variam.</p>
    </div>
   </div>
   <div class="fact-strip"><strong>Ponto de investigação:</strong> a falha <code>NXDOMAIN</code> significa que, naquele contexto de consulta DNS, o nome não existe. Ela ocorre antes de qualquer resposta HTTP da aplicação; portanto não é equivalente a receber um HTTP <code>404</code>.</div>
@@ -432,7 +432,7 @@ Host: exemplo.test
 </section>
 
 <section class="lesson container" aria-labelledby="httpTitle">
- <div class="lesson-title"><span class="index">06 / HTTP</span><div><h2 id="httpTitle">Uma mensagem, um resultado; não confunda código com transporte.</h2><p class="desc">HTTP define semântica de requisições e respostas: método, recurso, cabeçalhos, status e corpo. O exemplo textual abaixo usa HTTP/1.1 para facilitar a leitura; HTTP/2 e HTTP/3 transportam os mesmos conceitos com enquadramento diferente.</p></div></div>
+ <div class="lesson-title"><span class="index">06 / HTTP</span><div><h2 id="httpTitle">Uma mensagem, um resultado; não confunda código com transporte.</h2><p class="desc">HTTP define a semântica de requisições e respostas, incluindo método, recurso, cabeçalhos, status e corpo. O exemplo textual abaixo usa HTTP/1.1 para facilitar a leitura; HTTP/2 e HTTP/3 transportam os mesmos conceitos com enquadramento diferente.</p></div></div>
  <div class="tab-strap" role="group" aria-label="Escolher resposta HTTP didática">
   <button type="button" data-http="200" aria-pressed="true">200 OK</button>
   <button type="button" data-http="301" aria-pressed="false">301 Redirect</button>
