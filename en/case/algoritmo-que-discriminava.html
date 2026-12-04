@@ -514,15 +514,15 @@ function assess(a){
   for(const id of seenProfiles)arr.push({id:"profile:"+id,title:"Profile "+id,limit:"Synthetic applicant profile, with no individual validity for real people."});
   for(const id of seenFeatures){
    const f=DATA.features.find(x=>x.id===id);
-   arr.push({id:"feature:"+id,title:"Variable: "+f.title,limit:f.risk});
+   arr.push({id:"feature:"+id,title:"Variable "+f.title,limit:f.risk});
   }
   for(const id of seenMetrics){
    const m=DATA.metrics.find(x=>x.id===id);
-   arr.push({id:"metric:"+id,title:"Metric: "+m.title,limit:m.description});
+   arr.push({id:"metric:"+id,title:"Metric "+m.title,limit:m.description});
   }
   for(const id of seenPairs)arr.push({id:"pair:"+id,title:"Controlled pair "+id,limit:"Same simulated merit and qualification, different channel; effect limited to the fictional model."});
   for(const key of tested.keys()){
-   arr.push({id:"test:"+key,title:"Experiment: threshold "+key.split(":")[0]+", bonus "+key.split(":")[1],limit:"Outcome depends on this dataset and synthetic labels."});
+   arr.push({id:"test:"+key,title:"Experiment with threshold "+key.split(":")[0]+", bonus "+key.split(":")[1],limit:"Outcome depends on this dataset and synthetic labels."});
   }
   return arr;
  }

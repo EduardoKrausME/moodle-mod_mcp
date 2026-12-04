@@ -506,15 +506,15 @@ function assess(a){
   for(const id of seenProfiles)arr.push({id:"profile:"+id,title:"Perfil "+id,limit:"Ficha sintética de um candidato, sem validade individual para pessoas reais."});
   for(const id of seenFeatures){
    const f=DATA.features.find(x=>x.id===id);
-   arr.push({id:"feature:"+id,title:"Variável: "+f.title,limit:f.risk});
+   arr.push({id:"feature:"+id,title:"Variável "+f.title,limit:f.risk});
   }
   for(const id of seenMetrics){
    const m=DATA.metrics.find(x=>x.id===id);
-   arr.push({id:"metric:"+id,title:"Métrica: "+m.title,limit:m.description});
+   arr.push({id:"metric:"+id,title:"Métrica "+m.title,limit:m.description});
   }
   for(const id of seenPairs)arr.push({id:"pair:"+id,title:"Par controlado "+id,limit:"Mesmo mérito e aptidão simulados, canal diferente; efeito limitado ao modelo fictício."});
   for(const key of tested.keys()){
-   arr.push({id:"test:"+key,title:"Experimento: corte "+key.split(":")[0]+", bônus "+key.split(":")[1],limit:"Resultado dependente desta base e dos rótulos sintéticos."});
+   arr.push({id:"test:"+key,title:"Experimento com corte "+key.split(":")[0]+", bônus "+key.split(":")[1],limit:"Resultado dependente desta base e dos rótulos sintéticos."});
   }
   return arr;
  }

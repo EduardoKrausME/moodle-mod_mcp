@@ -1,5 +1,5 @@
 /**
- * Example 9 of 10 — 12 Signos: Atlas do Zodíaco Cultural.
+ * Example 9 of 10 about the cultural atlas of the 12 zodiac signs.
  * node --test docs/pt_br/tests/zodiac-signs.test.mjs
  * Sem navegador, Moodle, rede ou dependências de terceiros.
  */

@@ -1,5 +1,5 @@
 /**
- * Example 8/10 — História da Astrologia.
+ * Example 8/10 about the history of astrology.
  * node --test docs/pt_br/tests/astrology-history.test.mjs
  * Sem rede, Moodle, browser ou pacotes de terceiros.
  */
