@@ -128,7 +128,7 @@ textarea.control{resize:vertical;min-height:95px}
 <h2 id="diagramHeading">O mapa do seu argumento</h2>
 <svg class="argument-map" id="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 174" role="img" aria-labelledby="diagramTitle diagramDesc" focusable="false">
 <title id="diagramTitle">Tese, evidências, contraponto e resposta</title>
-<desc id="diagramDesc">Diagrama dinâmico com quatro componentes: tese escrita, evidências selecionadas, contra-argumento examinado e resposta fundamentada.</desc>
+<desc id="diagramDesc">O diagrama dinâmico reúne quatro componentes, incluindo tese escrita, evidências selecionadas, contra-argumento examinado e resposta fundamentada.</desc>
 <g id="diagramLayer"></g>
 </svg>
 <p class="map-caption">O diagrama mostra quais partes do argumento foram trabalhadas, não certifica a qualidade ou a veracidade das ideias.</p>
@@ -139,14 +139,14 @@ textarea.control{resize:vertical;min-height:95px}
 <div class="eyebrow">1 · Formulação</div>
 <h2 id="thesisHeading">Qual é a sua tese?</h2>
 <p class="lead">A tese é uma posição que pode ser discutida. Defina o que propõe para o horário da biblioteca e apresente uma condição ou justificativa inicial.</p>
-<p class="prompt">Questão norteadora: a Biblioteca Horizonte deveria funcionar até mais tarde em alguns dias da semana? Em quais condições?</p>
+<p class="prompt">A Biblioteca Horizonte deveria funcionar até mais tarde em alguns dias da semana? Em quais condições?</p>
 <div class="field"><label for="thesis">Escreva sua tese com suas próprias palavras</label><textarea id="thesis" class="control" maxlength="500" placeholder="Defendo que a biblioteca abra mais tarde em dois dias por semana, desde que..."></textarea></div>
 <p class="field-hint">Uma formulação clara costuma identificar a proposta, suas condições e o motivo.</p>
 </section>
 <section class="panel" aria-labelledby="sourcesHeading">
 <div class="eyebrow">2 · Investigação de fontes</div>
 <h2 id="sourcesHeading">O que realmente sustenta uma afirmação?</h2>
-<p class="lead">Classifique cada cartão como <strong>fonte relevante para analisar o problema</strong> ou <strong>afirmação frágil</strong>. Uma fonte relevante não precisa favorecer sua tese: custos e limitações também importam. Toque novamente na classificação marcada para retirá-la e refazer sua análise. Os dados abaixo são inteiramente fictícios.</p>
+<p class="lead">Classifique cada cartão como <strong>fonte relevante para analisar o problema</strong> ou <strong>afirmação frágil</strong>. Uma fonte relevante não precisa favorecer sua tese, pois custos e limitações também importam. Toque novamente na classificação marcada para retirá-la e refazer sua análise. Os dados abaixo são inteiramente fictícios.</p>
 <p id="classificationProgress" class="class-progress">0 de 8 cartões classificados</p>
 <ul id="sourceList" class="source-list"></ul>
 </section>
@@ -444,7 +444,7 @@ textarea.control{resize:vertical;min-height:95px}
   function reviewArgument(){
     const issues=[];
     if(clean(state.thesis).length<25)issues.push("Tese: formule uma posição mais específica e contextualizada, com pelo menos 25 caracteres.");
-    if(classifiedCount()<5)issues.push("Fontes: examine e classifique pelo menos cinco registros antes de concluir sua investigação.");
+    if(classifiedCount()<5)issues.push("Examine e classifique pelo menos cinco registros antes de concluir sua investigação.");
     for(const source of sources){
       const category=state.classifications[source.id];
       if(category&&category!==source.category){
@@ -452,27 +452,27 @@ textarea.control{resize:vertical;min-height:95px}
       }
     }
     const strong=state.selected.filter(id=>sourceById.get(id).category==="relevant");
-    if(state.selected.length<2)issues.push("Seleção: inclua pelo menos duas fontes na justificativa.");
-    if(strong.length<2)issues.push("Qualidade das fontes: pelo menos duas evidências selecionadas precisam ter base documental identificável.");
+    if(state.selected.length<2)issues.push("Inclua pelo menos duas fontes na justificativa.");
+    if(strong.length<2)issues.push("Pelo menos duas evidências selecionadas precisam ter base documental identificável.");
     for(const id of state.selected){
       const src=sourceById.get(id);
       if(src.category==="fragile")issues.push("Reveja '"+src.title+"': "+src.feedback);
       if(clean(state.connections[id]).length<18)issues.push("Conexão: explique com mais precisão como '"+src.title+"' se relaciona à tese.");
       if(src.direction!=="support")issues.push("Cuidado: '"+src.title+"' apresenta restrições ou resultados ambíguos; não a trate automaticamente como apoio à tese.");
     }
-    if(!state.counter)issues.push("Contraponto: escolha uma objeção relevante à sua proposta. A resposta só pode ser vinculada a um contraponto selecionado.");
-    if(clean(state.counterAnalysis).length<20)issues.push("Análise: explique por que o contra-argumento merece consideração.");
-    if(clean(state.rebuttal).length<60)issues.push("Resposta: desenvolva uma resposta de pelo menos 60 caracteres com razões e limites.");
-    if(!state.checks.scope)issues.push("Autoavaliação: verifique se sua tese está claramente delimitada.");
-    if(!state.checks.limits)issues.push("Autoavaliação: confira se as fontes foram interpretadas sem generalização indevida.");
-    if(!state.checks.counter)issues.push("Autoavaliação: confira se respondeu à posição contrária sem distorcê-la.");
+    if(!state.counter)issues.push("Escolha uma objeção relevante à sua proposta. A resposta só pode ser vinculada a um contraponto selecionado.");
+    if(clean(state.counterAnalysis).length<20)issues.push("Explique por que o contra-argumento merece consideração.");
+    if(clean(state.rebuttal).length<60)issues.push("Desenvolva uma resposta de pelo menos 60 caracteres com razões e limites.");
+    if(!state.checks.scope)issues.push("Na autoavaliação, verifique se sua tese está claramente delimitada.");
+    if(!state.checks.limits)issues.push("Na autoavaliação, confira se as fontes foram interpretadas sem generalização indevida.");
+    if(!state.checks.counter)issues.push("Na autoavaliação, confira se respondeu à posição contrária sem distorcê-la.");
     const completed=milestones().every(Boolean);
     const result=$("reviewResult"),list=$("reviewIssues");
     list.replaceChildren();
     if(issues.length===0&&completed){
       result.dataset.state="complete";
       $("reviewTitle").textContent="Estrutura argumentativa completa para revisão humana";
-      list.appendChild(elem("li","","Você preencheu os componentes, comparou as fontes com o gabarito deste caso fictício e marcou as verificações solicitadas. Releia o conteúdo: esta ferramenta não avalia verdade, coerência semântica ou validade das conclusões."));
+      list.appendChild(elem("li","","Você preencheu os componentes, comparou as fontes com o gabarito deste caso fictício e marcou as verificações solicitadas. Releia o conteúdo, pois esta ferramenta não avalia verdade, coerência semântica ou validade das conclusões."));
     }else{
       result.dataset.state="incomplete";
       $("reviewTitle").textContent=issues.length+" ponto(s) a revisar";

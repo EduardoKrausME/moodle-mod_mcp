@@ -319,7 +319,7 @@ header .intro{display:flex;align-items:center;justify-content:space-between;gap:
       const box=lane.getBoundingClientRect();
       return event.clientX>=box.left&&event.clientX<=box.right&&event.clientY>=box.top&&event.clientY<=box.bottom;
     });
-    if(!target){announcement("Cartão mantido na etapa atual: solte dentro de uma coluna para mover.");return;}
+    if(!target){announcement("O cartão permanece na etapa atual. Para movê-lo, solte dentro de uma coluna.");return;}
     const sameColumn=columnOf(info.id)===target.id;
     const ordered=state.lanes[target.id].filter(id=>id!==info.id);
     let position=ordered.length;

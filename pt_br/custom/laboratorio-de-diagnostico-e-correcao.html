@@ -148,7 +148,7 @@ textarea.control{resize:vertical;min-height:94px}
 <section class="panel" aria-labelledby="missionTitle">
 <div class="eyebrow">1 · Especificação</div>
 <h2 id="missionTitle">O que a estação deveria fazer?</h2>
-<p class="lead">O sistema fictício recebe duas situações de teste: ambiente estável a 24 °C e aquecimento a 32 °C por dez minutos. Os requisitos abaixo são do exercício, não de uma estação real.</p>
+<p class="lead">O sistema fictício recebe duas situações de teste, uma com ambiente estável a 24 °C e outra com aquecimento a 32 °C por dez minutos. Os requisitos abaixo são do exercício, não de uma estação real.</p>
 <ul class="spec-list">
 <li><strong>Sensor</strong><span>Medição calibrada, sem desvio e sem interrupção.</span></li>
 <li><strong>Amostragem</strong><span>Uma leitura a cada cinco minutos, incluindo o evento de aquecimento.</span></li>
@@ -175,7 +175,7 @@ textarea.control{resize:vertical;min-height:94px}
 <h2 id="diagramHeading">Por onde passam os dados?</h2>
 <svg id="diagram" class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 235" role="img" aria-labelledby="diagramTitle diagramDescription" focusable="false">
 <title id="diagramTitle">Fluxo de cinco módulos da miniestação didática</title>
-<desc id="diagramDescription">Fluxo ilustrativo: sensor, amostragem, unidade, relógio e alerta. Os estados exibidos também estão disponíveis nos botões textuais abaixo.</desc>
+<desc id="diagramDescription">O fluxo ilustrativo reúne sensor, amostragem, unidade, relógio e alerta. Os estados exibidos também estão disponíveis nos botões textuais abaixo.</desc>
 <path d="M75 112H882" class="wire"></path>
 <path d="m870 99 14 13-14 13" class="arrow"></path>
 <g id="svgSensor" class="unit" data-state="idle" data-selected="false"><rect x="20" y="50" width="150" height="124" rx="16"></rect><text x="95" y="100">1 SENSOR</text><text x="95" y="128" class="sub">Entrada</text></g>
@@ -203,7 +203,7 @@ textarea.control{resize:vertical;min-height:94px}
 <h3>Leituras simuladas</h3>
 <div class="readings" role="region" tabindex="0" aria-label="Tabela rolável de leituras simuladas">
 <table>
-<caption class="sr-only">Comparação de duas situações sintéticas: temperatura estável e aquecimento.</caption>
+<caption class="sr-only">Comparação entre duas situações sintéticas de temperatura estável e aquecimento.</caption>
 <thead><tr><th scope="col">Situação</th><th scope="col">Temperatura exibida</th><th scope="col">Horário exibido</th><th scope="col">Alerta</th></tr></thead>
 <tbody id="readingRows"></tbody>
 </table>
@@ -275,11 +275,11 @@ textarea.control{resize:vertical;min-height:94px}
       options:[{id:"fahrenheit",label:"Converter e mostrar °F"},{id:"celsius",label:"Mostrar °C"},{id:"bare",label:"Mostrar número sem unidade"}],correct:"celsius"},
     {id:"clock",svg:"svgClock",title:"Registro de horário",subtitle:"Referência temporal",
       story:"Comparar leituras exige saber a que instante cada uma se refere. Neste exercício, o relógio UTC está três horas adiantado em relação ao horário local fictício.",
-      requirement:"O relatório deve usar o horário local simulado: 14:00 no ambiente estável e 14:10 no evento, quando registrado.",
+      requirement:"O relatório deve usar o horário local simulado de 14:00 no ambiente estável e de 14:10 no evento, quando registrado.",
       options:[{id:"utc",label:"Horário UTC simulado (+3 h)"},{id:"local",label:"Horário local do exercício"},{id:"none",label:"Não registrar horário"}],correct:"local"},
     {id:"alarm",svg:"svgAlarm",title:"Alerta",subtitle:"Limite de notificação",
       story:"Um alarme sensível demais incomoda sem motivo, enquanto um alerta desligado deixa passar situações importantes. Teste um estado estável e outro de aquecimento.",
-      requirement:"O alerta deve estar ligado e disparar apenas acima de 28 °C: sem aviso aos 24 °C, com aviso aos 32 °C.",
+      requirement:"O alerta deve estar ligado e disparar apenas acima de 28 °C, sem aviso aos 24 °C e com aviso aos 32 °C.",
       options:[{id:"20",label:"Notificar acima de 20 °C"},{id:"28",label:"Notificar acima de 28 °C"},{id:"off",label:"Alertas desligados"}],correct:"28"}
   ];
   const original={sensor:"offset",cadence:"60",unit:"fahrenheit",clock:"utc",alarm:"20"};
@@ -502,7 +502,7 @@ textarea.control{resize:vertical;min-height:94px}
     inspected.clear();history.splice(0);undoStack.splice(0);
     lastReport=null;active=0;runNumber=0;revision++;
     render();$("moduleNav").children[0].children[0].focus();
-    announce("Missão reiniciada: cinco configurações iniciais restauradas, sem inspeções, hipóteses ou resultados.");
+    announce("A missão foi reiniciada e as cinco configurações iniciais foram restauradas, sem inspeções, hipóteses ou resultados.");
   }
   $("apply").addEventListener("click",applyConfig);
   $("undo").addEventListener("click",undo);

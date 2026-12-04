@@ -211,7 +211,7 @@ progress::-moz-progress-bar{background:#239581;border-radius:99px}
 <div class="next-actions">
 <button class="btn primary" id="nextPoint" type="button" disabled>Ir ao próximo ponto</button>
 </div>
-<p class="guide-note" id="guideNote">Modo guiado: apenas o primeiro ponto está disponível.</p>
+<p class="guide-note" id="guideNote">No modo guiado, apenas o primeiro ponto está disponível.</p>
 <div id="completion" class="complete" hidden><strong>Percurso concluído!</strong><p>Você explorou os oito pontos. Reveja cada etapa e relacione o abastecimento à coleta e ao tratamento de esgoto.</p></div>
 </section>
 <section class="panel" aria-labelledby="stepListTitle">
@@ -243,7 +243,7 @@ progress::-moz-progress-bar{background:#239581;border-radius:99px}
       insight:"A conservação do solo, das margens e da vegetação na bacia contribui para proteger os mananciais. Água de uma nascente não deve ser presumida potável.",
       question:"Como mudanças no uso do solo podem afetar um manancial?"},
     {id:"reservatorio",x:24,y:62,title:"Reservatório de água bruta",subtitle:"Etapa 2 · Armazenar e regular",tag:"Antes do tratamento",
-      explanation:"Um reservatório pode acumular água captada e ajudar a regular sua disponibilidade. Nesta ilustração, ele armazena água bruta: ainda não passou pelo tratamento necessário para distribuição como água potável.",
+      explanation:"Um reservatório pode acumular água captada e ajudar a regular sua disponibilidade. Nesta ilustração, ele armazena água bruta, que ainda não passou pelo tratamento necessário para distribuição como água potável.",
       insight:"A reserva não elimina, por si só, microrganismos ou substâncias indesejadas. A segurança exige monitoramento e tratamento adequados.",
       question:"Por que armazenar água não equivale a torná-la própria para beber?"},
     {id:"eta",x:44,y:55,title:"Estação de tratamento de água",subtitle:"Etapa 3 · Preparar para consumo",tag:"ETA",
@@ -363,8 +363,8 @@ progress::-moz-progress-bar{background:#239581;border-radius:99px}
     $("nextPoint").disabled=next<0||!available(next);
     $("nextPoint").textContent=current===null?"Começar pelo ponto 1":next<0?"Todos os pontos explorados":"Ir ao próximo ponto";
     $("guideNote").textContent=free
-      ?"Modo livre: todos os pontos estão disponíveis. As visitas continuam contando apenas uma vez."
-      :"Modo guiado: visite o próximo ponto disponível para liberar a etapa seguinte.";
+      ?"No modo livre, todos os pontos estão disponíveis. As visitas continuam contando apenas uma vez."
+      :"No modo guiado, visite o próximo ponto disponível para liberar a etapa seguinte.";
     $("completion").hidden=visited.size!==points.length;
   }
   function renderReview(){
@@ -414,7 +414,7 @@ progress::-moz-progress-bar{background:#239581;border-radius:99px}
   function toggleFree(){
     free=!free;
     render();$("freeMode").focus();
-    announce(free?"Exploração livre ativada: todos os pontos disponíveis.":"Visita guiada ativada: continue descobrindo em sequência.");
+    announce(free?"A exploração livre foi ativada e todos os pontos estão disponíveis.":"A visita guiada foi ativada. Continue descobrindo os pontos em sequência.");
   }
   function toggleReview(){
     if(!visited.size)return;
