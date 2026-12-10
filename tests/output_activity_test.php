@@ -37,6 +37,25 @@ use moodle_url;
  */
 final class output_activity_test extends advanced_testcase {
     /**
+     * The activity manager link explains the direct ChatGPT copy-and-paste workflow.
+     */
+    public function test_manager_link_explains_manual_chatgpt_workflow(): void {
+        global $OUTPUT;
+        $this->resetAfterTest();
+        $user = $this->getDataGenerator()->create_user();
+        $this->setUser($user);
+        $course = $this->getDataGenerator()->create_course();
+        $module = $this->getDataGenerator()->create_module("mcp", ["course" => $course->id]);
+        $cm = get_coursemodule_from_instance("mcp", $module->id);
+        $data = activity::page($module, $cm, true, false);
+        $html = $OUTPUT->render_from_template("mod_mcp/activity", $data);
+
+        $this->assertStringContainsString(get_string("manageactivitybutton", "mcp"), $html);
+        $this->assertStringContainsString(get_string("manageactivityhelp", "mcp"), $html);
+        $this->assertStringContainsString("/mod/mcp/manage.php", $html);
+    }
+
+    /**
      * SDK loads by URL before authored JavaScript without inlining its source.
      */
     public function test_sdk_is_loaded_by_url_before_authored_scripts(): void {

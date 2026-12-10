@@ -22,10 +22,13 @@
     }
 }}
 {{#canmanage}}
-    <nav class="my-3 d-flex gap-2">
-        <a class="btn btn-outline-secondary" href="{{{manageurl}}}">{{#str}}manageactivity, mcp{{/str}}</a>
-        <a class="btn btn-outline-secondary" href="{{{previewurl}}}">{{#str}}preview, mcp{{/str}}</a>
-    </nav>
+    <div class="my-3">
+        <nav class="d-flex flex-wrap gap-2">
+            <a class="btn btn-outline-secondary" href="{{{manageurl}}}">{{#str}}manageactivitybutton, mcp{{/str}}</a>
+            <a class="btn btn-outline-secondary" href="{{{previewurl}}}">{{#str}}preview, mcp{{/str}}</a>
+        </nav>
+        <p class="small text-muted mt-2 mb-0">{{#str}}manageactivityhelp, mcp{{/str}}</p>
+    </div>
 {{/canmanage}}
 {{#hascontent}}
     <iframe class="w-100 border-0 mod-mcp-document" title="{{name}}" style="height:650px;display:block"
