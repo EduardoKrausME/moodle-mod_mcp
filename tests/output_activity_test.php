@@ -131,8 +131,23 @@ final class output_activity_test extends advanced_testcase {
         foreach (["prompt", "promptpage"] as $key) {
             $this->assertSame(1, substr_count($data[$key], $copyinstructions));
         }
+        $gallerycategories = [
+            "page" => "page",
+            "interactive" => "quiz",
+            "survey" => "survey",
+            "timeline" => "timeline",
+            "case" => "case",
+            "simulation" => "simulation",
+            "custom" => "custom",
+        ];
+        $this->assertCount(count($gallerycategories), $data["promptoptions"]);
         foreach ($data["promptoptions"] as $option) {
             $this->assertSame(1, substr_count($option["prompt"], $copyinstructions));
+            $expectedgalleryurl = (new moodle_url(
+                "https://eduardokrausme.github.io/moodle-mod_mcp/pt_br/",
+                ["category" => $gallerycategories[$option["type"]]]
+            ))->out(false);
+            $this->assertSame($expectedgalleryurl, $option["galleryurl"]);
         }
         foreach ([
             "Documento HTML (incluindo CSS e JavaScript)",

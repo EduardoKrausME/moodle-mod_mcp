@@ -40,24 +40,24 @@ final class activity {
      * Supported ChatGPT/Claude authoring modes. These modes guide content generation;
      * all modes share the same HTML revision, sandbox and content lifecycle.
      *
-     * @return array<string, array{label: string, prompt: string, description: string}>
+     * @return array<string, array{label: string, prompt: string, description: string, gallerycategory: string}>
      */
     public static function prompt_types(): array {
         return [
             "page" => ["label" => "promptselectpage", "prompt" => "promptpage",
-                "description" => "promptdescriptionpage"],
+                "description" => "promptdescriptionpage", "gallerycategory" => "page"],
             "interactive" => ["label" => "promptselectinteractive", "prompt" => "promptquiz",
-                "description" => "promptdescriptioninteractive"],
+                "description" => "promptdescriptioninteractive", "gallerycategory" => "quiz"],
             "survey" => ["label" => "promptselectsurvey", "prompt" => "promptsurvey",
-                "description" => "promptdescriptionsurvey"],
+                "description" => "promptdescriptionsurvey", "gallerycategory" => "survey"],
             "timeline" => ["label" => "promptselecttimeline", "prompt" => "prompttimeline",
-                "description" => "promptdescriptiontimeline"],
+                "description" => "promptdescriptiontimeline", "gallerycategory" => "timeline"],
             "case" => ["label" => "promptselectcase", "prompt" => "promptcase",
-                "description" => "promptdescriptioncase"],
+                "description" => "promptdescriptioncase", "gallerycategory" => "case"],
             "simulation" => ["label" => "promptselectsimulation", "prompt" => "promptsimulation",
-                "description" => "promptdescriptionsimulation"],
+                "description" => "promptdescriptionsimulation", "gallerycategory" => "simulation"],
             "custom" => ["label" => "promptselectcustom", "prompt" => "promptcustom",
-                "description" => "promptdescriptioncustom"],
+                "description" => "promptdescriptioncustom", "gallerycategory" => "custom"],
         ];
     }
 
@@ -76,6 +76,9 @@ final class activity {
                 "description" => get_string($configuration["description"], "mcp"),
                 "imageurl" => $OUTPUT->image_url("material_types/{$type}", "mod_mcp"),
                 "imagealt" => get_string("promptimagealt", "mcp", $label),
+                "galleryurl" => (new moodle_url("https://eduardokrausme.github.io/moodle-mod_mcp/pt_br/", [
+                    "category" => $configuration["gallerycategory"],
+                ]))->out(false),
                 "prompt" => self::prompt($mcp, $cm, $type),
             ];
         }
