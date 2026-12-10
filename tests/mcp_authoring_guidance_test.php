@@ -48,6 +48,7 @@ final class mcp_authoring_guidance_test extends advanced_testcase {
 
         foreach ([new create_activity(), new get_activity()] as $tool) {
             $description = $tool->get_description();
+            $this->assertStringNotContainsString(get_string("promptcopyinterface", "mcp"), $description);
             foreach ([
                 "MANDATORY mod_mcp", "FIRST ask", "documents, PDFs", "Bloom",
                 "Automático (recomendado)", "Aprendizagem progressiva",
@@ -117,6 +118,7 @@ final class mcp_authoring_guidance_test extends advanced_testcase {
         $DB->set_field("course", "theme", "learnlingo", ["id" => $course->id]);
 
         $context = authoring_guidance::course_context((int)$course->id);
+        $this->assertStringNotContainsString(get_string("promptcopyinterface", "mcp"), $context["instructions"]);
         $this->assertSame("learnlingo", $context["theme"]);
         $this->assertSame(["--bs-primary", "--bs-accent", "--bs-primary-rgb", "--bs-accent-rgb"],
             $context["brandcssvariables"]);

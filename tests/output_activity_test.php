@@ -127,6 +127,22 @@ final class output_activity_test extends advanced_testcase {
             $this->assertStringNotContainsString('{$a->blum}', $option["prompt"]);
         }
         $instructions = get_string("promptinstructions", "mcp");
+        $copyinstructions = get_string("promptcopyinterface", "mcp");
+        foreach (["prompt", "promptpage"] as $key) {
+            $this->assertSame(1, substr_count($data[$key], $copyinstructions));
+        }
+        foreach ($data["promptoptions"] as $option) {
+            $this->assertSame(1, substr_count($option["prompt"], $copyinstructions));
+        }
+        foreach ([
+            "Documento HTML (incluindo CSS e JavaScript)",
+            "Tipo da atividade (opcional)",
+            "Informações em JSON (opcional)",
+        ] as $field) {
+            $this->assertStringContainsString($field, $copyinstructions);
+        }
+        $mcpauthoring = \mod_mcp\mcp\authoring_guidance::course_context((int)$course->id);
+        $this->assertStringNotContainsString($copyinstructions, $mcpauthoring["instructions"]);
         $this->assertStringContainsString("<footer>", $instructions);
         $this->assertSame(1, preg_match("/(NENHUM RODAPÉ|ANY FOOTER)/", $instructions));
         $this->assertSame(1, preg_match("/(NÃO devem ser transformadas|DO NOT turn them)/", $instructions));

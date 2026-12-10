@@ -111,7 +111,8 @@ final class activity {
             . "style for every new material: " . $visual["style"] . ". ";
         return get_string("promptinstructions", "mcp") . " " .
             $apireference . " " . $prompt . " " . self::css_instructions($PAGE->theme->name, (int)$mcp->course)
-            . " " . $materialinstruction;
+            . " " . $materialinstruction . " " .
+            get_string("promptcopyinterface", "mcp");
     }
 
     /**
