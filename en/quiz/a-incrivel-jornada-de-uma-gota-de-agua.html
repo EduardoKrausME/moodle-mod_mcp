@@ -104,7 +104,7 @@ a{color:#145d76}a:hover{color:#0c414d}:focus-visible{outline:3px solid #bc663e;o
      <g fill="#164e62" font-family="Consolas,monospace" font-size="15"><text x="32" y="255">OCEAN</text><text x="222" y="61">CLOUDS</text><text x="504" y="341">RIVER</text><text x="323" y="429">SOIL WATER</text></g>
      <g><path d="M110 189C111 174 130 159 135 141C141 157 159 172 159 189C159 216 111 216 110 189Z" fill="#e9ffff" stroke="#2b92ad" stroke-width="4"/><path d="M127 184Q121 191 126 199" stroke="#83c9d6" stroke-width="5" fill="none" stroke-linecap="round"/></g>
     </svg>
-    <figcaption>Original atlas with a conceptual landscape: arrows suggest possible paths, not a single cycle or actual measurements.</figcaption>
+    <figcaption>In this original atlas with a conceptual landscape, arrows suggest possible paths, not a single cycle or actual measurements.</figcaption>
    </figure>
   </div>
  </div>
@@ -115,7 +115,7 @@ a{color:#145d76}a:hover{color:#0c414d}:focus-visible{outline:3px solid #bc663e;o
   <div class="progress-meta"><span id="progressStep">QUESTION 01 / 12</span><span id="progressDone">0 of 12 checked</span></div>
   <div class="progress-track" id="progressBar" role="progressbar" aria-label="Questions checked" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div>
   <div class="progress-caption"><span id="progressTopic">From the atmosphere to reservoirs</span><button class="btn secondary" type="button" id="motionToggle" aria-pressed="false">Reduce motion</button></div>
-  <p class="notice">This is a local formative quiz: it does not send answers to Moodle or record official grades. The plates are conceptual models, not actual measurements, and water does not always follow a single route.</p>
+  <p class="notice">This is a local formative quiz that does not send answers to Moodle or record official grades. The plates are conceptual models, not actual measurements, and water does not always follow a single route.</p>
  </section>
  <main id="atividade" class="main-shell">
   <section id="questionScreen" class="question-grid" aria-label="Current question">
@@ -203,17 +203,17 @@ var questions=[
     "options": [
       [
         "a",
-        "Through evaporation: molecules move from liquid to vapor without requiring boiling",
+        "Through evaporation, as molecules move from liquid to vapor without requiring boiling",
         "evap"
       ],
       [
         "b",
-        "Only through boiling: all water must reach 100 °C",
+        "Only through boiling, because all water must reach 100 °C",
         "boil"
       ],
       [
         "c",
-        "Through condensation: vapor becomes liquid water in the sea",
+        "Through condensation, as vapor becomes liquid water in the sea",
         "condense"
       ]
     ],
@@ -748,7 +748,7 @@ function render(focus){
  fb.hidden=!state;fb.className='feedback'+(state&&state.ok?' correct':'');
  if(state){
   fb.replaceChildren();
-  var strong=document.createElement('strong');strong.textContent=state.ok?"Correct: you identified the essential relationship.":"Not yet. Examine the plate again.";
+  var strong=document.createElement('strong');strong.textContent=state.ok?"Correct! You identified the essential relationship.":"Not yet. Examine the plate again.";
   var detail=document.createElement('p');detail.textContent=state.ok?q.explain:q.hint+' '+q.explain;
   fb.appendChild(strong);fb.appendChild(detail);
   var small=document.createElement('p');small.className='feedback-extra';small.textContent=state.ok?"Answer checked. You can advance or go back to review.":"You can change your answer and check again, or advance and review later.";

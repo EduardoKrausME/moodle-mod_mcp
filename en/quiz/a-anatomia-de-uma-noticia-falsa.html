@@ -71,7 +71,7 @@ body{background:radial-gradient(ellipse at 84% 4%,#f2e0be,transparent 39%),var(-
   <div class="progress-meta"><span id="progressStep">QUESTION 01 / 12</span><span id="progressDone">0 of 12 checked</span></div>
   <div class="progress-track" id="progressBar" role="progressbar" aria-label="Questions checked" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div>
   <div class="progress-caption"><span id="progressTopic">From claim to evidence</span><button class="btn secondary" type="button" id="motionToggle" aria-pressed="false">Reduce motion</button></div>
-  <p class="notice">Entirely fictional dossier, unrelated to actual public services. Grading is formative and local: it does not send answers to Moodle or record official grades.</p>
+  <p class="notice">Entirely fictional dossier, unrelated to actual public services. Grading is formative and local, so it does not send answers to Moodle or record official grades.</p>
  </section>
  <main id="atividade" class="main-shell">
   <section id="questionScreen" class="question-grid" aria-label="Current question">
@@ -617,7 +617,7 @@ function render(focus){
  fb.hidden=!state;fb.className='feedback'+(state&&state.ok?' correct':'');
  if(state){
   fb.replaceChildren();
-  var strong=document.createElement('strong');strong.textContent=state.ok?"Correct: you identified the essential relationship.":"Not yet. Examine the plate again.";
+  var strong=document.createElement('strong');strong.textContent=state.ok?"Correct! You identified the essential relationship.":"Not yet. Examine the plate again.";
   var detail=document.createElement('p');detail.textContent=state.ok?q.explain:q.hint+' '+q.explain;
   fb.appendChild(strong);fb.appendChild(detail);
   var small=document.createElement('p');small.className='feedback-extra';small.textContent=state.ok?"Answer checked. You can advance or go back to review.":"You can change your answer and check again, or advance and review later.";

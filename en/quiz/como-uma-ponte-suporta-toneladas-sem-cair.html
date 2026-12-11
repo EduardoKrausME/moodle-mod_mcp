@@ -78,7 +78,7 @@ body{background:#f5f1e6;color:#203a45}a{color:#175e79}a:hover{color:#a24b2e}:foc
   <div class="progress-meta"><span id="progressStep">QUESTION 01 / 12</span><span id="progressDone">0 of 12 checked</span></div>
   <div class="progress-track" id="progressBar" role="progressbar" aria-label="Questions checked" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div>
   <div class="progress-caption"><span id="progressTopic">Loads, internal forces and supports</span><button class="btn secondary" type="button" id="motionToggle" aria-pressed="false">Reduce motion</button></div>
-  <p class="notice">Entirely educational models and values. Local grading: answers are not sent to Moodle and no official grades are recorded. The drawings and calculations cannot be used to design, inspect or approve actual bridges.</p>
+  <p class="notice">Entirely educational models and values. With local grading, answers are not sent to Moodle and no official grades are recorded. The drawings and calculations cannot be used to design, inspect or approve actual bridges.</p>
  </section>
  <main id="atividade" class="main-shell">
   <section id="questionScreen" class="question-grid" aria-label="Current question">
@@ -340,7 +340,7 @@ var questions=[
     ],
     "hint": "Consider how arches, cables and triangulated members work.",
     "explain": "Arches can work predominantly in compression, cables in tension and trusses with primarily axial member forces. Real systems have combined forces and depend on restraints, connections and geometry.",
-    "caption": "Three simplified types: arch, suspension and truss."
+    "caption": "Three simplified bridge types, namely arch, suspension and truss."
   },
   {
     "section": "Stability and cyclic loading",
@@ -520,7 +520,7 @@ var questions=[
       "soil"
     ],
     "hint": "Start where the load is applied and follow each load-bearing element to the ground.",
-    "explain": "Educational load path: vehicle, deck, beams, supports/piers, foundations and soil. Other bridge types may have different paths, and this sequence does not establish actual load capacity.",
+    "explain": "In this educational model, loads pass from the vehicle through the deck, beams, supports or piers, foundations and soil. Other bridge types may have different paths, and this sequence does not establish actual load capacity.",
     "caption": "Six blocks represent the progressive transmission of loads."
   }
 ];
@@ -615,7 +615,7 @@ function render(focus){
  fb.hidden=!state;fb.className='feedback'+(state&&state.ok?' correct':'');
  if(state){
   fb.replaceChildren();
-  var strong=document.createElement('strong');strong.textContent=state.ok?"Correct: you identified the essential relationship.":"Not yet. Examine the plate again.";
+  var strong=document.createElement('strong');strong.textContent=state.ok?"Correct! You identified the essential relationship.":"Not yet. Examine the plate again.";
   var detail=document.createElement('p');detail.textContent=state.ok?q.explain:q.hint+' '+q.explain;
   fb.appendChild(strong);fb.appendChild(detail);
   var small=document.createElement('p');small.className='feedback-extra';small.textContent=state.ok?"Answer checked. You can advance or go back to review.":"You can change your answer and check again, or advance and review later.";

@@ -185,7 +185,7 @@ a{color:#79341f}
    <div>
     <div class="kicker">Illustrated feature · Field quiz</div>
     <h1 class="hero-title">From the coffee plant<br>to your <em>cup.</em></h1>
-    <p class="hero-lead">From the fruit hiding two seeds to the aroma rising from the cup: investigate coffee's journey in 12 challenges, read the drawings as clues and discover why every decision changes the result.</p>
+    <p class="hero-lead">From the fruit hiding two seeds to the aroma rising from the cup, investigate coffee's journey in 12 challenges, read the drawings as clues and discover why every decision changes the result.</p>
     <div class="hero-tags"><span>12 challenges</span><span>SVG botanical plates</span><span>From field to extraction</span></div>
    </div>
    <figure class="hero-plate">
@@ -227,7 +227,7 @@ a{color:#79341f}
   <div class="progress-meta"><span id="progressStep">QUESTION 01 / 12</span><span id="progressDone">0 of 12 checked</span></div>
   <div class="progress-track" id="progressBar" role="progressbar" aria-label="Questions checked" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div>
   <div class="progress-caption"><span id="progressTopic">From plant to ripe fruit</span><button class="btn secondary" type="button" id="motionToggle" aria-pressed="false">Reduce motion</button></div>
-  <p class="notice">This quiz uses local formative grading: it does not send answers to Moodle or record official grades. Figures and scenarios are educational, without data from actual lots.</p>
+  <p class="notice">This quiz uses local formative grading and does not send answers to Moodle or record official grades. Figures and scenarios are educational, without data from actual lots.</p>
  </section>
  <main id="atividade" class="main-shell">
   <section id="questionScreen" class="question-grid" aria-label="Current question">
@@ -268,7 +268,7 @@ a{color:#79341f}
  <aside class="tips" aria-label="Instructions"><b>How to participate:</b> observe the coffee plates, choose one or several answers when requested and use the ↑ ↓ arrows to order the steps. Check to read the explanation, navigate with Previous/Next and return to review or restart.</aside>
  <section class="references" aria-labelledby="sourcesTitle">
  <h2 id="sourcesTitle">Sources, illustrations and limitations</h2>
- <p>The SVG illustrations in this quiz are original, drawn for educational purposes: coffee branch, fruit and cherry anatomy, ripening, harvesting, post-harvest processing routes, drying, roasting, grinding, extraction, brewing ratio and production sequence. They are not photographs, plantation portraits, microscopy or actual measurements; fruit color, roast, aroma and yield may vary by species, cultivar, processing and preparation. Numerical ratio examples serve only as illustrative calculations.</p>
+ <p>The SVG illustrations in this quiz are original, drawn for educational purposes and depicting a coffee branch, fruit and cherry anatomy, ripening, harvesting, post-harvest processing routes, drying, roasting, grinding, extraction, brewing ratio and production sequence. They are not photographs, plantation portraits, microscopy or actual measurements; fruit color, roast, aroma and yield may vary by species, cultivar, processing and preparation. Numerical ratio examples serve only as illustrative calculations.</p>
  <p>Sources: <a href="https://varieties.worldcoffeeresearch.org/about-the-catalog/whats-included" target="_blank" rel="noopener noreferrer">World Coffee Research - Variety catalog</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9376573/" target="_blank" rel="noopener noreferrer">Scientific article in PMC on coffee processing</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10138461/" target="_blank" rel="noopener noreferrer">Scientific article in PMC on coffee and transformations</a>; <a href="https://sca.coffee/research/coffee-standards" target="_blank" rel="noopener noreferrer">Specialty Coffee Association - Standards and resources</a>. No sensory description guarantees a result or superior quality.</p>
 </section>
 </div>
@@ -410,7 +410,7 @@ var questions=[
     "type": "single",
     "figure": "processing",
     "figureTitle": "Three post-harvest processing routes",
-    "caption": "Each answer depicts a simplified way to treat the cherry: whole, depulped with mucilage removed, or depulped with mucilage retained.",
+    "caption": "Each answer depicts a simplified way to treat the cherry, whether whole, depulped with mucilage removed, or depulped with mucilage retained.",
     "title": "Which drawing describes natural coffee processing?",
     "instruction": "Observe what remains around the seeds during drying.",
     "options": [
@@ -614,7 +614,7 @@ var questions=[
       ]
     ],
     "correct": "c",
-    "hint": "Each gram of coffee corresponds to 16 g of added water: 18 × 16.",
+    "hint": "Each gram of coffee corresponds to 16 g of added water, so multiply 18 × 16.",
     "explain": "18 g × 16 = 288 g of added water. This is a brewing calculation, not a prediction of final volume, extraction, beverage strength or coffee yield. In espresso, final beverage mass may be the more relevant measure."
   },
   {
@@ -660,7 +660,7 @@ var questions=[
       "brew"
     ],
     "hint": "Follow the transition from fruit to green seed, then thermal transformation and brewing.",
-    "explain": "In simplified form: harvest the fruit, process it, dry and mill the coffee, roast, grind and extract the beverage. The detailed order of hulling and milling depends on the post-harvest route and other production controls."
+    "explain": "In simplified form, harvest the fruit, process it, dry and mill the coffee, roast, grind and extract the beverage. The detailed order of hulling and milling depends on the post-harvest route and other production controls."
   }
 ];
 var answer=Object.create(null),checked=Object.create(null),firstTry=Object.create(null),index=0,reduceMotion=false;
@@ -849,7 +849,7 @@ function render(focus){
  fb.hidden=!state;fb.className='feedback'+(state&&state.ok?' correct':'');
  if(state){
   fb.replaceChildren();
-  var strong=document.createElement('strong');strong.textContent=state.ok?"Correct: you identified the essential relationship.":"Not yet. Examine the plate again.";
+  var strong=document.createElement('strong');strong.textContent=state.ok?"Correct! You identified the essential relationship.":"Not yet. Examine the plate again.";
   var detail=document.createElement('p');detail.textContent=state.ok?q.explain:q.hint+' '+q.explain;
   fb.appendChild(strong);fb.appendChild(detail);
   var small=document.createElement('p');small.className='feedback-extra';small.textContent=state.ok?"Answer checked. You can advance or go back to review.":"You can change your answer and check again, or advance and review later.";
