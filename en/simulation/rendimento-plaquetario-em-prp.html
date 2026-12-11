@@ -110,7 +110,7 @@
                 </div>
                 <div class="field">
                     <label for="c-num">Initial blood platelet count (thousands/µL)</label>
-                    <p class="desc" id="c-desc">Initial count in thousands of platelets per microliter: 240 means 240,000 platelets/µL, equivalent to 240 × 10⁹/L.</p>
+                    <p class="desc" id="c-desc">The initial count is expressed in thousands of platelets per microliter, so 240 means 240,000 platelets/µL, equivalent to 240 × 10⁹/L.</p>
                     <div class="input-pair"><input type="range" id="c-range" min="100" max="450" step="5" value="240" aria-label="Adjust initial platelet count" aria-describedby="c-desc c-limits"><input type="number" id="c-num" min="100" max="450" step="5" value="240" inputmode="decimal" aria-describedby="c-desc c-limits c-error"></div>
                     <div class="limits" id="c-limits">100 to 450 thousand/µL; step 5 thousand/µL</div><p class="field-error" id="c-error" hidden></p>
                 </div>
@@ -149,13 +149,13 @@
             </div>
             <div class="illustration" id="concentration-chart" role="img" aria-label="Comparison of initial and final concentrations">
                 <h3>Initial vs. final concentration</h3>
-                <p class="muted">Shared scale: the larger concentration fills the bar.</p>
+                <p class="muted">On the shared scale, the larger concentration fills the bar.</p>
                 <div class="bar-label"><span>Initial blood</span><strong id="base-label">240 thousand/µL</strong></div>
                 <div class="bar-track"><div class="bar-fill initial" id="base-bar" style="width:23.1%"></div></div>
                 <div class="bar-label"><span>Calculated PRP</span><strong id="final-label">1,040.0 thousand/µL</strong></div>
                 <div class="bar-track"><div class="bar-fill final" id="final-bar" style="width:100%"></div></div>
             </div>
-            <p class="note" id="interpretation" aria-live="polite">The concentration factor is not the recovery rate: reducing the final volume can increase concentration without increasing the total number recovered.</p>
+            <p class="note" id="interpretation" aria-live="polite">The concentration factor is not the recovery rate, since reducing the final volume can increase concentration without increasing the total number recovered.</p>
         </section>
     </div>
     <section class="formulas panel">
@@ -209,7 +209,7 @@
             $("error").hidden=ok;
             $("error").textContent=ok?"":(!keys.every(k=>validField(k,x[k]))?"Check the limits and increments of all fields and enter valid numbers.":"Final PRP volume cannot exceed processed blood volume in this model.");
             presetUI();
-            if(!ok){["initial","recovered","final-count","factor","lost-count","base-label","final-label","recover-percent"].forEach(id=>$(id).textContent="-");["recover-bar","lost-bar","base-bar","final-bar"].forEach(id=>$(id).style.width="0%");$("interpretation").textContent="Correct the fields to see valid results. For an invalid individual numeric value, its slider retains the last valid value.";$("recovery-chart").setAttribute("aria-label","Platelet recovery chart unavailable: invalid inputs.");$("concentration-chart").setAttribute("aria-label","Concentration chart unavailable: invalid inputs.");return;}
+            if(!ok){["initial","recovered","final-count","factor","lost-count","base-label","final-label","recover-percent"].forEach(id=>$(id).textContent="-");["recover-bar","lost-bar","base-bar","final-bar"].forEach(id=>$(id).style.width="0%");$("interpretation").textContent="Correct the fields to see valid results. For an invalid individual numeric value, its slider retains the last valid value.";$("recovery-chart").setAttribute("aria-label","The platelet recovery chart is unavailable because the inputs are invalid.");$("concentration-chart").setAttribute("aria-label","The concentration chart is unavailable because the inputs are invalid.");return;}
             const y=calc(x);
             $("initial").textContent=format(y.initial);
             $("recovered").textContent=format(y.recovered);

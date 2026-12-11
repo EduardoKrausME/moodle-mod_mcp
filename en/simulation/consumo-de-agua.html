@@ -55,14 +55,14 @@
 </div>
 <section class="ms-panel ms-bottom" aria-labelledby="ms-question-title">
 <h2 id="ms-question-title">Investigate the results</h2>
-<p class="ms-muted">There is no single answer: change one parameter at a time, compare scenarios and explain what changed.</p>
-<p class="ms-question"><strong>Try this:</strong> Which has a greater effect on the result: the length of the period or daily consumption per person? Hold the other inputs constant and compare equal relative changes.</p>
-<details><summary>View the formula, units and simulation limits</summary><p><strong>How we calculate:</strong> Volume (m³) = number of people × daily water use per person (L/person/day) × number of days ÷ 1,000. One cubic meter equals 1,000 liters.</p><p>Daily group consumption (L/day) equals the number of people multiplied by daily consumption per person. The model assumes the same daily rate and group size throughout the period. The 40 m³ tank is an illustrative scale, not a storage capacity or a limit on the calculated consumption.</p><p><strong>Limitations:</strong> Simplified estimate: actual water use varies with habits, plumbing, equipment and water availability.</p><p>The values are hypothetical. This activity does not send parameters to Moodle or record grades.</p></details>
+<p class="ms-muted">There is no single answer, so change one parameter at a time, compare scenarios and explain what changed.</p>
+<p class="ms-question"><strong>Try this:</strong> Does the length of the period or daily consumption per person have a greater effect on the result? Hold the other inputs constant and compare equal relative changes.</p>
+<details><summary>View the formula, units and simulation limits</summary><p><strong>How we calculate:</strong> Volume (m³) = number of people × daily water use per person (L/person/day) × number of days ÷ 1,000. One cubic meter equals 1,000 liters.</p><p>Daily group consumption (L/day) equals the number of people multiplied by daily consumption per person. The model assumes the same daily rate and group size throughout the period. The 40 m³ tank is an illustrative scale, not a storage capacity or a limit on the calculated consumption.</p><p><strong>Limitations:</strong> This is a simplified estimate, since actual water use varies with habits, plumbing, equipment and water availability.</p><p>The values are hypothetical. This activity does not send parameters to Moodle or record grades.</p></details>
 </section>
 </main>
 <script>
 (function(){
-const c={"id":"consumo-de-agua","model":"water","title":"Water Consumption","eyebrow":"ENVIRONMENT · INTERACTIVE LAB","subtitle":"Explore how the number of people, daily water use per person and the length of the period affect total water consumption.","color":"#218cc7","tint":"#e7f5ff","gradient":"linear-gradient(115deg,#11304b 0%,#166e9c 100%)","icon":"water","inputs":[["Number of people",1,12,4,1,""],["Daily water use per person",30,300,120,10,"L/person/day"],["Length of period",1,31,30,1,"days"]],"presets":[["Initial scenario",[4,120,30]],["Reduced consumption",[4,80,30]],["Larger group",[8,150,30]]],"result":"Cumulative water volume","unit":"m³","caution":"Simplified estimate: actual water use varies with habits, plumbing, equipment and water availability.","question":"Which has a greater effect on the result: the length of the period or daily consumption per person? Hold the other inputs constant and compare equal relative changes.","formula":"Volume (m³) = number of people × daily water use per person (L/person/day) × number of days ÷ 1,000. One cubic meter equals 1,000 liters."};
+const c={"id":"consumo-de-agua","model":"water","title":"Water Consumption","eyebrow":"ENVIRONMENT · INTERACTIVE LAB","subtitle":"Explore how the number of people, daily water use per person and the length of the period affect total water consumption.","color":"#218cc7","tint":"#e7f5ff","gradient":"linear-gradient(115deg,#11304b 0%,#166e9c 100%)","icon":"water","inputs":[["Number of people",1,12,4,1,""],["Daily water use per person",30,300,120,10,"L/person/day"],["Length of period",1,31,30,1,"days"]],"presets":[["Initial scenario",[4,120,30]],["Reduced consumption",[4,80,30]],["Larger group",[8,150,30]]],"result":"Cumulative water volume","unit":"m³","caution":"This is a simplified estimate, since actual water use varies with habits, plumbing, equipment and water availability.","question":"Does the length of the period or daily consumption per person have a greater effect on the result? Hold the other inputs constant and compare equal relative changes.","formula":"Volume (m³) = number of people × daily water use per person (L/person/day) × number of days ÷ 1,000. One cubic meter equals 1,000 liters."};
 
 "use strict";
 const root=document.getElementById("mcp-sim");
@@ -98,7 +98,7 @@ function visualize(a,result){
  if(c.model==="water"){
   const scale=40,height=Math.min(100,result.value/scale*100),overflow=result.value>scale;
   const tankLabel=fmt(result.value,2)+' cubic meters of cumulative water consumption; illustrative scale from 0 to 40 cubic meters; '+(overflow?'scale exceeded, diagram full':fmt(height,2)+' percent of the illustrative scale');
-  const note=overflow?'The calculated volume exceeds the 40 m³ illustrative scale. The diagram is full, but the numerical result is not capped.':'Illustrative tank scale: 0 to 40 m³; the diagram remains full above this limit.';
+  const note=overflow?'The calculated volume exceeds the 40 m³ illustrative scale. The diagram is full, but the numerical result is not capped.':'The illustrative tank scale ranges from 0 to 40 m³; the diagram remains full above this limit.';
   return '<p class="ms-viz-title">Cumulative water volume</p><div class="ms-tank-wrap"><div class="ms-tank" role="img" aria-label="'+tankLabel+'"><div class="ms-tank-fill" style="height:'+height+'%"></div></div><div class="ms-tank-text"><strong>'+fmt(result.value,2)+' m³</strong><p class="ms-muted">'+fmt(x*y,0)+' liters per day for the group, over '+fmt(z,0)+' '+(z===1?'day':'days')+'.</p></div></div><p class="ms-viz-note">'+note+'</p>';
  }
  if(c.model==="support"){
@@ -129,7 +129,7 @@ function render(){
   q("#ms-value-"+i).textContent=good?(x[5]==="R$"?money(a[i]):fmt(a[i],1)+(x[5]?" "+x[5]:"")):"Invalid value";
  });
  q("#ms-error").hidden=ok;
- q("#ms-error").textContent=ok?"":"Check the parameters: enter numbers within the indicated limits and use the specified step for each field.";
+ q("#ms-error").textContent=ok?"":"When checking the parameters, enter numbers within the indicated limits and use the specified step for each field.";
  q("#ms-result").textContent=ok?calculate(a).display:"-";
  q("#ms-delta").textContent="";
  if(!ok){q("#ms-stats").innerHTML="";q("#ms-viz").innerHTML="";q("#ms-insight").textContent="Correct the inputs to recalculate the results.";return;}

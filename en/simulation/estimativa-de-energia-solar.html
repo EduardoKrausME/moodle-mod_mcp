@@ -55,14 +55,14 @@
 </div>
 <section class="ms-panel ms-bottom" aria-labelledby="ms-question-title">
 <h2 id="ms-question-title">Investigate the results</h2>
-<p class="ms-muted">There is no single answer: change one parameter at a time, compare scenarios and explain what changed.</p>
-<p class="ms-question"><strong>Try this:</strong> Which produces a larger change: doubling the rated power or increasing the performance factor? Keep other inputs fixed and compare the relative changes.</p>
+<p class="ms-muted">There is no single answer, so change one parameter at a time, compare scenarios and explain what changed.</p>
+<p class="ms-question"><strong>Try this:</strong> Does doubling the rated power or increasing the performance factor produce a larger change? Keep other inputs fixed and compare the relative changes.</p>
 <details><summary>View the formula, units and simulation limits</summary><p><strong>How we calculate:</strong> Energy (kWh/day) = rated power (W) × equivalent peak sun hours (h/day) × performance factor (%) ÷ 100,000.</p><p>Rated power (W) is a power rating, not energy. Equivalent peak sun hours express daily solar irradiation as hours at 1,000 W/m²; they are not ordinary daylight hours. The performance factor is the fraction of ideal rated-power energy retained after assumed system losses, not the photovoltaic cell efficiency. A factor of 100% is an ideal reference, not a prediction.</p><p><strong>Limitations:</strong> Simplified model. It does not explicitly model orientation, temperature, shading, seasonality, inverter behavior or actual equipment characteristics.</p><p>The values are hypothetical. This activity does not send parameters to Moodle or record grades.</p></details>
 </section>
 </main>
 <script>
 (function(){
-const c={"id":"estimativa-de-energia-solar","model":"solar","title":"Solar Energy Estimation","eyebrow":"ENERGY · INTERACTIVE LAB","subtitle":"Combine rated PV power, equivalent peak sun hours and a system performance factor to estimate the daily energy output of a hypothetical installation.","color":"#e78a21","tint":"#fff5df","gradient":"linear-gradient(115deg,#302b48 0%,#a5552b 100%)","icon":"solar","inputs":[["Rated installed PV power",500,10000,3200,100,"W"],["Equivalent peak sun hours per day",2,8,5,0.5,"h"],["System performance factor",50,100,80,5,"%"]],"presets":[["Initial scenario",[3200,5,80]],["Less favorable day",[3200,3,65]],["Favorable scenario",[5000,6,90]]],"result":"Estimated daily energy output","unit":"kWh","caution":"Simplified model. It does not explicitly model orientation, temperature, shading, seasonality, inverter behavior or actual equipment characteristics.","question":"Which produces a larger change: doubling the rated power or increasing the performance factor? Keep other inputs fixed and compare the relative changes.","formula":"Energy (kWh/day) = rated power (W) × equivalent peak sun hours (h/day) × performance factor (%) ÷ 100,000."};
+const c={"id":"estimativa-de-energia-solar","model":"solar","title":"Solar Energy Estimation","eyebrow":"ENERGY · INTERACTIVE LAB","subtitle":"Combine rated PV power, equivalent peak sun hours and a system performance factor to estimate the daily energy output of a hypothetical installation.","color":"#e78a21","tint":"#fff5df","gradient":"linear-gradient(115deg,#302b48 0%,#a5552b 100%)","icon":"solar","inputs":[["Rated installed PV power",500,10000,3200,100,"W"],["Equivalent peak sun hours per day",2,8,5,0.5,"h"],["System performance factor",50,100,80,5,"%"]],"presets":[["Initial scenario",[3200,5,80]],["Less favorable day",[3200,3,65]],["Favorable scenario",[5000,6,90]]],"result":"Estimated daily energy output","unit":"kWh","caution":"Simplified model. It does not explicitly model orientation, temperature, shading, seasonality, inverter behavior or actual equipment characteristics.","question":"Does doubling the rated power or increasing the performance factor produce a larger change? Keep other inputs fixed and compare the relative changes.","formula":"Energy (kWh/day) = rated power (W) × equivalent peak sun hours (h/day) × performance factor (%) ÷ 100,000."};
 
 "use strict";
 const root=document.getElementById("mcp-sim");
@@ -97,7 +97,7 @@ function visualize(a,result){
  }
  if(c.model==="water"){
   const height=Math.min(100,result.value/40*100);
-  return '<p class="ms-viz-title">Cumulative water volume</p><div class="ms-tank-wrap"><div class="ms-tank" role="img" aria-label="Visual representation of '+fmt(result.value,2)+' cubic meters; illustrative scale up to 40 cubic meters"><div class="ms-tank-fill" style="height:'+height+'%"></div></div><div class="ms-tank-text"><strong>'+fmt(result.value,2)+' m³</strong><p class="ms-muted">'+fmt(x*y,0)+' liters per day for the group, over '+fmt(z,0)+' days.</p></div></div><p class="ms-viz-note">Illustrative tank scale: 0 to 40 m³; the diagram remains full above this limit.</p>';
+  return '<p class="ms-viz-title">Cumulative water volume</p><div class="ms-tank-wrap"><div class="ms-tank" role="img" aria-label="Visual representation of '+fmt(result.value,2)+' cubic meters; illustrative scale up to 40 cubic meters"><div class="ms-tank-fill" style="height:'+height+'%"></div></div><div class="ms-tank-text"><strong>'+fmt(result.value,2)+' m³</strong><p class="ms-muted">'+fmt(x*y,0)+' liters per day for the group, over '+fmt(z,0)+' days.</p></div></div><p class="ms-viz-note">The illustrative tank scale ranges from 0 to 40 m³; the diagram remains full above this limit.</p>';
  }
  if(c.model==="support"){
   const agents=Math.round(z);
@@ -127,7 +127,7 @@ function render(){
   q("#ms-value-"+i).textContent=good?(x[5]==="R$"?money(a[i]):fmt(a[i],1)+(x[5]?" "+x[5]:"")):"Invalid value";
  });
  q("#ms-error").hidden=ok;
- q("#ms-error").textContent=ok?"":"Check the parameters: enter numbers within the indicated limits and use the specified step for each field.";
+ q("#ms-error").textContent=ok?"":"When checking the parameters, enter numbers within the indicated limits and use the specified step for each field.";
  q("#ms-result").textContent=ok?calculate(a).display:"-";
  q("#ms-delta").textContent="";
  if(!ok){q("#ms-stats").innerHTML="";q("#ms-viz").innerHTML="";q("#ms-insight").textContent="Correct the inputs to recalculate the results.";return;}

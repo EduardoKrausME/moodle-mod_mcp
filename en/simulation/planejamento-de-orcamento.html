@@ -55,7 +55,7 @@
 </div>
 <section class="ms-panel ms-bottom" aria-labelledby="ms-question-title">
 <h2 id="ms-question-title">Investigate the results</h2>
-<p class="ms-muted">There is no single answer: change one parameter at a time, compare scenarios and explain what changed.</p>
+<p class="ms-muted">There is no single answer, so change one parameter at a time, compare scenarios and explain what changed.</p>
 <p class="ms-question"><strong>Try this:</strong> How does the share of income spent change when income increases?</p>
 <details><summary>View the formula, units and simulation limits</summary><p><strong>How we calculate:</strong> Balance = income - expenses. Share of income spent (%) = expenses ÷ income × 100.</p><p><strong>Limitations:</strong> Educational simulation that excludes taxes, debt, inflation and unexpected expenses. It is not financial guidance.</p><p>The values are hypothetical and denominated in Brazilian reais (BRL). This activity does not send parameters to Moodle or record grades.</p></details>
 </section>
@@ -97,7 +97,7 @@ function visualize(a,result){
  }
  if(c.model==="water"){
   const height=Math.min(100,result.value/40*100);
-  return '<p class="ms-viz-title">Cumulative water volume</p><div class="ms-tank-wrap"><div class="ms-tank" role="img" aria-label="Visual representation of '+fmt(result.value,2)+' cubic meters; illustrative scale up to 40 cubic meters"><div class="ms-tank-fill" style="height:'+height+'%"></div></div><div class="ms-tank-text"><strong>'+fmt(result.value,2)+' m³</strong><p class="ms-muted">'+fmt(x*y,0)+' liters per day for the group, over '+fmt(z,0)+' days.</p></div></div><p class="ms-viz-note">Illustrative tank scale: 0 to 40 m³; the diagram remains full above this limit.</p>';
+  return '<p class="ms-viz-title">Cumulative water volume</p><div class="ms-tank-wrap"><div class="ms-tank" role="img" aria-label="Visual representation of '+fmt(result.value,2)+' cubic meters; illustrative scale up to 40 cubic meters"><div class="ms-tank-fill" style="height:'+height+'%"></div></div><div class="ms-tank-text"><strong>'+fmt(result.value,2)+' m³</strong><p class="ms-muted">'+fmt(x*y,0)+' liters per day for the group, over '+fmt(z,0)+' days.</p></div></div><p class="ms-viz-note">The illustrative tank scale ranges from 0 to 40 m³; the diagram remains full above this limit.</p>';
  }
  if(c.model==="support"){
   const agents=Math.round(z);
@@ -126,7 +126,7 @@ function render(){
   q("#ms-value-"+i).textContent=good?(x[5]==="R$"?money(a[i]):fmt(a[i],1)+(x[5]?" "+x[5]:"")):"Invalid value";
  });
  q("#ms-error").hidden=ok;
- q("#ms-error").textContent=ok?"":"Check the parameters: enter numbers within the indicated limits for each field.";
+ q("#ms-error").textContent=ok?"":"When checking the parameters, enter numbers within the indicated limits for each field.";
  q("#ms-result").textContent=ok?calculate(a).display:"-";
  q("#ms-delta").textContent="";
  if(!ok){q("#ms-stats").innerHTML="";q("#ms-viz").innerHTML="";q("#ms-insight").textContent="Correct the inputs to recalculate the results.";return;}
