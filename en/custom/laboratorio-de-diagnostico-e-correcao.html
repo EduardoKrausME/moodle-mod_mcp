@@ -148,7 +148,7 @@ textarea.control{resize:vertical;min-height:94px}
 <section class="panel" aria-labelledby="missionTitle">
 <div class="eyebrow">1 · Specification</div>
 <h2 id="missionTitle">What should the station do?</h2>
-<p class="lead">The fictional system receives two test conditions: a stable environment at 24 °C and heating to 32 °C for ten minutes. The requirements below belong to this exercise, not a real station.</p>
+<p class="lead">The fictional system is tested under two conditions, a stable environment at 24 °C and heating to 32 °C for ten minutes. The requirements below belong to this exercise, not a real station.</p>
 <ul class="spec-list">
 <li><strong>Sensor</strong><span>Calibrated measurement, without offset or interruption.</span></li>
 <li><strong>Sampling</strong><span>One reading every five minutes, including the heating event.</span></li>
@@ -175,7 +175,7 @@ textarea.control{resize:vertical;min-height:94px}
 <h2 id="diagramHeading">Where does the data flow?</h2>
 <svg id="diagram" class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 235" role="img" aria-labelledby="diagramTitle diagramDescription" focusable="false">
 <title id="diagramTitle">Flow through five modules of the educational mini station</title>
-<desc id="diagramDescription">Illustrative flow: sensor, sampling, unit, clock and alert. The displayed states are also available in the text buttons below.</desc>
+<desc id="diagramDescription">The illustrative flow includes the sensor, sampling, unit, clock and alert. The displayed states are also available in the text buttons below.</desc>
 <path d="M75 112H882" class="wire"></path>
 <path d="m870 99 14 13-14 13" class="arrow"></path>
 <g id="svgSensor" class="unit" data-state="idle" data-selected="false"><rect x="20" y="50" width="150" height="124" rx="16"></rect><text x="95" y="100">1 SENSOR</text><text x="95" y="128" class="sub">Input</text></g>
@@ -203,7 +203,7 @@ textarea.control{resize:vertical;min-height:94px}
 <h3>Simulated readings</h3>
 <div class="readings" role="region" tabindex="0" aria-label="Scrollable simulated readings table">
 <table>
-<caption class="sr-only">Comparison of two synthetic conditions: stable temperature and heating.</caption>
+<caption class="sr-only">Comparison of stable temperature and heating under two synthetic conditions.</caption>
 <thead><tr><th scope="col">Condition</th><th scope="col">Displayed temperature</th><th scope="col">Displayed time</th><th scope="col">Alert</th></tr></thead>
 <tbody id="readingRows"></tbody>
 </table>
@@ -275,11 +275,11 @@ textarea.control{resize:vertical;min-height:94px}
       options:[{id:"fahrenheit",label:"Convert and display °F"},{id:"celsius",label:"Display °C"},{id:"bare",label:"Display number without unit"}],correct:"celsius"},
     {id:"clock",svg:"svgClock",title:"Time recording",subtitle:"Time reference",
       story:"Comparing readings requires knowing when each was taken. In this exercise, the UTC clock is three hours ahead of the fictional local time.",
-      requirement:"The report must use simulated local time: 14:00 in the stable environment and 14:10 for the event, when recorded.",
+      requirement:"The report must use simulated local time, with 14:00 in the stable environment and 14:10 for the event, when recorded.",
       options:[{id:"utc",label:"Simulated UTC time (+3 h)"},{id:"local",label:"Exercise local time"},{id:"none",label:"Do not record time"}],correct:"local"},
     {id:"alarm",svg:"svgAlarm",title:"Alert",subtitle:"Notification threshold",
       story:"An overly sensitive alarm causes unnecessary disturbance, while a disabled alert misses important situations. Test a stable condition and a heating condition.",
-      requirement:"The alert must be enabled and trigger only above 28 °C: no warning at 24 °C and a warning at 32 °C.",
+      requirement:"The alert must be enabled and trigger only above 28 °C, with no warning at 24 °C and a warning at 32 °C.",
       options:[{id:"20",label:"Notify above 20 °C"},{id:"28",label:"Notify above 28 °C"},{id:"off",label:"Alerts disabled"}],correct:"28"}
   ];
   const original={sensor:"offset",cadence:"60",unit:"fahrenheit",clock:"utc",alarm:"20"};
@@ -502,7 +502,7 @@ textarea.control{resize:vertical;min-height:94px}
     inspected.clear();history.splice(0);undoStack.splice(0);
     lastReport=null;active=0;runNumber=0;revision++;
     render();$("moduleNav").children[0].children[0].focus();
-    announce("Mission reset: five initial configurations restored, with no inspections, hypotheses or results.");
+    announce("The mission has been reset to the five initial configurations, with no inspections, hypotheses or results.");
   }
   $("apply").addEventListener("click",applyConfig);
   $("undo").addEventListener("click",undo);

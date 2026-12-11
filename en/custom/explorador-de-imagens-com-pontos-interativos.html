@@ -211,7 +211,7 @@ progress::-moz-progress-bar{background:#239581;border-radius:99px}
 <div class="next-actions">
 <button class="btn primary" id="nextPoint" type="button" disabled>Go to the next point</button>
 </div>
-<p class="guide-note" id="guideNote">Guided mode: only the first point is available.</p>
+<p class="guide-note" id="guideNote">In guided mode, only the first point is available.</p>
 <div id="completion" class="complete" hidden><strong>Journey complete!</strong><p>You have explored all eight points. Review each stage and connect water supply with sewage collection and treatment.</p></div>
 </section>
 <section class="panel" aria-labelledby="stepListTitle">
@@ -243,7 +243,7 @@ progress::-moz-progress-bar{background:#239581;border-radius:99px}
       insight:"Conserving soil, riverbanks and vegetation within the catchment helps protect water sources. Water from a spring should not be assumed safe to drink.",
       question:"How can changes in land use affect a water source?"},
     {id:"reservatorio",x:24,y:62,title:"Raw water reservoir",subtitle:"Stage 2 · Store and regulate",tag:"Before treatment",
-      explanation:"A reservoir can store collected water and help regulate its availability. In this illustration, it stores raw water: it has not yet undergone the treatment required for distribution as drinking water.",
+      explanation:"A reservoir can store collected water and help regulate its availability. In this illustration, it stores raw water that has not yet undergone the treatment required for distribution as drinking water.",
       insight:"Storage alone does not eliminate microorganisms or unwanted substances. Safety requires appropriate monitoring and treatment.",
       question:"Why is storing water not the same as making it safe to drink?"},
     {id:"eta",x:44,y:55,title:"Water treatment plant",subtitle:"Stage 3 · Prepare for consumption",tag:"WTP",
@@ -362,8 +362,8 @@ progress::-moz-progress-bar{background:#239581;border-radius:99px}
     $("nextPoint").disabled=next<0||!available(next);
     $("nextPoint").textContent=current===null?"Start at point 1":next<0?"All points explored":"Go to the next point";
     $("guideNote").textContent=free
-      ?"Free mode: all points are available. Each visit still counts only once."
-      :"Guided mode: visit the next available point to unlock the following stage.";
+      ?"In free mode, all points are available. Each visit still counts only once."
+      :"In guided mode, visit the next available point to unlock the following stage.";
     $("completion").hidden=visited.size!==points.length;
   }
   function renderReview(){
@@ -413,7 +413,7 @@ progress::-moz-progress-bar{background:#239581;border-radius:99px}
   function toggleFree(){
     free=!free;
     render();$("freeMode").focus();
-    announce(free?"Free exploration enabled: all points are available.":"Guided tour enabled: continue exploring in sequence.");
+    announce(free?"All points are now available in free exploration mode.":"The guided tour is active. Continue exploring in sequence.");
   }
   function toggleReview(){
     if(!visited.size)return;
