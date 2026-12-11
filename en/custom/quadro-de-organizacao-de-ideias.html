@@ -321,7 +321,7 @@ header .intro{display:flex;align-items:center;justify-content:space-between;gap:
       const box=lane.getBoundingClientRect();
       return event.clientX>=box.left&&event.clientX<=box.right&&event.clientY>=box.top&&event.clientY<=box.bottom;
     });
-    if(!target){announcement("Card kept in its current stage: drop it inside a column to move it.");return;}
+    if(!target){announcement("The card remains in its current stage. To move it, drop it inside a column.");return;}
     const sameColumn=columnOf(info.id)===target.id;
     const ordered=state.lanes[target.id].filter(id=>id!==info.id);
     let position=ordered.length;

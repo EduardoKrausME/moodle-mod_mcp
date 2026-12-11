@@ -128,10 +128,10 @@ textarea.control{resize:vertical;min-height:95px}
 <h2 id="diagramHeading">Your argument map</h2>
 <svg class="argument-map" id="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 174" role="img" aria-labelledby="diagramTitle diagramDesc" focusable="false">
 <title id="diagramTitle">Thesis, evidence, counterargument and response</title>
-<desc id="diagramDesc">Dynamic diagram with four components: written thesis, selected evidence, examined counterargument and reasoned response.</desc>
+<desc id="diagramDesc">A dynamic diagram with four components, including a written thesis, selected evidence, examined counterargument and reasoned response.</desc>
 <g id="diagramLayer"></g>
 </svg>
-<p class="map-caption">The diagram shows structural milestones: a thesis of at least 25 characters, at least two evidence links of 18 characters each, a selected objection with analysis of at least 20 characters, and a linked response of at least 60 characters. The fifth progress component requires at least five source classifications. These checks do not certify the quality or truth of the ideas.</p>
+<p class="map-caption">The diagram shows structural milestones, including a thesis of at least 25 characters, at least two evidence links of 18 characters each, a selected objection with analysis of at least 20 characters, and a linked response of at least 60 characters. The fifth progress component requires at least five source classifications. These checks do not certify the quality or truth of the ideas.</p>
 </section>
 <div class="layout">
 <div class="work">
@@ -139,14 +139,14 @@ textarea.control{resize:vertical;min-height:95px}
 <div class="eyebrow">1 · Formulation</div>
 <h2 id="thesisHeading">What is your thesis?</h2>
 <p class="lead">A thesis is a position that can be debated. Define your proposal for the library's opening hours and provide a condition or initial justification.</p>
-<p class="prompt">Guiding question: should Horizon Library stay open later on some days of the week? Under what conditions?</p>
+<p class="prompt">Should Horizon Library stay open later on some days of the week? Under what conditions?</p>
 <div class="field"><label for="thesis">Write your thesis in your own words</label><textarea id="thesis" class="control" maxlength="500" placeholder="I argue that the library should stay open later two days a week, provided that..."></textarea></div>
 <p class="field-hint">A clear formulation usually identifies the proposal, its conditions and the reason for it. The progress indicator uses minimum text lengths as structural checks only, not as evidence of quality.</p>
 </section>
 <section class="panel" aria-labelledby="sourcesHeading">
 <div class="eyebrow">2 · Source investigation</div>
 <h2 id="sourcesHeading">What actually supports a claim?</h2>
-<p class="lead">Classify each card as a <strong>relevant source for analyzing the problem</strong> or a <strong>weak claim</strong>. A relevant source need not favor your thesis: costs and limitations also matter. Tap the selected classification again to clear it and reconsider your analysis. All data below are fictional.</p>
+<p class="lead">Classify each card as a <strong>relevant source for analyzing the problem</strong> or a <strong>weak claim</strong>. A relevant source need not favor your thesis, since costs and limitations also matter. Tap the selected classification again to clear it and reconsider your analysis. All data below are fictional.</p>
 <p id="classificationProgress" class="class-progress">0 of 8 cards classified</p>
 <ul id="sourceList" class="source-list"></ul>
 </section>
@@ -445,8 +445,8 @@ textarea.control{resize:vertical;min-height:95px}
   }
   function reviewArgument(){
     const issues=[];
-    if(clean(state.thesis).length<25)issues.push("Thesis: formulate a more specific, contextualized position with at least 25 characters.");
-    if(classifiedCount()<5)issues.push("Sources: examine and classify at least five records before completing your investigation.");
+    if(clean(state.thesis).length<25)issues.push("Formulate a more specific, contextualized position with at least 25 characters.");
+    if(classifiedCount()<5)issues.push("Examine and classify at least five records before completing your investigation.");
     for(const source of sources){
       const category=state.classifications[source.id];
       if(category&&category!==source.category){
@@ -454,27 +454,27 @@ textarea.control{resize:vertical;min-height:95px}
       }
     }
     const strong=state.selected.filter(id=>sourceById.get(id).category==="relevant");
-    if(state.selected.length<2)issues.push("Selection: include at least two sources in the justification.");
-    if(strong.length<2)issues.push("Source quality: at least two selected pieces of evidence need an identifiable documentary basis.");
+    if(state.selected.length<2)issues.push("Include at least two sources in the justification.");
+    if(strong.length<2)issues.push("At least two selected pieces of evidence need an identifiable documentary basis.");
     for(const id of state.selected){
       const src=sourceById.get(id);
       if(src.category==="fragile")issues.push("Review '"+src.title+"': "+src.feedback);
       if(clean(state.connections[id]).length<18)issues.push("Connection: explain more precisely how '"+src.title+"' relates to the thesis.");
       if(src.direction!=="support")issues.push("Caution: '"+src.title+"' presents constraints or ambiguous results; do not automatically treat it as support for the thesis.");
     }
-    if(!state.counter)issues.push("Counterargument: choose an objection relevant to your proposal. The response can only be linked to a selected counterargument.");
-    if(clean(state.counterAnalysis).length<20)issues.push("Analysis: explain why the counterargument deserves consideration.");
-    if(clean(state.rebuttal).length<60)issues.push("Response: develop a response of at least 60 characters with reasons and limitations.");
-    if(!state.checks.scope)issues.push("Self-assessment: check whether your thesis is clearly defined.");
-    if(!state.checks.limits)issues.push("Self-assessment: check whether the sources were interpreted without undue generalization.");
-    if(!state.checks.counter)issues.push("Self-assessment: check whether you responded to the opposing position without misrepresenting it.");
+    if(!state.counter)issues.push("Choose an objection relevant to your proposal. The response can only be linked to a selected counterargument.");
+    if(clean(state.counterAnalysis).length<20)issues.push("Explain why the counterargument deserves consideration.");
+    if(clean(state.rebuttal).length<60)issues.push("Develop a response of at least 60 characters with reasons and limitations.");
+    if(!state.checks.scope)issues.push("During self-assessment, check whether your thesis is clearly defined.");
+    if(!state.checks.limits)issues.push("During self-assessment, check whether the sources were interpreted without undue generalization.");
+    if(!state.checks.counter)issues.push("During self-assessment, check whether you responded to the opposing position without misrepresenting it.");
     const completed=milestones().every(Boolean);
     const result=$("reviewResult"),list=$("reviewIssues");
     list.replaceChildren();
     if(issues.length===0&&completed){
       result.dataset.state="complete";
       $("reviewTitle").textContent="Argument structure complete for human review";
-      list.appendChild(elem("li","","You filled in the components, compared the sources with the classification key for this fictional case and marked the requested checks. Reread the content: this tool does not assess truth, semantic coherence or validity of conclusions."));
+      list.appendChild(elem("li","","You filled in the components, compared the sources with the classification key for this fictional case and marked the requested checks. Reread the content, since this tool does not assess truth, semantic coherence or validity of conclusions."));
     }else{
       result.dataset.state="incomplete";
       $("reviewTitle").textContent=issues.length+(issues.length===1?" item to review":" items to review");
