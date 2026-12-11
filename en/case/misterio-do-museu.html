@@ -238,7 +238,7 @@ function renderReport(hypothesis,refs,action){
  feedback.append(item("h3","Selected sources"));
  const list=document.createElement("ul");
  refs.forEach(id=>list.append(item("li",evidence[id].title+": "+evidence[id].fact)));
- feedback.append(list,item("p","Provisional conclusion: physically inspect box Q-12 and seal 842. A completed record does not replace verification of the object."));
+ feedback.append(list,item("p","The provisional conclusion calls for a physical inspection of box Q-12 and seal 842. A completed record does not replace verification of the object."));
 }
 document.querySelectorAll("[data-source]").forEach(button=>button.addEventListener("click",()=>openEvidence(button.dataset.source)));
 $("continue").addEventListener("click",()=>{if(seen.size<4)return;references();navigate(2);});
