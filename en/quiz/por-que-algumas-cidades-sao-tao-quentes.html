@@ -80,7 +80,7 @@ body{background:radial-gradient(ellipse at 6% 0%,#f8e7cd 0%,transparent 31%),#f6
 <g stroke="#ba5a3d" stroke-width="6" fill="none" stroke-linecap="round"><path d="M50 306Q28 262 54 232" stroke-dasharray="9 9"/><path d="M116 307Q92 251 125 221" stroke-dasharray="9 9"/><path d="M236 303Q216 268 252 235" stroke-dasharray="9 9"/></g>
 <g stroke="#3b998d" stroke-width="5" fill="none" stroke-linecap="round"><path d="M426 167Q405 113 425 93" stroke-dasharray="8 9"/><path d="M526 166Q507 120 526 99" stroke-dasharray="8 9"/></g>
 <g font-family="Consolas,monospace" font-size="17" font-weight="bold"><text x="22" y="410" fill="#fff4dd">EXPOSED ASPHALT</text><text x="359" y="410" fill="#24554b">SHADE AND VEGETATION</text></g>
-</svg><figcaption>Comparative illustration, not thermography: thermal effects depend on time of day, climate, materials, wind and humidity.</figcaption></figure>
+</svg><figcaption>This is a comparative illustration rather than thermography, as thermal effects depend on time of day, climate, materials, wind and humidity.</figcaption></figure>
 </div></div></header>
 <div class="color-band" aria-hidden="true"></div>
 <div class="wrap">
@@ -88,7 +88,7 @@ body{background:radial-gradient(ellipse at 6% 0%,#f8e7cd 0%,transparent 31%),#f6
   <div class="progress-meta"><span id="progressStep">QUESTION 01 / 12</span><span id="progressDone">0 of 12 checked</span></div>
   <div class="progress-track" id="progressBar" role="progressbar" aria-label="Questions checked" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div>
   <div class="progress-caption"><span id="progressTopic">Energy, surfaces and shade</span><button class="btn secondary" type="button" id="motionToggle" aria-pressed="false">Reduce motion</button></div>
-  <p class="notice">Formative quiz with local grading: answers are not sent to Moodle and no official grades are recorded. Maps, colors and plates are conceptual, not measurements, weather forecasts or recommendations for a specific city.</p>
+  <p class="notice">In this formative quiz with local grading, answers are not sent to Moodle and no official grades are recorded. Maps, colors and plates are conceptual, not measurements, weather forecasts or recommendations for a specific city.</p>
  </section>
  <main id="atividade" class="main-shell">
   <section id="questionScreen" class="question-grid" aria-label="Current question">
@@ -229,7 +229,7 @@ var questions=[
       "b",
       "c"
     ],
-    "hint": "Incoming energy can follow different paths: reflection, sensible heat, latent heat and storage.",
+    "hint": "Incoming energy can follow different paths, including reflection, sensible heat, latent heat and storage.",
     "explain": "A surface reflects or absorbs part of the incident radiation and exchanges energy through radiation, convection, evaporation and storage. The proportions depend on material, moisture, wind, vegetation, time of day and geometry. The diagram does not show a quantitative balance.",
     "caption": "Colored arrows divide incoming energy into reflection, storage, sensible heat and evaporation.",
     "figureTitle": "Energy balance · Plate 03"
@@ -501,7 +501,7 @@ var questions=[
     ],
     "hint": "Urban heat requires physical measures, infrastructure and policies that reach vulnerable people.",
     "explain": "Shading, suitable materials, vegetation, urban design, water management and heat response plans can complement each other. Results and social impacts must be measured, solutions adapted to the region, and maintenance and side effects considered.",
-    "caption": "Four elements of an urban plan: trees, roofs, ventilation and a cooling refuge.",
+    "caption": "An urban plan with four elements, namely trees, roofs, ventilation and a cooling refuge.",
     "figureTitle": "Combined responses · Plate 11"
   },
   {
@@ -655,7 +655,7 @@ function render(focus){
  fb.hidden=!state;fb.className='feedback'+(state&&state.ok?' correct':'');
  if(state){
   fb.replaceChildren();
-  var strong=document.createElement('strong');strong.textContent=state.ok?"Correct: you identified the essential relationship.":"Not yet. Examine the plate again.";
+  var strong=document.createElement('strong');strong.textContent=state.ok?"Correct! You identified the essential relationship.":"Not yet. Examine the plate again.";
   var detail=document.createElement('p');detail.textContent=state.ok?q.explain:q.hint+' '+q.explain;
   fb.appendChild(strong);fb.appendChild(detail);
   var small=document.createElement('p');small.className='feedback-extra';small.textContent=state.ok?"Answer checked. You can advance or go back to review.":"You can change your answer and check again, or advance and review later.";

@@ -51,7 +51,7 @@ button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;curso
   <div class="progress-meta"><span id="progressStep">QUESTION 01 / 12</span><span id="progressDone">0 of 12 checked</span></div>
   <div class="progress-track" id="progressBar" role="progressbar" aria-label="Questions checked" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div>
   <div class="progress-caption"><span id="progressTopic">From URL to destination</span><button class="btn secondary" type="button" id="motionToggle" aria-pressed="false">Reduce motion</button></div>
-  <p class="notice">This quiz uses local formative grading: it does not send answers to Moodle or record official grades. Figures and scenarios are educational, without actual network data.</p>
+  <p class="notice">This quiz uses local formative grading and does not send answers to Moodle or record official grades. Figures and scenarios are educational, without actual network data.</p>
  </section>
  <main id="atividade" class="main-shell">
   <section id="questionScreen" class="question-grid" aria-label="Current question">
@@ -439,7 +439,7 @@ var questions=[
     "type": "single",
     "figure": "latency",
     "figureTitle": "Illustrative latency sum / plate 11",
-    "title": "In this example without overlap: DNS 30 ms, connection 90 ms, server 120 ms, transfer 70 ms and rendering 80 ms. What is the total?",
+    "title": "In this example without overlap, DNS takes 30 ms, connection 90 ms, server processing 120 ms, transfer 70 ms and rendering 80 ms. What is the total?",
     "instruction": "Add the fictional values and ignore parallelism.",
     "options": [
       [
@@ -506,7 +506,7 @@ var questions=[
       "paint"
     ],
     "hint": "First interpret the address, then locate, connect, request, receive and render.",
-    "explain": "Under the assumption of a first navigation without caching: URL, DNS, secure transport, request, response and rendering. On the real Web, parallelism and reuse change this sequence.",
+    "explain": "Assuming a first navigation without caching, the sequence runs through the URL, DNS, secure transport, request, response and rendering. On the real Web, parallelism and reuse change this sequence.",
     "caption": "Conceptual flow; service workers, caching and preexisting connections are excluded from the scenario."
   }
 ];
@@ -599,7 +599,7 @@ function render(focus){
  fb.hidden=!state;fb.className='feedback'+(state&&state.ok?' correct':'');
  if(state){
   fb.replaceChildren();
-  var strong=document.createElement('strong');strong.textContent=state.ok?"Correct: you identified the essential relationship.":"Not yet. Examine the plate again.";
+  var strong=document.createElement('strong');strong.textContent=state.ok?"Correct! You identified the essential relationship.":"Not yet. Examine the plate again.";
   var detail=document.createElement('p');detail.textContent=state.ok?q.explain:q.hint+' '+q.explain;
   fb.appendChild(strong);fb.appendChild(detail);
   var small=document.createElement('p');small.className='feedback-extra';small.textContent=state.ok?"Answer checked. You can advance or go back to review.":"You can change your answer and check again, or advance and review later.";

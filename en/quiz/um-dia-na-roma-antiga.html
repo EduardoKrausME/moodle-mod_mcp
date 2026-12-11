@@ -53,7 +53,7 @@ a{color:#79352a;text-underline-offset:4px}a:hover{color:#4d3627}button,input{fon
   <div class="progress-meta"><span id="progressStep">QUESTION 01 / 12</span><span id="progressDone">0 of 12 checked</span></div>
   <div class="progress-track" id="progressBar" role="progressbar" aria-label="Questions checked" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div>
   <div class="progress-caption"><span id="progressTopic">Rome in 125 CE</span><button class="btn secondary" type="button" id="motionToggle" aria-pressed="false">Reduce motion</button></div>
-  <p class="notice">This quiz uses local formative grading: it does not send answers to Moodle or record official grades. Figures and scenarios are educational, not records of actual historical finds.</p>
+  <p class="notice">This quiz uses local formative grading and does not send answers to Moodle or record official grades. Figures and scenarios are educational, not records of actual historical finds.</p>
  </section>
  <main id="atividade" class="main-shell">
   <section id="questionScreen" class="question-grid" aria-label="Current question">
@@ -92,7 +92,7 @@ a{color:#79352a;text-underline-offset:4px}a:hover{color:#4d3627}button,input{fon
   </section>
  </main>
  <aside class="tips" aria-label="How to participate"><b>Historical investigation:</b> observe the figures, select one or several answers as requested and use ↑ and ↓ to order the final activity. Check, read the explanation, return when necessary and restart. Illustrative characters and scenarios are not transcriptions of sources.</aside>
- <section class="references" aria-labelledby="sourcesTitle"><h2 id="sourcesTitle">Sources, images and historical transparency</h2><p>Scope: the city of Rome around 125 CE, during Hadrian's reign. The panorama, schematic maps, artifacts, buildings, pictograms and all other SVG figures in this quiz are original and conceptual, not photographs, reproductions or documentation of specific finds. Do not use the images to infer the actual appearance of individuals or exact locations of buildings. Fictional accounts are educational resources, not historical documents.</p><p>Sources: <a href="https://openstax.org/books/world-history-volume-1/pages/7-1-the-daily-life-of-a-roman-family" target="_blank" rel="noopener noreferrer">OpenStax - Everyday life</a>; <a href="https://openstax.org/books/world-history-volume-1/pages/7-2-slavery-in-the-roman-empire" target="_blank" rel="noopener noreferrer">OpenStax - Slavery</a>; <a href="https://openstax.org/books/world-history-volume-1/pages/7-3-the-roman-economy-trade-taxes-and-conquest" target="_blank" rel="noopener noreferrer">OpenStax - Economy and trade</a>; <a href="https://www.metmuseum.org/essays/roman-housing" target="_blank" rel="noopener noreferrer">Metropolitan Museum - Housing</a>; <a href="https://www.english-heritage.org.uk/learn/story-of-england/romans/roman-bathing/" target="_blank" rel="noopener noreferrer">English Heritage - Roman baths</a>; <a href="https://www.open.edu/openlearn/history-the-arts/hadrians-rome/content-section-2.2" target="_blank" rel="noopener noreferrer">Open University - Hadrian's Rome</a>.</p></section>
+ <section class="references" aria-labelledby="sourcesTitle"><h2 id="sourcesTitle">Sources, images and historical transparency</h2><p>The quiz focuses on the city of Rome around 125 CE, during Hadrian's reign. The panorama, schematic maps, artifacts, buildings, pictograms and all other SVG figures in this quiz are original and conceptual, not photographs, reproductions or documentation of specific finds. Do not use the images to infer the actual appearance of individuals or exact locations of buildings. Fictional accounts are educational resources, not historical documents.</p><p>Sources: <a href="https://openstax.org/books/world-history-volume-1/pages/7-1-the-daily-life-of-a-roman-family" target="_blank" rel="noopener noreferrer">OpenStax - Everyday life</a>; <a href="https://openstax.org/books/world-history-volume-1/pages/7-2-slavery-in-the-roman-empire" target="_blank" rel="noopener noreferrer">OpenStax - Slavery</a>; <a href="https://openstax.org/books/world-history-volume-1/pages/7-3-the-roman-economy-trade-taxes-and-conquest" target="_blank" rel="noopener noreferrer">OpenStax - Economy and trade</a>; <a href="https://www.metmuseum.org/essays/roman-housing" target="_blank" rel="noopener noreferrer">Metropolitan Museum - Housing</a>; <a href="https://www.english-heritage.org.uk/learn/story-of-england/romans/roman-bathing/" target="_blank" rel="noopener noreferrer">English Heritage - Roman baths</a>; <a href="https://www.open.edu/openlearn/history-the-arts/hadrians-rome/content-section-2.2" target="_blank" rel="noopener noreferrer">Open University - Hadrian's Rome</a>.</p></section>
 </div>
 <script>
 (function(){
@@ -321,7 +321,7 @@ var questions=[
     "type": "single",
     "figure": "objects",
     "figureTitle": "Everyday objects",
-    "caption": "Original drawings of object types: an oil lamp, a strigil and a coin.",
+    "caption": "Original drawings depicting an oil lamp, a strigil and a coin.",
     "title": "Which answer shows a strigil, used for cleaning the body?",
     "instruction": "A strigil is a curved tool, unlike a lamp or coin.",
     "options": [
@@ -418,7 +418,7 @@ var questions=[
     "type": "multiple",
     "figure": "education",
     "figureTitle": "Learning and work",
-    "caption": "Three conceptual scenes: writing, craft and learning.",
+    "caption": "Three conceptual scenes depicting writing, craft and learning.",
     "title": "Which statements about education and knowledge transmission in imperial Rome are defensible?",
     "instruction": "Consider formal education and learning trades.",
     "options": [
@@ -589,7 +589,7 @@ function render(focus){
  fb.hidden=!state;fb.className='feedback'+(state&&state.ok?' correct':'');
  if(state){
   fb.replaceChildren();
-  var strong=document.createElement('strong');strong.textContent=state.ok?"Correct: you identified the essential relationship.":"Not yet. Examine the plate again.";
+  var strong=document.createElement('strong');strong.textContent=state.ok?"Correct! You identified the essential relationship.":"Not yet. Examine the plate again.";
   var detail=document.createElement('p');detail.textContent=state.ok?q.explain:q.hint+' '+q.explain;
   fb.appendChild(strong);fb.appendChild(detail);
   var small=document.createElement('p');small.className='feedback-extra';small.textContent=state.ok?"Answer checked. You can advance or go back to review.":"You can change your answer and check again, or advance and review later.";

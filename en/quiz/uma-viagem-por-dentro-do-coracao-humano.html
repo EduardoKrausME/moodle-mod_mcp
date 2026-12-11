@@ -328,7 +328,7 @@ var questions=[
     "figureTitle": "The ventricular ejection phase",
     "caption": "The drawing compares conceptual valve positions during ejection; actual opening depends on pressure gradients.",
     "title": "During ventricular ejection, which combination of valves is expected?",
-    "instruction": "Consider flow direction: from the ventricles toward the great arteries.",
+    "instruction": "Consider the direction of flow from the ventricles toward the great arteries.",
     "options": [
       [
         "a",
@@ -454,7 +454,7 @@ var questions=[
     "type": "single",
     "figure": "pressure",
     "figureTitle": "Conceptual comparison of pressures",
-    "caption": "Curves have no clinical values or units: the aim is to compare left ventricular and aortic pressure, not estimate a person's pressure.",
+    "caption": "The curves have no clinical values or units, since the aim is to compare left ventricular and aortic pressure, not estimate a person's pressure.",
     "title": "What favors opening of the aortic valve and the start of ejection?",
     "instruction": "Consider when the ventricular curve rises above aortic pressure.",
     "options": [
@@ -773,7 +773,7 @@ function render(focus){
  fb.hidden=!state;fb.className='feedback'+(state&&state.ok?' correct':'');
  if(state){
   fb.replaceChildren();
-  var strong=document.createElement('strong');strong.textContent=state.ok?"Correct: you identified the essential relationship.":"Not yet. Examine the plate again.";
+  var strong=document.createElement('strong');strong.textContent=state.ok?"Correct! You identified the essential relationship.":"Not yet. Examine the plate again.";
   var detail=document.createElement('p');detail.textContent=state.ok?q.explain:q.hint+' '+q.explain;
   fb.appendChild(strong);fb.appendChild(detail);
   var small=document.createElement('p');small.className='feedback-extra';small.textContent=state.ok?"Answer checked. You can advance or go back to review.":"You can change your answer and check again, or advance and review later.";
