@@ -296,7 +296,7 @@ const caseData=JSON.parse(document.getElementById("case-data").textContent);
   card("Unresolved points","The identity of the person in the recording, the video's provenance, the credential user and the definitive physical cause of failure remain insufficiently established.");
   card("Your investigation path",seenExhibits.size+" documents read, "+seenWitnesses.size+" testimonies, "+asked.size+" questions and "+seenChain.size+" custody links examined. Your chosen hypothesis: "+caseData.hypotheses.find(x=>x.id===choices.hypothesis).title);
   for(const item of caseData.reliability){card(item.label,item.rationale+" Your classification: "+choices.reliability[item.id]+".");}
-  card("Next step",caseData.steps.find(x=>x.id===choices.next).title+" "+(choices.next==="preserve"?"This proposal supports further verification without premature attribution.":"Review this proposal: it may prejudice the investigation or destroy opportunities for verification."));
+  card("Next step",caseData.steps.find(x=>x.id===choices.next).title+" "+(choices.next==="preserve"?"This proposal supports further verification without premature attribution.":"Review this proposal, as it may prejudice the investigation or destroy opportunities for verification."));
  }
  function submit(event){
   event.preventDefault();if(step!==4)return;
