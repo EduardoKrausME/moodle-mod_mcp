@@ -231,7 +231,7 @@ select{width:100%;padding:12px 14px;border:1px solid #66858e;background:#102c39;
     <div>
       <span class="kicker">The invisible path of the Web</span>
       <h1 id="title">You entered a URL. <span class="accent">What happens now?</span></h1>
-      <p class="lead">In fractions of a second, your browser may resolve names, negotiate a secure connection, fetch data, execute code and assemble pixels. It does not always repeat all these steps: connections and caches change the route. Open the laboratory and follow a request, step by step.</p>
+      <p class="lead">In fractions of a second, your browser may resolve names, negotiate a secure connection, fetch data, execute code and assemble pixels. Connections and caches change the route, so the browser does not always repeat all these steps. Open the laboratory and follow a request, step by step.</p>
       <div class="keyline" aria-label="Topics covered"><span>DNS</span><span>TCP / QUIC</span><span>TLS</span><span>HTTP</span><span>CACHE</span><span>DOM / CSSOM</span></div>
     </div>
     <figure class="cover-illustration">
@@ -281,7 +281,7 @@ select{width:100%;padding:12px 14px;border:1px solid #66858e;background:#102c39;
  <div class="introtext"><h2 id="intro">One click does not necessarily correspond to a single request.</h2>
   <p class="opening">When opening a page, the browser must obtain a document and often additional resources such as stylesheets, scripts, fonts and images.</p>
   <p>Before contacting a server, it may find a fresh cached response. If it needs the network, it resolves a name to appropriate addresses or endpoints, establishes or reuses connections, sends HTTP messages and receives responses. It then interprets HTML, CSS and JavaScript to produce the interface. Each external resource may trigger further operations.</p>
-  <p>There are also different routes: a response may come from an edge cache, a reverse proxy, an application that queries a database or static files. The sequence you will see is <strong>an educational model of navigation</strong>, not a real traffic capture, and separates scenarios that cannot occur simultaneously in the same request.</p>
+  <p>A response may also take different routes and come from an edge cache, a reverse proxy, an application that queries a database or static files. The sequence you will see is <strong>an educational model of navigation</strong>, not a real traffic capture, and separates scenarios that cannot occur simultaneously in the same request.</p>
  </div>
 </section>
 
@@ -330,7 +330,7 @@ select{width:100%;padding:12px 14px;border:1px solid #66858e;background:#102c39;
       <p class="select-help" id="scenarioHelp">DNS, TCP connection, TLS, request, origin and rendering: a simplified first HTTPS visit.</p>
       <div class="notice">Conceptual flow, without DNS queries, real HTTP or measured timing. A page usually fetches multiple resources, not just one document.</div>
     </div>
-    <div class="console-card"><h3>Illustrative messages</h3><p>The content changes with each step: observe how a connection failure differs from an HTTP response with an error status.</p>
+    <div class="console-card"><h3>Illustrative messages</h3><p>As the content changes with each step, observe how a connection failure differs from an HTTP response with an error status.</p>
       <pre class="byte-block" id="wireText" aria-label="Example message associated with the step" aria-live="polite">GET /guia HTTP/1.1
 Host: exemplo.test
 
@@ -359,7 +359,7 @@ Host: exemplo.test
    <h3>Not everything goes to the network</h3>
    <p>The browser considers the scheme, origin, cache policies, existing connections, proxies and other conditions before making new requests. The presence of <code>https://</code> does not require every click to repeat TCP and TLS negotiation.</p>
    <p>O <strong>host</strong> identifies the requested logical name, which may point to a load balancer, distribution network or multiple IPv4/IPv6 addresses. The path is interpreted by the application receiving the request; the server need not have a file with exactly that name.</p>
-   <p>The query text (<em>query string</em>) can guide filters or search, but should not contain secrets: URLs may appear in histories, logs, shared links and other surfaces. Sensitive data requires appropriate handling.</p>
+   <p>The query text (<em>query string</em>) can guide filters or search, but should not contain secrets, since URLs may appear in histories, logs, shared links and other surfaces. Sensitive data requires appropriate handling.</p>
   </div>
  </div>
 </section>
@@ -390,7 +390,7 @@ Host: exemplo.test
     <h3>A distributed question</h3>
     <p>The operating system and browser may keep information in cache. If no suitable answer is available, there is usually a query to a <strong>recursive resolver</strong>, which checks its own caches and, when necessary, finds the authoritative servers. DNS response lifetimes are influenced by TTL and resolver policies.</p>
     <p>Records <code>A</code> e <code>AAAA</code> are used for IPv4 and IPv6 addresses. Records <code>CNAME</code> can point to alternative names; <code>HTTPS</code>/<code>SVCB</code> can advertise service parameters and alternatives. The resolved name may represent a CDN infrastructure, not the final application machine.</p>
-    <p>DNS is not synonymous with secure transport: traditional queries may be unencrypted. Mechanisms such as DNS-over-HTTPS and DNS-over-TLS exist, but availability and settings vary.</p>
+    <p>DNS is not synonymous with secure transport, since traditional queries may be unencrypted. Mechanisms such as DNS-over-HTTPS and DNS-over-TLS exist, but availability and settings vary.</p>
    </div>
   </div>
   <div class="fact-strip"><strong>Investigation point:</strong> the error <code>NXDOMAIN</code> means that the name does not exist in that DNS query context. It occurs before any HTTP response from the application; therefore it is not equivalent to receiving HTTP <code>404</code>.</div>
@@ -432,7 +432,7 @@ Host: exemplo.test
 </section>
 
 <section class="lesson container" aria-labelledby="httpTitle">
- <div class="lesson-title"><span class="index">06 / HTTP</span><div><h2 id="httpTitle">One message, one result; do not confuse status codes with transport.</h2><p class="desc">HTTP defines request and response semantics: method, resource, headers, status and body. The textual example below uses HTTP/1.1 for readability; HTTP/2 and HTTP/3 carry the same concepts with different framing.</p></div></div>
+ <div class="lesson-title"><span class="index">06 / HTTP</span><div><h2 id="httpTitle">One message, one result; do not confuse status codes with transport.</h2><p class="desc">HTTP defines request and response semantics, including method, resource, headers, status and body. The textual example below uses HTTP/1.1 for readability; HTTP/2 and HTTP/3 carry the same concepts with different framing.</p></div></div>
  <div class="tab-strap" role="group" aria-label="Choose an educational HTTP response">
   <button type="button" data-http="200" aria-pressed="true">200 OK</button>
   <button type="button" data-http="301" aria-pressed="false">301 Redirect</button>
@@ -591,11 +591,11 @@ var nodes=["browser","dns","link","edge","origin","render"];
 var wires=["browser-dns","dns-browser","browser-link","link-edge","edge-origin","edge-render","browser-render"];
 var scenarioHelp={
  cold:"Educational first visit over HTTP/2: DNS lookup, TCP, TLS, request, application, response and rendering.",
- warm:"The HTML document is fresh in the browser cache: there is no need to query DNS or send a new HTTP request for this document.",
+ warm:"Since the HTML document is fresh in the browser cache, there is no need to query DNS or send a new HTTP request for this document.",
  h3:"Educational HTTP/3 flow: DNS lookup, QUIC initialization with TLS 1.3, HTTP/3 and document processing.",
  edge:"The browser needs the network, but the cached copy is valid at the CDN. The origin is not contacted in this example.",
  dnsfail:"The name returns NXDOMAIN. There is no TLS connection or application HTTP response.",
- tlsfail:"Certificate validation fails: the browser stops navigation before using the application response.",
+ tlsfail:"When certificate validation fails, the browser stops navigation before using the application response.",
  notfound:"The server returns an HTTP 404 response. The connection may have worked perfectly.",
  serverfail:"The origin returns HTTP 500 after an internal failure; the browser receives an HTTP error, not a DNS error."
 };
@@ -705,7 +705,7 @@ var httpSamples={
  "304":{
  request:"GET /guia HTTP/1.1\nHost: exemplo.test\nIf-None-Match: \"guia-v1\"",
  response:"HTTP/1.1 304 Not Modified\nETag: \"guia-v1\"\nCache-Control: max-age=300\n\n[no representation body]",
- explanation:"304 responds to a conditional request: the browser reuses the body of the representation it already stored, along with updated metadata. It does not mean that no request was made."
+ explanation:"A 304 response answers a conditional request, allowing the browser to reuse the body of the representation it already stored, along with updated metadata. It does not mean that no request was made."
  },
  "403":{
  request:"GET /privado HTTP/1.1\nHost: exemplo.test\nAccept: text/html",
