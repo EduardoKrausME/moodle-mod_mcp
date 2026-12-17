@@ -47,7 +47,7 @@ final class update_description extends activity_tool {
      * @return string
      */
     public function get_title(): string {
-        return "Update native activity description";
+        return "Interactive Experience: update native activity description";
     }
 
     /**

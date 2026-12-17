@@ -50,7 +50,7 @@ final class save_information extends activity_tool {
      * @return string Result.
      */
     public function get_title(): string {
-        return "MCP activity: save type and JSON information";
+        return "Interactive Experience: save type and JSON information";
     }
 
     /**

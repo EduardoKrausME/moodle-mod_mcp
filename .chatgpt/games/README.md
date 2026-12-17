@@ -1,4 +1,4 @@
-# Catálogo de jogos educacionais - mod_mcp
+# Catálogo de jogos educacionais - Experiência Interativa (mod_mcp)
 
 Esta pasta contém **30 especificações de jogos** que o ChatGPT ou Claude pode gerar para uma atividade `mod_mcp`. Cada arquivo descreve a dinâmica e a construção de um jogo, sem afirmar que seu motor JavaScript já está instalado no plugin.
 

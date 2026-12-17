@@ -52,7 +52,7 @@ final class get_material_theme extends base_tool {
      * @return string Tool title.
      */
     public function get_title(): string {
-        return "MCP activity: read material theme";
+        return "Interactive Experience: read material theme";
     }
 
     /**

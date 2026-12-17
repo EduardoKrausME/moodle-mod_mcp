@@ -25,5 +25,5 @@
 defined('MOODLE_INTERNAL') || die;
 
 // Only strings differing from the parent language are defined here.
-$string['modulename_help'] = 'Créez des expériences interactives pour les personnes apprenantes avec un document HTML géré par ChatGPT ou Claude via Moodle MCP.';
+$string['modulename_help'] = 'Créez des expériences interactives pour les personnes apprenantes avec un document HTML généré à l’aide de ChatGPT ou Claude.';
 $string['studentview'] = 'Vue de la personne apprenante';

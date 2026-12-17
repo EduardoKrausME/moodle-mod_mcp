@@ -83,6 +83,29 @@ final class locales_test extends advanced_testcase {
     }
 
     /**
+     * Public-facing connection guidance uses approachable wording in every locale.
+     */
+    public function test_public_interface_avoids_legacy_mcp_branding(): void {
+        $keys = [
+            "pluginname", "modulename", "modulenameplural", "pluginadministration",
+            "modulename_help", "connectionnew", "connectionrequired", "connectionanother",
+            "missingcontenthelp", "manageactivity", "manageactivityhelp",
+        ];
+        foreach (glob(dirname(__DIR__) . "/lang/*/mcp.php") as $path) {
+            $string = [];
+            include($path);
+            foreach ($keys as $key) {
+                if (isset($string[$key])) {
+                    $this->assertDoesNotMatchRegularExpression('/\\bMCP\\b/i', $string[$key], "$path: $key");
+                }
+            }
+            if (isset($string["pluginname"], $string["modulename"])) {
+                $this->assertSame($string["pluginname"], $string["modulename"], $path);
+            }
+        }
+    }
+
+    /**
      * Main translations expose the component name and common prompt instructions.
      */
     public function test_primary_language_files_contain_translated_interface(): void {

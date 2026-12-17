@@ -50,7 +50,7 @@ final class save_content extends activity_tool {
      * @return string Result.
      */
     public function get_title(): string {
-        return "MCP activity: update HTML content";
+        return "Interactive Experience: update HTML content";
     }
 
     /**

@@ -53,7 +53,7 @@ final class configure_material_theme extends base_tool {
      * @return string Tool title.
      */
     public function get_title(): string {
-        return "MCP activity: configure material theme";
+        return "Interactive Experience: configure material theme";
     }
 
     /**

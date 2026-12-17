@@ -1,4 +1,4 @@
-# Regras obrigatórias de interação para os jogos do mod_mcp
+# Regras obrigatórias de interação para os jogos da Experiência Interativa (mod_mcp)
 
 Este documento estabelece o comportamento padrão que o ChatGPT ou Claude **deve implementar no HTML/CSS/JavaScript gerado**, além das regras de cada arquivo numerado. São especificações de autoria e critérios de teste: não indicam que o mod_mcp já possua 30 motores prontos. O HTML pode ser salvo diretamente pelo fluxo de copiar/colar ou pelo conector de autoria, sem modificar a arquitetura do plugin.
 

@@ -46,7 +46,7 @@ final class upload_asset extends activity_tool {
      * @return string Result.
      */
     public function get_title(): string {
-        return "MCP activity: upload media asset";
+        return "Interactive Experience: upload media asset";
     }
 
     /**

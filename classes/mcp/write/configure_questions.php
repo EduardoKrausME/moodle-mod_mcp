@@ -49,7 +49,7 @@ final class configure_questions extends activity_tool {
      * @return string Result.
      */
     public function get_title(): string {
-        return "MCP activity: configure JSON question selection";
+        return "Interactive Experience: configure JSON question selection";
     }
 
     /**

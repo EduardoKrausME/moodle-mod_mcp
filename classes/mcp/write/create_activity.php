@@ -56,7 +56,7 @@ final class create_activity extends base_tool {
      * @return string Result.
      */
     public function get_title(): string {
-        return "MCP activity: create";
+        return "Interactive Experience: create";
     }
 
     /**

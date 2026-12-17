@@ -1,4 +1,4 @@
-# mod_mcp - API catalogue
+# Interactive Experience (mod_mcp) - API catalogue
 
 Canonical reference for the **student runtime SDK**, Moodle **web services**, and
 teacher **MCP authoring tools**. The ChatGPT/Claude authoring prompt points to

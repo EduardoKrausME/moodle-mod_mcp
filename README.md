@@ -172,11 +172,11 @@ HTML source is stored without rewriting its bytes. The server performs content v
 
 ## Galeria de exemplos (pt-BR)
 
-Conheça a [galeria de exemplos do Mod MCP](docs/pt_br/), com sete modos de autoria, jogos educativos, catálogos JSON por categoria e 54 exemplos autossuficientes de HTML, CSS e JavaScript. O site permite navegar pelos tipos, buscar por conteúdo, experimentar prévias isoladas, visualizar e copiar o código HTML.
+Conheça a [galeria de exemplos da Experiência Interativa](https://eduardokrausme.github.io/moodle-mod_mcp/pt_br/), com sete modos de autoria, jogos educativos, catálogos JSON por categoria e 54 exemplos autossuficientes de HTML, CSS e JavaScript. O site permite navegar pelos tipos, buscar por conteúdo, experimentar prévias isoladas, visualizar e copiar o código HTML.
 
 Para publicar como site, habilite GitHub Pages com origem na branch `master`, diretório `/docs`. Localmente, use `python3 -m http.server 8000 -d docs` e abra `http://localhost:8000/pt_br/`.
 
-Os resultados dos exemplos na galeria são simulações locais; notas reais, respostas dos estudantes, conclusão e publicação são responsabilidade dos serviços e fluxos oficiais do Mod MCP. Veja [API.md](.chatgpt/API.md) e as [especificações de jogos](.chatgpt/games/README.md).
+Os resultados dos exemplos na galeria são simulações locais; notas reais, respostas dos estudantes, conclusão e publicação são responsabilidade dos serviços e fluxos oficiais da Experiência Interativa. Veja [API.md](.chatgpt/API.md) e as [especificações de jogos](.chatgpt/games/README.md).
 
 ### Native descriptions and initial completion
 
