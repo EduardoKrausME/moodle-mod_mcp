@@ -25,5 +25,7 @@
 defined('MOODLE_INTERNAL') || die;
 
 // Only strings differing from the parent language are defined here.
+
 $string['modulename_help'] = 'Créez des expériences interactives pour les personnes apprenantes avec un document HTML généré à l’aide de ChatGPT ou Claude.';
+$string['privacy:metadata:mcp_state:userdatajson'] = 'Réponses des personnes apprenantes et autres données utilisateur de l’activité.';
 $string['studentview'] = 'Vue de la personne apprenante';

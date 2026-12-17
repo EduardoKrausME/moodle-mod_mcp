@@ -25,5 +25,7 @@
 defined('MOODLE_INTERNAL') || die;
 
 // Only strings differing from the parent language are defined here.
+
 $string['manageactivity'] = 'Administrar experiencia interactiva';
+$string['materialtemplatesmanage'] = 'Administrar plantillas';
 $string['promptselecttitle'] = '¿Qué quieres crear?';

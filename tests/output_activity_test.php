@@ -170,9 +170,9 @@ final class output_activity_test extends advanced_testcase {
             $this->assertSame($expectedgalleryurl, $option["galleryurl"]);
         }
         foreach ([
-            "Documento HTML (incluindo CSS e JavaScript)",
-            "Tipo da atividade (opcional)",
-            "Informações em JSON (opcional)",
+            get_string("content", "mcp"),
+            get_string("activitytype", "mcp"),
+            get_string("informationjson", "mcp"),
         ] as $field) {
             $this->assertStringContainsString($field, $copyinstructions);
         }

@@ -25,7 +25,4 @@
 defined('MOODLE_INTERNAL') || die;
 
 // Only strings differing from the parent language are defined here.
-$string['grade'] = 'Maximum grade';
-$string['modulename'] = 'Interactive Experience';
-$string['pluginname'] = 'Interactive Experience';
-$string['promptcolours'] = 'MANDATORY BRAND COLOUR RULE for the {$a->theme} theme: the variables {$a->variables} are the only sources of brand colours. Do not invent an alternative palette or hardcode hex, rgb()/rgba(), hsl()/hsla() or named brand colours for hero sections, gradients and every gradient stop, buttons, links, borders, icons, cards, hover/focus states or pseudo-elements. All brand colours MUST use var({$a->primary}, #0d6efd) and var({$a->complementary}, var({$a->primary}, #0d6efd)), or local tokens derived from these variables. Valid example: .hero { background: linear-gradient(123deg, var({$a->primary}, #0d6efd), var({$a->complementary}, var({$a->primary}, #0d6efd))); }. For intermediate tones and transparency, use color-mix() with these variables. Literal colours are allowed only as fallbacks inside var() or for neutrals and semantic accessibility states, never as substitutes for theme brand colours. Before delivering the HTML, audit the entire CSS, including media queries and pseudo-elements, and replace any invented brand colours. Interactive Experience passes the current theme variable values to the isolated iframe in the Moodle browser; fallbacks remain necessary for standalone previews and the app.';
+// Canadian English inherits all current plugin strings from English.

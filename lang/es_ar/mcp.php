@@ -25,8 +25,9 @@
 defined('MOODLE_INTERNAL') || die;
 
 // Only strings differing from the parent language are defined here.
+
 $string['connectionrequired'] = 'Tu cuenta de Moodle todavía no está conectada a ChatGPT o Claude. Conectá uno de estos servicios a este sitio Moodle, autorizá el acceso con tu cuenta y volvé para usar las instrucciones.';
 $string['manageactivity'] = 'Administrar experiencia interactiva';
+$string['materialtemplatesmanage'] = 'Administrar plantillas';
 $string['missingcontent'] = 'Creá la actividad';
-$string['promptselecthelp'] = 'Elegí el tipo de actividad para generar las instrucciones adecuadas para ChatGPT o Claude.';
 $string['promptselecttitle'] = '¿Qué querés crear?';

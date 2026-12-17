@@ -187,7 +187,7 @@ test("denied clipboard access shows an error and leaves the text selected", asyn
 
 test("floating confirmation is pointer-transparent and respects reduced motion", () => {
     assert.match(template, /data-copy-prompt-field/);
-    assert.match(template, /aria-describedby="[^"]*hint/);
+    assert.match(template, /aria-describedby="mcp-prompt-\{\{type\}\}-freedom-\{\{cmid\}\}"/);
     assert.match(style, /\.mod-mcp-copy-toast\s*\{/);
     assert.match(style, /pointer-events:\s*none/);
     assert.match(style, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);

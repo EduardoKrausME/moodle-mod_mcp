@@ -96,11 +96,14 @@ The activity ships the same 22 locale directories as `local_mcp`:
 Each directory provides `mcp.php` for **mod_mcp** strings; the plugin does not
 copy unrelated `local_mcp` keys. Primary languages translate the activity
 interface, completion, progress, privacy notices and theme guidance. Regional
-variants override only wording that differs from their parent language.
-The extensive AI authoring prompts (`promptinstructions`, `promptpage`
-and `promptquiz`) use Moodle's English fallback in languages without a
-reviewed translation, preserving their exact saving, permission and
-assessment instructions. The Portuguese and English prompts remain unchanged.
+variants override only wording that differs from their parent language; variants with no differences inherit all strings. Mexican Spanish inherits from Spanish.
+All primary languages provide every interface and error string. The 12 extensive AI authoring prompts
+(`materialtemplatesprompt`, `promptapireference`, `promptblum`, `promptcase`,
+`promptcopyinterface`, `promptcustom`, `promptinstructions`, `promptpage`,
+`promptquiz`, `promptsimulation`, `promptsurvey`, and `prompttimeline`) are maintained
+in English and Brazilian Portuguese. Other languages deliberately use Moodle's English
+fallback for these instructions, preserving the exact saving, permission and
+assessment rules until reviewed translations are available.
 
 ## Student runtime API (1.1)
 

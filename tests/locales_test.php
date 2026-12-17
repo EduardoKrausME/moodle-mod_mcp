@@ -65,7 +65,6 @@ final class locales_test extends advanced_testcase {
             "de" => "Interaktives Lernerlebnis",
             "en" => "Interactive Experience",
             "es" => "Experiencia interactiva",
-            "es_mx" => "Experiencia interactiva",
             "fr" => "Expérience interactive",
             "it" => "Esperienza interattiva",
             "nl" => "Interactieve ervaring",
@@ -109,11 +108,82 @@ final class locales_test extends advanced_testcase {
      * Main translations expose the component name and common prompt instructions.
      */
     public function test_primary_language_files_contain_translated_interface(): void {
-        $primary = ["ar", "de", "en", "es", "es_mx", "fr", "it", "nl", "pt_br", "ru", "zh_cn"];
+        $primary = ["ar", "de", "en", "es", "fr", "it", "nl", "pt_br", "ru", "zh_cn"];
         foreach ($primary as $locale) {
             $content = file_get_contents(dirname(__DIR__) . "/lang/" . $locale . "/mcp.php");
             foreach (["modulename", "pluginname", "promptcolours", "promptdarkmode"] as $key) {
                 $this->assertStringContainsString("$" . "string['" . $key . "']", $content);
+            }
+        }
+    }
+
+    /**
+     * Load a component language file without applying Moodle's fallback.
+     *
+     * @param string $locale Language directory.
+     * @return array Local strings.
+     */
+    private function load_locale(string $locale): array {
+        $string = [];
+        include(dirname(__DIR__) . "/lang/" . $locale . "/mcp.php");
+        return $string;
+    }
+
+    /**
+     * Require complete interface translations and allow only documented authoring fallbacks.
+     */
+    public function test_primary_locale_coverage(): void {
+        $english = $this->load_locale("en");
+        $fallbacks = [
+            "materialtemplatesprompt", "promptapireference", "promptblum", "promptcase",
+            "promptcopyinterface", "promptcustom", "promptinstructions", "promptpage",
+            "promptquiz", "promptsimulation", "promptsurvey", "prompttimeline",
+        ];
+        foreach (["ar", "de", "es", "fr", "it", "nl", "pt_br", "ru", "zh_cn"] as $locale) {
+            $strings = $this->load_locale($locale);
+            $this->assertSame([], array_keys(array_diff_key($strings, $english)), $locale . ": unknown keys");
+            $missing = array_keys(array_diff_key($english, $strings));
+            sort($missing);
+            $this->assertSame($locale === "pt_br" ? [] : $fallbacks, $missing, $locale . ": missing keys");
+            $this->assertStringContainsString("rgba(var(--bs-primary-rgb), .12)", $strings["promptcolours"]);
+        }
+    }
+
+    /**
+     * Regional variants only override strings which differ from their parent.
+     */
+    public function test_regional_locale_overrides(): void {
+        $parents = [
+            "de_ch" => "de", "de_comm" => "de", "de_du" => "de",
+            "en_ca" => "en", "en_us" => "en", "es_ar" => "es", "es_co" => "es",
+            "es_mx" => "es", "es_ve" => "es", "fr_ca" => "fr", "fr_incl" => "fr", "nl_ho" => "nl",
+        ];
+        foreach ($parents as $locale => $parent) {
+            $strings = $this->load_locale($locale);
+            $inherited = $this->load_locale($parent);
+            foreach ($strings as $key => $value) {
+                $this->assertArrayHasKey($key, $inherited, $locale . ": " . $key);
+                $this->assertNotSame($inherited[$key], $value, $locale . ": redundant " . $key);
+            }
+        }
+    }
+
+    /**
+     * All translations preserve the English Moodle interpolation placeholders.
+     */
+    public function test_localized_placeholders_and_nonempty_values(): void {
+        $english = $this->load_locale("en");
+        foreach (glob(dirname(__DIR__) . "/lang/*/mcp.php") as $path) {
+            $locale = basename(dirname($path));
+            $strings = $this->load_locale($locale);
+            foreach ($strings as $key => $value) {
+                $this->assertArrayHasKey($key, $english, $locale . ": " . $key);
+                $this->assertNotSame("", trim($value), $locale . ": " . $key);
+                preg_match_all('/\{\$a(?:->[a-zA-Z0-9_]+)?\}/', $english[$key], $expected);
+                preg_match_all('/\{\$a(?:->[a-zA-Z0-9_]+)?\}/', $value, $actual);
+                sort($expected[0]);
+                sort($actual[0]);
+                $this->assertSame($expected[0], $actual[0], $locale . ": " . $key);
             }
         }
     }

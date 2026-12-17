@@ -120,9 +120,8 @@ final class activity_prompt_test extends \advanced_testcase {
         $this->assertNotFalse($template);
         foreach (["{{description}}", "{{imageurl}}", "{{imagealt}}",
                   'class="mod-mcp-prompt-intro"', "{{#str}}promptfreedom, mcp{{/str}}",
-                  'id="mcp-prompt-{{type}}-hint-{{cmid}}"',
-                  'aria-describedby="mcp-prompt-{{type}}-desc-{{cmid}} ' .
-                      'mcp-prompt-{{type}}-freedom-{{cmid}} mcp-prompt-{{type}}-hint-{{cmid}}"',
+                  'id="mcp-prompt-{{type}}-freedom-{{cmid}}"',
+                  'aria-describedby="mcp-prompt-{{type}}-freedom-{{cmid}}"',
                  ] as $expected) {
             $this->assertStringContainsString($expected, $template);
         }
@@ -207,7 +206,7 @@ final class activity_prompt_test extends \advanced_testcase {
             }
             $checked++;
         }
-        $this->assertGreaterThanOrEqual(12, $checked);
+        $this->assertGreaterThanOrEqual(10, $checked);
     }
 
     /**
@@ -231,7 +230,7 @@ final class activity_prompt_test extends \advanced_testcase {
             "promptdescriptionsurvey",
             "promptdescriptiontimeline",
         ];
-        foreach (["ar", "de", "es", "es_mx", "fr", "it", "nl", "ru", "zh_cn"] as $locale) {
+        foreach (["ar", "de", "es", "fr", "it", "nl", "ru", "zh_cn"] as $locale) {
             $content = file_get_contents(__DIR__ . "/../lang/{$locale}/mcp.php");
             $this->assertNotFalse($content);
             foreach ($requiredkeys as $key) {

@@ -25,6 +25,5 @@
 defined('MOODLE_INTERNAL') || die;
 
 // Only strings differing from the parent language are defined here.
-$string['modulename'] = 'Interaktives Lernerlebnis';
+
 $string['modulename_help'] = 'Mit ChatGPT oder Claude lässt sich ein interaktives Lernerlebnis als einzelnes HTML-Dokument gestalten.';
-$string['pluginname'] = 'Interaktives Lernerlebnis';

@@ -25,5 +25,5 @@
 defined('MOODLE_INTERNAL') || die;
 
 // Only strings differing from the parent language are defined here.
-$string['manageactivity'] = 'Interactieve ervaring beheren';
+
 $string['studentview'] = 'Studentenweergave';
