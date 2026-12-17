@@ -85,6 +85,104 @@
     font-weight: 700;
 }
 
+/* Remote example previews occupy exactly the same space as the local illustration. */
+.mod-mcp-prompt-selector .mod-mcp-prompt-image {
+    position: relative;
+    flex: 0 1 580px;
+    width: 50%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.mod-mcp-prompt-selector .mod-mcp-prompt-gallery-stage {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border-radius: .5rem;
+    background: var(--bs-body-bg, #fff);
+}
+
+.mod-mcp-prompt-selector .mod-mcp-prompt-gallery-stage img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.mod-mcp-prompt-selector .mod-mcp-prompt-gallery-frame {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 1024px;
+    height: 576px;
+    max-width: none;
+    border: 0;
+    background: #fff;
+    transform-origin: top left;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease;
+}
+
+.mod-mcp-prompt-selector .mod-mcp-prompt-gallery-frame.is-loaded {
+    opacity: 1;
+}
+
+.mod-mcp-prompt-selector .mod-mcp-prompt-gallery-frame.is-replacing {
+    transition: none;
+}
+
+.mod-mcp-prompt-selector .mod-mcp-prompt-gallery-link {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    text-decoration: none;
+    color: #fff;
+}
+
+.mod-mcp-prompt-selector .mod-mcp-prompt-gallery-link span {
+    display: block;
+    width: 100%;
+    padding: .45rem .65rem;
+    background: rgba(0, 0, 0, .8);
+    color: #fff;
+    font-size: .85rem;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mod-mcp-prompt-selector .mod-mcp-prompt-gallery-link:focus-visible {
+    outline: 2px solid var(--bs-primary, #0d6efd);
+    outline-offset: -3px;
+}
+
+.mod-mcp-prompt-selector .mod-mcp-prompt-gallery-controls {
+    display: flex;
+    justify-content: center;
+    gap: .25rem;
+    position: absolute;
+    top: .4rem;
+    right: .4rem;
+}
+
+.mod-mcp-prompt-selector .mod-mcp-prompt-gallery-controls .btn {
+    min-width: 2rem;
+    line-height: 1.4;
+}
+
+.mod-mcp-prompt-selector .mod-mcp-prompt-gallery-link[hidden],
+.mod-mcp-prompt-selector .mod-mcp-prompt-gallery-controls[hidden] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mod-mcp-prompt-selector .mod-mcp-prompt-gallery-frame {
+        transition: none;
+    }
+}
+
 .mod-mcp-prompt-selector [data-prompt-panel][hidden] {
     display: none !important;
 }
@@ -96,7 +194,8 @@
     }
 
     .mod-mcp-prompt-selector .mod-mcp-prompt-image {
-        width: 240px;
+        flex: 0 0 auto;
+        width: 100%;
     }
 
     .mod-mcp-prompt-selector .mod-mcp-prompt-tabs .nav-link {

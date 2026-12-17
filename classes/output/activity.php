@@ -68,6 +68,7 @@ final class activity {
         global $OUTPUT;
 
         $options = [];
+        $gallerylanguage = strpos(current_language(), "pt") === 0 ? "pt_br" : "en";
         foreach (self::prompt_types() as $type => $configuration) {
             $label = get_string($configuration["label"], "mcp");
             $options[] = [
@@ -76,7 +77,7 @@ final class activity {
                 "description" => get_string($configuration["description"], "mcp"),
                 "imageurl" => $OUTPUT->image_url("material_types/{$type}", "mod_mcp"),
                 "imagealt" => get_string("promptimagealt", "mcp", $label),
-                "galleryurl" => (new moodle_url("https://eduardokrausme.github.io/moodle-mod_mcp/pt_br/", [
+                "galleryurl" => (new moodle_url("https://eduardokrausme.github.io/moodle-mod_mcp/{$gallerylanguage}/", [
                     "category" => $configuration["gallerycategory"],
                 ]))->out(false),
                 "prompt" => self::prompt($mcp, $cm, $type),

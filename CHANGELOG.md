@@ -4,6 +4,8 @@ This file documents verified published GitHub releases. The initial release is d
 
 ## Unreleased
 
+- Show a rotating, responsive gallery preview in the authoring prompt selector, with the local illustration as a fallback.
+
 - Enable native course-page description display by default for MCP-created activities; preserve explicit opt-out.
 
 - Fix native MCP descriptions to sanitized HTML and keep the storage format internal to the server. Preserve the concurrency fingerprint for legacy formats and verify HTML persistence before committing writes.

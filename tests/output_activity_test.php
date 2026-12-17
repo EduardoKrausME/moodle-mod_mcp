@@ -163,7 +163,8 @@ final class output_activity_test extends advanced_testcase {
         foreach ($data["promptoptions"] as $option) {
             $this->assertSame(1, substr_count($option["prompt"], $copyinstructions));
             $expectedgalleryurl = (new moodle_url(
-                "https://eduardokrausme.github.io/moodle-mod_mcp/pt_br/",
+                "https://eduardokrausme.github.io/moodle-mod_mcp/" .
+                    (strpos(current_language(), "pt") === 0 ? "pt_br/" : "en/"),
                 ["category" => $gallerycategories[$option["type"]]]
             ))->out(false);
             $this->assertSame($expectedgalleryurl, $option["galleryurl"]);

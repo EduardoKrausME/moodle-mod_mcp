@@ -62,8 +62,25 @@
                         {{#str}}promptfreedom, mcp{{/str}}
                     </p>
                 </div>
-                <img class="mod-mcp-prompt-image" src="{{{imageurl}}}" alt="{{imagealt}}"
-                     width="580" loading="lazy">
+                <div class="mod-mcp-prompt-image" data-prompt-gallery="{{galleryurl}}">
+                    <div class="mod-mcp-prompt-gallery-stage" data-gallery-stage>
+                        <img src="{{{imageurl}}}" alt="{{imagealt}}" width="580" loading="lazy">
+                        <a class="mod-mcp-prompt-gallery-link" data-gallery-link hidden
+                           target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
+                            <span data-gallery-title></span>
+                        </a>
+                    </div>
+                    <div class="mod-mcp-prompt-gallery-controls" data-gallery-controls hidden>
+                        <button type="button" class="btn btn-sm btn-secondary" data-gallery-prev
+                                aria-label="{{#str}}previous{{/str}}">‹</button>
+                        <button type="button" class="btn btn-sm btn-secondary" data-gallery-pause
+                                data-pause="{{#str}}gallerypause, mcp{{/str}}"
+                                data-play="{{#str}}galleryplay, mcp{{/str}}"
+                                aria-label="{{#str}}gallerypause, mcp{{/str}}">Ⅱ</button>
+                        <button type="button" class="btn btn-sm btn-secondary" data-gallery-next
+                                aria-label="{{#str}}next{{/str}}">›</button>
+                    </div>
+                </div>
             </div>
             <div class="alert alert-primary d-flex flex-wrap align-items-center justify-content-between mb-3 p-3"
                  role="group" aria-label="{{#str}}gallerylinktitle, mcp{{/str}}">
@@ -105,6 +122,321 @@ require([], function() {
     var choices = root.querySelectorAll('[data-prompt-choice]');
     var panels = root.querySelectorAll('[data-prompt-panel]');
     var activeToast = null;
+    var activeGallery = null;
+    var galleryCache = new Map();
+
+    // Only public, same-gallery manifests and example paths are accepted.
+    function gallerySource(value) {
+        var url = new URL(value);
+        var category = url.searchParams.get('category');
+        if (url.origin !== 'https://eduardokrausme.github.io' ||
+                !/^\/moodle-mod_mcp\/(pt_br|en)\/$/.test(url.pathname) ||
+                url.username || url.password ||
+                !/^(page|quiz|survey|timeline|case|simulation|custom)$/.test(category)) {
+            throw new Error('Invalid gallery source');
+        }
+        return {url: url, category: category};
+    }
+
+    function isCurrentGallery(state) {
+        return activeGallery === state && root.isConnected && !state.panel.hidden;
+    }
+
+    function clearGalleryTimer(state) {
+        window.clearTimeout(state.timer);
+        state.timer = null;
+    }
+
+    function removeGalleryFrame(state) {
+        window.clearTimeout(state.loadTimer);
+        state.loadTimer = null;
+        if (state.pendingFrame) {
+            state.pendingFrame.remove();
+            state.pendingFrame = null;
+        }
+        if (state.frame) {
+            state.frame.remove();
+            state.frame = null;
+        }
+        state.link.hidden = true;
+    }
+
+    function stopGallery() {
+        var state = activeGallery;
+        if (!state) {
+            return;
+        }
+        activeGallery = null;
+        clearGalleryTimer(state);
+        window.clearTimeout(state.initTimer);
+        removeGalleryFrame(state);
+        state.controller.abort();
+        state.controls.hidden = true;
+        if (state.resizeObserver) {
+            state.resizeObserver.disconnect();
+        }
+        window.removeEventListener('resize', state.resize);
+        document.removeEventListener('visibilitychange', state.schedule);
+        state.banner.onmouseenter = null;
+        state.banner.onmouseleave = null;
+        state.banner.onfocusin = null;
+        state.banner.onfocusout = null;
+        state.prev.onclick = null;
+        state.next.onclick = null;
+        state.pause.onclick = null;
+    }
+
+    async function requestGallery(state, url, method) {
+        // A fresh timeout also covers a response that never arrives.
+        var controller = new AbortController();
+        var abort = function() {
+            controller.abort();
+        };
+        state.controller.signal.addEventListener('abort', abort, {once: true});
+        var timeout = window.setTimeout(abort, 8000);
+        try {
+            if (state.controller.signal.aborted) {
+                abort();
+            }
+            var response = await fetch(url, {
+                method: method,
+                credentials: 'omit',
+                referrerPolicy: 'no-referrer',
+                redirect: 'error',
+                signal: controller.signal
+            });
+            if (!response.ok) {
+                throw new Error('Gallery unavailable');
+            }
+            return method === 'GET' ? await response.json() : null;
+        } finally {
+            window.clearTimeout(timeout);
+            state.controller.signal.removeEventListener('abort', abort);
+        }
+    }
+
+    function scheduleGallery(state) {
+        if (!state.ready) {
+            return;
+        }
+        clearGalleryTimer(state);
+        if (isCurrentGallery(state) && state.ready && state.items.length > 1 &&
+                !state.paused && !state.hovering && !state.focused && !document.hidden) {
+            state.timer = window.setTimeout(function() {
+                loadGallerySlide(state, 1);
+            }, 5000);
+        }
+    }
+
+    async function loadGallerySlide(state, direction) {
+        if (!isCurrentGallery(state) || state.loading || !state.items.length) {
+            return;
+        }
+        clearGalleryTimer(state);
+        state.ready = false;
+        state.loading = true;
+        state.index = (state.index + direction + state.items.length) % state.items.length;
+        var item = state.items[state.index];
+        // The bundled illustration is the first slide of every cycle.
+        if (!item) {
+            removeGalleryFrame(state);
+            state.loading = false;
+            state.ready = true;
+            scheduleGallery(state);
+            return;
+        }
+        var url = new URL(item.path, state.source.url);
+        var fail = function() {
+            if (!isCurrentGallery(state)) {
+                return;
+            }
+            removeGalleryFrame(state);
+            state.loading = false;
+            state.ready = true;
+            state.index = 0;
+            // Keep the opening slide and stop automatic requests on a failed preview.
+            state.paused = true;
+            state.updatePause();
+            clearGalleryTimer(state);
+        };
+        try {
+            // Check HTTP availability before replacing the local image.
+            await requestGallery(state, url.href, 'HEAD');
+            if (!isCurrentGallery(state)) {
+                return;
+            }
+            var frame = document.createElement('iframe');
+            state.pendingFrame = frame;
+            frame.className = 'mod-mcp-prompt-gallery-frame';
+            frame.setAttribute('sandbox', 'allow-scripts');
+            frame.setAttribute('referrerpolicy', 'no-referrer');
+            frame.setAttribute('aria-hidden', 'true');
+            frame.setAttribute('tabindex', '-1');
+            frame.title = item.title;
+            frame.addEventListener('load', function() {
+                if (!isCurrentGallery(state) || state.pendingFrame !== frame) {
+                    return;
+                }
+                window.clearTimeout(state.loadTimer);
+                state.loading = false;
+                state.ready = true;
+                if (state.frame) {
+                    // Keep the previous preview visible until its replacement is ready.
+                    frame.classList.add('is-replacing');
+                    state.frame.remove();
+                }
+                state.frame = frame;
+                state.pendingFrame = null;
+                state.resize();
+                frame.classList.add('is-loaded');
+                var example = new URL(state.source.url.href);
+                example.searchParams.set('preview', item.path);
+                state.link.href = example.href;
+                state.title.textContent = item.title;
+                state.link.hidden = false;
+                state.controls.hidden = state.items.length < 2;
+                scheduleGallery(state);
+            }, {once: true});
+            frame.addEventListener('error', function() {
+                if (state.pendingFrame === frame && state.loading) {
+                    fail();
+                }
+            }, {once: true});
+            state.loadTimer = window.setTimeout(fail, 10000);
+            frame.src = url.href;
+            state.stage.appendChild(frame);
+            state.resize();
+        } catch (error) {
+            fail();
+        }
+    }
+
+    async function initializeGallery(state) {
+        try {
+            var key = state.source.url.href;
+            if (!galleryCache.has(key)) {
+                var manifesturl = new URL(state.source.category + '/examples.json', state.source.url);
+                var manifest = await requestGallery(state, manifesturl.href, 'GET');
+                if (!isCurrentGallery(state)) {
+                    return;
+                }
+                var pattern = new RegExp('^' + state.source.category + '/[a-z0-9-]+\\.html$');
+                var items = Array.isArray(manifest.examples) ? manifest.examples.filter(function(item) {
+                    return item && typeof item.title === 'string' && item.title.trim() &&
+                        typeof item.path === 'string' && pattern.test(item.path);
+                }) : [];
+                galleryCache.set(key, items);
+            }
+            if (!isCurrentGallery(state)) {
+                return;
+            }
+            var examples = galleryCache.get(key).slice();
+            if (examples.length) {
+                // Shuffle only the examples, never the fixed opening slide.
+                for (var i = examples.length - 1; i > 0; i--) {
+                    var j = Math.floor(Math.random() * (i + 1));
+                    var item = examples[i];
+                    examples[i] = examples[j];
+                    examples[j] = item;
+                }
+                state.items = [null].concat(examples);
+                state.index = 0;
+                state.ready = true;
+                state.controls.hidden = false;
+                scheduleGallery(state);
+            }
+        } catch (error) {
+            // The original local image and gallery link remain usable offline.
+        }
+    }
+
+    function startGallery(panel) {
+        if (activeGallery && activeGallery.panel === panel) {
+            return;
+        }
+        stopGallery();
+        var banner = panel && panel.querySelector('[data-prompt-gallery]');
+        if (!banner || !window.fetch || !window.AbortController) {
+            return;
+        }
+        var source;
+        try {
+            source = gallerySource(banner.getAttribute('data-prompt-gallery'));
+        } catch (error) {
+            return;
+        }
+        var state = {
+            panel: panel,
+            banner: banner,
+            source: source,
+            stage: banner.querySelector('[data-gallery-stage]'),
+            link: banner.querySelector('[data-gallery-link]'),
+            title: banner.querySelector('[data-gallery-title]'),
+            controls: banner.querySelector('[data-gallery-controls]'),
+            prev: banner.querySelector('[data-gallery-prev]'),
+            next: banner.querySelector('[data-gallery-next]'),
+            pause: banner.querySelector('[data-gallery-pause]'),
+            controller: new AbortController(),
+            items: [],
+            paused: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        };
+        activeGallery = state;
+        state.resize = function() {
+            [state.frame, state.pendingFrame].forEach(function(frame) {
+                if (frame) {
+                    frame.style.transform = 'scale(' + state.stage.clientWidth / 1024 + ')';
+                }
+            });
+        };
+        state.schedule = function() {
+            scheduleGallery(state);
+        };
+        if (window.ResizeObserver) {
+            state.resizeObserver = new ResizeObserver(state.resize);
+            state.resizeObserver.observe(state.stage);
+        }
+        window.addEventListener('resize', state.resize);
+        document.addEventListener('visibilitychange', state.schedule);
+
+        state.updatePause = function() {
+            state.pause.textContent = state.paused ? '▶' : 'Ⅱ';
+            state.pause.setAttribute('aria-label', state.pause.getAttribute(state.paused ? 'data-play' : 'data-pause'));
+        };
+        state.updatePause();
+        state.pause.onclick = function() {
+            state.paused = !state.paused;
+            state.updatePause();
+            scheduleGallery(state);
+        };
+        state.prev.onclick = function() {
+            loadGallerySlide(state, -1);
+        };
+        state.next.onclick = function() {
+            loadGallerySlide(state, 1);
+        };
+        state.banner.onmouseenter = function() {
+            state.hovering = true;
+            scheduleGallery(state);
+        };
+        state.banner.onmouseleave = function() {
+            state.hovering = false;
+            scheduleGallery(state);
+        };
+        state.banner.onfocusin = function() {
+            state.focused = true;
+            scheduleGallery(state);
+        };
+        state.banner.onfocusout = function(event) {
+            if (!state.banner.contains(event.relatedTarget)) {
+                state.focused = false;
+                scheduleGallery(state);
+            }
+        };
+        // Show the local illustration immediately and fetch only the catalogue in the background.
+        state.initTimer = window.setTimeout(function() {
+            initializeGallery(state);
+        }, 450);
+    }
 
     function removeToast() {
         if (activeToast) {
@@ -127,6 +459,11 @@ require([], function() {
             var status = panel.querySelector('[data-copy-status]');
             if (status) {
                 status.textContent = '';
+            }
+        });
+        Array.prototype.forEach.call(panels, function(panel) {
+            if (!panel.hidden) {
+                startGallery(panel);
             }
         });
         if (moveFocus) {
