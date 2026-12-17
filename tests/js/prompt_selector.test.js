@@ -192,3 +192,18 @@ test("floating confirmation is pointer-transparent and respects reduced motion",
     assert.match(style, /pointer-events:\s*none/);
     assert.match(style, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
 });
+
+
+test("the readonly prompt and copy action share a visible copy box with a keyboard focus style", () => {
+    const box = template.match(/<div class="mcp-prompt-copy-box mb-3">([\s\S]*?)<\/textarea>/);
+    assert.ok(box);
+    assert.match(box[1], /class="mcp-prompt-copy-toolbar"/);
+    assert.match(box[1], /data-copy-prompt\s+data-target=/);
+    assert.match(box[1], /class="mcp-prompt-copy-icon" aria-hidden="true"/);
+    assert.match(box[1], /class="form-control mcp-prompt-click-copy" data-copy-prompt-field/);
+    assert.match(box[1], /rows="8" readonly>/);
+    assert.match(template, /class="mcp-prompt-copy-status small" data-copy-status aria-live="polite"/);
+    assert.match(style, /\.mcp-prompt-copy-box:focus-within/);
+    assert.match(style, /\.mcp-prompt-click-copy:focus-visible/);
+    assert.match(style, /font-family: var\(--bs-font-monospace, monospace\)/);
+});
