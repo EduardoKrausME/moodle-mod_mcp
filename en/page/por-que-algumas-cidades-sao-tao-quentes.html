@@ -31,8 +31,6 @@ a:hover{color:#155d54}
 .skip:focus{top:12px}
 .hero{background:#f6e8d2;position:relative;isolation:isolate;overflow:hidden}
 .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 79% 19%,#f9bb8060,transparent 46%),linear-gradient(143deg,#f7f2df 5%,#edd1b0 100%)}
-.hero-top{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:2px solid #bda58a;padding:20px 0;font:800 .72rem var(--mono);letter-spacing:.07em}
-.hero-top .folio{border:2px solid #a84b38;padding:6px 11px;color:#8e3b31}
 .hero-grid{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:12px;min-height:630px;padding:56px 0 62px}
 .hero h1{font-size:clamp(3.35rem,6.25vw,6.5rem);line-height:.97;letter-spacing:-.068em;max-width:630px;margin:18px 0 29px}
 .hero h1 em{font-weight:400;font-style:italic;color:#bb4c33}
@@ -49,7 +47,6 @@ a:hover{color:#155d54}
 @keyframes heatdrift{to{stroke-dashoffset:-86}}
 .motion-button{padding:9px 14px;border:1px solid #a97b5f;background:#fff8e9;color:#6d4333;font-size:.85rem;font-weight:750}
 .motion-button:hover{background:#f6dbbd}
-.hero-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid #b7a68d;padding:18px 0;font:.75rem var(--mono);color:#6c5546}
 .colorstrip{height:13px;background:linear-gradient(90deg,#286e81 0 17%,#74b7a7 17% 34%,#d7d58f 34% 50%,#f0b267 50% 68%,#cf6c4f 68% 83%,#963c37 83% 100%)}
 .prologue{display:grid;grid-template-columns:185px 1fr;gap:54px;padding:91px 0}
 .prologue .big-number{display:block;font:7.4rem/.95 var(--serif);color:#e0cbb4;letter-spacing:-.12em}
@@ -262,7 +259,6 @@ a:hover{color:#155d54}
 }
 @media(max-width:700px){
 .wrap{width:calc(100% - 28px)}
-.hero-top{font-size:.65rem;letter-spacing:0}
 .hero-grid{min-height:0;padding:44px 0}
 .hero h1{font-size:clamp(3.1rem,11vw,5.4rem)}
 .prologue,.section,.lab,.adaptation,.climate,.quiz{padding:58px 0}
@@ -285,10 +281,8 @@ a:hover{color:#155d54}
 <main id="conteudo">
 <section class="hero" aria-labelledby="title">
  <div class="wrap">
-  <div class="hero-top"><span>URBAN MICROCLIMATE ATLAS / ESSAY NO. 09</span><span class="folio">PLATE 09 · FICTIONAL CITY</span></div>
   <div class="hero-grid">
    <div>
-    <span class="kicker">Climate, science and urban design</span>
     <h1 id="title">Why are some cities <em>so hot?</em></h1>
     <p class="lead">From asphalt exposed to sunlight to a neighborhood that remains stifling after dark, cities create different microclimates. Investigate maps, surfaces, shade and streets to understand why heat is not distributed equally.</p>
     <div class="tags"><span>Explorable heat map</span><span>Neighborhood laboratory</span><span>Day and night</span><span>Health and climate justice</span></div>
@@ -321,7 +315,6 @@ a:hover{color:#155d54}
     <button type="button" class="motion-button" id="pauseHero" aria-pressed="false">Pause illustrative animation</button>
    </figure>
   </div>
-  <div class="hero-bottom"><span>SCIENTIFIC EXPERIENCE · 25–35 MIN</span><span>All maps and scenarios are hypothetical.</span></div>
  </div>
  <div class="colorstrip" aria-hidden="true"></div>
 </section>

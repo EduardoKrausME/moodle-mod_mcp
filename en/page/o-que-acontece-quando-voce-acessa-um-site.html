@@ -24,7 +24,6 @@ a:hover{color:#ffd78b}
 :focus-visible{outline:3px solid var(--amber);outline-offset:4px}
 [hidden]{display:none!important}
 .container{width:min(var(--max),calc(100% - 44px));margin-inline:auto}
-.mono{font-family:var(--code)}
 .kicker{font:700 .77rem/1.5 var(--code);letter-spacing:.15em;text-transform:uppercase;color:var(--mint)}
 .screen-reader-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 .skip{position:absolute;left:12px;top:-90px;background:#fff;color:#14252e;padding:12px 16px;z-index:50}
@@ -32,8 +31,6 @@ a:hover{color:#ffd78b}
 .mast{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid #31515b}
 .mast:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#06121e 10%,#10323d 65%,#06121d),radial-gradient(circle,#298b83 0,transparent 60%);z-index:-2}
 .mast:after{content:"";inset:0;position:absolute;background-image:linear-gradient(#67dac309 1px,transparent 1px),linear-gradient(90deg,#67dac309 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000 0%,transparent 94%);z-index:-1;pointer-events:none}
-.mastline{padding:23px 0;display:flex;justify-content:space-between;gap:18px;align-items:center;border-bottom:1px solid #4c69705e}
-.mastline .tag{font-size:.75rem;border:1px solid #47747a;padding:7px 11px;color:#d1e7e5;white-space:nowrap}
 .mastintro{display:grid;grid-template-columns:1fr .9fr;gap:38px;align-items:center;padding:78px 0 71px}
 .mast h1{font-size:clamp(3.15rem,6.7vw,6.1rem);letter-spacing:-.076em;line-height:.98;max-width:820px;margin:20px 0 28px}
 .mast h1 .accent{color:var(--mint)}
@@ -43,8 +40,6 @@ a:hover{color:#ffd78b}
 .cover-illustration{margin:0;min-width:0}
 .cover-illustration svg{display:block;width:100%;height:auto;filter:drop-shadow(0 20px 28px #0005)}
 .cover-illustration figcaption{color:#a8c2c4;font-size:.79rem;margin-top:12px}
-.markerbar{border-top:1px solid #345865;background:#092532;color:#8bd6c9}
-.markerbar .container{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;padding:13px 0;font:.76rem var(--code)}
 .story-intro{display:grid;grid-template-columns:190px 1fr;gap:54px;padding:87px 0 77px}
 .story-num{font:6.3rem/1 var(--code);letter-spacing:-.1em;color:#497b80}
 .story-intro .introtext{max-width:880px;font-size:1.12rem;line-height:1.97;color:#d4e1df}
@@ -216,8 +211,8 @@ select{width:100%;padding:12px 14px;border:1px solid #66858e;background:#102c39;
 .references p{font-size:.85rem}
 .references a{overflow-wrap:anywhere}
 @media(max-width:990px){.mastintro,.workbench,.text-grid,.latency-layout,.review-grid{grid-template-columns:1fr}.mastintro{padding:58px 0}.cover-illustration{max-width:740px}.lab-title{display:block}.lab-title p{max-width:800px;margin-top:20px}.story-intro{grid-template-columns:1fr;gap:6px}.story-num{font-size:3.6rem}.lesson-title{grid-template-columns:1fr;gap:12px}.lesson-title .index{padding:0}.cover-illustration figcaption{margin:12px 0}.workbench{gap:13px}}
-@media(max-width:710px){.container{width:calc(100% - 30px)}.mast h1{font-size:clamp(2.9rem,12vw,4.1rem)}.mastline .tag{white-space:normal}.mastintro{padding:42px 0}.story-intro,.lesson{padding:59px 0}.lab-shell,.latency,.security,.review{padding:58px 0}.callouts,.protocols,.http-view,.cache-map,.error-grid,.security-items{grid-template-columns:1fr}.cache-item:not(:last-child)::after{content:"↓";right:18px;top:auto;bottom:-23px}.render-flow{grid-template-columns:1fr 1fr}.render-node:not(:last-child):after{content:""}.trace-pane{padding:20px 17px}.topology{padding:7px 2px;min-height:0}.bench-top .smallstate{width:100%}}
-@media(max-width:420px){.render-flow{grid-template-columns:1fr}.latency-legend{gap:7px}.mastline{flex-wrap:wrap}.kicker{letter-spacing:.06em}}
+@media(max-width:710px){.container{width:calc(100% - 30px)}.mast h1{font-size:clamp(2.9rem,12vw,4.1rem)}.mastintro{padding:42px 0}.story-intro,.lesson{padding:59px 0}.lab-shell,.latency,.security,.review{padding:58px 0}.callouts,.protocols,.http-view,.cache-map,.error-grid,.security-items{grid-template-columns:1fr}.cache-item:not(:last-child)::after{content:"↓";right:18px;top:auto;bottom:-23px}.render-flow{grid-template-columns:1fr 1fr}.render-node:not(:last-child):after{content:""}.trace-pane{padding:20px 17px}.topology{padding:7px 2px;min-height:0}.bench-top .smallstate{width:100%}}
+@media(max-width:420px){.render-flow{grid-template-columns:1fr}.latency-legend{gap:7px}.kicker{letter-spacing:.06em}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.topology .wire.current{stroke-dasharray:none}}
 </style>
 </head>
@@ -226,10 +221,8 @@ select{width:100%;padding:12px 14px;border:1px solid #66858e;background:#102c39;
 <main id="main">
 <section class="mast" aria-labelledby="title">
  <div class="container">
-  <div class="mastline"><span class="kicker">REQUEST / LAB <span aria-hidden="true">•</span> ISSUE 04 OF 10</span><span class="tag mono">EXPERIMENTAL DOCUMENT / NO REAL REQUESTS</span></div>
   <div class="mastintro">
     <div>
-      <span class="kicker">The invisible path of the Web</span>
       <h1 id="title">You entered a URL. <span class="accent">What happens now?</span></h1>
       <p class="lead">In fractions of a second, your browser may resolve names, negotiate a secure connection, fetch data, execute code and assemble pixels. Connections and caches change the route, so the browser does not always repeat all these steps. Open the laboratory and follow a request, step by step.</p>
       <div class="keyline" aria-label="Topics covered"><span>DNS</span><span>TCP / QUIC</span><span>TLS</span><span>HTTP</span><span>CACHE</span><span>DOM / CSSOM</span></div>
@@ -273,7 +266,6 @@ select{width:100%;padding:12px 14px;border:1px solid #66858e;background:#102c39;
     </figure>
   </div>
  </div>
- <div class="markerbar"><div class="container"><span>CASE STUDY: https://exemplo.test/guia?tema=web</span><span>TYPE: INTERACTIVE JOURNEY / 20–25 MIN</span></div></div>
 </section>
 
 <section class="story-intro container" aria-labelledby="intro">

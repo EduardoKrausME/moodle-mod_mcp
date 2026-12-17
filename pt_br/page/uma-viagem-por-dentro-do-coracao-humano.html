@@ -33,8 +33,6 @@ a:hover{color:#1c6371}
 .hero{background:#f2e9db;position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,#eaccc56e,transparent 52%);pointer-events:none}
 .hero .wrap{position:relative}
-.hero-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:21px 0;border-bottom:2px solid #ad928c;font:800 .75rem/1.5 var(--mono);letter-spacing:.055em;color:#7d4f5a}
-.hero-top span:last-child{font-weight:500;color:#746167}
 .hero-grid{display:grid;grid-template-columns:.91fr 1.09fr;align-items:center;gap:13px;padding:62px 0 60px;min-height:630px}
 .hero h1{max-width:720px;margin:17px 0 27px}
 .hero h1 em{font-weight:400;color:#9b425b}
@@ -49,7 +47,6 @@ a:hover{color:#1c6371}
 @keyframes gentlebeat{0%,80%,100%{transform:scale(1)}9%{transform:scale(1.018)}22%{transform:scale(1)}32%{transform:scale(1.012)}}
 .motion-btn{border:1px solid #8a5b69;background:#fff9ee;color:#733d56;padding:9px 14px;font:.8rem var(--mono)}
 .motion-btn:hover{background:#f5e0e0}
-.hero-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:11px;border-top:1px solid #b9a299;padding:18px 0;font:.74rem var(--mono);color:#7a5b60}
 .band{height:11px;background:linear-gradient(90deg,#3e8493 0 24%,#b4c9bb 24% 40%,#faf4e7 40% 53%,#d8999b 53% 74%,#9b435a 74% 100%)}
 .section{padding:86px 0;border-bottom:1px solid var(--rule)}
 .section-header{display:grid;grid-template-columns:190px 1fr;gap:39px;margin-bottom:38px}
@@ -246,7 +243,7 @@ a:hover{color:#1c6371}
 .references a{overflow-wrap:anywhere}
 body.motion-paused *,body.motion-paused *:before,body.motion-paused *:after{animation-play-state:paused!important;transition-duration:0s!important}
 @media(max-width:1020px){.hero-grid,.opening,.section-header,.anatomy-grid,.circulation-grid,.valve-layout,.cycle-layout,.pressure-grid,.conduction-grid,.co-grid,.prevent-grid,.quiz-grid{grid-template-columns:1fr}.hero-grid{min-height:0;padding:49px 0}.hero-figure{max-width:790px}.opening{gap:13px}.opening .folio{font-size:4rem}.section-header{gap:12px}.anatomy-grid{gap:14px}.histology,.prevent-items{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:680px){.wrap{width:calc(100% - 28px)}.hero-grid{gap:0}.hero h1{font-size:clamp(3.05rem,11vw,5.4rem)}.opening,.section,.anatomy,.circulation,.cycle,.quiz{padding:57px 0}.anatomy-sheet,.circulation-panel,.cycle-panel,.conduction-panel{padding:18px}.anatomy-plate .marker{height:25px;min-width:25px;font-size:.62rem;border-width:1px}.anatomy-list{grid-template-columns:1fr 1fr}.histology,.prevent-items{grid-template-columns:1fr}.cycle-badges{grid-template-columns:1fr}.hero-top{font-size:.68rem}.circulation-map{padding:9px}}
+@media(max-width:680px){.wrap{width:calc(100% - 28px)}.hero-grid{gap:0}.hero h1{font-size:clamp(3.05rem,11vw,5.4rem)}.opening,.section,.anatomy,.circulation,.cycle,.quiz{padding:57px 0}.anatomy-sheet,.circulation-panel,.cycle-panel,.conduction-panel{padding:18px}.anatomy-plate .marker{height:25px;min-width:25px;font-size:.62rem;border-width:1px}.anatomy-list{grid-template-columns:1fr 1fr}.histology,.prevent-items{grid-template-columns:1fr}.cycle-badges{grid-template-columns:1fr}.circulation-map{padding:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 /* Atlas visual, navigation and accessible controls */
 .atlas-nav{background:#fff9ef;border-bottom:1px solid var(--rule);padding:12px 0}.atlas-nav .wrap{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}.atlas-nav strong{color:var(--wine2);font-size:.85rem}.atlas-nav .wrap>div{display:flex;flex-wrap:wrap;gap:4px 12px}.atlas-nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.83rem;font-weight:650;text-decoration:none}.atlas-nav a:hover{text-decoration:underline}.atlas-extra-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:25px;align-items:center}.atlas-extra-grid svg{width:100%;height:auto;display:block}.anatomy-plate .marker{width:36px;height:36px;min-width:36px;padding:0;z-index:1}.anatomy-plate .marker[aria-pressed=true]{z-index:2}.anatomy-plate [data-atlas-shape].atlas-selected{stroke:#ffe8a4;stroke-width:11;filter:drop-shadow(0 0 5px #6f4b56)}.atlas-flow-motion{animation:atlasFlow 1.6s linear infinite}.circulation-map.is-paused .atlas-flow-motion{animation-play-state:paused}@keyframes atlasFlow{to{stroke-dashoffset:-64}}[data-flow-node].atlas-selected rect{stroke:#ffe3a1;stroke-width:5}.cycle-figure #atlasCycleHeart{transform-origin:390px 480px;transition:transform .55s ease}.cycle-figure[data-phase=atrial] #atlasCycleHeart{transform:scale(1.015)}.cycle-figure[data-phase=isocontract] #atlasCycleHeart{transform:scale(.985,1)}.cycle-figure[data-phase=ejection] #atlasCycleHeart{transform:scale(.94,.95)}.cycle-figure[data-phase=isorelax] #atlasCycleHeart{transform:scale(.965,.98)}.cycle-figure [data-phase-flow]{opacity:0;transition:opacity .2s}.cycle-figure [data-phase-flow].atlas-visible{opacity:1;stroke-dasharray:12 9;animation:atlasFlow 1.5s linear infinite}.cycle-figure .cycle-lamp.off{opacity:1;fill:#8c475b;stroke-dasharray:3 2}.conduction-figure [data-electric-part]{opacity:.25;transition:opacity .25s}.conduction-figure [data-electric-part].atlas-selected{opacity:1}.pressure-figure [data-wiggers-phase].atlas-selected{fill:#f4deb5}.atlas-actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.atlas-actions button,#atlasIdentifySelect{font:inherit;padding:10px 12px;border:1px solid #9a7783;background:#fff9ef;color:#603b4b;min-height:44px}#atlasIdentifySelect{width:100%;margin-top:8px}.atlas-actions button:first-child{background:#78465c;color:#fff}.anatomy-list button{min-height:44px}.anatomy-plate .marker:focus-visible{z-index:3}.atlas-extra-grid>*{min-width:0}section h2[id]{scroll-margin-top:20px}@media(max-width:1020px){.atlas-extra-grid{grid-template-columns:1fr}}@media(max-width:680px){.anatomy-plate .marker{width:28px;height:28px;min-width:28px;font-size:.65rem}.atlas-nav .wrap{gap:4px}.atlas-nav .wrap>div{gap:2px 9px}.atlas-nav a{font-size:.8rem}.anatomy-list button{overflow-wrap:anywhere}}@media(prefers-reduced-motion:reduce){.atlas-flow-motion,.cycle-figure [data-phase-flow]{animation:none!important}}
@@ -257,10 +254,8 @@ body.motion-paused *,body.motion-paused *:before,body.motion-paused *:after{anim
 <main id="conteudo"><nav class="atlas-nav" aria-label="Navegação do atlas"><div class="wrap"><strong>Índice do atlas</strong><div><a href="#openingTitle">Introdução</a><a href="#thoraxTitle">Localização</a><a href="#anatomyTitle">Anatomia</a><a href="#coronaryTitle">Coronárias</a><a href="#circulationTitle">Circulação</a><a href="#valvesTitle">Válvulas</a><a href="#cycleTitle">Ciclo</a><a href="#pressureTitle">Wiggers</a><a href="#electricTitle">ECG</a><a href="#coTitle">Débito</a><a href="#preventionTitle">Prevenção</a><a href="#quizTitle">Avaliação</a><a href="#identifyTitle">Identificação</a></div></div></nav>
 <section class="hero" aria-labelledby="titulo">
  <div class="wrap">
-  <div class="hero-top"><span>ATLAS DE ANATOMIA HUMANA / FASCÍCULO 01</span><span>CIÊNCIA · REPRESENTAÇÃO DIDÁTICA · SEM DIAGNÓSTICO</span></div>
   <div class="hero-grid">
    <div>
-    <span class="kicker">Uma investigação pelo sistema cardiovascular</span>
     <h1 id="titulo">Uma viagem por dentro do <em>coração humano.</em></h1>
     <p class="lead">Quatro câmaras, quatro válvulas e dois circuitos de circulação funcionando de forma coordenada. Abra o atlas, acompanhe o sangue, explore cada batimento e descubra como estrutura, pressão e eletricidade se encontram.</p>
     <div class="hero-notes"><span>Anatomia explorável</span><span>Circulação dupla</span><span>Ciclo cardíaco</span><span>Condução elétrica</span></div>
@@ -277,7 +272,6 @@ body.motion-paused *,body.motion-paused *:before,body.motion-paused *:after{anim
     <button type="button" id="pauseAll" class="motion-btn" aria-pressed="false">Pausar todas as animações</button>
    </figure>
   </div>
-  <div class="hero-meta"><span>CADERNO 01 / 10</span><span>EXPLORAÇÃO EDUCATIVA · 30-40 MINUTOS</span></div>
  </div>
  <div class="band" aria-hidden="true"></div>
 </section>
