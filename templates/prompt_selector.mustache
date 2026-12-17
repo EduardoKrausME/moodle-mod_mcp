@@ -58,9 +58,6 @@
                         {{#str}}copyinstructions, mcp{{/str}}
                     </label>
                     <p id="mcp-prompt-{{type}}-desc-{{cmid}}" class="mcp-prompt-desc mb-0">{{{description}}}</p>
-                    <p id="mcp-prompt-{{type}}-freedom-{{cmid}}" class="mcp-prompt-freedom mt-2 mb-0">
-                        {{#str}}promptfreedom, mcp{{/str}}
-                    </p>
                 </div>
                 <div class="mod-mcp-prompt-image" data-prompt-gallery="{{galleryurl}}">
                     <div class="mod-mcp-prompt-gallery-stage" data-gallery-stage>
@@ -88,13 +85,14 @@
                     </a>
                 </div>
             </div>
-            <p id="mcp-prompt-{{type}}-hint-{{cmid}}" class="small text-muted mb-1">
-                {{#str}}promptclicktocopy, mcp{{/str}}
-            </p>
+
             <textarea id="mcp-prompt-{{type}}-text-{{cmid}}"
                       class="form-control mb-2 mcp-prompt-click-copy" data-copy-prompt-field
                       aria-describedby="mcp-prompt-{{type}}-desc-{{cmid}} mcp-prompt-{{type}}-freedom-{{cmid}} mcp-prompt-{{type}}-hint-{{cmid}}"
                       rows="8" readonly>{{prompt}}</textarea>
+            <p id="mcp-prompt-{{type}}-hint-{{cmid}}" class="small text-muted mb-1">
+                {{#str}}promptclicktocopy, mcp{{/str}}
+            </p>
             <div class="d-flex flex-wrap align-items-center mb-3">
                 <button type="button" class="btn btn-primary me-2 mb-2" data-copy-prompt
                         data-target="mcp-prompt-{{type}}-text-{{cmid}}">
@@ -102,6 +100,11 @@
                 </button>
                 <span class="small mb-2" data-copy-status aria-live="polite" role="status"></span>
             </div>
+
+            <p id="mcp-prompt-{{type}}-freedom-{{cmid}}" class="mcp-prompt-freedom mt-2 mb-0">
+                {{#str}}promptfreedom, mcp{{/str}}
+            </p>
+
         </div>
     {{/promptoptions}}
     </div>
