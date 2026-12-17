@@ -37,7 +37,6 @@ $string['connectionnew'] = '设置 MCP 连接';
 $string['connectionrequired'] = '您的 Moodle 账户尚无有效的 MCP 连接。请先将 ChatGPT 或 Claude 连接到此 Moodle 站点，使用账户授权访问，然后返回此处使用以下提示词。';
 $string['content'] = 'HTML 文档（包含 CSS 和 JavaScript）';
 $string['content_help'] = '请使用包含内联样式和脚本的完整 HTML 文档。脚本在隔离的 iframe 中运行。';
-$string['copyinstructions'] = '将以下提示词复制到 ChatGPT 或 Claude 以创建活动：';
 $string['editcontent'] = '编辑活动内容';
 $string['finishattempt'] = '提交答案并结束';
 $string['grade'] = '最高成绩';

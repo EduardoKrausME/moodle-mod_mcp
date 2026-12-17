@@ -54,9 +54,6 @@
              aria-labelledby="mcp-prompt-tab-{{type}}-{{cmid}}" data-prompt-panel="{{type}}" hidden>
             <div class="mod-mcp-prompt-intro">
                 <div class="mod-mcp-prompt-intro-text">
-                    <label class="form-label" for="mcp-prompt-{{type}}-text-{{cmid}}">
-                        {{#str}}copyinstructions, mcp{{/str}}
-                    </label>
                     <p id="mcp-prompt-{{type}}-desc-{{cmid}}" class="mcp-prompt-desc mb-0">{{{description}}}</p>
                 </div>
                 <div class="mod-mcp-prompt-image" data-prompt-gallery="{{galleryurl}}">
@@ -88,9 +85,6 @@
 
             <div class="mcp-prompt-copy-box mb-3">
                 <div class="mcp-prompt-copy-toolbar">
-                    <p id="mcp-prompt-{{type}}-hint-{{cmid}}" class="small text-muted mb-0">
-                        {{#str}}promptclicktocopy, mcp{{/str}}
-                    </p>
                     <button type="button" class="btn btn-sm btn-primary mcp-prompt-copy-button" data-copy-prompt
                             data-target="mcp-prompt-{{type}}-text-{{cmid}}">
                         <span class="mcp-prompt-copy-icon" aria-hidden="true"></span>
@@ -99,7 +93,7 @@
                 </div>
                 <textarea id="mcp-prompt-{{type}}-text-{{cmid}}"
                           class="form-control mcp-prompt-click-copy" data-copy-prompt-field
-                          aria-describedby="mcp-prompt-{{type}}-desc-{{cmid}} mcp-prompt-{{type}}-freedom-{{cmid}} mcp-prompt-{{type}}-hint-{{cmid}}"
+                          aria-describedby="mcp-prompt-{{type}}-freedom-{{cmid}}"
                           rows="8" readonly>{{prompt}}</textarea>
                 <span class="mcp-prompt-copy-status small" data-copy-status aria-live="polite" role="status"></span>
             </div>

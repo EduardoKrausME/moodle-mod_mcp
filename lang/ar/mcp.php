@@ -37,7 +37,6 @@ $string['connectionnew'] = 'إعداد اتصال MCP';
 $string['connectionrequired'] = 'لا يتوفر لحسابك في Moodle اتصال MCP نشط حتى الآن. اربط ChatGPT أو Claude بموقع Moodle هذا، وامنح الإذن باستخدام حسابك، ثم عد لاستخدام التعليمات أدناه.';
 $string['content'] = 'مستند HTML (بما في ذلك CSS وJavaScript)';
 $string['content_help'] = 'استخدم مستند HTML كاملاً يحتوي على أنماط ونصوص برمجية مضمنة. تُنفذ النصوص داخل إطار iframe معزول.';
-$string['copyinstructions'] = 'انسخ هذه التعليمات إلى ChatGPT أو Claude لإنشاء النشاط:';
 $string['editcontent'] = 'تحرير محتوى النشاط';
 $string['finishattempt'] = 'إرسال الإجابات والإنهاء';
 $string['grade'] = 'الدرجة القصوى';
