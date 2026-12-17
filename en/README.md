@@ -1,4 +1,4 @@
-# Mod MCP example gallery (en)
+# Interactive Experience example gallery (en)
 
 This directory is a static website. For GitHub Pages, configure the source to use the `docs` branch and its root directory. The root `index.html` currently redirects to the Brazilian Portuguese gallery; the English gallery is available at `en/index.html`.
 

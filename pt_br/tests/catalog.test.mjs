@@ -13,7 +13,7 @@ const read=async path=>readFile(join(root,path),'utf8');
 const json=async path=>JSON.parse(await read(path));
 const allowPath=/^(?:(?:page|quiz|survey|timeline|case|simulation|custom)\/[a-z0-9-]+|game-[a-z0-9-]+\/[a-z0-9-]+)\.html$/;
 
-test('o catálogo tem exatamente os sete modos do Mod MCP e Games',async()=>{
+test('o catálogo tem exatamente os sete modos da Experiência Interativa e Games',async()=>{
  const c=await json('catalog.json');
  assert.equal(c.version,1);
  assert.deepEqual(c.categories.map(x=>x.id),['page','quiz','survey','timeline','case','simulation','custom','games']);

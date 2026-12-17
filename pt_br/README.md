@@ -1,4 +1,4 @@
-# Galeria de exemplos do Mod MCP (pt-BR)
+# Galeria de exemplos da Experiência Interativa (pt-BR)
 
 Esta pasta é um site estático. Em GitHub Pages, configure a origem para a branch `master`, diretório `/docs`. O ponto de entrada é `docs/index.html`, que abre `docs/pt_br/index.html`.
 
